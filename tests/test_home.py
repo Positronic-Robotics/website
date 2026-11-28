@@ -196,9 +196,22 @@ def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
     assert 'id="contact-form"' not in html
 
 
+LABS_ANSWER = (
+    "Real robot evaluation tests a robot policy on physical robots, with the same tasks for every policy "
+    "and the scoring fixed before the first run. "
+    "We run your policy blind on our robots and send back a video and a score for every run, the same day."
+)
+
+
+def test_labs_opens_on_real_robot_evaluation_and_a_two_sentence_answer(site: Path) -> None:
+    html = (site / "labs.html").read_text()
+    assert "<title>Real robot evaluation — Positronic Robotics</title>" in html
+    first = _main(html).split("</section>", 1)[0]
+    assert f'<section class="hero"><h1><em>Real robot</em> evaluation</h1><p class="hero-lede">{LABS_ANSWER}</p>' in first
+
+
 def test_labs_carries_the_old_home_page(site: Path) -> None:
     main = _main((site / "labs.html").read_text())
-    assert "<h1>The new standard&nbsp;of <em>Physical AI evaluation</em></h1>" in main
     assert "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption>" in main
     assert '<a class="act act-primary" href="#talk">Talk to us</a>' in main
     assert '<a class="act act-ghost" href="https://phail.ai">See the leaderboard' in main
