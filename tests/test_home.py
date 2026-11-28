@@ -184,9 +184,9 @@ def test_home_ends_on_a_for_labs_card(site: Path) -> None:
     assert "home-more" not in _main((site / "index.html").read_text())
 
 
-def test_home_title_names_the_headline(site: Path) -> None:
+def test_home_title_names_physical_ai_evaluation_and_the_headline(site: Path) -> None:
     html = (site / "index.html").read_text()
-    assert "<title>Positronic Robotics: test your physical AI on real robots and in sim</title>" in html
+    assert "<title>Positronic Robotics: physical AI evaluation on real robots and in sim</title>" in html
 
 
 def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
