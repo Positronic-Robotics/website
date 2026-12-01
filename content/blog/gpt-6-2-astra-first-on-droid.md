@@ -46,7 +46,7 @@ Both models ran one episode on each of the same 100 tasks. The chart below cover
 
 GPT-6.2 Astra gains on every operation except folding, flipping, stacking and pressing. Most of the gain comes from putting objects in, taking them out, and pushing them. The open/close and wipe/stir groups have four tasks each, so one task moves their rate by 25 points.
 
-The 26 pick-and-place tasks of that run with a thin object, such as a pen, a marker, a spoon, a knife or keys, show the same pattern: GPT-6 Astra succeeded on 35 % of them and GPT-6.2 Astra on 77 %. A thin object needs a precise grasp, and a missed grasp costs a new attempt. Within 240 s, GPT-6 Astra closed the gripper two or more times in 51 of its 100 episodes. GPT-6.2 Astra did so in 35.
+The 26 pick-and-place tasks of that run with a thin object, such as a pen, a marker, a spoon, a knife or keys, show the same pattern: GPT-6 Astra succeeded on 35 % of them and GPT-6.2 Astra on 77 %. A thin object needs a precise grasp, and a missed grasp costs a new attempt. GPT-6 Astra closed the gripper two or more times in 51 % of its episodes; GPT-6.2 Astra did so in 35 %.
 
 GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra at each step, and each step takes much less model time. It also moves and turns the hand farther with each step, so it needs fewer steps, and its episodes are much shorter. The image in the next section gives the figures.
 
