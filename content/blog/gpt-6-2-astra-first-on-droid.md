@@ -50,7 +50,7 @@ GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra per call. 
 
 #### More motion per step
 
-GPT-6.2 Astra moves the hand 0.23 m per call on average, against 0.19 m, and it turns the hand about 40 % more. With longer moves, it needs fewer calls per episode.
+GPT-6.2 Astra moves and turns the hand farther with each call than GPT-6 Astra. With longer moves, it needs fewer calls per episode.
 
 #### Faster episodes, fewer tokens
 
@@ -62,15 +62,11 @@ Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.
 
 On the board, Claude Fable 5.2 is level with FLUX 3 Action. Gemini 4 Neon ranks lower.
 
-| | GPT-6 Astra | GPT-6.2 Astra | Claude Fable 5.2 | Gemini 4 Neon |
-|---|---|---|---|---|
-| Time per model call, median | 9.7 s | 5.4 s | 12.9 s | 21.0 s |
-| Reasoning tokens per call, mean | 159 | 67 | — | 1,636 |
-| Output tokens per call, mean | 279 | 180 | 1,145 | 1,787 |
-| Model calls per episode, median | 14 | 8 | 10 | 10 |
-| Episode time, median | 170 s | 69 s | 142 s | 238 s |
+<figure style="margin: 2rem 0;">
+  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Time per model call, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per call, mean: 159, 67, 895, 1,636. Output tokens per call, mean, with reasoning: 279, 180, 1,145, 1,787. Model calls per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
+</figure>
 
-Output tokens include the reasoning tokens. The records do not hold Claude Fable 5.2's reasoning tokens apart from its other output.
+Lime marks the lowest value in each of the first five rows. Output tokens include the reasoning tokens. Claude Fable 5.2's records hold no separate count of its thinking tokens, so its figure is its output tokens minus the tokenizer count of its visible reply. The hand rows count the move calls that end by 240 s; the other rows count all calls.
 {: .table-note }
 
 Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate.
@@ -83,7 +79,7 @@ Gemini 4 Neon gains the most from the extra time: about a third of its successes
 
 The board ranks every model at 240 s. The other models on the board ran with a 240 s limit, so the 480 s results compare the four language models with each other only.
 
-The table above shows why the two newcomers are slower. They need about as many calls per episode as GPT-6.2 Astra, but each call takes longer. Gemini 4 Neon thinks the longest: it writes by far the most reasoning tokens per call.
+The two newcomers need about as many calls per episode as GPT-6.2 Astra, but each call takes longer. Gemini 4 Neon thinks the longest: it writes by far the most reasoning tokens per call.
 
 ### The setup
 
