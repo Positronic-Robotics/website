@@ -30,7 +30,7 @@ We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as
   <figcaption>GPT-6.2 Astra: "Use the towel to wipe the pan", in real time. <a href="https://phail.ai/episode/880a5a30c1">Open the episode on phail.ai</a>.</figcaption>
 </figure>
 
-The arm still moves in a start-stop rhythm: it stops while the model thinks. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it. Our human operator took 101 s.
+Many robot models move the arm in a start-stop rhythm, but here the stops are long: at each step, the arm stands still for several seconds while the model thinks. A typical model call takes about 5 s. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it. Our human operator took 101 s.
 
 #### Where the gain comes from
 
@@ -65,9 +65,6 @@ On the board, Claude Fable 5.2 is level with FLUX 3 Action. Gemini 4 Neon ranks 
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Time per model call, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per call, mean: 159, 67, 895, 1,636. Visible output tokens per call, mean, output without reasoning: 120, 113, 250, 152. Model calls per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
-
-Lime marks the lowest value in each of the first five rows. Visible output is the output without the reasoning tokens. Claude Fable 5.2's records hold no separate count of its thinking tokens, so both of its token figures are estimates: its visible output is the tokenizer count of its visible reply, and its reasoning is the rest of its output. The hand rows count the move calls that end by 240 s; the other rows count all calls.
-{: .table-note }
 
 Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate.
 
