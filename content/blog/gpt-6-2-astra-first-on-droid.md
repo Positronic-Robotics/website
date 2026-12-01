@@ -63,10 +63,10 @@ Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.
 On the board, Claude Fable 5.2 is level with FLUX 3 Action. Gemini 4 Neon ranks lower.
 
 <figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Time per model call, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per call, mean: 159, 67, 895, 1,636. Output tokens per call, mean, with reasoning: 279, 180, 1,145, 1,787. Model calls per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
+  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Time per model call, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per call, mean: 159, 67, 895, 1,636. Visible output tokens per call, mean, output without reasoning: 120, 113, 250, 152. Model calls per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
-Lime marks the lowest value in each of the first five rows. Output tokens include the reasoning tokens. Claude Fable 5.2's records hold no separate count of its thinking tokens, so its figure is its output tokens minus the tokenizer count of its visible reply. The hand rows count the move calls that end by 240 s; the other rows count all calls.
+Lime marks the lowest value in each of the first five rows. Visible output is the output without the reasoning tokens. Claude Fable 5.2's records hold no separate count of its thinking tokens, so both of its token figures are estimates: its visible output is the tokenizer count of its visible reply, and its reasoning is the rest of its output. The hand rows count the move calls that end by 240 s; the other rows count all calls.
 {: .table-note }
 
 Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate.
