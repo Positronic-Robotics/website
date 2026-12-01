@@ -120,6 +120,16 @@ main {
   margin: 0.5rem 0;
 }
 
+/* A vendor logo before a model name in running text, one line of text high. */
+.article-body img.inline-logo {
+  height: 1em;
+  width: 1em;
+  object-fit: contain;
+  vertical-align: -0.125em;
+  margin: 0 0.3em 0 0;
+  border-radius: 0;
+}
+
 .article-body p {
   margin-bottom: 0.5rem;
   line-height: 1.7;
