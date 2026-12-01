@@ -173,6 +173,8 @@ main {
 }
 
 .board-row:last-child { border-bottom: 0; }
+/* The column name of a value, for screen readers only: the visible column labels are hidden from them. */
+.board-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .board-rank { grid-area: rank; font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; color: #8a8a8a; white-space: nowrap; }
 .article-body .board-row img.board-icon { grid-area: icon; width: 24px; height: 24px; margin: 0; border-radius: 0; object-fit: contain; }
 .board-model { grid-area: model; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; min-width: 0; }
