@@ -2,12 +2,12 @@ Title: GPT-6.2 Astra takes first place on DROID: Everyday tasks
 Date: 2026-12-01
 Category: Blog
 Slug: gpt-6-2-astra-first-on-droid
-Author: Positronic Team
+Author: Dmitry Matov
 Image: media/droid-gpt-6-2-astra-card.jpg
 Header_image: no
-Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra completes 78.5 % of tasks within 240 s, up from 53.5 % for GPT-6 Astra. Two more language models join the board this month: Anthropic Claude Fable 5.2 and Google Gemini 4 Neon.
+Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra takes first place, far ahead of its predecessor GPT-6 Astra. Two more language models join the board this month: Anthropic Claude Fable 5.2 and Google Gemini 4 Neon.
 
-The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new leader. ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) completes 78.5 % of tasks within 240 s, up from 53.5 % for ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). Two more language models join the board this month: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
+The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new leader. ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) takes first place, far ahead of its predecessor ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). Two more language models join the board this month: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
 
 | Success rate | Within 240 s | Within 480 s |
 |---|---|---|
@@ -16,7 +16,7 @@ The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new le
 | ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6 Astra | 52 % | 63 % |
 | ![]({static}/media/logo-google.svg){: .inline-logo }Gemini 4 Neon | 43 % | 66 % |
 
-The share of each model's episodes on the board that succeed within the time limit. All four models ran with a 480 s limit. The board ranks by the success rate within 240 s from its ranking model, so its numbers differ a little.
+The share of each model's episodes on the board that succeed within the time limit. All four models ran with a 480 s limit. The Reliability in the board list below comes from the board's ranking model, so it differs a little.
 {: .table-note }
 
 ### GPT-6.2 Astra against GPT-6 Astra: less thinking, more doing
@@ -84,6 +84,10 @@ Gemini 4 Neon gains the most from the extra time: about a third of its successes
 The board ranks every model at 240 s. The other models on the board ran with a 240 s limit, so the 480 s results compare the four language models with each other only.
 
 The table above shows why the two newcomers are slower. They need about as many calls per episode as GPT-6.2 Astra, but each call takes longer. Gemini 4 Neon thinks the longest: it writes by far the most reasoning tokens per call.
+
+### The setup
+
+Our LLM policy drives the arm from camera images. At each call, the model gets the newest images and the measured hand pose. It returns a short path of hand waypoints with a gripper command for each, and a note that says what it sees.
 
 ### The board this month
 
@@ -196,9 +200,3 @@ The table above shows why the two newcomers are slower. They need about as many 
 </ol>
 
 The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Speed is the number of successful tasks per minute. Models share a rank when chance can explain the difference between them. The human operator leads GPT-6.2 Astra by 17 points. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
-
-### The setup
-
-Our LLM policy drives the arm from camera images. At each call, the model gets the newest images and the measured hand pose. It returns a short path of hand waypoints with a gripper command for each, and a note that says what it sees.
-
-We changed one thing: the model. Both Astra models ran with the same code, the same prompt, the same motion limits and medium reasoning effort. A human judged every episode. The board scores every episode at the PhAIL time limit of 240 s, and so does this post unless it says otherwise.
