@@ -31,20 +31,6 @@ Thin objects such as pens, markers, spoons, knives and keys show the same patter
 
 #### Less thinking per step
 
-The table compares the four language models on the board. Each model ran one episode on each of the same 100 tasks.
-
-| Same 100 tasks | GPT-6 Astra | GPT-6.2 Astra | Claude Fable 5.2 | Gemini 4 Neon |
-|---|---|---|---|---|
-| Time per model call, median | 9.7 s | 5.4 s | 12.9 s | 21.0 s |
-| Reasoning tokens per call, mean | 159 | 67 | — | 1,636 |
-| Output tokens per call, mean | 279 | 180 | 1,145 | 1,787 |
-| Model calls per episode, median | 14 | 8 | 10 | 10 |
-| Input tokens per episode, mean | 163k | 81k | 127k | 307k |
-| Episode time, median | 170 s | 69 s | 142 s | 238 s |
-
-Output tokens include the reasoning tokens. The records do not hold Claude Fable 5.2's reasoning tokens apart from its other output.
-{: .table-note }
-
 GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra per call. Each call takes much less time, image upload and our checks included.
 
 #### More motion per step
@@ -60,6 +46,19 @@ Fewer and faster calls make much shorter episodes. With fewer calls, the model a
 Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.2 and Google's Gemini 4 Neon. They ran with the same LLM policy, prompt, cameras and motion limits as the two Astras, with a medium thinking setting each.
 
 On the board, Claude Fable 5.2 completes 59.3 % of tasks within 240 s, level with FLUX 3 Action. Gemini 4 Neon completes 44.5 %.
+
+The table compares the four language models on the board. Each model ran one episode on each of the same 100 tasks.
+
+| | GPT-6 Astra | GPT-6.2 Astra | Claude Fable 5.2 | Gemini 4 Neon |
+|---|---|---|---|---|
+| Time per model call, median | 9.7 s | 5.4 s | 12.9 s | 21.0 s |
+| Reasoning tokens per call, mean | 159 | 67 | — | 1,636 |
+| Output tokens per call, mean | 279 | 180 | 1,145 | 1,787 |
+| Model calls per episode, median | 14 | 8 | 10 | 10 |
+| Episode time, median | 170 s | 69 s | 142 s | 238 s |
+
+Output tokens include the reasoning tokens. The records do not hold Claude Fable 5.2's reasoning tokens apart from its other output.
+{: .table-note }
 
 Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate.
 
