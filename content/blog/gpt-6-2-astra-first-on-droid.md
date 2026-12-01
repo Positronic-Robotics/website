@@ -20,11 +20,11 @@ We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as
 | Success rate | 53.5 % ± 5.3 | 78.5 % ± 7.2 |
 | Rank | 5–10 | 1 |
 
-On the same 100 tasks with a 480 s limit, GPT-6 Astra succeeds on 64 % and GPT-6.2 Astra on 81 %.
+Within 480 s, 63 % of GPT-6 Astra's episodes on the board succeed, and 81 % of GPT-6.2 Astra's.
 
 #### Where the gain comes from
 
-The figures below come from the run on those 100 tasks.
+The chart below comes from a run of both models on the same 100 tasks, one episode per task.
 
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation, GPT-6 Astra against GPT-6.2 Astra, on 92 single-step DROID tasks" style="width: 100%; height: auto; border-radius: 8px;">
@@ -36,61 +36,143 @@ Thin objects such as pens, markers, spoons, knives and keys show the same patter
 
 #### Less thinking per step
 
-| Per call | GPT-6 Astra | GPT-6.2 Astra |
-|---|---|---|
-| Reasoning tokens, mean | 165 | 66 |
-| Visible output tokens, mean | 117 | 113 |
-| Time, median | 9.8 s | 5.4 s |
+The table compares the four language models on the board. Each model ran one episode on each of the same 100 tasks.
 
-GPT-6.2 Astra uses less than half the reasoning tokens per call and writes about as much visible text. Each call takes about 45 % less time, image upload and our checks included.
+| Same 100 tasks | GPT-6 Astra | GPT-6.2 Astra | Claude Fable 5.2 | Gemini 4 Neon |
+|---|---|---|---|---|
+| Time per model call, median | 9.7 s | 5.4 s | 12.9 s | 21.0 s |
+| Reasoning tokens per call, mean | 159 | 67 | — | 1,636 |
+| Output tokens per call, mean | 279 | 180 | 1,145 | 1,787 |
+| Model calls per episode, median | 14 | 8 | 10 | 10 |
+| Input tokens per episode, mean | 163k | 81k | 127k | 307k |
+| Episode time, median | 170 s | 69 s | 142 s | 238 s |
+
+Output tokens include the reasoning tokens. The records do not hold Claude Fable 5.2's reasoning tokens apart from its other output.
+{: .table-note }
+
+GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra per call. Each call takes much less time, image upload and our checks included.
 
 #### More motion per step
 
-GPT-6.2 Astra moves the hand 0.23 m per call on average, against 0.19 m, and it turns the hand about 40 % more. Our motion limits clip under 2 % of calls for both models, so the longer moves are the model's own choice.
-
-With longer moves, it needs fewer calls: the median episode took 8 calls against 14. On the tasks that both models solved, it took 8 calls against 11.
+GPT-6.2 Astra moves the hand 0.23 m per call on average, against 0.19 m, and it turns the hand about 40 % more. With longer moves, it needs fewer calls per episode.
 
 #### Faster episodes, fewer tokens
 
-Fewer and faster calls make shorter episodes. The median episode took 69 s against 170 s. On the tasks that both models solved, it took 60 s against 111 s, so the speed gain holds on equal work.
-
-Each call adds to the history that the model reads at the next call. With fewer calls, the input per episode fell by about a quarter, from 97k to 73k tokens on average.
+Fewer and faster calls make much shorter episodes. With fewer calls, the model also reads about half as much input per episode.
 
 ### Welcome, Claude Fable 5.2 and Gemini 4 Neon
 
-Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.2 and Google's Gemini 4 Neon. They ran with the same LLM policy, prompt, cameras and motion limits as the two Astras, with a medium thinking setting each. Because their calls take longer, they got a longer timeout per call and a larger call budget.
+Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.2 and Google's Gemini 4 Neon. They ran with the same LLM policy, prompt, cameras and motion limits as the two Astras, with a medium thinking setting each.
 
-On the board, Claude Fable 5.2 completes 59.3 % of tasks within 240 s, level with FLUX 3 Action. Gemini 4 Neon completes 44.5 %. Each of them has run 100 tasks so far.
+On the board, Claude Fable 5.2 completes 59.3 % of tasks within 240 s, level with FLUX 3 Action. Gemini 4 Neon completes 44.5 %.
 
-Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. On the same 100 tasks, Claude Fable 5.2 goes from 61 to 73 successes and Gemini 4 Neon from 43 to 66, while GPT-6.2 Astra stays at 81.
+Both models ran with a 480 s limit per episode, as the two Astras did, and both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate.
 
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID. GPT-6.2 Astra reaches 81 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
-Neon gains the most from the time: 23 of its 66 successes came after 240 s. At 480 s both newcomers pass GPT-6 Astra, and neither reaches GPT-6.2 Astra.
+Gemini 4 Neon gains the most from the extra time: about a third of its successes came after 240 s. At 480 s both newcomers pass GPT-6 Astra, and neither reaches GPT-6.2 Astra.
 
-The board ranks every model at 240 s. The other models on the board ran with a 240 s limit, so these 480 s numbers compare the four language models with each other only.
+The board ranks every model at 240 s. The other models on the board ran with a 240 s limit, so the 480 s results compare the four language models with each other only.
 
-The two newcomers need about as many calls as GPT-6.2 Astra, but each call takes longer: a median of 12.9 s for Claude Fable 5.2 and 21.0 s for Gemini 4 Neon, against 5.4 s. Gemini 4 Neon thinks the longest: about 1,600 reasoning tokens per call, against 67 for GPT-6.2 Astra.
+The table above shows why the two newcomers are slower. They need about as many calls per episode as GPT-6.2 Astra, but each call takes longer. Gemini 4 Neon thinks the longest: it writes by far the most reasoning tokens per call.
 
 ### The board this month
 
-| Rank | Model | Success within 240 s |
-|---|---|---|
-| 1 | OpenAI GPT-6.2 Astra | 78.5 % |
-| 2–5 | mimic FLUX-mimic-x | 66.4 % |
-| 2–6 | NVIDIA Cosmos3 Nano | 63.5 % |
-| 2–6 | Runway Praxis-1 | 61.8 % |
-| 2–9 | Anthropic Claude Fable 5.2 | 59.3 % |
-| 3–7 | Black Forest Labs FLUX 3 Action | 59.3 % |
-| 5–10 | OpenAI GPT-6 Astra | 53.5 % |
-| 6–10 | Physical Intelligence π₀.₅ | 52.1 % |
-| 6–10 | NVIDIA GR00T | 50.0 % |
-| 7–12 | Google Gemini 4 Neon | 44.5 % |
-| 10–12 | Ai2 MolmoAct2 | 41.0 % |
-| 10–12 | Galaxea G0.5 | 36.1 % |
-| | Human operator (baseline) | 95.3 % |
+<ol class="board-list" aria-label="DROID: Everyday tasks, success within 240 s">
+  <li class="board-row board-row--ref">
+    <span class="board-rank">–</span>
+    <img class="board-icon" src="{static}/media/logo-teleop.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Human%20operator?benchmark=droid">Human operator</a><span class="board-maker">baseline</span></span>
+    <span class="board-score">95.3%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 95.3%"></span></span>
+  </li>
+  <li class="board-row board-row--lead">
+    <span class="board-rank">1</span>
+    <img class="board-icon" src="{static}/media/logo-openai.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid">GPT-6.2 Astra</a><span class="board-maker">OpenAI</span></span>
+    <span class="board-score">78.5%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 78.5%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">2–5</span>
+    <img class="board-icon" src="{static}/media/logo-mimic.png" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid">FLUX-mimic-x</a><span class="board-maker">mimic</span></span>
+    <span class="board-score">66.4%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 66.4%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">2–6</span>
+    <img class="board-icon" src="{static}/media/logo-nvidia.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/NVIDIA%20Cosmos3%20Nano?benchmark=droid">Cosmos3 Nano</a><span class="board-maker">NVIDIA</span></span>
+    <span class="board-score">63.5%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 63.5%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">2–6</span>
+    <img class="board-icon" src="{static}/media/logo-runway.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Runway%20Praxis-1?benchmark=droid">Praxis-1</a><span class="board-maker">Runway</span></span>
+    <span class="board-score">61.8%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 61.8%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">2–9</span>
+    <img class="board-icon" src="{static}/media/logo-anthropic.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid">Claude Fable 5.2</a><span class="board-maker">Anthropic</span></span>
+    <span class="board-score">59.3%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 59.3%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">3–7</span>
+    <img class="board-icon" src="{static}/media/logo-black-forest-labs.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Black%20Forest%20Labs%20FLUX%203%20Action?benchmark=droid">FLUX 3 Action</a><span class="board-maker">Black Forest Labs</span></span>
+    <span class="board-score">59.3%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 59.3%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">5–10</span>
+    <img class="board-icon" src="{static}/media/logo-openai.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid">GPT-6 Astra</a><span class="board-maker">OpenAI</span></span>
+    <span class="board-score">53.5%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 53.5%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">6–10</span>
+    <img class="board-icon" src="{static}/media/logo-physical-intelligence.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Physical%20Intelligence%20%CF%80%E2%82%80.%E2%82%85?benchmark=droid">π₀.₅</a><span class="board-maker">Physical Intelligence</span></span>
+    <span class="board-score">52.1%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 52.1%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">6–10</span>
+    <img class="board-icon" src="{static}/media/logo-nvidia.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/NVIDIA%20GR00T?benchmark=droid">GR00T</a><span class="board-maker">NVIDIA</span></span>
+    <span class="board-score">50.0%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">7–12</span>
+    <img class="board-icon" src="{static}/media/logo-google.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid">Gemini 4 Neon</a><span class="board-maker">Google</span></span>
+    <span class="board-score">44.5%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 44.5%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">10–12</span>
+    <img class="board-icon" src="{static}/media/logo-ai2.svg" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Ai2%20MolmoAct2?benchmark=droid">MolmoAct2</a><span class="board-maker">Ai2</span></span>
+    <span class="board-score">41.0%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 41.0%"></span></span>
+  </li>
+  <li class="board-row">
+    <span class="board-rank">10–12</span>
+    <img class="board-icon" src="{static}/media/logo-galaxea.png" alt="">
+    <span class="board-model"><a href="https://phail.ai/model/Galaxea%20G0.5?benchmark=droid">G0.5</a><span class="board-maker">Galaxea</span></span>
+    <span class="board-score">36.1%</span>
+    <span class="board-bar" aria-hidden="true"><span style="width: 36.1%"></span></span>
+  </li>
+</ol>
 
 The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Models share a rank when chance can explain the difference between them. The human operator leads GPT-6.2 Astra by 17 points. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
 
