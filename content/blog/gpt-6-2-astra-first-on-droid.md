@@ -9,13 +9,28 @@ Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra 
 
 The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new leader. ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) completes 78.5 % of tasks within 240 s, up from 53.5 % for ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). Two more language models join the board this month: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
 
+| Success rate | Within 240 s | Within 480 s |
+|---|---|---|
+| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6.2 Astra | 81 % | 81 % |
+| ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Fable 5.2 | 61 % | 73 % |
+| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6 Astra | 52 % | 63 % |
+| ![]({static}/media/logo-google.svg){: .inline-logo }Gemini 4 Neon | 43 % | 66 % |
+
+The share of each model's episodes on the board that succeed within the time limit. All four models ran with a 480 s limit. The board ranks by the success rate within 240 s from its ranking model, so its numbers differ a little.
+{: .table-note }
+
 ### GPT-6.2 Astra against GPT-6 Astra: less thinking, more doing
 
 We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as GPT-6 Astra. The new model spends less time thinking at each step and moves the hand farther with each decision. It needs fewer attempts and finishes far more tasks inside the time limit.
 
-#### Results
+<figure style="margin: 2rem 0;">
+  <video controls playsinline muted preload="metadata" poster="{static}/media/droid-gpt-6-2-astra-towel-pan-poster.jpg" style="width: 100%; max-width: 480px; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
+    <source src="{static}/media/droid-gpt-6-2-astra-towel-pan.mp4" type="video/mp4">
+  </video>
+  <figcaption>GPT-6.2 Astra: "Use the towel to wipe the pan", in real time. <a href="https://phail.ai/episode/880a5a30c1">Open the episode on phail.ai</a>.</figcaption>
+</figure>
 
-Within 480 s, 63 % of GPT-6 Astra's episodes on the board succeed, and 81 % of GPT-6.2 Astra's.
+The arm still moves in a start-stop rhythm: it stops while the model thinks. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it. Our human operator took 101 s.
 
 #### Where the gain comes from
 
@@ -45,9 +60,7 @@ Fewer and faster calls make much shorter episodes. With fewer calls, the model a
 
 Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.2 and Google's Gemini 4 Neon. They ran with the same LLM policy, prompt, cameras and motion limits as the two Astras, with a medium thinking setting each.
 
-On the board, Claude Fable 5.2 completes 59.3 % of tasks within 240 s, level with FLUX 3 Action. Gemini 4 Neon completes 44.5 %.
-
-The table compares the four language models on the board. Each model ran one episode on each of the same 100 tasks.
+On the board, Claude Fable 5.2 is level with FLUX 3 Action. Gemini 4 Neon ranks lower.
 
 | | GPT-6 Astra | GPT-6.2 Astra | Claude Fable 5.2 | Gemini 4 Neon |
 |---|---|---|---|---|
@@ -74,12 +87,14 @@ The table above shows why the two newcomers are slower. They need about as many 
 
 ### The board this month
 
-<ol class="board-list" aria-label="DROID: Everyday tasks, success within 240 s">
+<ol class="board-list" aria-label="DROID: Everyday tasks board">
+  <li class="board-head" aria-hidden="true"><span class="board-head-rank">Rank</span><span class="board-head-num">Reliability<small>% success, 240 s</small></span><span class="board-head-num">Speed<small>tasks/min</small></span></li>
   <li class="board-row board-row--ref">
     <span class="board-rank">–</span>
     <img class="board-icon" src="{static}/media/logo-teleop.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Human%20operator?benchmark=droid">Human operator</a><span class="board-maker">baseline</span></span>
     <span class="board-score">95.3%</span>
+    <span class="board-speed">1.83</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 95.3%"></span></span>
   </li>
   <li class="board-row board-row--lead">
@@ -87,6 +102,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-openai.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid">GPT-6.2 Astra</a><span class="board-maker">OpenAI</span></span>
     <span class="board-score">78.5%</span>
+    <span class="board-speed">0.82</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 78.5%"></span></span>
   </li>
   <li class="board-row">
@@ -94,6 +110,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-mimic.png" alt="">
     <span class="board-model"><a href="https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid">FLUX-mimic-x</a><span class="board-maker">mimic</span></span>
     <span class="board-score">66.4%</span>
+    <span class="board-speed board-speed--fastest" title="Fastest on this board"><span class="board-fast-mark" aria-hidden="true"></span>3.12</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 66.4%"></span></span>
   </li>
   <li class="board-row">
@@ -101,6 +118,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-nvidia.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/NVIDIA%20Cosmos3%20Nano?benchmark=droid">Cosmos3 Nano</a><span class="board-maker">NVIDIA</span></span>
     <span class="board-score">63.5%</span>
+    <span class="board-speed">1.25</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 63.5%"></span></span>
   </li>
   <li class="board-row">
@@ -108,6 +126,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-runway.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Runway%20Praxis-1?benchmark=droid">Praxis-1</a><span class="board-maker">Runway</span></span>
     <span class="board-score">61.8%</span>
+    <span class="board-speed">1.81</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 61.8%"></span></span>
   </li>
   <li class="board-row">
@@ -115,6 +134,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-anthropic.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid">Claude Fable 5.2</a><span class="board-maker">Anthropic</span></span>
     <span class="board-score">59.3%</span>
+    <span class="board-speed">0.50</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 59.3%"></span></span>
   </li>
   <li class="board-row">
@@ -122,6 +142,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-black-forest-labs.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Black%20Forest%20Labs%20FLUX%203%20Action?benchmark=droid">FLUX 3 Action</a><span class="board-maker">Black Forest Labs</span></span>
     <span class="board-score">59.3%</span>
+    <span class="board-speed">1.63</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 59.3%"></span></span>
   </li>
   <li class="board-row">
@@ -129,6 +150,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-openai.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid">GPT-6 Astra</a><span class="board-maker">OpenAI</span></span>
     <span class="board-score">53.5%</span>
+    <span class="board-speed">0.47</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 53.5%"></span></span>
   </li>
   <li class="board-row">
@@ -136,6 +158,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-physical-intelligence.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Physical%20Intelligence%20%CF%80%E2%82%80.%E2%82%85?benchmark=droid">π₀.₅</a><span class="board-maker">Physical Intelligence</span></span>
     <span class="board-score">52.1%</span>
+    <span class="board-speed">1.62</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 52.1%"></span></span>
   </li>
   <li class="board-row">
@@ -143,6 +166,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-nvidia.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/NVIDIA%20GR00T?benchmark=droid">GR00T</a><span class="board-maker">NVIDIA</span></span>
     <span class="board-score">50.0%</span>
+    <span class="board-speed">1.72</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 50.0%"></span></span>
   </li>
   <li class="board-row">
@@ -150,6 +174,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-google.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid">Gemini 4 Neon</a><span class="board-maker">Google</span></span>
     <span class="board-score">44.5%</span>
+    <span class="board-speed">0.35</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 44.5%"></span></span>
   </li>
   <li class="board-row">
@@ -157,6 +182,7 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-ai2.svg" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Ai2%20MolmoAct2?benchmark=droid">MolmoAct2</a><span class="board-maker">Ai2</span></span>
     <span class="board-score">41.0%</span>
+    <span class="board-speed">1.39</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 41.0%"></span></span>
   </li>
   <li class="board-row">
@@ -164,11 +190,12 @@ The table above shows why the two newcomers are slower. They need about as many 
     <img class="board-icon" src="{static}/media/logo-galaxea.png" alt="">
     <span class="board-model"><a href="https://phail.ai/model/Galaxea%20G0.5?benchmark=droid">G0.5</a><span class="board-maker">Galaxea</span></span>
     <span class="board-score">36.1%</span>
+    <span class="board-speed">1.06</span>
     <span class="board-bar" aria-hidden="true"><span style="width: 36.1%"></span></span>
   </li>
 </ol>
 
-The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Models share a rank when chance can explain the difference between them. The human operator leads GPT-6.2 Astra by 17 points. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
+The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Speed is the number of successful tasks per minute. Models share a rank when chance can explain the difference between them. The human operator leads GPT-6.2 Astra by 17 points. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
 
 ### The setup
 
