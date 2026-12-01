@@ -9,14 +9,14 @@ Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra 
 
 The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new leader. ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) takes first place, far ahead of its predecessor ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). Two more language models join the board this month: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
 
-| Success rate | Within 240 s | Within 480 s |
+| | Reliability @ 240 s (board) | Success within 480 s |
 |---|---|---|
-| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6.2 Astra | 81 % | 81 % |
-| ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Fable 5.2 | 61 % | 73 % |
-| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6 Astra | 52 % | 63 % |
-| ![]({static}/media/logo-google.svg){: .inline-logo }Gemini 4 Neon | 43 % | 66 % |
+| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6.2 Astra | 78.5 % | 81 % |
+| ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Fable 5.2 | 59.3 % | 73 % |
+| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6 Astra | 53.5 % | 63 % |
+| ![]({static}/media/logo-google.svg){: .inline-logo }Gemini 4 Neon | 44.5 % | 66 % |
 
-The share of each model's episodes on the board that succeed within the time limit. All four models ran with a 480 s limit. The Reliability in the board list below comes from the board's ranking model, so it differs a little.
+The 240 s figures are the board's Reliability. The 480 s figures are the share of each model's board episodes that succeed within 480 s. All four models ran with a 480 s limit.
 {: .table-note }
 
 ### GPT-6.2 Astra against GPT-6 Astra: less thinking, more doing
