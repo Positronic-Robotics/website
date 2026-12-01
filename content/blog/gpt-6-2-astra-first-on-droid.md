@@ -15,11 +15,6 @@ We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as
 
 #### Results
 
-| DROID board, success within 240 s | GPT-6 Astra | GPT-6.2 Astra |
-|---|---|---|
-| Success rate | 53.5 % ± 5.3 | 78.5 % ± 7.2 |
-| Rank | 5–10 | 1 |
-
 Within 480 s, 63 % of GPT-6 Astra's episodes on the board succeed, and 81 % of GPT-6.2 Astra's.
 
 #### Where the gain comes from
