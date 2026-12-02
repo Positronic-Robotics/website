@@ -1,5 +1,5 @@
 Title: GPT-6.2 Astra takes first place on DROID: Everyday tasks
-Date: 2026-12-01
+Date: 2026-12-02
 Category: Blog
 Slug: gpt-6-2-astra-first-on-droid
 Author: Dmitry Matov
@@ -173,7 +173,8 @@ Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.
 On the board, both rank below GPT-6.2 Astra: Claude Fable 5.2 is level with FLUX 3 Action, and Gemini 4 Neon ranks lower. Their main limit is speed. They need about as many steps per episode as GPT-6.2 Astra, but each step takes two to four times as long. Gemini 4 Neon writes by far the most reasoning tokens per step.
 
 <figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Model time per step, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per step, mean: 159, 67, 895, 1,636. Visible output tokens per step, mean: 120, 113, 250, 152. Steps per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
+  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Model time per step, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per step, mean: 159, 67, 895 (estimate), 1,636. Visible output tokens per step, mean: 120, 113, 250 (estimate), 152. Steps per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean, over steps that end by 240 s: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean, over steps that end by 240 s: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
+  <figcaption>Claude Fable 5.2's records give no separate count of its thinking tokens, so its two token figures are estimates from its visible reply. The hand rows count the steps that end by 240 s. The other rows count all steps.</figcaption>
 </figure>
 
 The board ranks every model at 240 s, but the four language models ran with a 480 s limit. With the extra time, the gap to GPT-6.2 Astra gets much smaller.
