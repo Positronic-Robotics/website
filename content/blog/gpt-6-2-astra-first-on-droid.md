@@ -154,8 +154,8 @@ On the board, GPT-6.2 Astra has 78.5 % Reliability and GPT-6 Astra has 53.5 %. B
 
 #### Where the gain comes from
 
-<figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation on 92 single-step DROID tasks, GPT-6 Astra against GPT-6.2 Astra. Put in: 12 of 22 (55 %) against 21 of 22 (95 %). Take out: 6 of 15 (40 %) against 13 of 15 (87 %). Put on: 16 of 24 (67 %) against 20 of 24 (83 %). Push or slide: 10 of 17 (59 %) against 15 of 17 (88 %). Open or close: 2 of 4 against 4 of 4. Wipe or stir: 1 of 4 against 3 of 4. Fold, flip, stack or press: 3 of 6 against 3 of 6. All: 50 of 92 (54 %) against 79 of 92 (86 %)." style="width: 100%; height: auto; border-radius: 8px;">
+<figure style="margin: 2rem auto; max-width: 600px;">
+  <a href="{static}/media/droid-gpt-6-2-astra-by-operation.png"><img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation on 92 single-step DROID tasks, GPT-6 Astra against GPT-6.2 Astra. Put in: 12 of 22 (55 %) against 21 of 22 (95 %). Take out: 6 of 15 (40 %) against 13 of 15 (87 %). Put on: 16 of 24 (67 %) against 20 of 24 (83 %). Push or slide: 10 of 17 (59 %) against 15 of 17 (88 %). Open or close: 2 of 4 against 4 of 4. Wipe or stir: 1 of 4 against 3 of 4. Fold, flip, stack or press: 3 of 6 against 3 of 6. All: 50 of 92 (54 %) against 79 of 92 (86 %)." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 - GPT-6.2 Astra gains on every operation except folding, flipping, stacking and pressing.
@@ -172,14 +172,14 @@ Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.
 
 On the board, both rank below GPT-6.2 Astra: Claude Fable 5.2 is level with FLUX 3 Action, and Gemini 4 Neon ranks lower. Their main limit is speed. They need about as many steps per episode as GPT-6.2 Astra, but each step takes two to four times as long. Gemini 4 Neon writes by far the most reasoning tokens per step.
 
-<figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Model time per step, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per step, mean: 159, 67, 895 (estimate), 1,636. Visible output tokens per step, mean: 120, 113, 250 (estimate), 152. Steps per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean, over steps that end by 240 s: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean, over steps that end by 240 s: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
+<figure style="margin: 2rem auto; max-width: 600px;">
+  <a href="{static}/media/droid-four-llm-policies.png"><img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Model time per step, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per step, mean: 159, 67, 895 (estimate), 1,636. Visible output tokens per step, mean: 120, 113, 250 (estimate), 152. Steps per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean, over steps that end by 240 s: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean, over steps that end by 240 s: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 The board ranks every model at 240 s, but the four language models ran with a 480 s limit. With the extra time, the gap to GPT-6.2 Astra gets much smaller.
 
-<figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID, as phail.ai shows it. GPT-6.2 Astra reaches about 82 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there. Board Reliability at 240 s and success rate at 480 s: GPT-6.2 Astra 78.5 % and 81.9 %; Claude Fable 5.2 59.3 % and 75.4 %; GPT-6 Astra 53.5 % and 67.7 %; Gemini 4 Neon 44.5 % and 71.0 %. At 240 s only: FLUX-mimic-x 66.4 %, Cosmos3 Nano 63.5 %." style="width: 100%; height: auto; border-radius: 8px;">
+<figure style="margin: 2rem auto; max-width: 600px;">
+  <a href="{static}/media/droid-success-by-time-limit.png"><img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID, as phail.ai shows it. GPT-6.2 Astra reaches about 82 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there. Board Reliability at 240 s and success rate at 480 s: GPT-6.2 Astra 78.5 % and 81.9 %; Claude Fable 5.2 59.3 % and 75.4 %; GPT-6 Astra 53.5 % and 67.7 %; Gemini 4 Neon 44.5 % and 71.0 %. At 240 s only: FLUX-mimic-x 66.4 %, Cosmos3 Nano 63.5 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 At 240 s, Claude Fable 5.2 is 19.2 points below GPT-6.2 Astra and Gemini 4 Neon is 34.0 points below. At 480 s, the gaps are 6.5 and 10.9 points. GPT-6.2 Astra has all of its successes before 240 s. Both newcomers pass GPT-6 Astra at 480 s.
