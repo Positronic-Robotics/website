@@ -53,7 +53,7 @@ Cost per success is a rough estimate at list prices, over successful episodes on
 Both models ran one episode on each of the same 100 tasks. The chart below covers the 92 single-step tasks of that run. The charts in this post show the plain share of episodes that succeed, so their percentages differ a little from the board's figures.
 
 <figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation, GPT-6 Astra against GPT-6.2 Astra, on 92 single-step DROID tasks" style="width: 100%; height: auto; border-radius: 8px;">
+  <img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation on 92 single-step DROID tasks, GPT-6 Astra against GPT-6.2 Astra. Put in: 12 of 22 (55 %) against 21 of 22 (95 %). Take out: 6 of 15 (40 %) against 13 of 15 (87 %). Put on: 16 of 24 (67 %) against 20 of 24 (83 %). Push or slide: 10 of 17 (59 %) against 15 of 17 (88 %). Open or close: 2 of 4 against 4 of 4. Wipe or stir: 1 of 4 against 3 of 4. Fold, flip, stack or press: 3 of 6 against 3 of 6. All: 50 of 92 (54 %) against 79 of 92 (86 %)." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
 GPT-6.2 Astra gains on every operation except folding, flipping, stacking and pressing. Most of the gain comes from putting objects in, taking them out, and pushing them. The open/close and wipe/stir groups have four tasks each, so one task moves their rate by 25 points.
