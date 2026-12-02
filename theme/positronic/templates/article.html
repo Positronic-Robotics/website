@@ -1,6 +1,12 @@
 {% extends "base.html" %}
 
+{% block extra_head %}
+<script src="{{ SITEURL }}/theme/positronic/static/js/share.js" defer></script>
+{% endblock %}
+
 {% block content %}
+{% set share_url = (ABSOLUTE_BASE_URL ~ '/' ~ article.url) | urlencode %}
+{% set share_title = article.title | urlencode %}
 <div class="page-shell page-inner">
   <article class="page-content">
     <header class="page-header">
@@ -25,6 +31,16 @@
     <div class="article-body">
       {{ article.content }}
     </div>
+
+    <footer class="article-share">
+      <span class="share-label">Share</span>
+      <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="share-link" href="https://x.com/intent/post?url={{ share_url }}&amp;text={{ share_title }}" target="_blank" rel="noopener">X</a>
+      <a class="share-link" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">Facebook</a>
+      <a class="share-link" href="https://www.reddit.com/submit?url={{ share_url }}&amp;title={{ share_title }}" target="_blank" rel="noopener">Reddit</a>
+      <a class="share-link" href="https://news.ycombinator.com/submitlink?u={{ share_url }}&amp;t={{ share_title }}" target="_blank" rel="noopener">Hacker News</a>
+      <button type="button" class="share-link" data-copy-link="{{ ABSOLUTE_BASE_URL }}/{{ article.url }}" hidden>Copy link</button>
+    </footer>
   </article>
 </div>
 {% endblock %}
