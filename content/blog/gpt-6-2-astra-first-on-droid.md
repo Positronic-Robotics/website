@@ -169,21 +169,19 @@ GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra at each st
 
 Two more language models now drive the arm on DROID: Anthropic's Claude Fable 5.2 and Google's Gemini 4 Neon. They ran with the same LLM policy, prompt, cameras and motion limits as the two Astras.
 
-On the board, Claude Fable 5.2 is level with FLUX 3 Action. Gemini 4 Neon ranks lower.
+On the board, both rank below GPT-6.2 Astra: Claude Fable 5.2 is level with FLUX 3 Action, and Gemini 4 Neon ranks lower. Their main limit is speed. They need about as many steps per episode as GPT-6.2 Astra, but each step takes two to four times as long. Gemini 4 Neon writes by far the most reasoning tokens per step.
 
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-four-llm-policies.png" alt="Four LLM policies on the same 100 DROID tasks, in the order GPT-6 Astra, GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Neon. Model time per step, median: 9.7 s, 5.4 s, 12.9 s, 21.0 s. Reasoning tokens per step, mean: 159, 67, 895, 1,636. Visible output tokens per step, mean: 120, 113, 250, 152. Steps per episode, median: 14, 8, 10, 10. Episode time, median: 170 s, 69 s, 142 s, 238 s. Hand move per step, mean: 0.19 m, 0.23 m, 0.27 m, 0.21 m. Hand turn per step, mean: 7.9°, 11°, 7.6°, 8.8°." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
-The two newcomers need about as many steps per episode as GPT-6.2 Astra, but each step takes longer. Gemini 4 Neon thinks the longest: it writes by far the most reasoning tokens per step.
-
-The board ranks every model at 240 s. Only the four language models ran with a 480 s limit, so the 480 s view compares them with each other.
+The board ranks every model at 240 s, but the four language models ran with a 480 s limit. With the extra time, the gap to GPT-6.2 Astra gets much smaller.
 
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID. GPT-6.2 Astra reaches 81 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there. Success rate at 240 s and at 480 s: GPT-6.2 Astra 81 % and 81 %; Claude Fable 5.2 61 % and 73 %; GPT-6 Astra 52 % and 63 %; Gemini 4 Neon 43 % and 66 %. At 240 s only: FLUX-mimic-x 68 %, Cosmos3 Nano 63 %." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
-Claude Fable 5.2 and Gemini 4 Neon both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate. Gemini 4 Neon gains the most from the extra time: about a third of its successes came after 240 s. At 480 s both newcomers pass GPT-6 Astra, and neither reaches GPT-6.2 Astra.
+At 240 s, Claude Fable 5.2 is 20 points below GPT-6.2 Astra and Gemini 4 Neon is 38 points below. At 480 s, the gaps are 8 and 15 points. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate. Both newcomers pass GPT-6 Astra at 480 s.
 
 ### The setup
 
