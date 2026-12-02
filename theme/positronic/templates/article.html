@@ -5,7 +5,8 @@
 {% endblock %}
 
 {% block content %}
-{% set share_url = (ABSOLUTE_BASE_URL ~ '/' ~ article.url) | urlencode %}
+{% set post_url = ABSOLUTE_BASE_URL ~ '/' ~ article.url %}
+{% set share_url = post_url | urlencode %}
 {% set share_title = article.title | urlencode %}
 <div class="page-shell page-inner">
   <article class="page-content">
@@ -39,7 +40,7 @@
       <a class="share-link" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">Facebook</a>
       <a class="share-link" href="https://www.reddit.com/submit?url={{ share_url }}&amp;title={{ share_title }}" target="_blank" rel="noopener">Reddit</a>
       <a class="share-link" href="https://news.ycombinator.com/submitlink?u={{ share_url }}&amp;t={{ share_title }}" target="_blank" rel="noopener">Hacker News</a>
-      <button type="button" class="share-link" data-copy-link="{{ ABSOLUTE_BASE_URL }}/{{ article.url }}" hidden>Copy link</button>
+      <button type="button" class="share-link" data-copy-link="{{ post_url }}" hidden>Copy link</button>
     </footer>
   </article>
 </div>

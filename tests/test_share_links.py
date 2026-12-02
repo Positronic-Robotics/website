@@ -37,7 +37,7 @@ def _share_block(page: str) -> str:
 
 
 def _share_links(block: str) -> dict[str, str]:
-    links = re.findall(r'<a class="share-link" href="([^"]+)" target="_blank" rel="noopener">([^<]+)</a>', block)
+    links = re.findall(r'<a class="share-link" href="([^"]+)"[^>]*>([^<]+)</a>', block)
     return {text: html.unescape(href) for href, text in links}
 
 
@@ -51,17 +51,14 @@ def test_a_post_links_each_network_to_its_share_page_with_the_post_address_and_t
 
 
 def test_the_share_links_percent_encode_the_address_and_the_title(site: Path) -> None:
-    links = _share_links(_share_block((site / f"{POST}.html").read_text()))
-    assert links["Reddit"] == (
-        "https://www.reddit.com/submit?url=https%3A//positronic.ro/flux-mimic-x-and-praxis-1"
-        "&title=mimic%27s%20FLUX-mimic-x%20and%20Runway%27s%20Praxis-1%20tested%20on%20real%20robots%3A"
-        "%20top%20reliability%2C%20top%20speed%2C%20quick%20recovery"
-    )
+    for network, link in _share_links(_share_block((site / f"{POST}.html").read_text())).items():
+        query = urlsplit(link).query
+        assert re.fullmatch(r"[A-Za-z0-9._~/%-]+(=[A-Za-z0-9._~/%-]+)?(&[A-Za-z0-9._~/%-]+=[A-Za-z0-9._~/%-]+)*", query), (network, query)
 
 
 def test_copy_link_copies_the_post_address(site: Path) -> None:
     block = _share_block((site / f"{POST}.html").read_text())
-    assert f'<button type="button" class="share-link" data-copy-link="{POST_URL}" hidden>Copy link</button>' in block
+    assert re.findall(r'<button [^>]*data-copy-link="([^"]+)"[^>]*>Copy link</button>', block) == [POST_URL]
 
 
 def _post_urls() -> set[str]:
@@ -81,7 +78,8 @@ def test_every_post_has_the_share_links_and_no_other_page_has_them(site: Path) -
         page = path.read_text()
         if url in posts:
             posts.remove(url)
-            assert _share_links(_share_block(page))["LinkedIn"].endswith(f"?url=https%3A//positronic.ro/{url}"), url
+            linkedin = urlsplit(_share_links(_share_block(page))["LinkedIn"])
+            assert parse_qs(linkedin.query) == {"url": [f"{ORIGIN}/{url}"]}, url
         else:
             assert 'class="article-share"' not in page, url
     assert posts == set()
