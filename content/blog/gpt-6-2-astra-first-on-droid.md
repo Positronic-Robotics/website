@@ -77,7 +77,7 @@ The two newcomers need about as many steps per episode as GPT-6.2 Astra, but eac
 The board ranks every model at 240 s. Only the four language models ran with a 480 s limit, so the 480 s view compares them with each other.
 
 <figure style="margin: 2rem 0;">
-  <img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID. GPT-6.2 Astra reaches 81 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there." style="width: 100%; height: auto; border-radius: 8px;">
+  <img src="{static}/media/droid-success-by-time-limit.png" alt="Success rate against the time limit on DROID. GPT-6.2 Astra reaches 81 % before 240 s and stays there. Claude Fable 5.2, Gemini 4 Neon and GPT-6 Astra keep climbing up to 480 s. FLUX-mimic-x and Cosmos3 Nano ran up to 240 s, so their curves stop there. Success rate at 240 s and at 480 s: GPT-6.2 Astra 81 % and 81 %; Claude Fable 5.2 61 % and 73 %; GPT-6 Astra 52 % and 63 %; Gemini 4 Neon 43 % and 66 %. At 240 s only: FLUX-mimic-x 68 %, Cosmos3 Nano 63 %." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
 Claude Fable 5.2 and Gemini 4 Neon both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate. Gemini 4 Neon gains the most from the extra time: about a third of its successes came after 240 s. At 480 s both newcomers pass GPT-6 Astra, and neither reaches GPT-6.2 Astra.
