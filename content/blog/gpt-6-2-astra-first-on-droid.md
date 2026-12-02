@@ -12,7 +12,7 @@ Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra 
 - ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) leads the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board with 78.5 % Reliability. It drives a real Franka arm through our LLM policy, at a medium thinking effort.
 - The best robot models come within 12 to 19 points of it. They are much faster and cheaper: ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid) finishes 3.8 times as many tasks per minute, at about a thirtieth of the cost per success.
 - GPT-6.2 Astra is 25 points above its predecessor ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). It thinks less and moves the hand farther at each step.
-- Two more language models join the board: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
+- Two more language models join the board: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid). Both rank below GPT-6.2 Astra at 240 s, mainly because each step takes two to four times as long. At 480 s, the gaps shrink to 8 and 15 points.
 
 ### The board now: the best language model against robot models
 
@@ -126,7 +126,7 @@ PhAIL tests robot models on a real Franka arm, and DROID: Everyday tasks is its 
   </li>
 </ol>
 
-The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Speed is the number of successful tasks per minute. Models share a rank when chance can explain the difference between them. The human operator leads GPT-6.2 Astra by 17 points. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
+The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Speed is the number of successful tasks per minute. Models share a rank when chance can explain the difference between them. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
 
 GPT-6.2 Astra leads every robot model in Reliability, and every robot model finishes more tasks per minute. The best robot models are video-action and world action models: FLUX-mimic-x, Cosmos3 Nano, Praxis-1 and FLUX 3 Action. Their success rates are 12 to 19 points below GPT-6.2 Astra, but they are much faster and cost much less per success. FLUX-mimic-x is 3.8 times as fast.
 
@@ -145,7 +145,7 @@ Cost per success is a rough estimate at list prices, over successful episodes on
   <figcaption>GPT-6.2 Astra on "Use the towel to wipe the pan", in real time: 50 s. The arm stands still while the model thinks. <a href="https://phail.ai/episode/880a5a30c1">Open the episode on phail.ai</a>.</figcaption>
 </figure>
 
-Many robot models move the arm in a start-stop rhythm, but here the stops are long: at each step, the arm stands still for several seconds while the model thinks. A typical step takes about 5 s of model time. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it. Our human operator took 101 s.
+Many robot models move the arm in a start-stop rhythm, but here the stops are long: at each step, the arm stands still for several seconds while the model thinks. A typical step takes about 5 s of model time. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it.
 
 ### GPT-6.2 Astra against GPT-6 Astra: less thinking, more doing
 
@@ -153,17 +153,17 @@ On the board, GPT-6.2 Astra has 78.5 % Reliability and GPT-6 Astra has 53.5 %. B
 
 #### Where the gain comes from
 
-Both models ran one episode on each of the same 100 tasks. The chart below covers the 92 single-step tasks of that run. The charts in this post show the plain share of episodes that succeed, so their percentages differ a little from the board's figures.
-
 <figure style="margin: 2rem 0;">
   <img src="{static}/media/droid-gpt-6-2-astra-by-operation.png" alt="Success rate by operation on 92 single-step DROID tasks, GPT-6 Astra against GPT-6.2 Astra. Put in: 12 of 22 (55 %) against 21 of 22 (95 %). Take out: 6 of 15 (40 %) against 13 of 15 (87 %). Put on: 16 of 24 (67 %) against 20 of 24 (83 %). Push or slide: 10 of 17 (59 %) against 15 of 17 (88 %). Open or close: 2 of 4 against 4 of 4. Wipe or stir: 1 of 4 against 3 of 4. Fold, flip, stack or press: 3 of 6 against 3 of 6. All: 50 of 92 (54 %) against 79 of 92 (86 %)." style="width: 100%; height: auto; border-radius: 8px;">
 </figure>
 
-GPT-6.2 Astra gains on every operation except folding, flipping, stacking and pressing. Most of the gain comes from putting objects in, taking them out, and pushing them. The open/close and wipe/stir groups have four tasks each, so one task moves their rate by 25 points.
-
-The 26 pick-and-place tasks of that run with a thin object, such as a pen, a marker, a spoon, a knife or keys, show the same pattern: GPT-6 Astra succeeded on 35 % of them and GPT-6.2 Astra on 77 %. A thin object needs a precise grasp, and a missed grasp costs a new attempt. GPT-6 Astra closed the gripper two or more times in 53 % of its episodes; GPT-6.2 Astra did so in 35 %.
-
-GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra at each step, and each step takes much less model time. It also moves and turns the hand farther with each step, so it needs fewer steps, and its episodes are much shorter. The image in the next section gives the figures.
+- GPT-6.2 Astra gains on every operation except folding, flipping, stacking and pressing.
+- Most of the gain comes from putting objects in, taking them out, and pushing them.
+- The open/close and wipe/stir groups have four tasks each, so one task moves their rate by 25 points.
+- On the 26 pick-and-place tasks with a thin object, such as a pen, a marker, a spoon, a knife or keys, GPT-6 Astra succeeded on 35 % and GPT-6.2 Astra on 77 %. A thin object needs a precise grasp, and a missed grasp costs a new attempt.
+- GPT-6 Astra closed the gripper two or more times in 53 % of its episodes. GPT-6.2 Astra did so in 35 %.
+- GPT-6.2 Astra uses less than half the reasoning tokens of GPT-6 Astra at each step, and each step takes much less model time.
+- GPT-6.2 Astra moves and turns the hand farther with each step, so it needs fewer steps, and its episodes are much shorter. The image in the next section gives the figures.
 
 ### Welcome, Claude Fable 5.2 and Gemini 4 Neon
 
@@ -187,6 +187,6 @@ At 240 s, Claude Fable 5.2 is 20 points below GPT-6.2 Astra and Gemini 4 Neon is
 
 Our LLM policy drives the arm from camera images. At each step, the model gets the newest images from three cameras (one on the wrist and two that look at the table) and the measured hand pose. It also keeps the images of its last three steps. It answers with one tool call: a path of up to five hand waypoints, each with a gripper command, and a short note that says what it sees and why it moves. A separate call ends the episode when the model believes the task is done.
 
-All four models get the same prompt. It gives the coordinate frame, the position of the wrist camera on the hand, and the motion limits: the arm moves at most 0.4 m and 90° per waypoint, at 0.15 m/s. The arm plays the whole path before the next images arrive. The prompt also gives a call budget: 40 calls for the two Astras and 60 for Fable and Neon.
+All four models get the same prompt. It gives the coordinate frame, the position of the wrist camera on the hand, and the motion limits: the arm moves at most 0.4 m and 90° per waypoint, at 0.15 m/s. The arm plays the whole path before the next images arrive.
 
 All four models think at a medium setting: reasoning effort medium for the two Astras, adaptive thinking at medium effort for Claude Fable 5.2, and thinking level medium for Gemini 4 Neon.
