@@ -38,7 +38,15 @@ We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as
 
 Many robot models move the arm in a start-stop rhythm, but here the stops are long: at each step, the arm stands still for several seconds while the model thinks. A typical step takes about 5 s of model time. But each move is precise, and the arm completes the task in 50 s. On this task, no robot model on the board was faster: the fastest of them took 64 s, and most did not complete it. Our human operator took 101 s.
 
-Across all tasks, GPT-6.2 Astra still finishes fewer tasks per minute than every robot model on the board: its Speed is 0.82 tasks/min, against 1.06 to 3.12 for the robot models. Its lead is in reliability.
+Across all tasks, GPT-6.2 Astra finishes fewer tasks per minute than every robot model on the board. The best robot models are video-action and world action models: FLUX-mimic-x, Cosmos3 Nano, Praxis-1 and FLUX 3 Action. Their success rates are 12 to 19 points below GPT-6.2 Astra, but they are much faster and cost much less per success. FLUX-mimic-x is 3.8 times as fast.
+
+| | Reliability @ 240 s (board) | Speed, tasks/min | Cost per success |
+|---|---|---|---|
+| ![]({static}/media/logo-openai.svg){: .inline-logo }GPT-6.2 Astra | 78.5 % | 0.82 | about $0.35 |
+| ![]({static}/media/logo-mimic.png){: .inline-logo }FLUX-mimic-x | 66.4 % | 3.12 | about $0.01 |
+
+Cost per success is a rough estimate at list prices, over successful episodes only: API tokens for GPT-6.2 Astra, and time on one Nebius RTX PRO 6000 GPU ($1.80 per hour) for FLUX-mimic-x.
+{: .table-note }
 
 #### Where the gain comes from
 
