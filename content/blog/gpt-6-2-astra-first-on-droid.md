@@ -9,7 +9,7 @@ Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra 
 
 The [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board has a new leader. ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) takes first place, far ahead of its predecessor ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). Two more language models join the board this month: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid).
 
-PhAIL tests robot models on a real Franka arm, and DROID: Everyday tasks is its board of everyday household tasks. Here a general language model, not a robot model, drives the arm through our LLM policy, and it ranks above models made for robots.
+PhAIL tests robot models on a real Franka arm, and DROID: Everyday tasks is its board of everyday household tasks.
 
 | | Reliability @ 240 s (board) |
 |---|---|
