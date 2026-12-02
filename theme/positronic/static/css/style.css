@@ -217,6 +217,15 @@ main {
   color: #8a8a8a;
 }
 
+/* A caption under a figure, image or video: small and grey, like a table note. */
+.article-body figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #8a8a8a;
+  text-align: center;
+}
+
 @media (max-width: 640px) {
   .article-body p.table-note { padding: 0 0.5rem; }
 }

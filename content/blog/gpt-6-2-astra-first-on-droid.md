@@ -10,7 +10,7 @@ Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra 
 ### TL;DR
 
 - ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) leads the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board with 78.5 % Reliability. It drives a real Franka arm through our LLM policy, at a medium thinking effort.
-- The best robot models come within 12 to 19 points of it. They are much faster and cheaper: ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid) finishes 3.8 times as many tasks per minute, at about a thirtieth of the cost per success.
+- The top robot models on the board come within 12 to 19 points of it. They are much faster and cheaper: ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid) finishes 3.8 times as many tasks per minute, at about a thirtieth of the cost per success.
 - GPT-6.2 Astra is 25 points above its predecessor ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6 Astra](https://phail.ai/model/OpenAI%20GPT-6%20Astra?benchmark=droid). It thinks less and moves the hand farther at each step.
 - Two more language models join the board: ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Anthropic Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) and ![]({static}/media/logo-google.svg){: .inline-logo }[Google Gemini 4 Neon](https://phail.ai/model/Google%20Gemini%204%20Neon?benchmark=droid). Both rank below GPT-6.2 Astra at 240 s, mainly because each step takes two to four times as long. At 480 s, the gaps shrink to 8 and 15 points.
 
@@ -127,8 +127,9 @@ PhAIL tests robot models on a real Franka arm, and DROID: Everyday tasks is its 
 </ol>
 
 The board now ranks DROID by the success rate within 240 s on the live task catalogue, which the board shows as Reliability @ 240 s. Speed is the number of successful tasks per minute. Models share a rank when chance can explain the difference between them. See the full board, the charts at other time limits and every episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
+{: .table-note }
 
-GPT-6.2 Astra leads every robot model in Reliability, and every robot model finishes more tasks per minute. The best robot models are video-action and world action models: FLUX-mimic-x, Cosmos3 Nano, Praxis-1 and FLUX 3 Action. Their success rates are 12 to 19 points below GPT-6.2 Astra, but they are much faster and cost much less per success. FLUX-mimic-x is 3.8 times as fast.
+GPT-6.2 Astra leads every robot model in Reliability, and every robot model finishes more tasks per minute. The top robot models on the board are video-action and world action models: FLUX-mimic-x, Cosmos3 Nano, Praxis-1 and FLUX 3 Action. Their success rates are 12 to 19 points below GPT-6.2 Astra, but they are much faster and cost much less per success. FLUX-mimic-x is 3.8 times as fast.
 
 | | Reliability @ 240 s (board) | Speed, tasks/min | Cost per success |
 |---|---|---|---|
