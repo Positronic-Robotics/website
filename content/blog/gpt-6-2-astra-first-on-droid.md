@@ -21,6 +21,10 @@ PhAIL tests robot models on a real Franka arm, and DROID: Everyday tasks is its 
 Reliability @ 240 s is the board's success rate within 240 s, from its ranking model.
 {: .table-note }
 
+### The setup
+
+Our LLM policy drives the arm from camera images. All four language models ran with it at a medium thinking (reasoning effort) setting. At each step, the model gets the newest images and the measured hand pose. It returns a short path of hand waypoints with a gripper command for each, and a note that says what it sees.
+
 ### GPT-6.2 Astra against GPT-6 Astra: less thinking, more doing
 
 We put GPT-6.2 Astra on the same Franka arm and the same everyday DROID tasks as GPT-6 Astra. The policy works in steps: at each step, the model sees the camera images and returns a short path for the hand. The new model spends less time thinking and moves the hand farther at each step. It needs fewer attempts and finishes far more tasks inside the time limit.
@@ -69,10 +73,6 @@ The board ranks every model at 240 s. Only the four language models ran with a 4
 </figure>
 
 Claude Fable 5.2 and Gemini 4 Neon both finish more tasks in the extra time. GPT-6.2 Astra has all of its successes before 240 s, so the extra time does not change its rate. Gemini 4 Neon gains the most from the extra time: about a third of its successes came after 240 s. At 480 s both newcomers pass GPT-6 Astra, and neither reaches GPT-6.2 Astra.
-
-### The setup
-
-Our LLM policy drives the arm from camera images. All four language models ran with it at a medium thinking (reasoning effort) setting. At each step, the model gets the newest images and the measured hand pose. It returns a short path of hand waypoints with a gripper command for each, and a note that says what it sees.
 
 ### The board this month
 
