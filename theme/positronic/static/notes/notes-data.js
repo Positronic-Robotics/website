@@ -52,13 +52,24 @@ window.LAUNCH_NOTES = [
   "why": "You can review the two proposals apart."
  },
  {
+  "id": "link-cards",
+  "pages": [
+   "*"
+  ],
+  "target": ".ln-bar",
+  "change": "Each page has its own Google title, description and link picture for LinkedIn, X and Slack.",
+  "why": "Today a positronic.ro link shows only the small square icon. You approved this on 3 Dec.",
+  "after": ".ln-bar",
+  "strip": true
+ },
+ {
   "id": "home-title",
   "pages": [
    "home"
   ],
   "target": ".ln-bar",
-  "change": "Page title (browser tab and Google) was “…test your physical AI…”. Now: “…physical AI evaluation…”.",
-  "why": "We say “evaluation” for what we sell. Google Trends: “robot evaluation” 31, “physical AI evaluation” 12–19. A separate change sets the final Google titles.",
+  "change": "Page title (browser tab and Google) was “…test your physical AI on real robots and in sim”. Now: “Robot evaluation on real robots and in simulation — Positronic”.",
+  "why": "Search words: in Google Trends, “robot evaluation” scores 31 and “physical AI evaluation” 12–19. We say “evaluation” for what we sell.",
   "after": ".ln-bar",
   "strip": true
  },
