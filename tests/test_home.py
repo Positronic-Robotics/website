@@ -37,9 +37,11 @@ def _band(site: Path, label: str) -> str:
     return bands[0]
 
 
-def test_home_opens_on_the_headline_a_sub_line_and_two_buttons(site: Path) -> None:
+def test_home_opens_on_the_headline_a_pay_as_you_go_line_a_sub_line_and_two_buttons(site: Path) -> None:
+    # The fixture: the cheapest 2-min sim episode is MolmoSpaces at $0.21, a 2-min rig episode is $30.
     assert _sections(site)[0] == (
-        '<section class="hero"><h1>Test your physical AI on <em>real robots</em> and in sim.</h1>'
+        '<section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in sim.</h1>'
+        '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in sim, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
         '<p class="hero-lede">Your coding agent submits your model. We run it and send back a video, the robot data and a score for every episode.</p>'
         '<div class="actions actions-even">'
         f'<a class="act act-primary" href="{APP}/start">Get started</a>'
@@ -60,7 +62,9 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
         label = re.search(r'<span class="label">([^<]+)</span>', section)
         return label.group(1) if label else re.match(r'<section class="([^"]+)"', section).group(1)
 
-    assert [name(s) for s in _sections(site)] == ["hero", "reel", "trusted", "testimonial", "How it works", "Robots and simulators", "labs-cta"]
+    assert [name(s) for s in _sections(site)] == [
+        "hero", "reel", "cards", "The report", "trusted", "testimonial", "How it works", "Robots and simulators", "labs-cta",
+    ]
     main = _main((site / "index.html").read_text())
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
 
@@ -152,8 +156,14 @@ def test_the_clip_of_one_public_phail_run_sits_under_the_buttons(site: Path) -> 
     assert "1064px" not in css and "1000px" not in css
 
 
+def _section(site: Path, cls: str) -> str:
+    found = [s for s in _sections(site) if s.startswith(f'<section class="{cls}"')]
+    assert len(found) == 1, cls
+    return found[0]
+
+
 def test_trusted_by_links_each_logo_to_its_page(site: Path) -> None:
-    trusted = _sections(site)[2]
+    trusted = _section(site, "trusted")
     assert '<p class="trusted-label">Trusted by</p>' in trusted
     links = re.findall(r'<a class="trusted-(\w+)" href="([^"]+)"><svg [^>]*aria-label="([^"]+)"', trusted)
     assert links == [
@@ -165,7 +175,7 @@ def test_trusted_by_links_each_logo_to_its_page(site: Path) -> None:
 
 
 def test_the_quote_is_the_for_labs_card_with_the_full_runway_quote(site: Path) -> None:
-    card = _sections(site)[3]
+    card = _section(site, "testimonial")
     labs_quote = re.search(r"<blockquote>([^<]+)</blockquote>", (site / "labs.html").read_text()).group(1)
     assert card == (
         f'<section class="testimonial"><figure class="quote"><blockquote>{labs_quote}</blockquote>'
@@ -223,3 +233,64 @@ def test_labs_is_in_the_sitemap(site: Path) -> None:
     locs = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
     assert "https://positronic.ro/labs" in locs
     assert "https://positronic.ro/" in locs
+
+
+def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_pricing(tmp_path: Path) -> None:
+    price_list = json.loads(PRICE_LIST.read_text())
+    price_list["sim"] += [
+        {"simulator": "robolab", "hosting": "own_server", "price": {"episode_units": 1, "minute_units": 10, "duration_rounding_sec": 10}},
+    ]
+    source = tmp_path / "pricing.json"
+    source.write_text(json.dumps(price_list))
+    build_site(tmp_path / "out", source).check_returncode()
+    totals = re.findall(r'<tr data-episode="[^"]+" data-minute="[^"]+"><td>([^<]+)</td>.*?<td class="pf-total">\$([^<]+)</td>',
+                        (tmp_path / "out" / "pricing.html").read_text())
+    sim = min(Decimal(total) for row, total in totals if " simulator" in row)
+    rig = {total for row, total in totals if row.startswith("Real robot")}
+    assert len(rig) == 1
+    hero = _sections(tmp_path / "out")[0]
+    assert f'<p class="hero-note">Pay as you go: from ${sim:f} per 2-min episode in sim, ${rig.pop()} on a real robot. ' in hero
+    assert "{PRICE_FROM}" not in hero
+
+
+def test_how_we_are_different_leads_with_three_cards_and_lists_the_rest(site: Path) -> None:
+    section = _section(site, "cards")
+    assert section.startswith('<section class="cards" id="different"><h2 class="cards-title">How we are different</h2>')
+    cards = re.findall(r'<a class="card" href="([^"]+)"><span class="card-label">([^<]+)</span><h3>([^<]+)</h3><p>([^<]+)</p>', section)
+    assert cards == [
+        ("#report", "Metrics", "Metrics that matter in production, not only pass or fail",
+         "A score for each stage of the task, and the stage where the model got stuck."),
+        ("/pricing", "Self-serve", "Pay as you go, with no sales call",
+         "Sign up in the console, add funds and run. You pay per episode and per minute."),
+        ("/about", "Independence", "We train no models and we sell no robots",
+         "Nothing of ours is on the leaderboard, so no result of ours is a result about us."),
+    ]
+    also = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', section)
+    assert also == [
+        ("/docs", "Built for coding agents"),
+        ("#robots", "Real robots and simulators"),
+        ("https://phail.ai", "We run PhAIL, the public leaderboard of physical AI models"),
+        ("#trusted", "Trusted by top labs"),
+    ]
+    assert "<svg" not in section
+    main = _main((site / "index.html").read_text())
+    assert '<section class="trusted" id="trusted">' in main
+    assert '<section class="band" id="robots">' in main and '<section class="band" id="report">' in main
+
+
+def test_the_report_shows_a_real_phail_chart_and_its_episodes_as_text(site: Path) -> None:
+    band = _band(site, "The report")
+    image = "phail-droid-gpt-6-2-astra-progress.png"
+    assert f'<img src="/media/{image}"' in band and 'alt="' in band and 'loading="lazy"' in band
+    assert (ROOT / "content/media" / image).stat().st_size < 100_000
+    assert (site / "media" / image).is_file()
+    rows = re.findall(r"<tr><td>([^<]+)</td><td>([^<]+)</td><td>([^<]+)</td></tr>", band)
+    assert rows == [
+        ("Move the towel forward", "Success", "100%"),
+        ("Stack the cups", "Floating (2/2)", "50%"),
+        ("Put the spoon in the mug", "Control", "30%"),
+        ("Stack the wooden blocks on the table", "At target (1/3)", "13%"),
+        ("Unfold the towel", "Contact", "10%"),
+        ("Put the blocks in the cup", "Failed (2/3)", "0%"),
+    ]
+    assert '<a href="https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid">' in band

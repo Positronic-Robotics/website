@@ -3,7 +3,8 @@
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
-of the default length, from the same list and the same math. A failed read, or a simulator or hosting
+of the default length, from the same list and the same math, and its hero names the cheapest
+simulator episode and the real robot episode. A failed read, or a simulator or hosting
 with no display name, fails the build.
 """
 
@@ -18,6 +19,7 @@ from pelican import signals
 
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
+FROM_PLACEHOLDER = "{PRICE_FROM}"
 DEFAULT_LENGTH_SEC = 120
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
@@ -104,10 +106,11 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not (RATES_PLACEHOLDER in text or ENVIRONMENTS_PLACEHOLDER in text):
+    if not text or not any(p in text for p in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, FROM_PLACEHOLDER)):
         return
     assert _price_list is not None
     text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list))
+    text = text.replace(FROM_PLACEHOLDER, price_from(_price_list))
     content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
 
 
@@ -127,6 +130,13 @@ def environments(price_list: dict) -> str:
         if totals:
             items.append(_environment("Simulator", name, min(totals)))
     return "".join(items)
+
+
+def price_from(price_list: dict) -> str:
+    """The home hero line: the cheapest simulator episode and the real robot episode, at the default length."""
+    sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
+    rig_total = episode_total(*_rig_rates(price_list))
+    return f"from {money(sim_total)} per {DEFAULT_LENGTH_SEC // 60}-min episode in sim, {money(rig_total)} on a real robot"
 
 
 def register() -> None:

@@ -116,6 +116,16 @@
   margin-top: 26px;
 }
 
+.home .hero-note {
+  margin: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent, #b1e74f);
+}
+.home .hero-note a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
+.home .hero-note a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+.home .hero-note + .hero-lede { margin-top: 18px; }
+
 /* ---- Actions ------------------------------------------------------------- */
 
 .home .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
@@ -520,6 +530,23 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 }
 .home .cards-note a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
 .home .cards-note a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+
+/* How we are different: a title over the three cards, and the other reasons in one row under them. */
+.home .cards-title { margin-bottom: 20px; }
+.home .cards-also { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-family: var(--mono); font-size: 0.85rem; }
+.home .cards-also a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
+.home .cards-also a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+
+/* The report: a real chart from PhAIL, then some of its episodes as text. */
+.home .report { margin: 0; }
+.home .report img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--hair); }
+.home .report figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--dim); }
+.home .report-rows { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.home .report-rows th { text-align: left; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; color: #99a189; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); }
+.home .report-rows td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); color: #cdd2c4; }
+.home .report-rows td:nth-child(2) { color: #e8f0d5; white-space: nowrap; }
+.home .report-rows th:last-child, .home .report-rows td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.home .report-note { font-size: 0.85rem; color: var(--dim); }
 
 /* ---- Narrow -------------------------------------------------------------- */
 
