@@ -223,3 +223,34 @@ def test_labs_is_in_the_sitemap(site: Path) -> None:
     locs = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
     assert "https://positronic.ro/labs" in locs
     assert "https://positronic.ro/" in locs
+
+
+def _labs_sections(site: Path) -> list[str]:
+    return re.findall(r"<section\b.*?</section>", _main((site / "labs.html").read_text()), re.DOTALL)
+
+
+def test_every_labs_card_opens_its_text_on_the_labs_page(site: Path) -> None:
+    main = _main((site / "labs.html").read_text())
+    cards = re.findall(r'<a class="card" href="([^"]+)"><span class="card-label">([^<]+)</span>', main)
+    assert cards == [("#problem", "Problem"), ("#method", "Method"), ("#protocol", "Protocol")]
+    for href, label in cards:
+        band = [s for s in _labs_sections(site) if f'id="{href[1:]}"' in s]
+        assert len(band) == 1, href
+        assert f'<span class="label">{label}</span>' in band[0]
+
+
+def test_labs_method_and_protocol_reuse_the_about_text(site: Path) -> None:
+    about = _main((site / "about.html").read_text())
+    labs = _main((site / "labs.html").read_text())
+    steps = re.search(r'<div class="steps">.*?</div></div></div>', about, re.DOTALL).group(0)
+    assert steps in labs
+    for point in re.findall(r'<p class="point">.*?</p>', about, re.DOTALL):
+        assert point in labs
+
+
+def test_labs_says_a_team_can_start_alone_and_pay_as_it_goes(site: Path) -> None:
+    band = [s for s in _labs_sections(site) if 'id="start"' in s]
+    assert len(band) == 1
+    assert "Pay as you go, per episode and per minute." in band[0]
+    assert f'<a class="act act-primary" href="{APP}/start">Get started</a>' in band[0]
+    assert '<a class="act act-ghost" href="/pricing">See pricing</a>' in band[0]

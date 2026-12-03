@@ -521,6 +521,10 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .cards-note a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
 .home .cards-note a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
+/* A card opens its band on the same page: the band stops below the top edge. */
+.home .band[id] { scroll-margin-top: 32px; }
+.home .band .actions { justify-content: flex-start; margin-top: 6px; }
+
 /* ---- Narrow -------------------------------------------------------------- */
 
 @media (max-width: 900px) {
