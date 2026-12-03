@@ -254,7 +254,8 @@ def test_what_you_get_lists_what_a_run_gives_back(site: Path) -> None:
         ("The robot data", "Every episode as a dataset. One command downloads it."),
         ("A score", "One score for the run, from the result of each episode."),
         ("A report, on a real robot", "The successes on each task, and how far the episodes got, stage by stage."),
-        ("Status and cost", "Each run, its status and its charge on your console account page."),
+        ("Status and cost", "An email when the run starts and when it ends, with the cost. "
+         "Each run and its charge are also on your console account page."),
     ]
 
 
@@ -392,19 +393,20 @@ def test_how_we_are_different_has_three_top_points_then_the_rest(site: Path) -> 
     assert '<section class="band" id="robots">' in main and '<section class="band" id="phail">' in main
 
 
-def test_the_report_shows_a_real_phail_chart_and_its_episodes_as_text(site: Path) -> None:
+def test_the_report_shows_what_a_buyer_gets_then_a_real_phail_chart(site: Path) -> None:
     band = _band(site, "The report")
-    image = "phail-droid-gpt-6-2-astra-progress.png"
-    assert f'<img src="/media/{image}"' in band and 'alt="' in band and 'loading="lazy"' in band
-    assert (ROOT / "content/media" / image).stat().st_size < 100_000
-    assert (site / "media" / image).is_file()
-    rows = re.findall(r"<tr><td>([^<]+)</td><td>([^<]+)</td><td>([^<]+)</td></tr>", band)
-    assert rows == [
-        ("Move the towel forward", "Success", "100%"),
-        ("Stack the cups", "Floating (2/2)", "50%"),
-        ("Put the spoon in the mug", "Control", "30%"),
-        ("Stack the wooden blocks on the table", "At target (1/3)", "13%"),
-        ("Unfold the towel", "Contact", "10%"),
-        ("Put the blocks in the cup", "Failed (2/3)", "0%"),
+    images = re.findall(r'<img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">', band)
+    assert images == [
+        "report-sample-report.png",
+        "report-sample-replay.jpg",
+        "report-sample-episode.jpg",
+        "phail-droid-gpt-6-2-astra-progress.png",
     ]
+    for image in images:
+        assert (ROOT / "content/media" / image).stat().st_size < 200_000
+        assert (site / "media" / image).is_file()
+    captions = re.findall(r"<figcaption>([^:<]+):", band)[:3]
+    assert captions == ["The report", "The replay", "One episode"]
     assert '<a href="https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid">' in band
+    # A share link of a run expires after 7 days, so the sample is pictures only.
+    assert "app.positronic.ro" not in band
