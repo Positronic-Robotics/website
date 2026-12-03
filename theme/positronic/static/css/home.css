@@ -386,13 +386,26 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 }
 .home .contact-status.is-error { color: #e8a0a0; }
 
-/* The second way to reach us, on the same left edge as the form. */
-.home .contact-alt { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-.home .contact-alt > span {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--dim);
+/* One contact block: the form, and the address and the call next to it. */
+.home .contact-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 32px;
+  align-items: start;
 }
+.home .contact-block .contact { margin-top: 26px; }
+.home .contact-direct {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+  padding-left: 24px;
+  border-left: 1px solid var(--hair);
+}
+.home .contact-direct-label { font-family: var(--mono); font-size: 0.8rem; color: var(--dim); }
+.home .contact-direct a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .contact-direct a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+.home .contact-mail { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
 
 .home .footer-links {
   font-family: var(--mono);
@@ -521,6 +534,11 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .cards-note a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
 .home .cards-note a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
+/* A card opens its band on the same page: the band stops below the top edge. */
+.home .band[id] { scroll-margin-top: 32px; }
+.home .band .actions,
+.home .page-head .actions { justify-content: flex-start; }
+
 /* ---- Narrow -------------------------------------------------------------- */
 
 @media (max-width: 900px) {
@@ -529,6 +547,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   /* Stacked, only the first entry still sits under the line. */
   .home .standing-cell:not(:first-child)::before { display: none; }
   .home .founders { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .home .contact-block { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home .contact-direct { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--hair); }
   .home .cards-inner { grid-template-columns: minmax(0, 1fr); }
   .home .steps { grid-template-columns: minmax(0, 1fr); margin-left: 0; }
   .home .step { border-right: 0; border-bottom: 1px solid var(--hair); padding: 18px 0; }
@@ -626,7 +646,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .trusted-bfl svg { width: 132px; }
 .home .trusted-nebius svg { width: 116px; }
 
-/* The customer quote: the same card as on For labs, under the logos. */
+/* The customer quote: the same card as on the evaluation page, under the logos. */
 .home .testimonial {
   max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px);
   margin: 46px auto 0;

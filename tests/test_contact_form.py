@@ -9,6 +9,7 @@ import pytest
 from conftest import build_site
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "theme" / "positronic" / "static" / "js" / "contact.js"
 
 # Must equal HEARD_FROM_CHANNELS in phail.ai's phail/interest.py, which stores the lead.
 CHANNELS = [
@@ -33,12 +34,35 @@ def _form(html: str) -> str:
     return match.group(0)
 
 
-def test_labs_and_about_carry_the_same_form(site: Path) -> None:
-    assert _form((site / "labs.html").read_text()) == _form((site / "about.html").read_text())
+def _block(html: str) -> str:
+    match = re.search(r'<div class="contact-block">.*?</form><div class="contact-direct">.*?</div></div>', html, re.S)
+    assert match, "no contact block"
+    return match.group(0)
+
+
+def test_evaluation_and_about_carry_the_same_contact_block(site: Path) -> None:
+    assert _block((site / "physical-ai-evaluation.html").read_text()) == _block((site / "about.html").read_text())
+
+
+def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -> None:
+    for page in ("physical-ai-evaluation.html", "about.html"):
+        html = (site / page).read_text()
+        direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
+        assert '<a class="contact-mail" href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in direct
+        call = re.search(r'<a class="contact-call" href="https://calendar\.notion\.so/[^"]+">Book a call</a>', direct)
+        assert call, page
+        assert "act" not in re.findall(r'class="([^"]+)"', direct), page
+        assert "contact-alt" not in html and html.count('id="contact-form"') == 1, page
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    assert ".home .contact-block {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 190px;" in css
+
+
+def test_a_click_on_book_a_call_still_counts_as_a_lead() -> None:
+    assert "document.querySelector(\".contact-direct a[href*='calendar.notion.so']\")" in SCRIPT.read_text()
 
 
 def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Path) -> None:
-    form = _form((site / "labs.html").read_text())
+    form = _form((site / "physical-ai-evaluation.html").read_text())
     heard = re.search(r'<fieldset class="contact-heard">(.*?)</fieldset>', form, re.S)
     assert heard, "no channel ticks"
     assert "<select" not in form
@@ -48,8 +72,6 @@ def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Pat
     assert "required" not in detail.group(0)
     assert form.index("contact-heard") < form.index('name="email"')
 
-
-SCRIPT = ROOT / "theme" / "positronic" / "static" / "js" / "contact.js"
 
 
 def test_the_browser_posts_the_lead_straight_to_phail_with_its_source_and_page() -> None:
