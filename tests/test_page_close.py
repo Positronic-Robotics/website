@@ -30,7 +30,9 @@ def test_every_page_closes_with_evaluate_my_model_above_the_footer(site: Path) -
     for page in pages:
         html = page.read_text()
         close = _close(html)
-        assert f'<a class="page-cta-button" href="{APP}/start">Evaluate my model</a>' in close, page.name
+        # The close opens the evaluation page; that page itself closes with the check-out.
+        evaluate = f"{APP}/start" if page.name == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        assert f'<a class="page-cta-button" href="{evaluate}">Evaluate my model</a>' in close, page.name
         assert html.index("</main>") < html.index(close) < html.index('<footer class="site-footer">'), page.name
         assert "For custom requests, large volumes or other questions, use the" in close, page.name
         assert '<a href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in close, page.name

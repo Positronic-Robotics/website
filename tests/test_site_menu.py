@@ -44,9 +44,11 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
             ("Blog", "https://positronic.ro/blog"),
             ("Contact", "https://positronic.ro/contact"),
         ], page
-        assert _links(app_nav) == [("Log in", f"{APP}/signin"), ("Evaluate my model", f"{APP}/start")], page
+        # The button opens the evaluation page; on that page it opens the check-out.
+        evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        assert _links(app_nav) == [("Log in", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
         assert f'<a href="{APP}/signin" class="navbar-login">Log in</a>' in app_nav, page
-        assert f'<a href="{APP}/start" class="navbar-start">Evaluate my model</a>' in app_nav, page
+        assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
 def test_the_menu_has_no_for_labs_item(site: Path) -> None:

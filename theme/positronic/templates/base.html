@@ -18,6 +18,8 @@
   {% set head_path = INDEX_URL %}
   {% set og_type = 'website' %}
 {% endif %}
+{# "Evaluate my model" opens the evaluation page; that page ends with the check-out. #}
+{% set evaluate_url = APP_URL ~ '/start' if section == 'physical-ai-evaluation' else SITEURL ~ '/physical-ai-evaluation' %}
 {% set canonical = ABSOLUTE_BASE_URL ~ '/' ~ head_path %}
 {% set site_icon = ABSOLUTE_BASE_URL ~ '/icon-512.png' %}
 <html lang="{{ DEFAULT_LANG | default('en') }}">
@@ -128,7 +130,7 @@
       </nav>
       <nav class="navbar-app" aria-label="Platform">
         <a href="{{ APP_URL }}/signin" class="navbar-login">Log in</a>
-        <a href="{{ APP_URL }}/start" class="navbar-start">Evaluate my model</a>
+        <a href="{{ evaluate_url }}" class="navbar-start">Evaluate my model</a>
       </nav>
     </div>
   </header>
@@ -137,7 +139,7 @@
     {% block content %}{% endblock %}
   </main>
   <section class="page-cta" aria-label="Evaluate your model">
-    <a class="page-cta-button" href="{{ APP_URL }}/start">Evaluate my model</a>
+    <a class="page-cta-button" href="{{ evaluate_url }}">Evaluate my model</a>
     <p class="page-cta-text">For custom requests, large volumes or other questions, use the <a href="{{ SITEURL }}/contact">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
   </section>
   <footer class="site-footer">
