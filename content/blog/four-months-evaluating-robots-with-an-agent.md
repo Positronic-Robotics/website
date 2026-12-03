@@ -111,7 +111,7 @@ Let me focus on each of those
 
 No one wants the outcome of evaluation to be “we don’t know”. Real world is messy and has every confound you can think of: network, lighting, hardware, operators, labels, inference, objects you manipulate – nothing is consistent and the level of noise is high. We have to balance between two mutually-exclusive properties: reproducibility and generalization. Finding that a model mastered moving a wooden spoon placed squarely in a transparent IKEA container to another black IKEA container is very important, but discovering, that moving a wrist camera by 2mm or rolling out at night time with less light coming through the window or adding to the scene a ping pong ball turns your model into a soup of helpless bits shouldn’t ambush you at a demo stand during earnings call. So for the second time the answer to the INTELLIGENT DESIGN VS CHAOTIC EVOLUTION question is BOTH.
 
-We try our best to control for [known confounds]({filename}/blog/what-a-robot-loses-while-it-thinks.md) when it’s important and embrace natural and human randomness elsewhere: we underspecify scene setup instructions in most tasks; randomize scene clutter, source and target positions, camera positioning to name a few.
+We try our best to control for known confounds when it’s important and embrace natural and human randomness elsewhere: we underspecify scene setup instructions in most tasks; randomize scene clutter, source and target positions, camera positioning to name a few.
 
 But when we compare multiple models, we make sure they are getting the same treatment: operator doesn’t know which one is serving now, one episode is served for all models in random order consecutively.
 
@@ -127,7 +127,7 @@ It comes at a cost of high noise, so we need to be mindful about tightening the 
 More rollouts is the key, and the second thing after setting up Kuzya (we had to rename him to Puzya for Positronic) was to automate and streamline rollouts. We started with manual rollouts for every customer request and after a few iterations we had a semi-automated system with both agents and humans in the loop, that picked up a free-form client’s rollout request from a chat message and pushed it to the operator and back to the client automatically in most cases on engineer’s nod.
 
 <figure style="margin: 2rem auto; max-width: 600px;">
-  <a href="{static}/media/four-months-robot-minutes.png"><img src="{static}/media/four-months-robot-minutes.png" alt="Real-robot rollout minutes per week, July to September, with no scale. The weekly bars stay low through July, jump about sixfold in the last week of July, climb again in late August and stay high through September. The note under the chart says: Find where I joined the company." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <a href="{static}/media/four-months-robot-minutes.png"><img src="{static}/media/four-months-robot-minutes.png" alt="Real-robot rollout minutes per week, July to September, with no scale. The weekly bars stay low through July, jump about sixfold in the last week of July, climb again in late August and stay high through September. The title says: Find where I joined the company." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 ### Easy-to-use
@@ -160,7 +160,51 @@ I personally hate b2b sales process, when you need to fill out some obscure form
 
 This is one of the reasons I believe dedicated evaluation has a fundamental advantage over in-house.
 
-A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [NEBIUS]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run to a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them. Now, we can decrease the latency for participant’s submission evaluation to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
+A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [NEBIUS]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run to a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them.
+
+<details markdown="1">
+<summary>How (not) to run an evaluation platform</summary>
+
+Another instance of intelligent design vs chaotic evolution hit us hard here. We had a very vague idea of what the final system should look like (and I’m sure it will keep changing going forward). We had manually executed real robot rollouts and we knew we wanted to support simulations for the competition and the leaderboard too. So we started two completely independent paths:
+
+- automate existing hand-rolled rollouts by simply removing the “meat proxy”. No external APIs, no databases, a process on a dev VM monitoring requests and calling commands on the rig as a human was calling them the last week. It kept evolving over time and grew some persistency layer and shared files based API between processes on the rig and on the “coordinator” machine
+- build a system that accepts an external API request from a competition participant, starts cloud GPU(s) as needed, runs a pre-defined simulation eval once, saves and returns the outcome to the participant.
+
+Both paths used an eval as a unit of work because that’s how we were thinking of it and that’s what was directly supported by underlying systems.
+
+We realized, that real robot rollouts will eventually need an external API too, but the initial implementation still was competition-centric.
+
+Scaling real robots was more urgent, so we re-built that process around task queue and “work station” abstractions: a work station pulls the tasks for it’s embodiment and returns them when done. But the queue still lived on a dev VM and had no external API, while competition external API lived on a proper server and had it’s own queue of simulation evals.
+
+Then the competition started and for the first Molmospaces round it worked reasonably well – we could afford bringing up a pair of sim+policy GPUs for each submission and let it finish. 2 hours is not ideal, but acceptable.
+
+<figure class="post-meme" style="max-width: 480px;">
+  <img src="{static}/media/four-months-two-hours.jpg" alt="The caption above says: 2 hours per submission. A Chernobyl plant engineer in a white cap looks on calmly. The caption below says: Not great, not terrible.">
+</figure>
+
+So we focused on migrating real robot evals to the same platform API and ended up in a state where the same frontend was served by one sim backend for competition requests and by the dev vm for real robot ones.
+
+Suddenly as it always happens the Robolab stage of the competition came around. Despite going for a much smaller task set, we had 6+ hours per submission and it was obvious sim needs proper scaling too. So we re-implemented the way we were calling simulations to support single episode units of work and migrated both real and sim requests to the same queue while serving live requests the old way. The bonus challenge was to learn how to dynamically scale and dispatch policy GPUs supporting all those sim stations eager to churn through the tasks. We had a bunch of GPUs, but mostly pre-emptible ones, so the whole thing has to be resilient to any element disappearing with no notice.
+
+<figure class="post-meme" style="max-width: 480px;">
+  <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-bold-strategy-poster.jpg" aria-label="The caption above says: Re-implementing platform during a competition. Two dodgeball commentators at their desk. The text says: That’s a bold strategy, Cotton. Let’s see if it pays off for him.">
+    <source src="{static}/media/four-months-bold-strategy.mp4" type="video/mp4">
+  </video>
+</figure>
+
+Everyone has a testing environment, some also have a separate prod environment. Not us. (Kidding, <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a> implemented staging by that time. It helped us prevent a bunch of outages, but sadly not all of them). This was a not so pleasant and relaxed week for me
+
+<figure style="margin: 2rem auto; max-width: 600px;">
+  <a href="{static}/media/four-months-competition-latency.png"><img src="{static}/media/four-months-competition-latency.png" alt="Hours from submit to score for each competition submission, November 10 to December 1, on a log scale. The daily median stays near 2 hours while submissions are MolmoSpaces only, jumps to 7 to 9 hours when stage 2 adds RoboLab on November 16, spikes again on November 26, and settles back near 2 hours by December 1." style="width: 100%; height: auto; border-radius: 8px;"></a>
+</figure>
+
+To add an insult to the injury, we changed the set of tasks and the way we score them in both simulations because after the first stage ended we realized stock tasks push participants away from reasonable real robot performance.
+
+I’m still chasing down the remains of retired systems in the codebase, but now I believe we are in a reasonable and somewhat consistent shape.
+
+</details>
+
+Now, we can decrease the latency for participant’s submission evaluation to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
 
 <figure class="post-meme" style="max-width: 560px;">
   <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-latency-poster.jpg" aria-label="The caption above says: me bringing evaluation latency from &gt;6hrs to &lt;1hr. Simon Pegg grins with wide, excited eyes.">
@@ -174,7 +218,7 @@ A short derail: we are running a physical AI [competition](https://competition.p
 
 The same approach works for the real robot rollouts, and the bigger scale you have – the lower latency you can achieve for each rollouts batch. Here’s where in-house evaluation is fundamentally disadvantaged: it makes little sense to scale your operations for the highest peak in a relatively rare and inconsistent rollouts stream, much more likely you’ll settle for average weekly/monthly volume. So the biggest evals, usually when they are the most urgent, will have to wait for the longest time.
 
-Throughput aside, latency is also important: you don’t want to wait for our operator to come for her shift in Cyprus working hours if you are in San Francisco. You want your agent to do as many iterations as possible during your working hours, when you can steer it. So thanks to Anastasia and a small crowd of operators and labelers she brought in in less than a week, we now operate 24/7 with very few interruptions.
+Throughput aside, latency is also important: you don’t want to wait for our operator to come for her shift in Cyprus working hours if you are in San Francisco. You want your agent to do as many iterations as possible during your working hours, when you can steer it. So thanks to <a class="person-chip" href="https://www.linkedin.com/in/cooperas/"><img src="{static}/media/avatar-anastasia.jpg" alt="" width="64" height="64">Anastasia</a> and a small crowd of operators and labelers she brought in in less than a week, we now operate 24/7 with very few interruptions.
 
 <details markdown="1">
 <summary>Nitty-gritty: what else it took to run 24/7 and still sleep sometimes</summary>
@@ -241,7 +285,7 @@ We do aim to provide tools to set up your evaluation or deployment quickly, both
 
 ## What’s next?
 
-Wow, you got to the end, thank you! After all we’ve been through together you can as well add [me](https://x.com/vyakunin) on [socials](https://www.linkedin.com/in/vladimir-yakunin-3685a42b/) or [email](mailto:v@positronic.ro) what made you keep reading.
+Wow, you got to the end, thank you! After all we’ve been through together you can as well add [me](https://x.com/vladposi) on [socials](https://www.linkedin.com/in/vladimir-yakunin-3685a42b/) or [email](mailto:v@positronic.ro) what made you keep reading.
 
 As for myself, I’ll try to keep up with the amazing team we have now. Some ideas that are flying around in no particular order without any viability filter:
 
