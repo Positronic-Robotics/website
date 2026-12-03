@@ -1,7 +1,9 @@
-Title: About Positronic Robotics
+Title: About Positronic Robotics: independent robot evaluation
 Slug: about
 Template: film
 Description: Positronic Robotics is two engineers from Google Search. We train no models and sell no robots, so no result on our rigs is a result about us.
+Card_title: About us
+Card_line: We train no models and we sell no robots
 
 <section class="ev-film ev-film-about"><video class="ev-film-video" data-src="/media/eval-film.mp4" data-src-narrow="/media/eval-film-portrait.mp4" data-poster-narrow="/media/eval-film-portrait-poster.jpg" poster="/media/eval-film-poster.jpg" muted loop playsinline preload="none" aria-label="A robot arm in our lab picks up a cup and a fork"></video><div class="ev-film-text"><span class="ev-kicker">About us</span><h1>The best thing we can do for <em>Physical AI</em> is measure it properly</h1><p class="hero-lede">We met at Google, and we both worked on Search there. Evaluation there is a whole engineering discipline, and we took it for granted for years, until we found out that it is not a universally solved problem. Physical AI does not have one yet, so we are building it.</p></div></section>
 

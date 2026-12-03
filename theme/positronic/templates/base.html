@@ -5,18 +5,21 @@
   {% set head_description = article.description | default(article.summary | striptags | truncate(157, False, '…'), true) %}
   {% set head_path = article.url %}
   {% set og_type = 'article' %}
+  {% set link_card = article.image | default('media/cards/blog-post.png', true) %}
 {% elif page %}
   {% set section = 'home' if page.slug == HOME_SLUG else page.slug %}
   {% set head_title = page.title %}
   {% set head_description = page.description | default(SITEDESCRIPTION, true) %}
   {% set head_path = '' if page.slug == HOME_SLUG else page.url %}
   {% set og_type = 'website' %}
+  {% set link_card = 'media/cards/' ~ (page.slug if page.card_title else HOME_SLUG) ~ '.png' %}
 {% else %}
   {% set section = 'blog' %}
-  {% set head_title = 'Blog — ' ~ SITENAME %}
+  {% set head_title = BLOG_TITLE %}
   {% set head_description = BLOG_DESCRIPTION %}
   {% set head_path = INDEX_URL %}
   {% set og_type = 'website' %}
+  {% set link_card = 'media/cards/blog.png' %}
 {% endif %}
 {# "Evaluate my model" opens the evaluation page; that page ends with the check-out. #}
 {% set evaluate_url = APP_URL ~ '/start' if section == 'physical-ai-evaluation' else SITEURL ~ '/physical-ai-evaluation' %}
@@ -39,8 +42,13 @@
   <meta property="og:title" content="{{ head_title }}" />
   <meta property="og:description" content="{{ head_description | escape }}" />
   <meta property="og:url" content="{{ canonical }}" />
-  <meta property="og:image" content="{{ site_icon }}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="{{ ABSOLUTE_BASE_URL }}/{{ link_card }}" />
+{% if link_card.startswith('media/cards/') %}
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+{% endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@positronic_ro" />
 
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />

@@ -12,9 +12,10 @@ SITEURL = os.getenv("SITEURL", PRODUCTION_ORIGIN).rstrip("/")
 
 # A search result shows about 155 characters of the description and cuts the rest.
 SITEDESCRIPTION = (
-    "Positronic Robotics runs independent evaluation for physical AI. Send a checkpoint, "
-    "get video and a score for every run on real robots, back the same day."
+    "Evaluate your robot model on real robots and in simulation: a video and a score "
+    "for every episode. Pay as you go: no sales call, no upfront commitment."
 )
+BLOG_TITLE = "Robot benchmark results and evaluation notes — Positronic blog"
 BLOG_DESCRIPTION = (
     "Notes from Positronic Robotics on evaluating physical AI: how we measure robot "
     "policies, what the numbers mean, and what the leaderboard shows."

@@ -1,7 +1,9 @@
-Title: Docs — Positronic Robotics
+Title: Docs: robot evaluation with a coding agent — Positronic
 Slug: docs
 Template: platform
-Description: Run an evaluation with a coding agent: the prompt to copy, what the agent does, and the full guide.
+Description: Run a robot evaluation with Claude Code, Codex or another coding agent. Copy one prompt: the agent submits your model, and you approve each purchase.
+Card_title: Docs
+Card_line: Run an evaluation with a coding agent
 
 <section class="page-head"><h1>Docs</h1><p class="hero-lede">A coding agent can run your evaluations for you. Copy the prompt below into your agent, then follow along.</p></section>
 

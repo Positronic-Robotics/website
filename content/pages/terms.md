@@ -1,6 +1,8 @@
 Title: Positronic Platform Terms of Service
 Slug: terms
 Description: Read the terms of service of the Positronic platform: credits, evaluations, charges, refunds and liability.
+Card_title: Terms of service
+Card_line: The terms of the Positronic platform
 
 Version: 1.4  
 Effective date: 10 November 2026  

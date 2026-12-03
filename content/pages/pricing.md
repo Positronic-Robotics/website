@@ -1,7 +1,9 @@
-Title: Pricing — Positronic Robotics
+Title: Robot evaluation pricing: pay as you go — Positronic
 Slug: pricing
 Template: platform
-Description: Pay as you go, per episode and per minute. Volume discounts for committed spend.
+Description: See the rates for robot evaluation per episode and per minute, on real robots and in simulation. Pay as you go: no sales call, no upfront commitment.
+Card_title: Pricing
+Card_line: Pay as you go: no sales call, no upfront commitment
 
 <section class="page-head"><h1>Pricing</h1><p class="hero-lede">Pay as you go, per episode and per minute. Volume discounts for committed spend.</p><div class="actions"><a class="act act-primary" href="{APP_URL}/signin">Sign up</a><a class="act act-ghost" href="/contact">Talk to us</a></div></section>
 
