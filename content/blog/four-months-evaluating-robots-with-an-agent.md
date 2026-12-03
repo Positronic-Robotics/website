@@ -251,7 +251,7 @@ Other failures operator can now resolve independently:
 - The YAM rig's Wi-Fi card fails and takes the rig offline.
 - A client's model server stops answering and stalls the whole rig.
 
-That covered the failures we could name. To polish the rest, I asked our newest addition in California, <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a>, to look after rollouts while the mafia sleeps, and he immediately introduced an on-call agent. It reads the operators' and labelers' group chats, answers there, and pages one of us only when a message sits unanswered. It now resolves the majority of what is left: mostly questions from operators, but some hardware and software hiccups too. ([os@431ee72](https://github.com/Positronic-Robotics/os/commit/431ee72abfd382f12f759d289f9c21fa96c7e00c), [posi-config@ae405f0](https://github.com/Positronic-Robotics/posi-config/commit/ae405f0c1a29012404d78a8c1b40712d4af94508), [posi-config@705d90a](https://github.com/Positronic-Robotics/posi-config/commit/705d90a52a86211b2ac176251ec49b2bc7ca6f29))
+That covered the failures we could name. To polish the rest, I asked our newest addition in California, <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a>, to look after rollouts while the mafia sleeps, and he immediately introduced an on-call agent. It reads the operators' and labelers' group chats, answers there, and pages one of us only when a message sits unanswered. It now resolves the majority of what is left: mostly questions from operators, but some hardware and software hiccups too.
 
 </details>
 
