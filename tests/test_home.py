@@ -137,15 +137,16 @@ def test_where_it_runs_lists_only_the_simulators_the_price_list_names(tmp_path: 
     assert re.findall(r'<span class="env-name">([^<]+)</span>', html) == ["Franka FR3 (DROID)", "Bimanual YAM", "RoboLab"]
 
 
-def test_the_clip_of_one_public_phail_run_sits_under_the_buttons(site: Path) -> None:
+def test_the_loop_of_real_robot_runs_sits_under_the_buttons(site: Path) -> None:
     reel = _sections(site)[1]
-    assert re.findall(r'<video [^>]*src="([^"]+)"', reel) == ["/media/phail-droid-1086.mp4"]
-    assert 'poster="/media/phail-droid-1086-poster.jpg"' in reel
+    assert re.findall(r'<video [^>]*src="([^"]+)"', reel) == ["/media/home-hero-robots.mp4"]
+    assert 'poster="/media/home-hero-robots-poster.jpg"' in reel
+    assert all(attr in reel for attr in (" autoplay", " muted", " loop", " playsinline"))
     assert "<figcaption" not in reel
-    clip = ROOT / "content/media/phail-droid-1086.mp4"
-    assert clip.stat().st_size < 5_000_000
-    assert (site / "media/phail-droid-1086.mp4").is_file() and (site / "media/phail-droid-1086-poster.jpg").is_file()
-    assert not (ROOT / "content/media/episode-1086.mp4").exists()
+    clip = ROOT / "content/media/home-hero-robots.mp4"
+    assert clip.stat().st_size < 900_000
+    assert (site / "media/home-hero-robots.mp4").is_file() and (site / "media/home-hero-robots-poster.jpg").is_file()
+    assert not (ROOT / "content/media/phail-droid-1086.mp4").exists()
     # The clip sits in the hero's box, so it takes the width of the headline and the sub-line.
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert ".home .hero + .reel figure { max-width: none; }" in css
