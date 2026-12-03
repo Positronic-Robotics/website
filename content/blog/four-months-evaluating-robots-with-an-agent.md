@@ -287,7 +287,7 @@ This is one of the scarier parts. Real applications are very diverse, both task-
 
 I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and truly universal cross-embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
 
-We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are happy to chat about collaborations.
+We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are [happy]({filename}/pages/labs.md#talk) [to](mailto:hi@positronic.ro) [chat](https://discord.gg/PXvBy4NBgv) about collaborations.
 
 ## What’s next?
 
