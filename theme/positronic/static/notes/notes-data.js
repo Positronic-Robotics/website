@@ -152,7 +152,7 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#what-you-get",
-  "change": "New section “What you get”: video, robot data, a score, a report, status and cost.",
+  "change": "New section “What you get”: video, robot data, a score, a report, status and cost. The cost line now names the email at the start and the end of each run.",
   "why": "A buyer sees what the money buys, not only a video."
  },
  {
@@ -161,8 +161,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "New section: a sample report of how far each episode got (one model, 100 episodes).",
-  "why": "It shows the report that the first screen promises, with real data."
+  "change": "New section “What you get after a run”: three screens of our own run on the Franka arm (two GR00T versions, 160 episodes): the report, the list of episodes and one episode with every camera and the robot data. Below them, a chart of how far each episode got.",
+  "why": "You asked to show what customers get (3 Dec). The pictures are our own run, not a customer's. A run's link expires after 7 days, so the page shows pictures, not a link."
  },
  {
   "id": "home-how",
