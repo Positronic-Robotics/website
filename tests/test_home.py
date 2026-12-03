@@ -40,8 +40,8 @@ def _band(site: Path, label: str) -> str:
 def test_home_opens_on_the_headline_a_pay_as_you_go_line_a_sub_line_and_two_buttons(site: Path) -> None:
     # The fixture: the cheapest 2-min sim episode is MolmoSpaces at $0.21, a 2-min rig episode is $30.
     assert _sections(site)[0] == (
-        '<section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in sim.</h1>'
-        '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in sim, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
+        '<section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in simulation.</h1>'
+        '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in simulation, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
         '<p class="hero-lede">Your coding agent submits your model. We run it and send back a video, the robot data and a score for every episode.</p>'
         '<div class="actions actions-even">'
         f'<a class="act act-primary" href="{APP}/start">Get started</a>'
@@ -249,7 +249,7 @@ def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_prici
     rig = {total for row, total in totals if row.startswith("Real robot")}
     assert len(rig) == 1
     hero = _sections(tmp_path / "out")[0]
-    assert f'<p class="hero-note">Pay as you go: from ${sim:f} per 2-min episode in sim, ${rig.pop()} on a real robot. ' in hero
+    assert f'<p class="hero-note">Pay as you go: from ${sim:f} per 2-min episode in simulation, ${rig.pop()} on a real robot. ' in hero
     assert "{PRICE_FROM}" not in hero
 
 

@@ -136,7 +136,7 @@ def price_from(price_list: dict) -> str:
     """The home hero line: the cheapest simulator episode and the real robot episode, at the default length."""
     sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
     rig_total = episode_total(*_rig_rates(price_list))
-    return f"from {money(sim_total)} per {DEFAULT_LENGTH_SEC // 60}-min episode in sim, {money(rig_total)} on a real robot"
+    return f"from {money(sim_total)} per {DEFAULT_LENGTH_SEC // 60}-min episode in simulation, {money(rig_total)} on a real robot"
 
 
 def register() -> None:
