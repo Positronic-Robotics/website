@@ -43,9 +43,10 @@ def test_home_opens_on_the_headline_the_offer_a_pay_as_you_go_line_and_two_butto
         '<section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in simulation.</h1>'
         '<p class="hero-lede">A pay-as-you-go platform to evaluate your physical AI model in RoboLab, MolmoSpaces and on a real Franka arm, '
         'on commercially relevant tasks. You get a video of every episode, a score and, on a real robot, a detailed report.</p>'
-        '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in simulation, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
+        '<p class="hero-note">Pay as you go: from $0.21 an episode in simulation, no sales call, no upfront commitment. '
+        '<a href="/pricing">See pricing</a></p>'
         '<div class="actions actions-even">'
-        f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
+        '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a>'
         '<a class="act act-ghost" href="/labs#talk">Talk to us</a></div></section>'
     )
 
@@ -181,11 +182,31 @@ def test_trusted_by_links_each_logo_to_its_page(site: Path) -> None:
 def test_the_quote_is_the_for_labs_card_with_the_full_runway_quote(site: Path) -> None:
     card = _section(site, "testimonial")
     labs_quote = re.search(r"<blockquote>([^<]+)</blockquote>", (site / "labs.html").read_text()).group(1)
-    assert card == (
+    assert card.startswith(
         f'<section class="testimonial"><figure class="quote"><blockquote>{labs_quote}</blockquote>'
-        "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>"
+        "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure>"
     )
     assert "phail.ai" not in card
+
+
+def test_the_mimic_quote_slot_says_it_is_a_placeholder(site: Path) -> None:
+    """Nobody has asked mimic for a quote yet, so the slot puts no words in mimic's name."""
+    card = _section(site, "testimonial")
+    assert card.endswith(
+        '<figure class="quote quote-empty"><blockquote>Quote from mimic: placeholder, not yet asked.</blockquote>'
+        "<figcaption>mimic</figcaption></figure></section>"
+    )
+
+
+def test_the_trusted_row_names_who_references_us_and_quotes_black_forest_labs(site: Path) -> None:
+    trusted = _section(site, "trusted")
+    assert (
+        '<p class="trusted-refs">Referenced by <a href="https://bfl.ai/models/flux-3-action">Black Forest Labs</a> and '
+        '<a href="https://runway.com/research/praxis-1-video-pretraining-to-robot-control#real">Runway</a></p>'
+        '<figure class="trusted-quote"><blockquote>&ldquo;independent third-party evaluations&rdquo;</blockquote>'
+        "<figcaption>Black Forest Labs</figcaption></figure></section>"
+    ) in trusted
+    assert "before its release" not in (site / "index.html").read_text()
 
 
 def test_the_price_line_is_quieter_than_the_name(site: Path) -> None:
@@ -199,6 +220,12 @@ def test_home_has_no_for_labs_card_and_no_closing_call_to_action(site: Path) -> 
     assert '<section class="band" id="latest">' in _sections(site)[-1]
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert "labs-cta" not in css
+
+
+def test_every_no_commitment_line_says_no_upfront_commitment(site: Path) -> None:
+    text = re.sub(r"<[^>]+>", " ", _main((site / "index.html").read_text()))
+    assert text.count("no upfront commitment") == 2
+    assert re.search(r"no commitment", text) is None
 
 
 def test_the_home_page_never_says_evals(site: Path) -> None:
@@ -234,9 +261,10 @@ def test_what_you_get_lists_what_a_run_gives_back(site: Path) -> None:
 def test_the_phail_band_links_the_leaderboard_only(site: Path) -> None:
     band = _band(site, "PhAIL")
     assert '<section class="band" id="phail">' in band
-    assert "<h2>We make PhAIL, the public leaderboard for physical AI</h2>" in band
+    # A heading that names the test says "benchmark".
+    assert "<h2>We make PhAIL, the public benchmark for physical AI</h2>" in band
     assert re.findall(r"<p>([^<]+)</p>", band) == [
-        "PhAIL is a public benchmark for physical AI. It ranks AI models that control robot arms, on real robots and in simulation. "
+        "PhAIL ranks AI models that control robot arms, on real robots and in simulation, on a public leaderboard. "
         "Every run is on video.",
         "It is for teams who build robot models and want an independent score, and for teams who choose a model for their robots.",
     ]
@@ -328,20 +356,27 @@ def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_prici
     rig = {total for row, total in totals if row.startswith("Real robot")}
     assert len(rig) == 1
     hero = _sections(tmp_path / "out")[0]
-    assert f'<p class="hero-note">Pay as you go: from ${sim:f} per 2-min episode in simulation, ${rig.pop()} on a real robot. ' in hero
+    assert f'<p class="hero-note">Pay as you go: from ${sim:f} an episode in simulation, no sales call, no upfront commitment. ' in hero
     assert "{PRICE_FROM}" not in hero
 
 
-def test_how_we_are_different_has_three_cards_and_lists_the_rest(site: Path) -> None:
+def test_how_we_are_different_has_three_top_points_then_the_rest(site: Path) -> None:
     section = _section(site, "cards")
     assert section.startswith('<section class="cards" id="different"><h2 class="cards-title">How we are different</h2>')
-    cards = re.findall(r'<a class="card" href="([^"]+)"><span class="card-label">([^<]+)</span><h3>([^<]+)</h3><p>([^<]+)</p>', section)
-    assert cards == [
-        ("/pricing", "Self-serve", "Pay as you go, with no sales call and no commitment",
+    top, lower = re.findall(r'<div class="cards-inner(?: cards-lower)?">(.*?)</div>', section)
+    card = r'<a class="card" href="([^"]+)"><span class="card-label">([^<]+)</span><h3>([^<]+)</h3><p>([^<]+)</p>'
+    assert re.findall(card, top) == [
+        ("#robots", "Coverage", "Real robots and simulation", "Run the same model on real robots and in simulation, through one API."),
+        ("/physical-ai-evaluation#method", "Tasks", "Commercially relevant tasks",
+         "Tasks from real work, such as order picking in a warehouse. Every model gets the same tasks and the same scoring."),
+        ("#report", "Reports", "Detailed reports with video",
+         "A video of every episode from each camera, a score and, on a real robot, a report of how far each episode got."),
+    ]
+    assert re.findall(card, lower) == [
+        ("/pricing", "Self-serve", "Pay as you go, with no sales call and no upfront commitment",
          "Sign up in the console, add funds and run. You pay per episode and per minute."),
         ("/about", "Independence", "We train no models and we sell no robots",
          "Nothing of ours is on the leaderboard, so no result of ours is a result about us."),
-        ("#robots", "Coverage", "Real robots and simulation", "Run the same model on real robots and in simulators, through one API."),
     ]
     also = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', section)
     assert also == [
