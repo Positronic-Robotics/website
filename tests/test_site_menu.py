@@ -11,7 +11,7 @@ from conftest import CONSOLE_SCRIPT, PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
-PAGES = ["index.html", "labs.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
+PAGES = ["index.html", "contact.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
 
 
 @pytest.fixture(scope="module")
@@ -37,21 +37,40 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
+            ("Evaluation", "https://positronic.ro/physical-ai-evaluation"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("For labs", "https://positronic.ro/labs"),
             ("About", "https://positronic.ro/about"),
             ("Blog", "https://positronic.ro/blog"),
+            ("Contact", "https://positronic.ro/contact"),
         ], page
-        assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin")], page
-        assert 'class="navbar-start"' in app_nav, page
+        # The button opens the evaluation page; on that page it opens the check-out.
+        evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        assert _links(app_nav) == [("Log in", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
+        assert f'<a href="{APP}/signin" class="navbar-login">Log in</a>' in app_nav, page
+        assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
-def test_for_labs_is_current_only_on_the_labs_page(site: Path) -> None:
+def test_the_menu_has_no_for_labs_item(site: Path) -> None:
+    for page in PAGES:
+        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
+        assert "For labs" not in header and "positronic.ro/labs" not in header, page
+
+
+def test_evaluation_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
         site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("For labs" in current) == (page == "labs.html"), page
+        assert ("Evaluation" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("Contact" in current) == (page == "contact.html"), page
+
+
+def test_the_header_names_phail_in_a_small_line_under_the_brand(site: Path) -> None:
+    for page in PAGES:
+        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
+        ident = _block(header, r'<div class="navbar-id">.*?</div>')
+        assert ident.index('class="navbar-brand"') < ident.index(
+            '<a href="https://phail.ai" class="navbar-maker">Makers of the PhAIL leaderboard</a>'), page
 
 
 def test_the_logo_goes_home(site: Path) -> None:
@@ -71,7 +90,7 @@ def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: P
 def test_pricing_centers_its_buttons_like_the_home_page(site: Path) -> None:
     hero = _block((site / "pricing.html").read_text(), r'<section class="page-head">.*?</section>')
     assert f'<div class="actions"><a class="act act-primary" href="{APP}/signin">Sign up</a>' in hero
-    assert '<a class="act act-ghost" href="/labs#talk">Talk to us</a>' in hero
+    assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in hero
     css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
     assert "justify-content: flex-start" not in css
 
@@ -156,7 +175,7 @@ def test_pricing_names_volume_discounts_once_above_a_plain_talk_to_us_button(sit
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
     assert "Volume discounts for committed spend.</p>" in head
-    assert '<a class="act act-ghost" href="/labs#talk">Talk to us</a>' in head
+    assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in head
     assert html.count("Volume discounts for committed spend.</p>") == 1
 
 

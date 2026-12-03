@@ -24,6 +24,9 @@ BLOG_DESCRIPTION = (
 # canonical, the og:url, the sitemap, robots.txt — needs its own base.
 ABSOLUTE_BASE_URL = os.getenv("ABSOLUTE_BASE_URL", PRODUCTION_ORIGIN).rstrip("/")
 
+# The address that every page names for custom requests.
+CONTACT_EMAIL = "hi@positronic.ro"
+
 # The platform web app, where a customer reads the prices, signs in and buys credits.
 APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.positronic.ro"
 
@@ -41,8 +44,9 @@ PAGE_EXCLUDES: list[str] = []
 ARTICLE_PATHS: list[str] = ["blog"]
 STATIC_PATHS: list[str] = ["neapolis_deck", "nebius-berlin-0426", "robo-house-0926", "extra", "media"]
 
-# Files a browser or a phone looks for at the site root, by name.
+# Files a browser, a phone or the host looks for at the site root, by name.
 ROOT_FILES = [
+    "_redirects",
     "favicon.ico",
     "icon-192.png",
     "icon-512.png",
