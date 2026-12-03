@@ -106,3 +106,9 @@ def test_headings_write_simulation_in_full(site: Path) -> None:
     headings = [_text(h) for h in re.findall(r"<h[1-3]>(.*?)</h[1-3]>", _main(_page(site)))]
     assert headings
     assert [h for h in headings if re.search(r"\bsim\b", h, re.I)] == []
+
+
+def test_the_page_says_in_simulation_where_it_names_no_tool(site: Path) -> None:
+    main = _main(_page(site))
+    assert "in simulators" not in main
+    assert main.count("on our real robots and in simulation") == 2
