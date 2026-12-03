@@ -44,7 +44,7 @@
     if (window.gtag) window.gtag("event", "generate_lead", props);
   }
 
-  var booking = document.querySelector(".contact-alt a[href*='calendar.notion.so']");
+  var booking = document.querySelector(".contact-direct a[href*='calendar.notion.so']");
   if (booking) {
     booking.addEventListener("click", function () {
       lead("book_a_call");

@@ -1,4 +1,4 @@
-"""The home page leads with the product; the old home page is the For labs page at /labs."""
+"""The home page leads with the product, and its For labs card opens /physical-ai-evaluation#for-labs."""
 
 from __future__ import annotations
 
@@ -45,15 +45,15 @@ def test_home_opens_on_the_headline_the_offer_a_pay_as_you_go_line_and_two_butto
         'on commercially relevant tasks. You get a video of every episode, a score and, on a real robot, a detailed report.</p>'
         '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in simulation, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
         '<div class="actions actions-even">'
-        f'<a class="act act-primary" href="{APP}/start">Get started</a>'
-        '<a class="act act-ghost" href="/labs#talk">Talk to us</a></div></section>'
+        f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
+        '<a class="act act-ghost" href="/physical-ai-evaluation#talk">Talk to us</a></div></section>'
     )
 
 
-def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
-    for page in ("index.html", "labs.html"):
-        hero = _main((site / page).read_text()).split("</section>", 1)[0]
-        assert re.search(r'<section class="hero"><h1>[^<]*<em>[^<]+</em>', hero), page
+def test_home_and_evaluation_headlines_share_the_hero_accent(site: Path) -> None:
+    for page in ("index.html", "physical-ai-evaluation.html"):
+        head = _main((site / page).read_text()).split("</section>", 1)[0]
+        assert re.search(r'<section class="(?:hero|page-head)"><h1>[^<]*<em>[^<]+</em>', head), page
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert css.count(".home h1 em {") == 1
 
@@ -178,14 +178,6 @@ def test_trusted_by_links_each_logo_to_its_page(site: Path) -> None:
     ]
 
 
-def test_the_quote_is_the_for_labs_card_with_the_full_runway_quote(site: Path) -> None:
-    card = _section(site, "testimonial")
-    labs_quote = re.search(r"<blockquote>([^<]+)</blockquote>", (site / "labs.html").read_text()).group(1)
-    assert card == (
-        f'<section class="testimonial"><figure class="quote"><blockquote>{labs_quote}</blockquote>'
-        "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>"
-    )
-    assert "phail.ai" not in card
 
 
 def test_the_price_line_is_quieter_than_the_name(site: Path) -> None:
@@ -268,9 +260,9 @@ def test_latest_shows_the_three_newest_blog_posts(site: Path) -> None:
     assert "{LATEST_POSTS}" not in band
 
 
-def test_home_title_names_the_headline(site: Path) -> None:
+def test_home_title_names_physical_ai_evaluation_and_the_headline(site: Path) -> None:
     html = (site / "index.html").read_text()
-    assert "<title>Positronic Robotics: test your physical AI on real robots and in sim</title>" in html
+    assert "<title>Positronic Robotics: physical AI evaluation on real robots and in sim</title>" in html
 
 
 def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
@@ -280,31 +272,21 @@ def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
     assert 'id="contact-form"' not in html
 
 
-def test_labs_carries_the_old_home_page(site: Path) -> None:
-    main = _main((site / "labs.html").read_text())
-    assert "<h1>The new standard&nbsp;of <em>Physical AI evaluation</em></h1>" in main
-    assert "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption>" in main
-    assert '<a class="act act-primary" href="#talk">Talk to us</a>' in main
-    assert '<a class="act act-ghost" href="https://phail.ai">See the leaderboard' in main
-    assert re.findall(r'<span class="card-label">([^<]+)</span>', main) == ["Problem", "Method", "Protocol"]
-    assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in main
-    assert '<section class="band close" id="talk">' in main
-    assert '<form class="contact" id="contact-form">' in main
-    assert "contact.js" in (site / "labs.html").read_text()
-
-
-def test_no_link_opens_the_contact_form_on_the_home_page(site: Path) -> None:
+def test_only_a_page_with_the_contact_form_links_its_own_talk_anchor(site: Path) -> None:
     pages = sorted(site.rglob("*.html"))
     assert pages
     for page in pages:
-        hrefs = re.findall(r'href="([^"]+)"', page.read_text())
-        stale = [h for h in hrefs if h.endswith("/#talk") or (h.startswith("#talk") and page.name != "labs.html")]
+        html = page.read_text()
+        hrefs = re.findall(r'href="([^"]+)"', html)
+        stale = [h for h in hrefs if h.endswith("/#talk") or (h.startswith("#talk") and 'id="talk"' not in html)]
         assert stale == [], page.relative_to(site)
 
 
-def test_labs_is_in_the_sitemap(site: Path) -> None:
+def test_labs_is_gone_from_the_site_and_the_sitemap(site: Path) -> None:
+    assert not (ROOT / "content/pages/labs.md").exists()
+    assert not (site / "labs.html").exists()
     locs = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
-    assert "https://positronic.ro/labs" in locs
+    assert "https://positronic.ro/labs" not in locs
     assert "https://positronic.ro/" in locs
 
 
@@ -367,3 +349,7 @@ def test_the_report_shows_a_real_phail_chart_and_its_episodes_as_text(site: Path
         ("Put the blocks in the cup", "Failed (2/3)", "0%"),
     ]
     assert '<a href="https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid">' in band
+def test_no_internal_link_names_labs(site: Path) -> None:
+    for page in sorted(site.rglob("*.html")):
+        hrefs = re.findall(r'href="([^"]+)"', page.read_text())
+        assert [h for h in hrefs if re.match(r"(https://positronic\.ro)?/labs\b", h)] == [], page.relative_to(site)
