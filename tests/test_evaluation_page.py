@@ -112,3 +112,12 @@ def test_the_page_says_in_simulation_where_it_names_no_tool(site: Path) -> None:
     main = _main(_page(site))
     assert "in simulators" not in main
     assert main.count("on our real robots and in simulation") == 2
+
+
+def test_the_evaluation_page_close_names_every_way_to_submit_and_no_commitment(site: Path) -> None:
+    start = re.search(r'id="start".*?</section>', (site / "physical-ai-evaluation.html").read_text(), re.S)
+    assert start
+    text = start.group(0)
+    assert "No sales call, no upfront commitment." in text
+    assert "Submit your model with our command line tool, its Python client or a coding agent." in text
+    assert "Your coding agent submits your model" not in text
