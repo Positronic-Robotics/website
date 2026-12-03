@@ -282,6 +282,7 @@ main {
 .article-body figure.post-meme { margin: 2rem auto; width: 100%; }
 .article-body figure.post-meme img,
 .article-body figure.post-meme video { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; }
+.article-body figure.post-meme video { cursor: pointer; }
 
 /* A teammate's name in running text, after a round photo one line high, linked to the profile. */
 .article-body a.person-chip { white-space: nowrap; }
