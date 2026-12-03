@@ -26,8 +26,6 @@ ABSOLUTE_BASE_URL = os.getenv("ABSOLUTE_BASE_URL", PRODUCTION_ORIGIN).rstrip("/"
 
 # The address that every page names for custom requests.
 CONTACT_EMAIL = "hi@positronic.ro"
-# The pages that carry the contact form at #talk, by slug.
-CONTACT_FORM_PAGES = ["physical-ai-evaluation", "about"]
 
 # The platform web app, where a customer reads the prices, signs in and buys credits.
 APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.positronic.ro"

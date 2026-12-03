@@ -135,7 +135,7 @@
     {% block content %}{% endblock %}
   </main>
   {# A page that carries the contact form links its own copy. #}
-  {% set contact_href = '#talk' if section in CONTACT_FORM_PAGES else SITEURL ~ '/physical-ai-evaluation#talk' %}
+  {% set contact_href = '#talk' if page and 'id="talk"' in page.content else SITEURL ~ '/physical-ai-evaluation#talk' %}
   <section class="page-cta" aria-label="Evaluate your model">
     <a class="page-cta-button" href="{{ APP_URL }}/start">Evaluate my model</a>
     <p class="page-cta-text">For custom requests, large volumes or other questions, use the <a href="{{ contact_href }}">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>

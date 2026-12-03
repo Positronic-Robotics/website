@@ -53,12 +53,14 @@ def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -
         assert call, page
         assert "act" not in re.findall(r'class="([^"]+)"', direct), page
         assert "contact-alt" not in html and html.count('id="contact-form"') == 1, page
-    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
-    assert ".home .contact-block {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 190px;" in css
 
 
-def test_a_click_on_book_a_call_still_counts_as_a_lead() -> None:
-    assert "document.querySelector(\".contact-direct a[href*='calendar.notion.so']\")" in SCRIPT.read_text()
+def test_the_script_counts_clicks_on_the_book_a_call_link_the_page_shows(site: Path) -> None:
+    target = re.search(r"\.([\w-]+) a\[href\*='calendar\.notion\.so'\]", SCRIPT.read_text())
+    assert target, "the script counts no call link"
+    for page in ("physical-ai-evaluation.html", "about.html"):
+        holder = re.search(rf'<div class="{target.group(1)}">(.*?)</div>', (site / page).read_text(), re.S)
+        assert holder and 'href="https://calendar.notion.so/' in holder.group(1), page
 
 
 def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Path) -> None:

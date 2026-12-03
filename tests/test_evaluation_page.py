@@ -1,4 +1,4 @@
-"""The evaluation page at /physical-ai-evaluation carries the old For labs page and leads to the console, Docs and Pricing."""
+"""The evaluation page at /physical-ai-evaluation carries the For labs section and leads to the console, Docs and Pricing."""
 
 from __future__ import annotations
 

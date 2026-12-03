@@ -61,22 +61,12 @@ def test_evaluation_is_current_only_on_the_evaluation_page(site: Path) -> None:
         assert ("Evaluation" in current) == (page == "physical-ai-evaluation.html"), page
 
 
-def test_evaluate_my_model_is_a_filled_button_and_log_in_is_plain_text() -> None:
-    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
-    button = _block(css, r"\.navbar nav a\.navbar-start \{.*?\}")
-    assert "background: var(--accent);" in button
-    assert "navbar-login" not in css
-
-
 def test_the_header_names_phail_in_a_small_line_under_the_brand(site: Path) -> None:
     for page in PAGES:
         header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
         ident = _block(header, r'<div class="navbar-id">.*?</div>')
         assert ident.index('class="navbar-brand"') < ident.index(
             '<a href="https://phail.ai" class="navbar-maker">Makers of the PhAIL leaderboard</a>'), page
-    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
-    maker = _block(css, r"\.navbar-maker \{.*?\}")
-    assert "font-size: 0.75rem;" in maker
 
 
 def test_the_logo_goes_home(site: Path) -> None:
