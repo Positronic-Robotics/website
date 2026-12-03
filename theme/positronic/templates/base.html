@@ -12,7 +12,7 @@
   {% set head_description = page.description | default(SITEDESCRIPTION, true) %}
   {% set head_path = '' if page.slug == HOME_SLUG else page.url %}
   {% set og_type = 'website' %}
-  {% set link_card = 'media/cards/' ~ (page.slug if page.card_title else HOME_SLUG) ~ '.png' %}
+  {% set link_card = 'media/cards/' ~ page.slug ~ '.png' if page.card_title else None %}
 {% else %}
   {% set section = 'blog' %}
   {% set head_title = BLOG_TITLE %}
@@ -42,10 +42,12 @@
   <meta property="og:title" content="{{ head_title }}" />
   <meta property="og:description" content="{{ head_description | escape }}" />
   <meta property="og:url" content="{{ canonical }}" />
+{% if link_card %}
   <meta property="og:image" content="{{ ABSOLUTE_BASE_URL }}/{{ link_card }}" />
 {% if link_card.startswith('media/cards/') %}
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+{% endif %}
 {% endif %}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@positronic_ro" />

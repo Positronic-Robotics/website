@@ -22,6 +22,7 @@ WIDTH, HEIGHT = 1200, 630
 MARGIN = 80
 TEXT_WIDTH = WIDTH - 2 * MARGIN
 BAND = 18
+MAX_LINES = 2
 
 INK = "#111111"
 LIME = "#b1e74f"
@@ -35,12 +36,6 @@ class Card:
     name: str
     title: str
     line: str
-
-
-BLOG_CARDS = (
-    Card("blog", "Blog", "Benchmark results and notes on robot evaluation"),
-    Card("blog-post", "Positronic blog", "Notes on robot evaluation and benchmark results"),
-)
 
 
 def front_matter(path: Path) -> dict[str, str]:
@@ -90,10 +85,10 @@ def draw_text(draw: ImageDraw.ImageDraw, xy: tuple[float, float], text: str, fac
         draw.text((x + face.getlength(text[:i]) + tracking * face.size * i, y), char, font=face, fill=fill)
 
 
-def fit(text: str, weight: int, sizes: range, tracking: float, max_lines: int) -> tuple[ImageFont.FreeTypeFont, list[str]]:
-    # The largest size that keeps the text on one line, down to the middle of the range; else the largest on max_lines.
+def fit(text: str, weight: int, sizes: range, tracking: float) -> tuple[ImageFont.FreeTypeFont, list[str]]:
+    # The largest size that keeps the text on one line, down to the middle of the range; else the largest on MAX_LINES.
     one_line = sizes[: len(sizes) // 2 + 1]
-    for lines_allowed, candidates in ((1, one_line), (max_lines, sizes)):
+    for lines_allowed, candidates in ((1, one_line), (MAX_LINES, sizes)):
         for size in candidates:
             face = font(weight, size)
             lines = wrap(text, face, TEXT_WIDTH, tracking)
@@ -114,8 +109,8 @@ def draw_card(card: Card) -> Image.Image:
     draw_text(draw, (MARGIN + logo_size + 6, 62 + (logo_size - 40) / 2), "Positronic Robotics", brand, INK, -0.01)
 
     title_tracking, line_tracking = -0.03, -0.01
-    title_face, title_lines = fit(card.title, 700, range(104, 63, -4), title_tracking, 2)
-    line_face, line_lines = fit(card.line, 400, range(40, 29, -2), line_tracking, 2)
+    title_face, title_lines = fit(card.title, 700, range(104, 63, -4), title_tracking)
+    line_face, line_lines = fit(card.line, 400, range(40, 29, -2), line_tracking)
     title_step = title_face.size * 1.1
     line_step = line_face.size * 1.3
     gap = 28
@@ -143,6 +138,12 @@ def contact_sheet(paths: list[Path]) -> Image.Image:
         sheet.paste(Image.open(path).resize((width, height), Image.LANCZOS), (x, y))
         draw.text((x, y + height + 8), path.name, font=font(400, 18), fill=INK)
     return sheet
+
+
+BLOG_CARDS = (
+    Card("blog", "Blog", "Benchmark results and notes on robot evaluation"),
+    Card("blog-post", "Positronic blog", "Notes on robot evaluation and benchmark results"),
+)
 
 
 def main() -> None:

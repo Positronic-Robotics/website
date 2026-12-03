@@ -60,12 +60,6 @@ def _one(tags: dict[str, list[str]], key: str) -> str:
     return tags[key][0]
 
 
-def _png_size(path: Path) -> tuple[int, int]:
-    data = path.read_bytes()[:24]
-    assert data[:8] == b"\x89PNG\r\n\x1a\n", path
-    return struct.unpack(">II", data[16:24])
-
-
 @pytest.fixture(scope="module")
 def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
     out = tmp_path_factory.mktemp("output")
@@ -115,6 +109,12 @@ def test_every_picture_a_page_names_is_in_the_build(site: Path) -> None:
         image = _one(_head((site / output).read_text()), "og:image")
         assert image.startswith(f"{ORIGIN}/"), (output, image)
         assert (site / image.removeprefix(f"{ORIGIN}/")).is_file(), (output, image)
+
+
+def _png_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()[:24]
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", path
+    return struct.unpack(">II", data[16:24])
 
 
 def test_each_page_has_one_1200x630_card_and_no_card_is_left_over() -> None:
