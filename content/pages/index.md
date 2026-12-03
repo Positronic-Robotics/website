@@ -1,6 +1,8 @@
-Title: Positronic Robotics: physical AI evaluation on real robots and in sim
+Title: Robot evaluation on real robots and in simulation — Positronic
 Slug: index
 Template: home
+Card_title: Robot evaluation
+Card_line: Your model on real robots and in simulation
 
 <section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in simulation.</h1><p class="hero-lede">A pay-as-you-go platform to evaluate your physical AI model {PRICE_PLACES}, on commercially relevant tasks. You get a video of every episode, a score and, on a real robot, a detailed report.</p><p class="hero-note">Pay as you go: {PRICE_FROM}, no sales call, no upfront commitment. <a href="/pricing">See pricing</a></p><div class="actions actions-even"><a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a><a class="act act-ghost" href="/contact">Talk to us</a></div></section>
 

@@ -2,6 +2,8 @@ Title: Physical AI evaluation: why and how to evaluate robot models
 Slug: physical-ai-evaluation
 Template: home
 Description: Why physical AI models need evaluation on real robots and in simulation, and how we evaluate robot policies: blind runs, fixed scoring and video.
+Card_title: Physical AI evaluation
+Card_line: Why and how to evaluate robot models
 
 <section class="page-head"><h1>Why physical AI models need <em>evaluation</em> on real robots and in simulation</h1><p class="hero-lede">Is today's checkpoint better than yesterday's? It is the simplest question about a robot model, and it is almost impossible to answer honestly. We evaluate your policy on our real robots and in simulation. You get a video and a score for every run, back the same day.</p><figure class="quote quote-hero"><blockquote>Positronic lets us evaluate checkpoints continuously as we train, so we can course-correct our research quickly. Day-to-day evaluation doesn’t compete with our robot fleet or operators for time, which keeps them focused on data collection and real-world deployment.</blockquote><figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure><div class="actions"><a class="act act-primary" href="{APP_URL}/start">Evaluate my model</a><a class="act act-ghost" href="/contact">Talk to us</a><a class="act act-ghost" href="https://phail.ai">See the benchmark<span class="sub">phail.ai</span></a></div></section>
 

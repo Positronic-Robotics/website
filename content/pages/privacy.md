@@ -1,6 +1,8 @@
 Title: Positronic Privacy Policy
 Slug: privacy
 Description: How Positronic uses personal data on positronic.ro and on the Positronic platform.
+Card_title: Privacy policy
+Card_line: How Positronic uses personal data
 
 Version: 1.3  
 Effective date: 11 November 2026

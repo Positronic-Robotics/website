@@ -1,6 +1,8 @@
 Title: Positronic Platform Refund Policy
 Slug: refund-policy
 Description: When Positronic refunds credits on the Positronic platform, and how to ask for a refund.
+Card_title: Refund policy
+Card_line: When Positronic refunds credits
 
 Version: 1.3  
 Effective date: 10 November 2026

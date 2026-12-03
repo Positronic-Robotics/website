@@ -297,9 +297,9 @@ def test_latest_shows_the_three_newest_blog_posts(site: Path) -> None:
     assert "{LATEST_POSTS}" not in band
 
 
-def test_home_title_names_physical_ai_evaluation_and_the_headline(site: Path) -> None:
+def test_home_title_names_robot_evaluation_and_the_headline(site: Path) -> None:
     html = (site / "index.html").read_text()
-    assert "<title>Positronic Robotics: physical AI evaluation on real robots and in sim</title>" in html
+    assert "<title>Robot evaluation on real robots and in simulation — Positronic</title>" in html
 
 
 def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
