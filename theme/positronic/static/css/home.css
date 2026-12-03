@@ -494,6 +494,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+/* The points under the top three. */
+.home .cards-lower { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
 
 .home .card {
   display: flex;
@@ -673,12 +675,21 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .trusted-bfl svg { width: 132px; }
 .home .trusted-nebius svg { width: 116px; }
 .home .trusted-mimic svg { width: 96px; }
+.home .trusted-refs { margin: 26px 0 0; font-size: 0.95rem; color: var(--dim); }
+.home .trusted-refs a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .trusted-refs a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+.home .trusted-quote { margin: 12px 0 0; }
+.home .trusted-quote blockquote { margin: 0; font-family: var(--display); font-size: 1.1rem; font-weight: 500; color: #e8f0d5; }
+.home .trusted-quote figcaption { margin-top: 6px; font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
 
 /* The customer quote: the same card as on the evaluation page, under the logos. */
 .home .testimonial {
   max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px);
   margin: 46px auto 0;
   padding: 0 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
 }
 
 /* What you get: one row for each thing a run gives back. */
@@ -701,7 +712,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .actions-even { grid-template-columns: minmax(0, 1fr); }
   .home .hero + .reel { margin-top: 36px; }
   .home .trusted { margin-top: 56px; }
-  .home .testimonial { margin-top: 36px; }
+  .home .testimonial { margin-top: 36px; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .home .testimonial .quote { padding: 18px 20px; }
   .home .testimonial .quote blockquote { font-size: 1.08rem; }
   .home .gets li { grid-template-columns: minmax(0, 1fr); }

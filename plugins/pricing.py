@@ -4,7 +4,7 @@ The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its 
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
 of the default length, from the same list and the same math. Its hero names the simulators in the list
-beside the real robot, and the cheapest simulator episode and the real robot episode. A failed read, or
+beside the real robot, and the cheapest simulator episode. A failed read, or
 a simulator or hosting with no display name, fails the build.
 """
 
@@ -151,10 +151,9 @@ def places(price_list: dict) -> str:
 
 
 def price_from(price_list: dict) -> str:
-    """The home hero line: the cheapest simulator episode and the real robot episode, at the default length."""
+    """The home hero line: the cheapest simulator episode, at the default length."""
     sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
-    rig_total = episode_total(*_rig_rates(price_list))
-    return f"from {money(sim_total)} per {DEFAULT_LENGTH_SEC // 60}-min episode in simulation, {money(rig_total)} on a real robot"
+    return f"from {money(sim_total)} an episode in simulation"
 
 
 def register() -> None:
