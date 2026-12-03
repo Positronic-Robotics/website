@@ -144,8 +144,8 @@ Our clients say it takes a few prompts to get their architecture work on our sta
 
 Here is how our client’s rollouts changed after we provided them with [self-checkout API]({filename}/pages/docs.md) instead of pinging us in Slack for new rollouts:
 
-<figure class="chart-placeholder">
-  <div class="chart-placeholder-box">Chart placeholder: the same graph as above, for one client, to November 15, no scale. A vertical line “self-checkout out” marks the first self-checkout request.</div>
+<figure style="margin: 2rem auto; max-width: 600px;">
+  <a href="{static}/media/four-months-client-minutes.png"><img src="{static}/media/four-months-client-minutes.png" alt="Real-robot rollout minutes per week for one client, June to mid-November, with no scale. A vertical line marks the client's first self-checkout request in late October; the two biggest weeks come right after it." style="width: 100%; height: auto; border-radius: 8px;"></a>
   <figcaption>again, this is not completely fair graph, the client was preparing for a launch too</figcaption>
 </figure>
 

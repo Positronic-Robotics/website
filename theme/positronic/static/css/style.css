@@ -293,22 +293,6 @@ main {
 /* One short line in a post that the reader must not miss. */
 .article-body p.post-shout { margin: 1.5rem 0; font-size: 2rem; line-height: 1.2; text-align: center; }
 
-/* A chart that is still to come: a dashed panel that says what it will show. */
-.article-body figure.chart-placeholder { margin: 2rem 0; }
-.chart-placeholder-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  padding: 1.5rem;
-  border: 2px dashed var(--accent);
-  border-radius: 8px;
-  background: var(--accent-soft);
-  color: #e8f0d5;
-  font-weight: 600;
-  text-align: center;
-}
-
 /* A block of extra detail in a post, closed until the reader opens it. */
 .article-body details {
   margin: 1.5rem 0;
