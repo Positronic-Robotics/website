@@ -3,16 +3,13 @@
 from __future__ import annotations
 
 import html
-import os
 import re
 import shutil
 import struct
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
-from conftest import CONSOLE_SCRIPT, PRICE_LIST, ROOT, build_site
+from conftest import ROOT, build_site
 
 ORIGIN = "https://positronic.ro"
 CARDS = ROOT / "content/media/cards"
@@ -130,17 +127,7 @@ def test_a_post_with_no_image_shows_the_blog_post_card(tmp_path: Path) -> None:
         "Title: A post with no image\nDate: 2026-12-01\nCategory: Blog\nSlug: no-image\nSummary: A post with no image.\n\nText.\n"
     )
     out = tmp_path / "output"
-    subprocess.run(
-        [sys.executable, "-m", "pelican", str(content), "-s", "publishconf.py", "-o", str(out), "-q"],
-        cwd=ROOT,
-        env={
-            "PYTHONPATH": str(ROOT),
-            "PATH": os.environ.get("PATH", ""),
-            "PRICING_SOURCE": str(PRICE_LIST),
-            "AGENT_PROMPT_SOURCE": str(CONSOLE_SCRIPT),
-        },
-        check=True,
-    )
+    build_site(out, content=content).check_returncode()
     tags = _head((out / "no-image.html").read_text())
     assert _one(tags, "og:image") == f"{ORIGIN}/media/cards/blog-post.png"
     assert (_one(tags, "og:image:width"), _one(tags, "og:image:height")) == ("1200", "630")
