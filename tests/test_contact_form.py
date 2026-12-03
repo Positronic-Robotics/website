@@ -9,6 +9,7 @@ import pytest
 from conftest import build_site
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "theme" / "positronic" / "static" / "js" / "contact.js"
 
 # Must equal HEARD_FROM_CHANNELS in phail.ai's phail/interest.py, which stores the lead.
 CHANNELS = [
@@ -33,12 +34,47 @@ def _form(html: str) -> str:
     return match.group(0)
 
 
-def test_labs_and_about_carry_the_same_form(site: Path) -> None:
-    assert _form((site / "labs.html").read_text()) == _form((site / "about.html").read_text())
+def _block(html: str) -> str:
+    match = re.search(r'<div class="contact-block">.*?</form><div class="contact-direct">.*?</div></div>', html, re.S)
+    assert match, "no contact block"
+    return match.group(0)
+
+
+def test_the_contact_page_is_the_one_page_with_the_form(site: Path) -> None:
+    with_form = sorted(page.relative_to(site).as_posix() for page in site.rglob("*.html") if 'id="contact-form"' in page.read_text())
+    assert with_form == ["contact.html"]
+    html = (site / "contact.html").read_text()
+    assert html.count('<div class="contact-block">') == 1
+    assert "contact.js" in html
+
+
+def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
+    assert '<a class="contact-mail" href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in direct
+    assert re.search(r'<a class="contact-call" href="https://calendar\.notion\.so/[^"]+">Book a call</a>', direct)
+    assert "act" not in re.findall(r'class="([^"]+)"', direct)
+    assert "contact-alt" not in html
+
+
+def test_the_contact_page_names_custom_requests_and_large_volumes(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    assert "<title>Contact Positronic Robotics: custom robot evaluation</title>" in html
+    head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
+    assert "<h1>Contact</h1>" in head
+    assert "For custom requests, large volumes or other questions" in head
+    assert "https://positronic.ro/contact" in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
+
+
+def test_the_script_counts_clicks_on_the_book_a_call_link_the_page_shows(site: Path) -> None:
+    target = re.search(r"\.([\w-]+) a\[href\*='calendar\.notion\.so'\]", SCRIPT.read_text())
+    assert target, "the script counts no call link"
+    holder = re.search(rf'<div class="{target.group(1)}">(.*?)</div>', (site / "contact.html").read_text(), re.S)
+    assert holder and 'href="https://calendar.notion.so/' in holder.group(1)
 
 
 def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Path) -> None:
-    form = _form((site / "labs.html").read_text())
+    form = _form((site / "contact.html").read_text())
     heard = re.search(r'<fieldset class="contact-heard">(.*?)</fieldset>', form, re.S)
     assert heard, "no channel ticks"
     assert "<select" not in form
@@ -48,8 +84,6 @@ def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Pat
     assert "required" not in detail.group(0)
     assert form.index("contact-heard") < form.index('name="email"')
 
-
-SCRIPT = ROOT / "theme" / "positronic" / "static" / "js" / "contact.js"
 
 
 def test_the_browser_posts_the_lead_straight_to_phail_with_its_source_and_page() -> None:

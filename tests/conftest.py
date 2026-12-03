@@ -12,9 +12,11 @@ PRICE_LIST = ROOT / "tests/fixtures/pricing.json"
 CONSOLE_SCRIPT = ROOT / "tests/fixtures/console_script.js"
 
 
-def build_site(out: Path, price_list: Path = PRICE_LIST, console_script: Path = CONSOLE_SCRIPT) -> subprocess.CompletedProcess[str]:
+def build_site(
+    out: Path, price_list: Path = PRICE_LIST, console_script: Path = CONSOLE_SCRIPT, content: Path = ROOT / "content"
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", "pelican", "content", "-s", "publishconf.py", "-o", str(out), "-q"],
+        [sys.executable, "-m", "pelican", str(content), "-s", "publishconf.py", "-o", str(out), "-q"],
         cwd=ROOT,
         env={
             "PYTHONPATH": str(ROOT),

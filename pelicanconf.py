@@ -12,9 +12,10 @@ SITEURL = os.getenv("SITEURL", PRODUCTION_ORIGIN).rstrip("/")
 
 # A search result shows about 155 characters of the description and cuts the rest.
 SITEDESCRIPTION = (
-    "Positronic Robotics runs independent evaluation for physical AI. Send a checkpoint, "
-    "get video and a score for every run on real robots, back the same day."
+    "Evaluate your robot model on real robots and in simulation: a video and a score "
+    "for every episode. Pay as you go: no sales call, no upfront commitment."
 )
+BLOG_TITLE = "Robot benchmark results and evaluation notes — Positronic blog"
 BLOG_DESCRIPTION = (
     "Notes from Positronic Robotics on evaluating physical AI: how we measure robot "
     "policies, what the numbers mean, and what the leaderboard shows."
@@ -23,6 +24,9 @@ BLOG_DESCRIPTION = (
 # RELATIVE_URLS rewrites SITEURL per page, so every absolute URL a crawler reads — the
 # canonical, the og:url, the sitemap, robots.txt — needs its own base.
 ABSOLUTE_BASE_URL = os.getenv("ABSOLUTE_BASE_URL", PRODUCTION_ORIGIN).rstrip("/")
+
+# The address that every page names for custom requests.
+CONTACT_EMAIL = "hi@positronic.ro"
 
 # The platform web app, where a customer reads the prices, signs in and buys credits.
 APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.positronic.ro"
