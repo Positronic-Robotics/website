@@ -45,7 +45,7 @@ def test_home_opens_on_the_headline_the_offer_a_pay_as_you_go_line_and_two_butto
         'on commercially relevant tasks. You get a video of every episode, a score and, on a real robot, a detailed report.</p>'
         '<p class="hero-note">Pay as you go: from $0.21 per 2-min episode in simulation, $30 on a real robot. <a href="/pricing">See pricing</a></p>'
         '<div class="actions actions-even">'
-        f'<a class="act act-primary" href="{APP}/start">Get started</a>'
+        f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
         '<a class="act act-ghost" href="/labs#talk">Talk to us</a></div></section>'
     )
 
@@ -71,10 +71,10 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
 
 
-def test_the_two_hero_buttons_share_one_size(site: Path) -> None:
+def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
-    assert ".home .actions-even { display: grid; grid-template-columns: repeat(2, 11rem); }" in css
-    assert ".home .actions-even .act { justify-content: center; }" in css
+    assert ".home .actions-even { display: grid; grid-template-columns: repeat(2, 13rem); }" in css
+    assert ".home .actions-even .act { justify-content: center; white-space: nowrap; }" in css
 
 
 def test_how_it_works_is_four_plain_steps_with_two_ways_to_submit(site: Path) -> None:
