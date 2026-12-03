@@ -17,9 +17,6 @@ POST_TITLE = "mimic's FLUX-mimic-x and Runway's Praxis-1 tested on real robots: 
 SHARE_PAGES = {
     "LinkedIn": ("https://www.linkedin.com/sharing/share-offsite/", {"url": [POST_URL]}),
     "X": ("https://x.com/intent/post", {"url": [POST_URL], "text": [POST_TITLE]}),
-    "Facebook": ("https://www.facebook.com/sharer/sharer.php", {"u": [POST_URL]}),
-    "Reddit": ("https://www.reddit.com/submit", {"url": [POST_URL], "title": [POST_TITLE]}),
-    "Hacker News": ("https://news.ycombinator.com/submitlink", {"u": [POST_URL], "t": [POST_TITLE]}),
 }
 
 
@@ -59,6 +56,12 @@ def test_the_share_links_percent_encode_the_address_and_the_title(site: Path) ->
 def test_copy_link_copies_the_post_address(site: Path) -> None:
     block = _share_block((site / f"{POST}.html").read_text())
     assert re.findall(r'<button [^>]*data-copy-link="([^"]+)"[^>]*>Copy link</button>', block) == [POST_URL]
+
+
+def test_the_row_has_only_linkedin_x_and_copy_link(site: Path) -> None:
+    block = _share_block((site / f"{POST}.html").read_text())
+    items = re.findall(r'<(?:a|button) [^>]*class="share-link"[^>]*>([^<]+)</(?:a|button)>', block)
+    assert items == ["LinkedIn", "X", "Copy link"]
 
 
 def _post_urls() -> set[str]:
