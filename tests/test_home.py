@@ -226,7 +226,7 @@ def test_what_you_get_lists_what_a_run_gives_back(site: Path) -> None:
     ]
 
 
-def test_the_phail_band_links_the_leaderboard_and_its_submit_page(site: Path) -> None:
+def test_the_phail_band_links_the_leaderboard_only(site: Path) -> None:
     band = _band(site, "PhAIL")
     assert '<section class="band" id="phail">' in band
     assert "<h2>We make PhAIL, the public leaderboard for physical AI</h2>" in band
@@ -237,9 +237,15 @@ def test_the_phail_band_links_the_leaderboard_and_its_submit_page(site: Path) ->
     ]
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', band) == [
         ("https://phail.ai", "See the leaderboard"),
-        ("https://phail.ai/eval", "Submit your model"),
     ]
     assert "$" not in band and "free" not in band.lower()
+
+
+def test_the_home_page_offers_no_place_on_the_leaderboard(site: Path) -> None:
+    """A leaderboard entry starts on phail.ai, and a person reviews it: the home page only evaluates."""
+    page = (site / "index.html").read_text()
+    assert "phail.ai/eval" not in page and "phail.ai/submit" not in page
+    assert "Submit your model" not in page
 
 
 def _newest_posts(count: int) -> list[tuple[str, str]]:
