@@ -22,11 +22,11 @@ I joined Positronic this August, here I’ll try to see why I did it, and how bo
 
 I saw the superpowers I’m getting as a software engineer and how a big corporation environment is a bad place to spend my time.
 
-So as I arrived I spent the first few weeks porting my home agentic environment to work on top of Positronic Slack (it used to work on top of Telegram to make the most of commute time: the 40 minutes a day I didn’t have my job and children duties). That’s when the main development dilemma hit us the first time, I’ll put it in almost religious form here:
+So as I arrived I spent the first few weeks porting my home agentic environment to work on top of Positronic Slack (it used to work on top of Telegram to make the most of commute time: the 40 minutes a day I didn’t have my job and children duties). That’s when the main development dilemma hit us for the first time, I’ll put it in almost religious form here:
 
 ## INTELLIGENT DESIGN OR CHAOTIC EVOLUTION?
 
-It was clear, that my home-grown tool built to support a variety of hobby projects and to automate mundane family tasks, such as read through school emails, keep track of kids events and navigate friendly German bureaucracy, nicknamed Kuzya by my wife (she spent a sizeable chunk of time sending Kuzya voice messages about what it needs to do) – all that is not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the **perfect way to run agentic-first business and software development**.
+It was clear that my home-grown tool built to support a variety of hobby projects and to automate mundane family tasks, such as read through school emails, keep track of kids events and navigate friendly German bureaucracy, nicknamed Kuzya by my wife (she spent a sizeable chunk of time sending Kuzya voice messages about what it needs to do). All that is not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the **perfect way to run an agentic-first business and software development**.
 
 - It should be constantly self-improving.
 - It should have a flexible access policy.
@@ -75,17 +75,17 @@ Thanks for coming to my TED-talk
 
 We know that people are willing to pay for it, for different reasons.
 
-**Foundational models builders**:
+**Foundation model builders**:
 
-[Runway](https://runway.com) is a great example of a company entering the pack of leading foundational models providers.
+[Runway](https://runway.com) is a great example of a company entering the pack of leading foundation model providers.
 
-They need to **iterate quickly and get a signal on what works and how well**. Many companies build full evaluation loop in-house, but we (and Runway) believe both options are viable: as a specialized vendor **we can bring a working solution immediately**, so researchers can focus on what they do best: research, not on scaling operations, fixing camera mounts and resetting scenes.
+They need to **iterate quickly and get a signal on what works and how well**. Many companies build a full evaluation loop in-house, but we (and Runway) believe both options are viable: as a specialized vendor **we can bring a working solution immediately**, so researchers can focus on what they do best: research, not on scaling operations, fixing camera mounts and resetting scenes.
 
-We also provide [open source robot control middleware](https://github.com/Positronic-Robotics/positronic) that saves a lot of time on **bootstrapping boring engineering**, such as passing signals and commands around, handling the collected data, tele operation, validation in simulation, drivers for popular embodiments etc.
+We also provide [open source robot control middleware](https://github.com/Positronic-Robotics/positronic) that saves a lot of time on **bootstrapping boring engineering**, such as passing signals and commands around, handling the collected data, teleoperation, validation in simulation, drivers for popular embodiments etc.
 
-Even for companies handling evaluation in house for their core tasks external evaluation is still helpful. [Mimic](https://www.mimicrobotics.com/) validates **how their model generalizes to embodiments and tasks they don’t normally focus on**. The best models are increasingly generalist and it’s not practical for their developers to have every possible embodiment and tasks set up in house, but they are very much interested in how well they perform in a variety of environments.
+Even for companies handling evaluation in house for their core tasks external evaluation is still helpful. [Mimic](https://www.mimicrobotics.com/) validates **how their model generalizes to embodiments and tasks they don’t normally focus on**. The best models are increasingly generalist and it’s not practical for their developers to have every possible embodiment and tasks set up in-house, but they are very much interested in how well they perform in a variety of environments.
 
-**Neighbors in robotics field that need to validate or showcase their approaches**:
+**Neighbors in the robotics field that need to validate or showcase their approaches**:
 {: #neighbors-in-robotics-field }
 
 - Data collection and generation companies need to prove their data is helpful in increasing model’s performance
@@ -93,7 +93,7 @@ Even for companies handling evaluation in house for their core tasks external ev
 - Real-to-sim tools need to validate how well they can reproduce a variety of scenes
 - Inference solutions need to showcase how faster inference affects physical AI performance.
 
-These are some examples that we’ve seen so far, but our core belief, which grows less and less controversial, is that robotics AI is now on a brink of a dramatic leap that would vastly increase the scope and variety of practical robotics applications and with them the number of players in the field and demand for evaluation.
+These are some examples that we’ve seen so far, but our core belief, which grows less and less controversial, is that robotics AI is now on the brink of a dramatic leap that would vastly increase the scope and variety of practical robotics applications and with them the number of players in the field and demand for evaluation.
 
 ## What makes an evaluation tool a good one?
 
@@ -109,9 +109,9 @@ Let me focus on each of those
 
 ### Decisive
 
-No one wants the outcome of evaluation to be “we don’t know”. Real world is messy and has every confound you can think of: network, lighting, hardware, operators, labels, inference, objects you manipulate – nothing is consistent and the level of noise is high. We have to balance between two mutually-exclusive properties: reproducibility and generalization. Finding that a model mastered moving a wooden spoon placed squarely in a transparent IKEA container to another black IKEA container is very important, but discovering, that moving a wrist camera by 2mm or rolling out at night time with less light coming through the window or adding to the scene a ping pong ball turns your model into a soup of helpless bits shouldn’t ambush you at a demo stand during earnings call. So for the second time the answer to the INTELLIGENT DESIGN VS CHAOTIC EVOLUTION question is BOTH.
+No one wants the outcome of evaluation to be “we don’t know”. Real world is messy and has every confound you can think of: network, lighting, hardware, operators, labels, inference, objects you manipulate – nothing is consistent and the level of noise is high. We have to balance between two mutually-exclusive properties: reproducibility and generalization. Finding that a model mastered moving a wooden spoon placed squarely in a transparent IKEA container to another black IKEA container is very important, but discovering that moving a wrist camera by 2mm or rolling out at night time with less light coming through the window or adding to the scene a ping pong ball turns your model into a soup of helpless bits shouldn’t ambush you at a demo stand during earnings call. So for the second time the answer to the INTELLIGENT DESIGN VS CHAOTIC EVOLUTION question is BOTH.
 
-We try our best to control for known confounds when it’s important and embrace natural and human randomness elsewhere: we underspecify scene setup instructions in most tasks; randomize scene clutter, source and target positions, camera positioning to name a few.
+We try our best to control for [known confounds](https://www.linkedin.com/feed/update/urn:li:activity:7531007714915917825/) when it’s important and embrace natural and human randomness elsewhere: we underspecify scene setup instructions in most tasks; randomize scene clutter, source and target positions, camera positioning to name a few.
 
 But when we compare multiple models, we make sure they are getting the same treatment: operator doesn’t know which one is serving now, one episode is served for all models in random order consecutively.
 
@@ -124,7 +124,7 @@ It comes at a cost of high noise, so we need to be mindful about tightening the 
 - We discriminate! Not only models, but also tasks. Some of them are better than others in telling models apart and we can track this and overweight more discriminative ones
 - Last, but not least, more rollouts. Works every time, and that’s where engineering and consistency beats brilliance and field knowledge.
 
-More rollouts is the key, and the second thing after setting up Kuzya (we had to rename him to Puzya for Positronic) was to automate and streamline rollouts. We started with manual rollouts for every customer request and after a few iterations we had a semi-automated system with both agents and humans in the loop, that picked up a free-form client’s rollout request from a chat message and pushed it to the operator and back to the client automatically in most cases on engineer’s nod.
+More rollouts is the key, and the second thing after setting up Kuzya (we had to rename him to Puzya for Positronic) was to automate and streamline rollouts. We started with manual rollouts for every customer request and after a few iterations we had a semi-automated system with both agents and humans in the loop, that picked up a free-form client’s rollout request from a chat message and pushed it to the operator and back to the client automatically in most cases on an engineer’s nod.
 
 <figure style="margin: 2rem auto; max-width: 600px;">
   <a href="{static}/media/four-months-robot-minutes.png"><img src="{static}/media/four-months-robot-minutes.png" alt="Real-robot rollout minutes per week, July to September, with no scale. The weekly bars stay low through July, jump about sixfold in the last week of July, climb again in late August and stay high through September. The title says: Find where I joined the company." style="width: 100%; height: auto; border-radius: 8px;"></a>
@@ -140,7 +140,7 @@ In physical AI this closed-loop agentic development needs an equivalent of autom
 
 With that in mind, my big goal is to build agent-first API to radically simplify and speed up physical AI development. We build all our tools for agents, so you won’t have to solve CAPTCHAs and keep Playwright-controlled Chrome tabs around to let your agent do the job.
 
-Our clients say it takes a few prompts to get their architecture work on our stack and I would love to hear what slows you or your agent down.
+Our clients say it takes a few prompts to get their architecture working on our stack and I would love to hear what slows you or your agent down.
 
 Here is how our client’s rollouts changed after we provided them with [self-checkout API]({filename}/pages/docs.md) instead of pinging us in Slack for new rollouts:
 
@@ -148,7 +148,7 @@ Here is how our client’s rollouts changed after we provided them with [self-ch
   <a href="{static}/media/four-months-client-minutes.png"><img src="{static}/media/four-months-client-minutes.png" alt="Real-robot rollout minutes per week for one client, July to the end of November, with no scale. The bars stay low through July, jump in the last week of July and hold that level through mid-September, then drop, with two empty weeks around the start of October. A vertical line marks the client's first self-checkout request in late October; the two biggest weeks come right after it. The bars fall back to the October level in mid-November, and the last week of November is the third biggest week." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-Now you can [pay via credit card and run a bunch of rollouts](https://console.positronic.ro/start) on both simulation and real robots without ever talking to us. It’s pretty new and we never announced it properly, but we already see customers using it for [reasons](#neighbors-in-robotics-field) we totally didn’t have in mind when rolled this out.
+Now you can [pay via credit card and run a bunch of rollouts](https://console.positronic.ro/start) on both simulation and real robots without ever talking to us. It’s pretty new and we never announced it properly, but we already see customers using it for [reasons](#neighbors-in-robotics-field) we totally didn’t have in mind when we rolled this out.
 
 <figure class="post-meme" style="max-width: 480px;">
   <img src="{static}/media/four-months-sales-call.jpg" alt="Dwight Schrute from The Office, with the text: This could’ve been an email. The caption below says: me after every sales call.">
@@ -160,31 +160,31 @@ I personally hate b2b sales process, when you need to fill out some obscure form
 
 This is one of the reasons I believe dedicated evaluation has a fundamental advantage over in-house.
 
-A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [NEBIUS]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run to a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them.
+A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [Nebius]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run into a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them.
 
 <details markdown="1">
 <summary>How (not) to run an evaluation platform</summary>
 
 Another instance of intelligent design vs chaotic evolution hit us hard here. We had a very vague idea of what the final system should look like (and I’m sure it will keep changing going forward). We had manually executed real robot rollouts and we knew we wanted to support simulations for the competition and the leaderboard too. So we started two completely independent paths:
 
-- automate existing hand-rolled rollouts by simply removing the “meat proxy”. No external APIs, no databases, a process on a dev VM monitoring requests and calling commands on the rig as a human was calling them the last week. It kept evolving over time and grew some persistency layer and shared files based API between processes on the rig and on the “coordinator” machine
+- automate the existing hand-rolled rollouts by simply removing the “meat proxy”. No external APIs, no databases, a process on a dev VM monitoring requests and calling commands on the rig as a human had called them the week before. It kept evolving over time and grew a persistence layer and a shared-file API between processes on the rig and on the “coordinator” machine.
 - build a system that accepts an external API request from a competition participant, starts cloud GPU(s) as needed, runs a pre-defined simulation eval once, saves and returns the outcome to the participant.
 
-Both paths used an eval as a unit of work because that’s how we were thinking of it and that’s what was directly supported by underlying systems.
+Both paths used an eval as a unit of work because that’s how we were thinking of it and that’s what was directly supported by the underlying systems.
 
-We realized, that real robot rollouts will eventually need an external API too, but the initial implementation still was competition-centric.
+We realized that real robot rollouts will eventually need an external API too, but the initial implementation was still competition-centric.
 
-Scaling real robots was more urgent, so we re-built that process around task queue and “work station” abstractions: a work station pulls the tasks for it’s embodiment and returns them when done. But the queue still lived on a dev VM and had no external API, while competition external API lived on a proper server and had it’s own queue of simulation evals.
+Scaling real robots was more urgent, so we rebuilt that process around the task queue and “work station” abstractions: a work station pulls the tasks for its embodiment and returns them when done. But the queue still lived on a dev VM and had no external API, while the competition external API lived on a proper server and had its own queue of simulation evals.
 
-Then the competition started and for the first Molmospaces round it worked reasonably well – we could afford bringing up a pair of sim+policy GPUs for each submission and let it finish. 2 hours is not ideal, but acceptable.
+Then the competition started and for the first MolmoSpaces round it worked reasonably well – we could afford to bring up a pair of sim+policy GPUs for each submission and let it finish. 2 hours is not ideal, but acceptable.
 
 <figure class="post-meme" style="max-width: 480px;">
   <img src="{static}/media/four-months-two-hours.jpg" alt="The caption above says: 2 hours per submission. A Chernobyl plant engineer in a white cap looks on calmly. The caption below says: Not great, not terrible.">
 </figure>
 
-So we focused on migrating real robot evals to the same platform API and ended up in a state where the same frontend was served by one sim backend for competition requests and by the dev vm for real robot ones.
+So we focused on migrating real robot evals to the same platform API and ended up in a state where the same frontend was served by one sim backend for competition requests and by the dev VM for real robot ones.
 
-Suddenly as it always happens the Robolab stage of the competition came around. Despite going for a much smaller task set, we had 6+ hours per submission and it was obvious sim needs proper scaling too. So we re-implemented the way we were calling simulations to support single episode units of work and migrated both real and sim requests to the same queue while serving live requests the old way. The bonus challenge was to learn how to dynamically scale and dispatch policy GPUs supporting all those sim stations eager to churn through the tasks. We had a bunch of GPUs, but mostly pre-emptible ones, so the whole thing has to be resilient to any element disappearing with no notice.
+Suddenly, as it always happens, the Robolab stage of the competition came around. Despite going for a much smaller task set, we had 6+ hours per submission and it was obvious sim needed proper scaling too. So we re-implemented the way we were calling simulations to support single-episode units of work and migrated both real and sim requests to the same queue while serving live requests the old way. The bonus challenge was to learn how to dynamically scale and dispatch policy GPUs supporting all those sim stations eager to churn through the tasks. We had a bunch of GPUs, but mostly pre-emptible ones, so the whole thing had to be resilient to any element disappearing with no notice.
 
 <figure class="post-meme" style="max-width: 480px;">
   <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-bold-strategy-poster.jpg" aria-label="The caption above says: Re-implementing platform during a competition. Two dodgeball commentators at their desk. The text says: That’s a bold strategy, Cotton. Let’s see if it pays off for him.">
@@ -192,19 +192,19 @@ Suddenly as it always happens the Robolab stage of the competition came around. 
   </video>
 </figure>
 
-Everyone has a testing environment, some also have a separate prod environment. Not us. (Kidding, <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a> implemented staging by that time. It helped us prevent a bunch of outages, but sadly not all of them). This was a not so pleasant and relaxed week for me
+Everyone has a testing environment, some also have a separate prod environment. Not us. (Kidding, <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a> implemented staging by that time. It helped us prevent a bunch of outages, but sadly not all of them.) That was not a pleasant or relaxed week for me.
 
 <figure style="margin: 2rem auto; max-width: 600px;">
   <a href="{static}/media/four-months-competition-latency.png"><img src="{static}/media/four-months-competition-latency.png" alt="Hours from submit to score for each competition submission, November 10 to December 1, on a log scale. The daily median stays near 2 hours while submissions are MolmoSpaces only, jumps to 7 to 9 hours when stage 2 adds RoboLab on November 16, spikes again on November 26, and settles back near 2 hours by December 1." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-To add an insult to the injury, we changed the set of tasks and the way we score them in both simulations because after the first stage ended we realized stock tasks push participants away from reasonable real robot performance.
+To add insult to injury, we changed the set of tasks and the way we score them in both simulations because after the first stage ended we realized stock tasks push participants away from reasonable real robot performance.
 
 I’m still chasing down the remains of retired systems in the codebase, but now I believe we are in a reasonable and somewhat consistent shape.
 
 </details>
 
-Now, we can decrease the latency for participant’s submission evaluation to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
+Now, we can decrease the latency for a participant’s submission to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
 
 <figure class="post-meme" style="max-width: 560px;">
   <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-latency-poster.jpg" aria-label="The caption above says: me bringing evaluation latency from &gt;6hrs to &lt;1hr. Simon Pegg grins with wide, excited eyes.">
@@ -216,7 +216,7 @@ Now, we can decrease the latency for participant’s submission evaluation to an
   <a href="{static}/media/four-months-sim-minutes.png"><img src="{static}/media/four-months-sim-minutes.png" alt="Simulated minutes per day from October 10 to December 2, split into MolmoSpaces and RoboLab. MolmoSpaces starts in late October. RoboLab joins in mid-November. Simulation now runs about 12,000 minutes a day." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-The same approach works for the real robot rollouts, and the bigger scale you have – the lower latency you can achieve for each rollouts batch. Here’s where in-house evaluation is fundamentally disadvantaged: it makes little sense to scale your operations for the highest peak in a relatively rare and inconsistent rollouts stream, much more likely you’ll settle for average weekly/monthly volume. So the biggest evals, usually when they are the most urgent, will have to wait for the longest time.
+The same approach works for the real robot rollouts, and the bigger your scale, the lower the latency you can achieve for each rollout batch. Here’s where in-house evaluation is fundamentally disadvantaged: it makes little sense to scale your operations for the highest peak in a relatively rare and inconsistent rollouts stream, much more likely you’ll settle for average weekly/monthly volume. So the biggest evals, usually when they are the most urgent, will have to wait for the longest time.
 
 Throughput aside, latency is also important: you don’t want to wait for our operator to come for her shift in Cyprus working hours if you are in San Francisco. You want your agent to do as many iterations as possible during your working hours, when you can steer it. So thanks to <a class="person-chip" href="https://www.linkedin.com/in/cooperas/"><img src="{static}/media/avatar-anastasia.jpg" alt="" width="64" height="64">Anastasia</a> and a small crowd of operators and labelers she brought in in less than a week, we now operate 24/7 with very few interruptions.
 
@@ -258,15 +258,15 @@ It’s not cheap, that’s all I have to say about that.
   <img src="{static}/media/four-months-gripper-price.jpg" alt="Forrest Gump in army uniform speaks into many microphones at a rally. The caption below says: me learning the price of a robotiq gripper.">
 </figure>
 
-There are ways to save on costs though that we found helpful or that would have been helpful, should we do it the right way in the first place:
+There are ways to save on costs though that we found helpful or that would have been helpful, had we done it right in the first place:
 
-- Built in collisions protection: cheapest repair is the one you don’t have to do
+- Built-in collision protection: cheapest repair is the one you don’t have to do
 - Consulting robot makers about modifications in advance: you’d be surprised to learn that following the most widespread research setup manual voids your robot’s warranty
 - Set up operator’s environment so they can operate multiple robots simultaneously
 - Minimize downtime: batch same scene rollouts for fewer scene resets, optimize physical lab rollout and operators’ software for faster resets, speed up software updates, pre-warm and work around slow or unavailable policy servers, build resilience layers in drivers
 - Automate labeling (shoutout to <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a>)
 - Pack multiple policies into one GPU
-- Be friends with robots and cloud providers or with their friends
+- Be friends with robot makers and cloud providers or with their friends
 - Build smooth remote teleop and tap cheaper labor markets (shoutout to <a class="person-chip" href="https://www.linkedin.com/in/dmitrymatov/"><img src="{static}/media/avatar-dima.jpg" alt="" width="64" height="64">Dima</a>)
 
 For simulation specifically parallel scene clones execution scales really well on [Isaac Sim](https://developer.nvidia.com/isaac/sim): you can move 10 clones of a scene almost for the price of one. Again, you can only leverage that at a certain scale.
@@ -279,9 +279,9 @@ This is one of the scarier parts. Real applications are very diverse, both task-
   <img src="{static}/media/four-months-everywhere.jpg" alt="The caption above says: Robots. Buzz Lightyear puts an arm around a worried Woody and points into the distance. The caption below says: they are everywhere!">
 </figure>
 
-I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and real universal cross embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
+I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and truly universal cross-embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
 
-We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce and happy to chat about collaborations.
+We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are happy to chat about collaborations.
 
 ## What’s next?
 
@@ -297,6 +297,6 @@ As for myself, I’ll try to keep up with the amazing team we have now. Some ide
 - Support MuJoCo 4.1 and simulated copy of our lab tasks
 - Support user-defined tasks, scenes and embodiments in simulation, run on demand simulations much faster and cheaper than anyone else
 - Re-implement everything in Rust
-- Support ASPIRE-like framework and interactive live-code agent-in-the-loop rollouts
+- Support [ASPIRE](https://github.com/NVlabs/ASPIRE)-like framework and interactive live-code agent-in-the-loop rollouts
 - Support more sensors, more robots, more prompt modalities
 - Hold another competition for both individual enthusiasts and labs and companies
