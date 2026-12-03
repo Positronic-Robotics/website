@@ -307,6 +307,11 @@ main {
   color: #d0d0d0;
 }
 
+/* An emoji in the italic disclaimer stays upright: a browser slants it otherwise. */
+.article-body p.post-disclaimer .emoji {
+  font-style: normal;
+}
+
 /* One line of a post set as a newspaper pull quote. */
 .article-body p.post-pullquote {
   position: relative;

@@ -7,7 +7,7 @@ Image: media/four-months-work-lunch-poster.jpg
 Header_image: no
 Summary: Four months of physical intelligence evaluation at Positronic: why I joined, what makes an evaluation tool a good one, and why it’s hard.
 
-(disclaimer: this post may contain naive 🐣, audacious 🤠, ignorant 🙈 and pretentious 🧐 statements. If you see one – please let me know, I want to calibrate)
+(disclaimer: this post may contain naive <span class="emoji">🐣</span>, audacious <span class="emoji">🤠</span>, ignorant <span class="emoji">🙈</span> and pretentious <span class="emoji">🧐</span> statements. If you see one – please let me know, I want to calibrate)
 {: .post-disclaimer }
 
 I joined Positronic this August, here I’ll try to see why I did it, and how both me and Positronic have evolved since.
