@@ -36,18 +36,12 @@ def test_every_page_closes_with_evaluate_my_model_above_the_footer(site: Path) -
         assert '<a href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in close, page.name
 
 
-def test_the_close_opens_the_form_on_the_page_or_on_the_evaluation_page(site: Path) -> None:
-    for name, target in (
-        ("physical-ai-evaluation.html", "#talk"),
-        ("about.html", "#talk"),
-        ("index.html", "https://positronic.ro/physical-ai-evaluation#talk"),
-        ("pricing.html", "https://positronic.ro/physical-ai-evaluation#talk"),
-        ("introducing-phail.html", "https://positronic.ro/physical-ai-evaluation#talk"),
-    ):
-        assert f'use the <a href="{target}">contact form</a>' in _close((site / name).read_text()), name
+def test_the_close_links_the_contact_page(site: Path) -> None:
+    for page in sorted(site.glob("*.html")):
+        assert 'use the <a href="https://positronic.ro/contact">contact form</a>' in _close(page.read_text()), page.name
 
 
 def test_about_shows_the_founders_after_how_it_works_and_independence(site: Path) -> None:
     labels = re.findall(r'<span class="label">([^<]+)</span>', (site / "about.html").read_text())
-    assert labels == ["How it works", "Independence", "Founders", "Backing", "Talk to us"]
+    assert labels == ["How it works", "Independence", "Founders", "Backing"]
     assert 'src="theme/positronic/static/img/founder-sergey.jpg"' in (site / "about.html").read_text()

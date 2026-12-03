@@ -43,7 +43,7 @@ def test_home_opens_on_the_headline_a_sub_line_and_two_buttons(site: Path) -> No
         '<p class="hero-lede">Your coding agent submits your model. We run it and send back a video, the robot data and a score for every episode.</p>'
         '<div class="actions actions-even">'
         f'<a class="act act-primary" href="{APP}/start">Get started</a>'
-        '<a class="act act-ghost" href="/physical-ai-evaluation#talk">Talk to us</a></div></section>'
+        '<a class="act act-ghost" href="/contact">Talk to us</a></div></section>'
     )
 
 
@@ -199,14 +199,14 @@ def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
     assert 'id="contact-form"' not in html
 
 
-def test_only_a_page_with_the_contact_form_links_its_own_talk_anchor(site: Path) -> None:
+def test_every_talk_to_us_link_opens_the_contact_page(site: Path) -> None:
     pages = sorted(site.rglob("*.html"))
     assert pages
     for page in pages:
         html = page.read_text()
-        hrefs = re.findall(r'href="([^"]+)"', html)
-        stale = [h for h in hrefs if h.endswith("/#talk") or (h.startswith("#talk") and 'id="talk"' not in html)]
-        assert stale == [], page.relative_to(site)
+        assert "#talk" not in "".join(re.findall(r'href="([^"]+)"', html)), page.relative_to(site)
+        targets = re.findall(r'<a class="act act-ghost" href="([^"]+)">Talk to us</a>', html)
+        assert set(targets) <= {"/contact"}, page.relative_to(site)
 
 
 def test_labs_is_gone_from_the_site_and_the_sitemap(site: Path) -> None:

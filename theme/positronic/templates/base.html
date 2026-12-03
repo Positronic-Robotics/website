@@ -123,6 +123,7 @@
         <a href="{{ SITEURL }}/docs"{% if section == 'docs' %} class="is-current" aria-current="page"{% endif %}>Docs</a>
         <a href="{{ SITEURL }}/about"{% if section == 'about' %} class="is-current" aria-current="page"{% endif %}>About</a>
         <a href="{{ SITEURL }}/{{ INDEX_URL }}"{% if section == 'blog' %} class="is-current" aria-current="page"{% endif %}>Blog</a>
+        <a href="{{ SITEURL }}/contact"{% if section == 'contact' %} class="is-current" aria-current="page"{% endif %}>Contact</a>
       </nav>
       <nav class="navbar-app" aria-label="Platform">
         <a href="{{ APP_URL }}/signin" class="navbar-login">Log in</a>
@@ -134,11 +135,9 @@
   <main>
     {% block content %}{% endblock %}
   </main>
-  {# A page that carries the contact form links its own copy. #}
-  {% set contact_href = '#talk' if page and 'id="talk"' in page.content else SITEURL ~ '/physical-ai-evaluation#talk' %}
   <section class="page-cta" aria-label="Evaluate your model">
     <a class="page-cta-button" href="{{ APP_URL }}/start">Evaluate my model</a>
-    <p class="page-cta-text">For custom requests, large volumes or other questions, use the <a href="{{ contact_href }}">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
+    <p class="page-cta-text">For custom requests, large volumes or other questions, use the <a href="{{ SITEURL }}/contact">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
   </section>
   <footer class="site-footer">
     <form class="updates-form" id="updates-form" method="post" action="https://phail.ai/api/subscribe">

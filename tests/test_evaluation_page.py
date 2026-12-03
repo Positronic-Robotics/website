@@ -65,14 +65,14 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
 
 def test_the_page_leads_to_the_console_docs_pricing_and_the_leaderboard(site: Path) -> None:
     hrefs = re.findall(r'href="([^"]+)"', _main(_page(site)))
-    for href in (f"{APP}/start", "#talk", "/docs", "/pricing", "https://phail.ai"):
+    for href in (f"{APP}/start", "/contact", "/docs", "/pricing", "https://phail.ai"):
         assert href in hrefs, href
 
 
 def test_the_bands_come_in_order_with_the_for_labs_section(site: Path) -> None:
     main = _main(_page(site))
     anchors = re.findall(r'<section class="band(?: close)?" id="([^"]+)">', main)
-    assert anchors == ["for-labs", "problem", "method", "protocol", "start", "talk"]
+    assert anchors == ["for-labs", "problem", "method", "protocol", "start"]
     assert "<h2>Robot policy evaluation for labs</h2>" in _section(main, "for-labs")
 
 
@@ -83,8 +83,7 @@ def test_the_page_keeps_the_for_labs_content(site: Path) -> None:
     assert '<source src="/media/hero-droid-grid.mp4" type="video/mp4">' in main
     assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in main
     assert '<a class="act act-ghost" href="https://phail.ai">See the benchmark' in main
-    assert '<form class="contact" id="contact-form">' in _section(main, "talk")
-    assert "contact.js" in _page(site)
+    assert "<form" not in main
 
 
 def test_each_card_opens_its_band_on_the_page(site: Path) -> None:

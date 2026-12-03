@@ -40,31 +40,41 @@ def _block(html: str) -> str:
     return match.group(0)
 
 
-def test_evaluation_and_about_carry_the_same_contact_block(site: Path) -> None:
-    assert _block((site / "physical-ai-evaluation.html").read_text()) == _block((site / "about.html").read_text())
+def test_the_contact_page_is_the_one_page_with_the_form(site: Path) -> None:
+    with_form = sorted(page.relative_to(site).as_posix() for page in site.rglob("*.html") if 'id="contact-form"' in page.read_text())
+    assert with_form == ["contact.html"]
+    html = (site / "contact.html").read_text()
+    assert html.count('<div class="contact-block">') == 1
+    assert "contact.js" in html
 
 
 def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -> None:
-    for page in ("physical-ai-evaluation.html", "about.html"):
-        html = (site / page).read_text()
-        direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
-        assert '<a class="contact-mail" href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in direct
-        call = re.search(r'<a class="contact-call" href="https://calendar\.notion\.so/[^"]+">Book a call</a>', direct)
-        assert call, page
-        assert "act" not in re.findall(r'class="([^"]+)"', direct), page
-        assert "contact-alt" not in html and html.count('id="contact-form"') == 1, page
+    html = (site / "contact.html").read_text()
+    direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
+    assert '<a class="contact-mail" href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in direct
+    assert re.search(r'<a class="contact-call" href="https://calendar\.notion\.so/[^"]+">Book a call</a>', direct)
+    assert "act" not in re.findall(r'class="([^"]+)"', direct)
+    assert "contact-alt" not in html
+
+
+def test_the_contact_page_names_custom_requests_and_large_volumes(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    assert "<title>Contact — Positronic Robotics</title>" in html
+    head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
+    assert "<h1>Contact</h1>" in head
+    assert "For custom requests, large volumes or other questions" in head
+    assert "https://positronic.ro/contact" in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
 
 
 def test_the_script_counts_clicks_on_the_book_a_call_link_the_page_shows(site: Path) -> None:
     target = re.search(r"\.([\w-]+) a\[href\*='calendar\.notion\.so'\]", SCRIPT.read_text())
     assert target, "the script counts no call link"
-    for page in ("physical-ai-evaluation.html", "about.html"):
-        holder = re.search(rf'<div class="{target.group(1)}">(.*?)</div>', (site / page).read_text(), re.S)
-        assert holder and 'href="https://calendar.notion.so/' in holder.group(1), page
+    holder = re.search(rf'<div class="{target.group(1)}">(.*?)</div>', (site / "contact.html").read_text(), re.S)
+    assert holder and 'href="https://calendar.notion.so/' in holder.group(1)
 
 
 def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Path) -> None:
-    form = _form((site / "physical-ai-evaluation.html").read_text())
+    form = _form((site / "contact.html").read_text())
     heard = re.search(r'<fieldset class="contact-heard">(.*?)</fieldset>', form, re.S)
     assert heard, "no channel ticks"
     assert "<select" not in form

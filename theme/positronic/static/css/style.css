@@ -315,7 +315,7 @@ a:hover {
   align-items: center;
   padding: 0 2rem;
   margin: 0 auto;
-  gap: 6rem;
+  gap: 3rem;
   flex-wrap: wrap;
   row-gap: 0.75rem;
 }
@@ -450,8 +450,8 @@ a:hover {
   background-repeat: repeat-x;
 }
 
-/* With the platform links, the bar fits in one row at full size only from 963 px. */
-@media (max-width: 962px) {
+/* With the platform links, the bar fits in one row at full size only from 1181 px. */
+@media (max-width: 1180px) {
   .navbar-inner {
     gap: 1.5rem;
     padding: 0 1.5rem;
@@ -498,11 +498,25 @@ a:hover {
   .navbar nav[aria-label="Site"] {
     order: 2;
     flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
   }
 
   .navbar-maker {
     order: 3;
     margin-left: 0;
+  }
+}
+
+/* Below 400 px the platform links take less room, so they stay next to the brand. */
+@media (max-width: 399px) {
+  .navbar nav.navbar-app {
+    gap: 0.6rem;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 5px 8px;
+    font-size: 0.8rem;
   }
 }
 
