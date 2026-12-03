@@ -1,0 +1,54 @@
+"""The footer of every page links the company's own accounts, and the home page's Organization JSON-LD lists the same ones in sameAs."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+from conftest import build_site
+
+ACCOUNTS = [
+    ("LinkedIn", "https://www.linkedin.com/company/positronic-robotics"),
+    ("X", "https://x.com/positronic_ro"),
+    ("YouTube", "https://www.youtube.com/@positronic-robotics"),
+    ("GitHub", "https://github.com/Positronic-Robotics"),
+    ("Discord", "https://discord.gg/PXvBy4NBgv"),
+]
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("output")
+    build_site(out).check_returncode()
+    return out
+
+
+def _accounts(html: str) -> list[tuple[str, str]]:
+    footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.DOTALL)
+    assert footer, "no footer"
+    nav = re.search(r'<nav class="site-footer-accounts" aria-label="Positronic accounts">(.*?)</nav>', footer.group(0), re.DOTALL)
+    assert nav, "no accounts in the footer"
+    return [(name, url) for url, name in re.findall(r'<a href="([^"]+)" class="site-footer-account">([^<]+)</a>', nav.group(1))]
+
+
+@pytest.mark.parametrize("page", ["index.html", "labs.html", "about.html", "pricing.html", "docs.html", "blog.html", "privacy.html"])
+def test_every_page_footer_links_the_company_accounts(site: Path, page: str) -> None:
+    assert _accounts((site / page).read_text()) == ACCOUNTS
+
+
+def test_an_article_footer_links_the_company_accounts(site: Path) -> None:
+    article = site / "introducing-phail.html"
+    assert _accounts(article.read_text()) == ACCOUNTS
+
+
+def test_home_organization_json_ld_lists_the_accounts_in_same_as(site: Path) -> None:
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', (site / "index.html").read_text(), re.DOTALL)
+    organizations = [data for data in map(json.loads, blocks) if data.get("@type") == "Organization"]
+    assert len(organizations) == 1
+    [organization] = organizations
+    assert organization["name"] == "Positronic Robotics"
+    assert organization["url"] == "https://positronic.ro/"
+    assert organization["logo"] == "https://positronic.ro/icon-512.png"
+    assert organization["sameAs"] == [url for _, url in ACCOUNTS]
