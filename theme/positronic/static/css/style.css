@@ -278,6 +278,54 @@ main {
   .article-body p.table-note { padding: 0 0.5rem; }
 }
 
+/* A small picture or looping clip in a post, centered, with a caption above, below or both. */
+.article-body figure.post-meme { margin: 2rem auto; width: 100%; }
+.article-body figure.post-meme img,
+.article-body figure.post-meme video { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; }
+.article-body figure.post-meme > figcaption:first-child,
+.article-body .figure-top-caption {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #8a8a8a;
+  text-align: center;
+}
+
+/* One short line in a post that the reader must not miss. */
+.article-body p.post-shout { margin: 1.5rem 0; font-size: 2rem; line-height: 1.2; text-align: center; }
+
+/* A chart that is still to come: a dashed panel that says what it will show. */
+.article-body figure.chart-placeholder { margin: 2rem 0; }
+.chart-placeholder-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 1.5rem;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: #e8f0d5;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* A block of extra detail in a post, closed until the reader opens it. */
+.article-body details {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+}
+.article-body details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.article-body details[open] > summary { margin-bottom: 0.75rem; }
+
 h1 {
   margin: 0 0 0.5rem;
   font-size: 40px;
