@@ -3,9 +3,9 @@
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
-of the default length, from the same list and the same math, and its hero names the cheapest
-simulator episode and the real robot episode. A failed read, or a simulator or hosting
-with no display name, fails the build.
+of the default length, from the same list and the same math. Its hero names the simulators in the list
+beside the real robot, and the cheapest simulator episode and the real robot episode. A failed read, or
+a simulator or hosting with no display name, fails the build.
 """
 
 from __future__ import annotations
@@ -20,12 +20,15 @@ from pelican import signals
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
 FROM_PLACEHOLDER = "{PRICE_FROM}"
+PLACES_PLACEHOLDER = "{PRICE_PLACES}"
+PLACEHOLDERS = (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, FROM_PLACEHOLDER, PLACES_PLACEHOLDER)
 DEFAULT_LENGTH_SEC = 120
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
 RIG_NAMES = ["Real robot: Franka DROID", "Real robot: two-arm YAM"]
 ROBOT_NAMES = ["Franka FR3 (DROID)", "Bimanual YAM"]
+HERO_ROBOT = "a real Franka arm"
 
 _price_list: dict | None = None
 
@@ -106,11 +109,12 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not any(p in text for p in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, FROM_PLACEHOLDER)):
+    if not text or not any(p in text for p in PLACEHOLDERS):
         return
     assert _price_list is not None
     text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list))
     text = text.replace(FROM_PLACEHOLDER, price_from(_price_list))
+    text = text.replace(PLACES_PLACEHOLDER, places(_price_list))
     content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
 
 
@@ -130,6 +134,20 @@ def environments(price_list: dict) -> str:
         if totals:
             items.append(_environment("Simulator", name, min(totals)))
     return "".join(items)
+
+
+def _simulators(price_list: dict) -> list[str]:
+    """The display name of each simulator in the list, in the order of `SIMULATOR_NAMES`."""
+    listed = {line["simulator"] for line in price_list["sim"]}
+    return [name for simulator, name in SIMULATOR_NAMES.items() if simulator in listed]
+
+
+def places(price_list: dict) -> str:
+    """The home hero's places: each simulator in the list, then the real robot."""
+    simulators = _simulators(price_list)
+    if not simulators:
+        return f"on {HERO_ROBOT}"
+    return f"in {', '.join(simulators)} and on {HERO_ROBOT}"
 
 
 def price_from(price_list: dict) -> str:
