@@ -63,7 +63,7 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
         return label.group(1) if label else re.match(r'<section class="([^"]+)"', section).group(1)
 
     assert [name(s) for s in _sections(site)] == [
-        "hero", "reel", "cards", "The report", "trusted", "testimonial", "How it works", "Robots and simulators", "labs-cta",
+        "hero", "reel", "trusted", "testimonial", "cards", "The report", "How it works", "Robots and simulators", "labs-cta",
     ]
     main = _main((site / "index.html").read_text())
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main

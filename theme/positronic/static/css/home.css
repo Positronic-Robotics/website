@@ -608,7 +608,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 /* ---- Home: the product, step by step -------------------------------------- */
 
 .home .hero + .band,
-.home .testimonial + .band { margin-top: 92px; }
+.home .testimonial + .band,
+.home .testimonial + .cards { margin-top: 92px; }
 
 /* The two hero buttons share one width and one height. */
 .home .actions-even { display: grid; grid-template-columns: repeat(2, 11rem); }
