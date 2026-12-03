@@ -631,8 +631,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .testimonial + .cards { margin-top: 92px; }
 
 /* The two hero buttons share one width and one height. */
-.home .actions-even { display: grid; grid-template-columns: repeat(2, 11rem); }
-.home .actions-even .act { justify-content: center; }
+.home .actions-even { display: grid; grid-template-columns: repeat(2, 13rem); }
+.home .actions-even .act { justify-content: center; white-space: nowrap; }
 
 .home .howto { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .home .howto li { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--hair); }

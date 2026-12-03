@@ -71,10 +71,10 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
 
 
-def test_the_two_hero_buttons_share_one_size(site: Path) -> None:
+def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
-    assert ".home .actions-even { display: grid; grid-template-columns: repeat(2, 11rem); }" in css
-    assert ".home .actions-even .act { justify-content: center; }" in css
+    assert ".home .actions-even { display: grid; grid-template-columns: repeat(2, 13rem); }" in css
+    assert ".home .actions-even .act { justify-content: center; white-space: nowrap; }" in css
 
 
 def test_how_it_works_is_four_plain_steps_with_two_ways_to_submit(site: Path) -> None:
