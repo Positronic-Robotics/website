@@ -1,21 +1,23 @@
-Title: Four months of evaluating robots with an agent
+Title: Everything you need to know about physical intelligence evaluation
 Date: 2026-12-03
 Category: Blog
-Slug: four-months-evaluating-robots-with-an-agent
+Slug: everything-about-physical-intelligence-evaluation
 Author: Vladimir Yakunin
 Image: media/four-months-work-lunch-poster.jpg
 Header_image: no
-Summary: I joined Positronic this August, here I’ll try to see why I did it, and how both me and Positronic have evolved since.
+Summary: Four months of physical intelligence evaluation at Positronic: why I joined, what makes an evaluation tool a good one, and why it’s hard.
+
+(disclaimer: this post may contain naive 🐣, audacious 🤠, ignorant 🙈 and pretentious 🧐 statements. If you see one – please let me know, I want to calibrate)
+{: .post-disclaimer }
 
 I joined Positronic this August, here I’ll try to see why I did it, and how both me and Positronic have evolved since.
 
-Sergey approached me at the right moment: I’ve been vibe-coding at home for a few months and rapidly turned from the biggest LLM sceptic to Homer
+<a class="person-chip" href="https://www.linkedin.com/in/sergeyarkhangelskiy/"><img src="{static}/media/avatar-sergey.jpg" alt="" width="64" height="64">Sergey</a> approached me at the right moment: I’ve been vibe-coding at home for a few months and rapidly turned from the biggest LLM sceptic to Homer
 
 <figure class="post-meme" style="max-width: 400px;">
-  <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-work-lunch-poster.jpg" aria-label="Homer Simpson rings a bell and wears a sign that says: The end is near.">
+  <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-work-lunch-poster.jpg" aria-label="Homer Simpson rings a bell and wears a sign that says: The end is near. The caption below says: me at every work lunch.">
     <source src="{static}/media/four-months-work-lunch.mp4" type="video/mp4">
   </video>
-  <figcaption>me at every work lunch</figcaption>
 </figure>
 
 I saw the superpowers I’m getting as a software engineer and how a big corporation environment is a bad place to spend my time.
@@ -53,8 +55,7 @@ It blew up immediately: the hooks dispatching 12 subagents for each commit to ch
 ## What about robotics and evaluation?
 
 <figure class="post-meme" style="max-width: 560px;">
-  <img src="{static}/media/four-months-franka-drivers.jpg" alt="A dog in safety glasses at a lab bench. The text says: I have no idea what I’m doing.">
-  <figcaption>me fixing Franka drivers</figcaption>
+  <img src="{static}/media/four-months-franka-drivers.jpg" alt="A dog in safety glasses at a lab bench. The text says: I have no idea what I’m doing. The caption below says: me fixing Franka drivers.">
 </figure>
 
 Our goal though is not to set up agents, but to **accelerate the robotics progress**. I realize a couple of engineers with little robotics background are not going to solve robotics once and for all, but we have a fair shot at one small aspect of it. So I consider my job to **tell better physical AI models from worse ones and generate some revenue as we go**. Now with 4 months in robotics behind me I know everything about it and I’ll share my wisdom with you right here:
@@ -126,8 +127,7 @@ It comes at a cost of high noise, so we need to be mindful about tightening the 
 More rollouts is the key, and the second thing after setting up Kuzya (we had to rename him to Puzya for Positronic) was to automate and streamline rollouts. We started with manual rollouts for every customer request and after a few iterations we had a semi-automated system with both agents and humans in the loop, that picked up a free-form client’s rollout request from a chat message and pushed it to the operator and back to the client automatically in most cases on engineer’s nod.
 
 <figure style="margin: 2rem auto; max-width: 600px;">
-  <a href="{static}/media/four-months-robot-minutes.png"><img src="{static}/media/four-months-robot-minutes.png" alt="Real-robot rollout minutes per week, June to August, with no scale. The weekly bars stay low through June and July, then rise more than tenfold in late July and stay high through August." style="width: 100%; height: auto; border-radius: 8px;"></a>
-  <figcaption>this graph overstates the impact of my efforts: our client started to iterate more on the model and we hired a full-time operator approximately at the same time</figcaption>
+  <a href="{static}/media/four-months-robot-minutes.png"><img src="{static}/media/four-months-robot-minutes.png" alt="Real-robot rollout minutes per week, July to September, with no scale. The weekly bars stay low through July, jump about sixfold in the last week of July, climb again in late August and stay high through September. The note under the chart says: Find where I joined the company." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 ### Easy-to-use
@@ -145,15 +145,13 @@ Our clients say it takes a few prompts to get their architecture work on our sta
 Here is how our client’s rollouts changed after we provided them with [self-checkout API]({filename}/pages/docs.md) instead of pinging us in Slack for new rollouts:
 
 <figure style="margin: 2rem auto; max-width: 600px;">
-  <a href="{static}/media/four-months-client-minutes.png"><img src="{static}/media/four-months-client-minutes.png" alt="Real-robot rollout minutes per week for one client, June to mid-November, with no scale. A vertical line marks the client's first self-checkout request in late October; the two biggest weeks come right after it." style="width: 100%; height: auto; border-radius: 8px;"></a>
-  <figcaption>again, this is not completely fair graph, the client was preparing for a launch too</figcaption>
+  <a href="{static}/media/four-months-client-minutes.png"><img src="{static}/media/four-months-client-minutes.png" alt="Real-robot rollout minutes per week for one client, July to mid-November, with no scale. The bars stay low through July, jump in the last week of July and hold that level through mid-September, then drop, with two empty weeks around the start of October. A vertical line marks the client's first self-checkout request in late October; the two biggest weeks come right after it." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 Now you can [pay via credit card and run a bunch of rollouts](https://console.positronic.ro/start) on both simulation and real robots without ever talking to us. It’s pretty new and we never announced it properly, but we already see customers using it for [reasons](#neighbors-in-robotics-field) we totally didn’t have in mind when rolled this out.
 
 <figure class="post-meme" style="max-width: 480px;">
-  <img src="{static}/media/four-months-sales-call.jpg" alt="Dwight Schrute from The Office, with the text: This could’ve been an email.">
-  <figcaption>me after every sales call</figcaption>
+  <img src="{static}/media/four-months-sales-call.jpg" alt="Dwight Schrute from The Office, with the text: This could’ve been an email. The caption below says: me after every sales call.">
 </figure>
 
 I personally hate b2b sales process, when you need to fill out some obscure form for a sales manager to reach out to you (or not) and then spend hours on a generic presentation and negotiations, that could be an email (or an .md file). But I totally love talking to our customers, so you can use our platform both ways: buy credits and send rollouts without ever learning who we are and [talk to us]({filename}/pages/labs.md#talk) and get a white glove treatment for your precise needs.
@@ -165,8 +163,7 @@ This is one of the reasons I believe dedicated evaluation has a fundamental adva
 A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [NEBIUS]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run to a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them. Now, we can decrease the latency for participant’s submission evaluation to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
 
 <figure class="post-meme" style="max-width: 560px;">
-  <figcaption class="figure-top-caption">me bringing evaluation latency from &gt;6hrs to &lt;1hr</figcaption>
-  <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-latency-poster.jpg" aria-label="Simon Pegg grins with wide, excited eyes.">
+  <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-latency-poster.jpg" aria-label="The caption above says: me bringing evaluation latency from &gt;6hrs to &lt;1hr. Simon Pegg grins with wide, excited eyes.">
     <source src="{static}/media/four-months-latency.mp4" type="video/mp4">
   </video>
 </figure>
@@ -204,10 +201,10 @@ That covered the failures we could name. To polish the rest, I asked our newest 
 ### Cheap
 
 It’s not cheap, that’s all I have to say about that.
+{: .post-pullquote }
 
 <figure class="post-meme" style="max-width: 560px;">
-  <img src="{static}/media/four-months-gripper-price.jpg" alt="Forrest Gump in army uniform speaks into many microphones at a rally.">
-  <figcaption>me learning the price of a robotiq gripper</figcaption>
+  <img src="{static}/media/four-months-gripper-price.jpg" alt="Forrest Gump in army uniform speaks into many microphones at a rally. The caption below says: me learning the price of a robotiq gripper.">
 </figure>
 
 There are ways to save on costs though that we found helpful or that would have been helpful, should we do it the right way in the first place:
@@ -216,10 +213,10 @@ There are ways to save on costs though that we found helpful or that would have 
 - Consulting robot makers about modifications in advance: you’d be surprised to learn that following the most widespread research setup manual voids your robot’s warranty
 - Set up operator’s environment so they can operate multiple robots simultaneously
 - Minimize downtime: batch same scene rollouts for fewer scene resets, optimize physical lab rollout and operators’ software for faster resets, speed up software updates, pre-warm and work around slow or unavailable policy servers, build resilience layers in drivers
-- Automate labeling (shoutout to Sasha)
+- Automate labeling (shoutout to <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a>)
 - Pack multiple policies into one GPU
 - Be friends with robots and cloud providers or with their friends
-- Build smooth remote teleop and tap cheaper labor markets (shoutout to Dima)
+- Build smooth remote teleop and tap cheaper labor markets (shoutout to <a class="person-chip" href="https://www.linkedin.com/in/dmitrymatov/"><img src="{static}/media/avatar-dima.jpg" alt="" width="64" height="64">Dima</a>)
 
 For simulation specifically parallel scene clones execution scales really well on [Isaac Sim](https://developer.nvidia.com/isaac/sim): you can move 10 clones of a scene almost for the price of one. Again, you can only leverage that at a certain scale.
 
@@ -228,9 +225,7 @@ For simulation specifically parallel scene clones execution scales really well o
 This is one of the scarier parts. Real applications are very diverse, both task- and embodiment-wise. We are only helpful if we can measure what you care about, not what is convenient to measure or what we have sitting around. As any other challenge, it can kill us or become our advantage if we find a way to manage it.
 
 <figure class="post-meme" style="max-width: 500px;">
-  <div class="figure-top-caption">Robots</div>
-  <img src="{static}/media/four-months-everywhere.jpg" alt="Buzz Lightyear puts an arm around a worried Woody and points into the distance.">
-  <figcaption>they are everywhere!</figcaption>
+  <img src="{static}/media/four-months-everywhere.jpg" alt="The caption above says: Robots. Buzz Lightyear puts an arm around a worried Woody and points into the distance. The caption below says: they are everywhere!">
 </figure>
 
 I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and real universal cross embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
@@ -239,7 +234,7 @@ We do aim to provide tools to set up your evaluation or deployment quickly, both
 
 ## What’s next?
 
-Wow, you got to the end, thank you! After all we’ve been through together you can as well add me on socials or email what made you keep reading.
+Wow, you got to the end, thank you! After all we’ve been through together you can as well add [me](https://x.com/vyakunin) on [socials](https://www.linkedin.com/in/vladimir-yakunin-3685a42b/) or [email](mailto:v@positronic.ro) what made you keep reading.
 
 As for myself, I’ll try to keep up with the amazing team we have now. Some ideas that are flying around in no particular order without any viability filter:
 
