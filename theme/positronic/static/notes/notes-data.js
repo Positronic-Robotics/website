@@ -39,8 +39,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "section.page-cta",
-  "change": "New close on every page: an “Evaluate my model” button and a line for custom requests and large volumes.",
-  "why": "Every page ends with the next step, and a buyer with custom needs finds the contact."
+  "change": "New close on every page: an “Evaluate my model” button, “No sales call, no upfront commitment.”, and a line for custom requests and large volumes.",
+  "why": "Every page ends with the next step and the promise that you can start alone. A buyer with custom needs finds the contact (your ruling, 3 Dec: “no sales call, no upfront commitment” on every page)."
  },
  {
   "id": "footer",
@@ -337,8 +337,17 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#start",
-  "change": "The contact form at the end is gone. Now: “Start on your own and pay as you go”, with the check-out button.",
-  "why": "The price and the path to the check-out sit together. Before, no page showed both."
+  "change": "The contact form at the end is gone. Now: “Start on your own and pay as you go”, “No sales call, no upfront commitment”, every way to submit (command line tool, Python client or coding agent), and the check-out button.",
+  "why": "The price and the path to the check-out sit together. Before, no page showed both. A coding agent is one way to submit, not the only one."
+ },
+ {
+  "id": "pricing-commitment",
+  "pages": [
+   "pricing"
+  ],
+  "target": "section.page-head .hero-lede",
+  "change": "New in the price line: “No sales call, no upfront commitment.”",
+  "why": "Your ruling, 3 Dec: this line on every page of the path. Volume discounts still need committed spend, so the line says “upfront”."
  },
  {
   "id": "pricing-talk",
