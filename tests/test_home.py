@@ -190,11 +190,20 @@ def test_home_title_names_the_headline(site: Path) -> None:
     assert "<title>Positronic Robotics: test your physical AI on real robots and in sim</title>" in html
 
 
-def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
+def test_home_keeps_the_footer(site: Path) -> None:
     html = (site / "index.html").read_text()
-    assert '<aside class="announce" id="announce"' in html
     assert '<footer class="site-footer">' in html
     assert 'id="contact-form"' not in html
+
+
+def test_no_page_shows_the_competition_strip(site: Path) -> None:
+    pages = sorted(site.rglob("*.html"))
+    assert pages
+    for page in pages:
+        html = page.read_text()
+        assert 'class="announce' not in html, page.name
+        assert "utm_medium=banner" not in html, page.name
+    assert ".announce" not in (ROOT / "theme/positronic/static/css/style.css").read_text()
 
 
 def test_labs_carries_the_old_home_page(site: Path) -> None:
