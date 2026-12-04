@@ -10,9 +10,9 @@ Summary: Four months of physical intelligence evaluation at Positronic: why I jo
 (disclaimer: this post may contain naive <span class="emoji">🐣</span>, audacious <span class="emoji">🤠</span>, ignorant <span class="emoji">🙈</span> and pretentious <span class="emoji">🧐</span> statements. If you see one – please let me know, I want to calibrate)
 {: .post-disclaimer }
 
-I joined Positronic this August, here I’ll try to see why I did it, and how both me and Positronic have evolved since.
+I joined Positronic this August, here I’ll try to see why I did it, and how both Positronic and I have evolved since.
 
-<a class="person-chip" href="https://www.linkedin.com/in/sergeyarkhangelskiy/"><img src="{static}/media/avatar-sergey.jpg" alt="" width="64" height="64">Sergey</a> approached me at the right moment: I’ve been vibe-coding at home for a few months and rapidly turned from the biggest LLM sceptic to Homer
+<a class="person-chip" href="https://www.linkedin.com/in/sergeyarkhangelskiy/"><img src="{static}/media/avatar-sergey.jpg" alt="" width="64" height="64">Sergey</a> approached me at the right moment: I’d been vibe-coding at home for a few months and rapidly turned from the biggest LLM sceptic to Homer
 
 <figure class="post-meme" style="max-width: 400px;">
   <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-work-lunch-poster.jpg" aria-label="Homer Simpson rings a bell and wears a sign that says: The end is near. The caption below says: me at every work lunch.">
@@ -20,13 +20,13 @@ I joined Positronic this August, here I’ll try to see why I did it, and how bo
   </video>
 </figure>
 
-I saw the superpowers I’m getting as a software engineer and how a big corporation environment is a bad place to spend my time.
+I saw the superpowers I’m getting as a software engineer and how a big corporation environment was not the right place for me.
 
 So as I arrived I spent the first few weeks porting my home agentic environment to work on top of Positronic Slack (it used to work on top of Telegram to make the most of commute time: the 40 minutes a day I didn’t have my job and children duties). That’s when the main development dilemma hit us for the first time, I’ll put it in almost religious form here:
 
 ## INTELLIGENT DESIGN OR CHAOTIC EVOLUTION?
 
-It was clear that my home-grown tool built to support a variety of hobby projects and to automate mundane family tasks, such as read through school emails, keep track of kids events and navigate friendly German bureaucracy, nicknamed Kuzya by my wife (she spent a sizeable chunk of time sending Kuzya voice messages about what it needs to do). All that is not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the **perfect way to run an agentic-first business and software development**.
+I built my home-grown tool to support a variety of hobby projects and to automate mundane family tasks, such as reading through school emails, keeping track of kids’ events and navigating friendly German bureaucracy. My wife nicknamed it Kuzya (she spent a sizeable chunk of time sending Kuzya voice messages about what it needs to do). It was clear that in this form it was not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the **perfect way to run an agentic-first business and software development**.
 
 - It should be constantly self-improving.
 - It should have a flexible access policy.
@@ -109,7 +109,7 @@ Let me focus on each of those
 
 ### Decisive
 
-No one wants the outcome of evaluation to be “we don’t know”. Real world is messy and has every confound you can think of: network, lighting, hardware, operators, labels, inference, objects you manipulate – nothing is consistent and the level of noise is high. We have to balance between two mutually-exclusive properties: reproducibility and generalization. Finding that a model mastered moving a wooden spoon placed squarely in a transparent IKEA container to another black IKEA container is very important, but discovering that moving a wrist camera by 2mm or rolling out at night time with less light coming through the window or adding to the scene a ping pong ball turns your model into a soup of helpless bits shouldn’t ambush you at a demo stand during earnings call. So for the second time the answer to the INTELLIGENT DESIGN VS CHAOTIC EVOLUTION question is BOTH.
+No one wants the outcome of evaluation to be “we don’t know”. The real world is messy, with many sources of variation: network, lighting, hardware, operators, labels, inference, objects you manipulate – nothing is consistent and the level of noise is high. We have to balance two competing needs: controlled conditions for reproducibility and diverse tests for generalization. Finding that a model mastered moving a wooden spoon placed squarely in a transparent IKEA container to another black IKEA container is very important, but discovering that moving a wrist camera by 2mm or rolling out at night time with less light coming through the window or adding a ping pong ball to the scene turns your model into a soup of helpless bits shouldn’t ambush you at a demo stand during earnings call. So for the second time the answer to the INTELLIGENT DESIGN VS CHAOTIC EVOLUTION question is BOTH.
 
 We try our best to control for [known confounds](https://www.linkedin.com/feed/update/urn:li:activity:7531007714915917825/) when it’s important and embrace natural and human randomness elsewhere: we underspecify scene setup instructions in most tasks; randomize scene clutter, source and target positions, camera positioning to name a few.
 
@@ -160,7 +160,7 @@ I personally hate b2b sales process, when you need to fill out some obscure form
 
 This is one of the reasons I believe dedicated evaluation has a fundamental advantage over in-house.
 
-A short derail: we are running a physical AI [competition](https://competition.phail.ai) together with [Nebius]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw some GPU at the cost, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run into a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them.
+A quick detour: we are running a physical AI [competition](https://competition.phail.ai) together with [Nebius]({filename}/blog/nebius-positronic-physical-ai-competition.md). There we rank models on a mix of [Robolab](https://research.nvidia.com/labs/srl/projects/robolab) and [MolmoSpaces](https://github.com/allenai/molmospaces) simulated tasks and will rank the top 10 finalists on a real robot. One of the problems we faced when rolling out Robolab is the speed: it’s multiple times slower than real time. Simply running 120 [DROID](https://droid-dataset.github.io/) episodes there takes circa 24 hours. Thanks to [Nebius](https://nebius.com) support we were able to throw more GPUs at the problem, but waiting for 24 hours for participants is a terrible option. So we approached it the same way as we approach real robot rollouts: we throw all the episodes we need to run into a queue as independent tasks and have a number of “work stations” pulling tasks from that queue and processing them.
 
 <details markdown="1">
 <summary>How (not) to run an evaluation platform</summary>
@@ -198,13 +198,13 @@ Everyone has a testing environment, some also have a separate prod environment. 
   <a href="{static}/media/four-months-competition-latency.png"><img src="{static}/media/four-months-competition-latency.png" alt="Hours from submit to score for each competition submission, November 10 to December 1, on a log scale. The daily median stays near 2 hours while submissions are MolmoSpaces only, jumps to 7 to 9 hours when stage 2 adds RoboLab on November 16, spikes again on November 26, and settles back near 2 hours by December 1." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-To add insult to injury, we changed the set of tasks and the way we score them in both simulations because after the first stage ended we realized stock tasks push participants away from reasonable real robot performance.
+To add insult to injury, we changed the set of tasks and the way we score them in both simulations because after the first stage ended we realized the stock tasks led participants to optimize for behavior that does not carry over to a real robot.
 
-I’m still chasing down the remains of retired systems in the codebase, but now I believe we are in a reasonable and somewhat consistent shape.
+I’m still exorcising the ghosts of retired systems from the codebase, but now I believe we are in a reasonable and somewhat consistent shape.
 
 </details>
 
-Now, we can decrease the latency for a participant’s submission to an almost arbitrarily low number (the bottleneck becomes the starting time of server(s) with their policy) by throwing more Robolab stations at it.
+Now, we can cut the latency for a participant’s submission by throwing more Robolab stations at it, down to a floor set by the start-up time of the server(s) with their policy and the longest episode.
 
 <figure class="post-meme" style="max-width: 560px;">
   <video autoplay loop muted playsinline preload="auto" poster="{static}/media/four-months-latency-poster.jpg" aria-label="The caption above says: me bringing evaluation latency from &gt;6hrs to &lt;1hr. Simon Pegg grins with wide, excited eyes.">
@@ -269,7 +269,7 @@ There are ways to save on costs though that we found helpful or that would have 
 - Built-in collision protection: cheapest repair is the one you don’t have to do
 - Consulting robot makers about modifications in advance: you’d be surprised to learn that following the most widespread research setup manual voids your robot’s warranty
 - Set up operator’s environment so they can operate multiple robots simultaneously
-- Minimize downtime: batch same scene rollouts for fewer scene resets, optimize physical lab rollout and operators’ software for faster resets, speed up software updates, pre-warm and work around slow or unavailable policy servers, build resilience layers in drivers
+- Minimize downtime: batch same scene rollouts for fewer scene resets, optimize physical lab layout and operators’ software for faster resets, speed up software updates, pre-warm and work around slow or unavailable policy servers, build resilience layers in drivers
 - Automate labeling (shoutout to <a class="person-chip" href="https://www.linkedin.com/in/sashasobol/"><img src="{static}/media/avatar-sasha.jpg" alt="" width="64" height="64">Sasha</a>)
 - Pack multiple policies into one GPU
 - Be friends with robot makers and cloud providers or with their friends
@@ -285,7 +285,7 @@ This is one of the scarier parts. Real applications are very diverse, both task-
   <img src="{static}/media/four-months-everywhere.jpg" alt="The caption above says: Robots. Buzz Lightyear puts an arm around a worried Woody and points into the distance. The caption below says: they are everywhere!">
 </figure>
 
-I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and truly universal cross-embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
+I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and the builders of truly universal cross-embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
 
 We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are [happy]({filename}/pages/labs.md#talk) [to](mailto:hi@positronic.ro) [chat](https://discord.gg/PXvBy4NBgv) about collaborations.
 
