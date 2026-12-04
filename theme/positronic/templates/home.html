@@ -8,7 +8,9 @@
 {% endblock %}
 
 {% block content %}
+{# The three newest blog posts, for the page's {LATEST_POSTS} row. #}
+{% set latest_posts %}{% for article in articles[:3] %}<li><a class="post" href="/{{ article.url }}">{% if article.image %}<img src="/{{ article.image }}" alt="" width="600" height="400" loading="lazy">{% endif %}<span class="post-date">{{ article.date.strftime('%-d %b %Y') }}</span><span class="post-title">{{ article.title }}</span></a></li>{% endfor %}{% endset %}
 <div class="home">
-  {{ page.content | replace('{APP_URL}', APP_URL) }}
+  {{ page.content | replace('{APP_URL}', APP_URL) | replace('{LATEST_POSTS}', latest_posts) }}
 </div>
 {% endblock %}
