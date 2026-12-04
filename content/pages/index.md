@@ -1,4 +1,4 @@
-Title: Positronic Robotics: test your physical AI on real robots and in sim
+Title: Positronic Robotics: physical AI evaluation on real robots and in sim
 Slug: index
 Template: home
 
