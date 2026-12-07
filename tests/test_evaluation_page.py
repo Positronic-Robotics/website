@@ -111,7 +111,7 @@ def test_the_runway_quote_is_the_first_thing_under_the_page_head(site: Path) -> 
     main = _main(_page(site))
     head_end = main.index("</section>", main.index('<section class="page-head">'))
     after = main[head_end + len("</section>"):].lstrip()
-    assert after.startswith('<section class="testimonial"><figure class="quote quote-lead"><blockquote>Positronic lets us')
+    assert after.startswith('<section class="lead-quote"><figure class="quote quote-lead"><blockquote>Positronic lets us')
     assert "quote" not in main[:head_end]
 
 

@@ -301,10 +301,15 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 /* In the hero the quote sits under the line, so it is set smaller than the
    line it follows. */
 /* The lead quote: the first thing under the page head, larger than any line around it. */
-.home .page-head + .testimonial { margin-top: 36px; }
+.home .lead-quote { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 36px auto 0; padding: 0 32px; }
 .home .quote-lead { margin: 0; padding: 30px 34px; }
 .home .quote-lead blockquote { font-size: 1.6rem; line-height: 1.38; }
 .home .quote-lead figcaption { margin-top: 18px; font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .home .lead-quote { padding: 0 20px; }
+  .home .quote-lead { padding: 20px 22px; }
+  .home .quote-lead blockquote { font-size: 1.2rem; }
+}
 
 /* Public against private: PhAIL is public, a team's own evaluation is not. */
 .home .split { padding: 16px 20px; background: var(--panel); border-left: 2px solid var(--accent, #b1e74f); border-radius: 0 4px 4px 0; color: #e8f0d5; }
@@ -698,7 +703,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .testimonial { margin-top: 36px; }
   .home .testimonial .quote { padding: 18px 20px; }
   .home .testimonial .quote blockquote { font-size: 1.08rem; }
-  .home .quote-lead blockquote { font-size: 1.2rem; }
   .home .labs-cta { margin-top: 64px; padding: 22px 20px; }
   .home .labs-cta .act { width: 100%; justify-content: center; }
   .home .trusted-logos { gap: 16px 24px; }
