@@ -71,7 +71,7 @@ def test_the_page_leads_to_the_console_docs_pricing_and_the_leaderboard(site: Pa
 
 
 SECTIONS = [
-    ("problem", "The problem", "Robot AI needs an independent test"),
+    ("problem", "The problem", "Physical AI needs an independent test"),
     ("solution", "How teams solve it", "How teams solve it with us"),
     ("results", "Results", "What you get and how you use it"),
     ("start", "Pricing", "Start on your own and pay as you go"),
@@ -107,6 +107,19 @@ def test_the_page_keeps_its_head_partners_and_reel(site: Path) -> None:
     assert "<form" not in main
 
 
+def test_the_runway_quote_is_the_first_thing_under_the_page_head(site: Path) -> None:
+    main = _main(_page(site))
+    head_end = main.index("</section>", main.index('<section class="page-head">'))
+    after = main[head_end + len("</section>"):].lstrip()
+    assert after.startswith('<section class="testimonial"><figure class="quote quote-lead"><blockquote>Positronic lets us')
+    assert "quote" not in main[:head_end]
+
+
+def test_the_page_says_physical_ai_for_the_field() -> None:
+    text = (ROOT / "content/pages/physical-ai-evaluation.md").read_text()
+    assert "robot AI" not in text.lower()
+
+
 def test_how_teams_solve_it_links_the_paper_and_the_harness(site: Path) -> None:
     solution = _section(_main(_page(site)), "solution")
     assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in solution
@@ -129,7 +142,8 @@ def test_how_teams_solve_it_links_the_paper_and_the_harness(site: Path) -> None:
 def test_results_say_how_teams_use_them_and_show_the_sample_report(site: Path) -> None:
     results = _section(_main(_page(site)), "results")
     text = _text(results)
-    assert "The results go to you alone." in text
+    assert ('<p class="split">PhAIL is our public leaderboard. Your own evaluation is private: '
+            'the results go to you alone. <a href="https://phail.ai">See the leaderboard</a></p>') in results
     assert "pick the best checkpoint, find where the model fails, track progress through training" in text
     assert "show evidence to customers and investors" in text
     shots = re.findall(r'<li><figure><img src="/media/report-sample-([a-z]+)\.webp" alt="[^"]+"[^>]*><figcaption>[^<]+</figcaption></figure></li>', results)
