@@ -3,7 +3,8 @@
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
-of the default length, from the same list and the same math. A failed read, or a simulator or hosting
+of the default length, from the same list and the same math, and `{PRICE_LINE}` gives the cheapest
+simulator episode and the real-robot episode in one line. A failed read, or a simulator or hosting
 with no display name, fails the build.
 """
 
@@ -19,6 +20,7 @@ from pelican import signals
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
 EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
+LINE_PLACEHOLDER = "{PRICE_LINE}"
 # The run lengths, in minutes, that the Pricing page works out under its table.
 EXAMPLE_MINUTES = (2, 3)
 DEFAULT_LENGTH_SEC = 120
@@ -117,10 +119,11 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not any(mark in text for mark in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, EXAMPLE_PLACEHOLDER)):
+    if not text or not any(mark in text for mark in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER)):
         return
     assert _price_list is not None
     text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
+    text = text.replace(LINE_PLACEHOLDER, price_line(_price_list))
     content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
 
 
@@ -140,6 +143,16 @@ def environments(price_list: dict) -> str:
         if totals:
             items.append(_environment("Simulator", name, min(totals)))
     return "".join(items)
+
+
+def price_line(price_list: dict) -> str:
+    """The pay-as-you-go line: the cheapest simulator episode and a real-robot episode, both of the default length."""
+    sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
+    rig_total = episode_total(*_rig_rates(price_list))
+    return (
+        f"Pay as you go: from {money(sim_total)} an episode in simulation, {money(rig_total)} on a real robot. "
+        "Welcome credits for new teams."
+    )
 
 
 def register() -> None:
