@@ -1,4 +1,4 @@
-"""The home page leads with the product, and its For labs card opens /physical-ai-evaluation#for-labs."""
+"""The home page leads with the product, and its For labs card opens /physical-ai-evaluation#results."""
 
 from __future__ import annotations
 
@@ -182,7 +182,7 @@ def test_home_ends_on_a_for_labs_card(site: Path) -> None:
     last = _sections(site)[-1]
     assert last == (
         '<section class="labs-cta"><p>Running evals at scale?</p>'
-        '<a class="act act-primary" href="/physical-ai-evaluation#for-labs">For labs</a></section>'
+        '<a class="act act-primary" href="/physical-ai-evaluation#results">For labs</a></section>'
     )
     assert "home-more" not in _main((site / "index.html").read_text())
 

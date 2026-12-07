@@ -14,5 +14,5 @@ Template: home
 
 <section class="band"><div class="rail"><span class="label">Robots and simulators</span></div><div class="col"><ul class="envs">{PRICE_ENVIRONMENTS}</ul><p class="more"><a href="/pricing">See pricing</a></p></div></section>
 
-<section class="labs-cta"><p>Running evals at scale?</p><a class="act act-primary" href="/physical-ai-evaluation#for-labs">For labs</a></section>
+<section class="labs-cta"><p>Running evals at scale?</p><a class="act act-primary" href="/physical-ai-evaluation#results">For labs</a></section>
 
