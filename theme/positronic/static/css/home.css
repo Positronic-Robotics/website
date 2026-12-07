@@ -212,6 +212,10 @@
 a.standing-mark { text-decoration: none; }
 a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
+/* The partner logos are grey, as in the home logo row, and turn light when you point at them. */
+.home .standing-runway, .home .standing-nebius { color: #8a8a8a; }
+.home .standing-runway:hover, .home .standing-nebius:hover { color: #e6e6e6; }
+
 .home .standing-mark svg { display: block; height: auto; }
 .home .standing-runway svg { width: 98px; margin-bottom: -6px; }
 .home .standing-nebius svg { width: 114px; }

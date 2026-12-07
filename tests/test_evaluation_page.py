@@ -100,7 +100,8 @@ def test_the_page_keeps_its_head_partners_and_reel(site: Path) -> None:
     main = _main(_page(site))
     assert "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption>" in main
     assert '<section class="standing">' in main
-    assert '<span class="standing-role">Our public leaderboard</span>' in main
+    assert re.findall(r'<span class="standing-role">([^<]+)</span>', main) == ["Our public leaderboard"]
+    assert "Design partner" not in main and "Founding partner" not in main
     assert '<source src="/media/hero-droid-grid.mp4" type="video/mp4">' in main
     assert '<a class="act act-ghost" href="https://phail.ai">See the leaderboard' in main
     assert "<form" not in main
