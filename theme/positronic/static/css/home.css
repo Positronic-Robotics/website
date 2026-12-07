@@ -308,6 +308,15 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .quote-hero blockquote { font-size: 1.04rem; line-height: 1.45; }
 .home .quote-hero figcaption { margin-top: 10px; }
 
+/* Under the logo row the quote is one line, centred as a card with its text on the left. */
+.home .quote-home { max-width: 760px; margin: 30px auto 0; padding: 18px 26px; text-align: left; }
+.home .quote-home blockquote { font-size: 1.18rem; line-height: 1.42; }
+.home .quote-home figcaption { margin-top: 10px; }
+@media (max-width: 640px) {
+  .home .quote-home { margin-top: 22px; padding: 14px 18px; }
+  .home .quote-home blockquote { font-size: 1.02rem; }
+}
+
 /* A slot with no approved line in it yet. Visibly unfinished on purpose. */
 .home .quote-empty {
   border-left: 2px dashed var(--dim);

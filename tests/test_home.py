@@ -221,7 +221,7 @@ def test_the_logo_row_links_each_logo_to_its_page_with_no_label_and_no_roles(sit
         ("nebius", "https://nebius.com/blog/posts/nebius-partners-with-positronic-on-physical-ai-leaderboard", "Nebius"),
         ("mimic", "https://www.mimicrobotics.com/", "mimic"),
     ]
-    assert trusted.endswith('</ul><p class="trusted-team"><a href="/about">'
+    assert trusted.endswith('</figure><p class="trusted-team"><a href="/about">'
                             "Built by engineers from Google Search, Snowflake and Farfetch</a></p></section>")
     assert "trusted-role" not in trusted and "trusted-label" not in trusted and "partner" not in re.sub(r"<[^>]+>", "", trusted)
     page = (site / "index.html").read_text()
@@ -230,11 +230,13 @@ def test_the_logo_row_links_each_logo_to_its_page_with_no_label_and_no_roles(sit
     assert ".home .trusted-logos a { display: block; color: #8a8a8a;" in css
 
 
-def test_the_home_page_quotes_no_partner(site: Path) -> None:
-    """A quote goes under the logo row only when mimic sends one in writing."""
+def test_one_runway_quote_sits_under_the_logo_row(site: Path) -> None:
+    trusted = _section(site, "trusted")
+    assert ('</ul><figure class="quote quote-home"><blockquote>Positronic lets us evaluate checkpoints continuously '
+            'as we train, so we can course-correct our research quickly.</blockquote>'
+            '<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure><p class="trusted-team">') in trusted
     main = _main((site / "index.html").read_text())
-    assert "Andy Chen" not in main and "independent third-party evaluations" not in main
-    assert "<blockquote" not in main and "placeholder" not in main.lower() and "testimonial" not in main
+    assert main.count("<blockquote") == 1 and "placeholder" not in main.lower()
     assert "<!--" not in (ROOT / "content/pages/index.md").read_text()
 
 
