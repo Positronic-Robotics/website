@@ -422,3 +422,47 @@ def test_the_slides_fit_the_column_on_a_narrow_screen() -> None:
     base = css.index(".home .slides { margin: 22px 0 0 calc(-1 * (var(--rail) + var(--gutter))); }")
     narrow = css.rfind("@media (max-width: 900px) {\n  .home .slides { margin-left: 0; }\n}")
     assert narrow > base
+
+
+def _css_rules(css: str) -> list[tuple[str, str, int]]:
+    """Each rule of a style sheet as (media query or "", selector, position), in file order."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+    rules, media, depth, start = [], "", 0, 0
+    for match in re.finditer(r"[{}]", css):
+        if match.group() == "{":
+            head = css[start:match.start()].strip()
+            if head.startswith("@"):
+                media = head
+            else:
+                rules.append((media if depth else "", head, match.start()))
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                media = ""
+        start = match.end()
+    return rules
+
+
+def test_every_phone_rule_of_the_home_page_comes_after_its_base_rule() -> None:
+    """A narrow-screen override that comes before its base rule loses to it, and the page overflows a phone."""
+    rules = _css_rules((ROOT / "theme/positronic/static/css/home.css").read_text())
+    base = {}
+    for media, selectors, pos in rules:
+        if not media:
+            for selector in selectors.split(","):
+                base.setdefault(selector.strip(), []).append(pos)
+    late = []
+    for media, selectors, pos in rules:
+        if "max-width" not in media:
+            continue
+        for selector in selectors.split(","):
+            if any(b > pos for b in base.get(selector.strip(), [])):
+                late.append(selector.strip())
+    assert late == []
+
+
+def test_the_home_page_fits_a_phone_screen_in_one_column_of_claims() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    phone = [sel for media, sel, _ in _css_rules(css) if "max-width: 640px" in media]
+    assert ".home .proofs, .home .claims-row" in phone

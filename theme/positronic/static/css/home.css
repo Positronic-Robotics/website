@@ -88,8 +88,6 @@
   padding-right: 32px;
 }
 
-.home .hero { padding-top: 44px; }
-
 .home h1 {
   font-family: var(--display);
   font-size: clamp(32px, 3.9vw, 54px);
@@ -560,7 +558,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 }
 
 @media (max-width: 640px) {
-  .home .hero { padding-top: 40px; }
   /* The partner row stays one row on a phone: smaller marks, shorter gaps. */
   .home .standing-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .home .standing-cell:not(:first-child)::before { display: block; }
@@ -733,8 +730,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .trusted-mimic svg { width: 70px; }
   .home .trusted-bfl svg { width: 110px; }
   .home h2 { font-size: 30px; }
-  .home .slogan { font-size: 44px; }
-  .home .proofs, .home .claims-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 
@@ -765,3 +760,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .tabs-row button[aria-current="true"] { background: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); color: #111111; }
 .home .tabs .slides-track { overflow-x: hidden; }
 .home .slides-dots { display: flex; gap: 8px; }
+
+@media (max-width: 640px) {
+  .home .slogan { font-size: 44px; }
+  .home .proofs, .home .claims-row { grid-template-columns: minmax(0, 1fr); }
+}
