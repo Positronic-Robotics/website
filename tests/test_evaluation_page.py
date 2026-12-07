@@ -121,3 +121,18 @@ def test_the_evaluation_page_close_names_every_way_to_submit_and_no_commitment(s
     assert "No sales call, no upfront commitment." in text
     assert "Submit your model with our command line tool, its Python client or a coding agent." in text
     assert "Your coding agent submits your model" not in text
+
+
+def test_a_row_of_links_leads_to_each_section_of_the_page(site: Path) -> None:
+    main = _main(_page(site))
+    row = re.search(r'<nav class="section-links" aria-label="On this page">(.*?)</nav>', main, re.DOTALL)
+    assert row
+    links = re.findall(r'<a href="#([^"]+)">([^<]+)</a>', row.group(1))
+    assert links == [
+        ("for-labs", "For labs"), ("problem", "Why it is hard"), ("method", "How it works"),
+        ("protocol", "What you get"), ("start", "Pricing"),
+    ]
+    for anchor, _ in links:
+        _section(main, anchor)
+    # The row sits under the partner logos, above the clip, so it shows near the top of the page.
+    assert main.index('class="standing"') < main.index("section-links") < main.index('class="reel"')

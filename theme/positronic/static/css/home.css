@@ -734,3 +734,23 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .trusted-nebius svg { width: 86px; }
   .home .trusted-mimic svg { width: 70px; }
 }
+
+/* The row of links to the sections of a long page. */
+.home .section-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  /* The width of the partner logos above it. */
+  width: min(calc(var(--rail) + var(--gutter) + var(--col)), calc(100% - 64px));
+  margin: 40px auto 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.home .section-links a { color: var(--dim); text-decoration: none; }
+.home .section-links a:hover { color: var(--accent); }
+.home .section-links + .reel { margin-top: 40px; }

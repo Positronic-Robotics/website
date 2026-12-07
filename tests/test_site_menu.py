@@ -37,7 +37,7 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
-            ("Evaluation", "https://positronic.ro/physical-ai-evaluation"),
+            ("Product", "https://positronic.ro/physical-ai-evaluation"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
             ("About", "https://positronic.ro/about"),
@@ -57,20 +57,27 @@ def test_the_menu_has_no_for_labs_item(site: Path) -> None:
         assert "For labs" not in header and "positronic.ro/labs" not in header, page
 
 
-def test_evaluation_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
+def test_product_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
         site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("Evaluation" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("Product" in current) == (page == "physical-ai-evaluation.html"), page
         assert ("Contact" in current) == (page == "contact.html"), page
 
 
-def test_the_header_names_phail_in_a_small_line_under_the_brand(site: Path) -> None:
+def test_the_header_carries_the_brand_and_the_menus_only(site: Path) -> None:
+    """The PhAIL line sits in the home page's logo row, not under the brand."""
     for page in PAGES:
         header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
-        ident = _block(header, r'<div class="navbar-id">.*?</div>')
-        assert ident.index('class="navbar-brand"') < ident.index(
-            '<a href="https://phail.ai" class="navbar-maker">Makers of the PhAIL leaderboard</a>'), page
+        assert "Makers of the PhAIL leaderboard" not in header and "navbar-maker" not in header, page
+
+
+def test_the_menu_stays_at_the_top_while_the_page_scrolls() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    navbar = _block(css, r"\n\.navbar \{.*?\}")
+    assert "position: sticky;" in navbar and "top: 0;" in navbar
+    # An anchor scrolls its section clear of the menu.
+    assert "scroll-padding-top:" in css
 
 
 def test_the_logo_goes_home(site: Path) -> None:
