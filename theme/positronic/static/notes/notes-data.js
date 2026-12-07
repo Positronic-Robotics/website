@@ -6,8 +6,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "nav[aria-label=\"Site\"]",
-  "change": "Menu: Product, Pricing, Docs, About, Blog, Contact. “Product” replaces “For labs” and opens positronic.ro/physical-ai-evaluation; “Contact” is new. The menu stays at the top while you scroll.",
-  "why": "The whole site is for labs. One evaluation page ranks better in Google than two. “Product” and a menu that stays in view, as on Scale and Foxglove (your notes, 7 Dec).",
+  "change": "Menu: How it works, Pricing, Docs, Team, Blog, Contact. “How it works” replaces “For labs” and opens positronic.ro/physical-ai-evaluation. “Team” replaces “About” and opens the same page as before. “Contact” is new. The menu stays at the top while you scroll.",
+  "why": "Your notes of 7 Dec. The whole site is for labs, and one evaluation page ranks better in Google than two. The About page keeps its address, so old links still work.",
   "after": "header.navbar",
   "strip": true
  },
@@ -17,8 +17,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": ".navbar-app",
-  "change": "New button “Evaluate my model”: it opens the Product page (on that page, the check-out). “Log in / Sign up” is now “Log in”.",
-  "why": "The Product page explains the service, then ends with the check-out (your ruling, 3 Dec).",
+  "change": "New button “Evaluate my model”: it opens the How it works page (on that page, the check-out). “Log in / Sign up” is now “Log in”.",
+  "why": "The How it works page explains the service, then ends with the check-out (your ruling, 3 Dec).",
   "after": "header.navbar",
   "strip": true
  },
@@ -77,8 +77,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .hero-lede",
-  "change": "New line: “Robots are everywhere. How well they will perform is still a guess. Test your model on real robots and in simulation, with a video and a score for every run.”",
-  "why": "Your text of 7 Dec. “Real robots” and “simulation” stay in the line for search."
+  "change": "New line: “Robots seem to be everywhere, or soon will be. How well they will perform is still a guess. Test your model on real robots and in simulation, with a video and a result for every run.”",
+  "why": "Your text of 7 Dec (20:16). “Real robots” and “simulation” stay in the line for search."
  },
  {
   "id": "home-price",
@@ -95,8 +95,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .actions",
-  "change": "Two buttons: “Evaluate my model” (it was “Get started”) opens the Product page, and “See a sample report” opens the report below. “Talk to us” moves into the price line and opens Contact.",
-  "why": "The order of Scale and Foxglove: heading, one line, two buttons (your notes, 7 Dec). The Product page answers questions before the check-out (your ruling, 3 Dec)."
+  "change": "Two buttons: “Evaluate my model” (it was “Get started”) opens the How it works page, and “See a sample report” opens the report below. “Talk to us” moves into the price line and opens Contact.",
+  "why": "The order of Scale and Foxglove: heading, one line, two buttons (your notes, 7 Dec). The How it works page answers questions before the check-out (your ruling, 3 Dec)."
  },
  {
   "id": "home-reel",
@@ -113,8 +113,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.reel .toplist",
-  "change": "New panel beside the video: the top five models of the PhAIL board, with % success, the human reference and “See the leaderboard”. It reads phail.ai at each build, so it shows the same numbers.",
-  "why": "Proof on the first screen: results only, with no offer of a place on the board (your notes, 7 Dec)."
+  "change": "Panel beside the video: “From PhAIL, the public leaderboard we run”, the top five models with “% success in 4 min”, the human reference, then “Physical AI labs can submit their model to PhAIL. Entries start on phail.ai, and a person reviews each one.” and “See the leaderboard”. It reads phail.ai at each build, so it shows the same numbers.",
+  "why": "Your notes of 7 Dec. “4 min” is the PhAIL rule: a run counts as a success only when the robot finishes the task within 240 seconds. No “Submit” button, and no link from a place on the board to a paid evaluation (the founders’ rule of 3 Dec)."
  },
  {
   "id": "home-refs",
@@ -126,22 +126,22 @@ window.LAUNCH_NOTES = [
   "why": "Your notes of 7 Dec: one subtle row, black and white, no “design partner” or “founding partner”. Black Forest Labs names us as the evaluator on its FLUX 3 Action page. We have no written OK from them for the logo. A mimic quote goes under this row when mimic sends one."
  },
  {
+  "id": "home-team",
+  "pages": [
+   "home"
+  ],
+  "target": "section.trusted .trusted-team",
+  "change": "New line under the logos: “Built by engineers from Google Search, Snowflake and Farfetch”. It opens the Team page.",
+  "why": "Your note of 7 Dec (20:16). The bios on the Team page stay as they are. The investors wait for your answer to D280."
+ },
+ {
   "id": "home-mission",
   "pages": [
    "home"
   ],
   "target": "#why",
-  "change": "New section “Why evaluate”, early on the page: “Hype” struck out, then “Evidence”; the line “Teams deploy robot AI models blind. We show how each model really performs on a real robot.”; and three links: PhAIL, our paper, our open-source tools on GitHub.",
-  "why": "Your note of 7 Dec: the mission early, with proof that links out. No offer of a place on the leaderboard."
- },
- {
-  "id": "home-claims",
-  "pages": [
-   "home"
-  ],
-  "target": "section.claims",
-  "change": "Three short bold claims, with no heading: Real robots first, Blind runs, Independent. Each has one short line under it.",
-  "why": "Your note of 7 Dec: “How we are different” as three claims that do not repeat “What you get”. They replace the line “Makers of the PhAIL leaderboard · Independent” under the logos, so no point shows twice."
+  "change": "Section “Why Positronic”, after How it works: “Hype” struck out, then “Evidence”; the line “A demo shows the best run. We show every run, on a real robot.”; and three bigger links: PhAIL, our paper, our open-source tools on GitHub.",
+  "why": "Your notes of 7 Dec (20:16). The order is now: heading, logos, the race video with the PhAIL panel, How it works, Why Positronic. The video stays above How it works, so the first screen keeps its proof."
  },
  {
   "id": "home-headings",
@@ -158,8 +158,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#how",
-  "change": "Section “How to evaluate”: one line on what you send and how you submit (command line tool, Python client or a coding agent), the tabs below, and a link to the full list on the Product page.",
-  "why": "Section headings in a “Why evaluate” / “How to evaluate” style (your note, 7 Dec). Only the most important things, with no repeats."
+  "change": "Section “How it works”, heading “Send your model. See how it performs.”: one line on what you send and how you submit (command line tool, Python client or a coding agent), the tabs below, and a link to the full list on the How it works page.",
+  "why": "Your notes of 7 Dec (20:16). It comes before Why Positronic. The heading keeps its two full stops, as you wrote it."
  },
  {
   "id": "home-report",
@@ -167,7 +167,7 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "“What you get” is now one row of tabs: Video, Robot data, Score, Report. A click shows one picture in one frame. “See a sample report” opens the Report tab. The long screens moved to the Product page.",
+  "change": "“What you get” is now one row of tabs: Video, Robot data, Score, Report. A click shows one picture in one frame. “See a sample report” opens the Report tab. The long screens moved to the How it works page.",
   "why": "Your note of 7 Dec: visual and compact. The screens are our own run: no customer name, no other client’s run."
  },
  {
@@ -185,8 +185,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#phail",
-  "change": "PhAIL section: heading “We make PhAIL, the public leaderboard for physical AI”, what it ranks, “A model on PhAIL gets a public, independent check. Entries start on phail.ai, and a person reviews each one.”, the latest result with its chart, and “See the leaderboard”. No “Submit your model” button.",
-  "why": "Your note of 7 Dec. This line is on the home page only: the Product page and the check-out make no leaderboard offer."
+  "change": "PhAIL section: heading “We make PhAIL, the public leaderboard for physical AI”, what it ranks, “A model on PhAIL gets a public, independent check.”, the latest result with its chart, and “See the leaderboard”. No “Submit your model” button.",
+  "why": "Your note of 7 Dec. The line on how entries start on phail.ai is now in the panel at the top, so it does not show twice. The How it works page and the check-out make no leaderboard offer."
  },
  {
   "id": "home-phail-word",
@@ -222,7 +222,7 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.page-cta",
   "change": "The box “Running evals at scale? For labs” is gone.",
-  "why": "For labs is now part of the Product page. “Evals” is jargon; the path never uses it."
+  "why": "For labs is now part of the How it works page. “Evals” is jargon; the path never uses it."
  },
  {
   "id": "eval-address",
@@ -417,6 +417,15 @@ window.LAUNCH_NOTES = [
   "target": ".footer-links",
   "change": "The links to PhAIL, GitHub, Discord, the blog, LinkedIn and X move here with the form.",
   "why": "Every channel to reach us is in one place."
+ },
+ {
+  "id": "casing",
+  "pages": [
+   "home"
+  ],
+  "target": "section.hero h1",
+  "change": "“physical AI” is in lower case inside a sentence and in headings. A capital stays at the start of a sentence and in a name: “PhAIL – the Physical AI Leaderboard”, “the Nebius × Positronic Physical AI Competition”.",
+  "why": "Your note of 7 Dec (20:16). On the site pages, the one change was the Team page heading. Blog posts keep the title case of their headlines. A test now stops a capital inside a sentence."
  }
 ];
 window.LAUNCH_TERMS = [
