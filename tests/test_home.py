@@ -55,7 +55,7 @@ def test_home_opens_on_the_headline_one_short_line_two_buttons_and_a_small_price
 
 
 def test_the_sample_report_button_opens_the_report_tab(site: Path) -> None:
-    band = _band(site, "How it works")
+    band = _band(site, "What you get")
     assert '<div class="slides tabs" id="report" data-slides>' in band
     assert '<button type="button" role="tab" data-hash="report">Report</button>' in band
     js = (ROOT / "theme/positronic/static/js/slides.js").read_text()
@@ -76,14 +76,13 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
         return label.group(1) if label else re.match(r'<section class="([^"]+)"', section).group(1)
 
     # The logo row comes before the clip, so both fit the first screen of a 1440x900 window.
-
+    # Then the problem, how we solve it, and what you get; the secondary parts come last.
     assert [name(s) for s in _sections(site)] == [
-        "hero", "trusted", "reel", "How it works", "Why Positronic", "Robots and simulators", "PhAIL", "Latest", "Community",
+        "hero", "trusted", "reel", "The problem", "How we solve it", "What you get", "Robots and simulators", "PhAIL", "Community",
     ]
     main = _main((site / "index.html").read_text())
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
-    # "What you get" is a row of tabs, and the three claims are gone.
-    assert 'class="claims' not in main and "Real robots first" not in main
+    assert "Why Positronic" not in main and "Latest" not in main
     assert "<h2>What you get" not in main and 'class="cards"' not in main and 'id="report"' in main
 
 
@@ -102,7 +101,7 @@ def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> No
 
 
 def test_how_it_works_says_what_you_send_in_one_line_and_shows_what_you_get_in_tabs(site: Path) -> None:
-    band = _band(site, "How it works")
+    band = _band(site, "What you get")
     assert '<section class="band" id="how">' in band
     assert "<h2>Send your model. See how it performs.</h2>" in band
     assert re.findall(r"<p>([^<]+)</p>", band) == [
@@ -135,7 +134,7 @@ def test_where_it_runs_prices_a_two_minute_episode_from_the_price_list(site: Pat
         ("Simulator", "MolmoSpaces", "from $0.21 per 2-min episode"),
     ]
     band = _band(site, "Robots and simulators")
-    assert ("<p>Common manipulation tasks: tasks from the DROID dataset on the Franka arm, "
+    assert ("<p class=\"robots-line\">Common manipulation tasks: tasks from the DROID dataset on the Franka arm, "
             "and the RoboLab and MolmoSpaces task sets in simulation.</p>") in band
     assert '<a href="/pricing">' in band
     assert "{PRICE_ENVIRONMENTS}" not in band
@@ -242,14 +241,19 @@ def test_the_home_page_quotes_no_partner(site: Path) -> None:
     assert "<!--" not in (ROOT / "content/pages/index.md").read_text()
 
 
-def test_why_positronic_states_the_mission_and_links_three_proofs(site: Path) -> None:
-    band = _band(site, "Why Positronic")
+def test_the_problem_is_the_slogan_and_one_line_with_no_links(site: Path) -> None:
+    band = _band(site, "The problem")
     assert '<h2 class="slogan"><s>Hype</s> Evidence</h2>' in band
     assert '<p class="mission-line">A demo shows the best run. We show every run, on a real robot.</p>' in band
-    assert re.findall(r'<li><a href="([^"]+)"><b>([^<]+)</b>', band) == [
-        ("https://phail.ai", "PhAIL"),
-        ("https://arxiv.org/abs/2605.29710", "Our paper"),
-        ("https://github.com/Positronic-Robotics/positronic", "Open source"),
+    assert "<a " not in band and "proofs" not in band
+
+
+def test_how_we_solve_it_is_three_short_lines_of_one_sentence(site: Path) -> None:
+    band = _band(site, "How we solve it")
+    assert re.findall(r"<li><b>([^<]+)</b> ([^<]+)</li>", band) == [
+        ("Real robots first.", "Simulation when you need scale."),
+        ("Blind runs.", "The scoring is fixed before the first run."),
+        ("Independent.", "We train no models and we sell no robots."),
     ]
 
 
@@ -261,7 +265,7 @@ def test_the_price_line_is_quieter_than_the_name(site: Path) -> None:
 def test_home_has_no_for_labs_card_and_no_closing_call_to_action(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     assert "labs-cta" not in main and "home-more" not in main
-    assert '<section class="band" id="latest">' in _sections(site)[-2]
+    assert '<section class="band" id="phail">' in _sections(site)[-2]
     assert '<section class="band community" id="community">' in _sections(site)[-1]
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert "labs-cta" not in css
@@ -285,17 +289,12 @@ def test_home_headings_are_large_and_bold(site: Path) -> None:
     assert "font-size: 40px;" in h2 and "font-weight: 700;" in h2
 
 
-def test_the_phail_band_links_the_leaderboard_only(site: Path) -> None:
+def test_the_phail_band_splits_the_public_board_from_a_private_run(site: Path) -> None:
     band = _band(site, "PhAIL")
     assert '<section class="band" id="phail">' in band
-    assert "<h2>We make PhAIL, the public leaderboard for physical AI</h2>" in band
-    assert re.findall(r"<p>([^<]+)</p>", band) == [
-        "PhAIL ranks AI models that control robot arms, on real robots and in simulation. Every run is on video.",
-        "A model on PhAIL gets a public, independent check.",
-        "1 Dec 2026: GPT-6.2 Astra takes first place on DROID: Everyday tasks.",
-    ]
-    assert "<h3>Latest result</h3>" in band
-    assert '<img src="/media/phail-droid-gpt-6-2-astra-progress.png"' in band
+    assert ('<p class="split">PhAIL is our public leaderboard. Your own evaluation is private: '
+            'the results go to you alone. <a href="https://phail.ai">See the leaderboard</a></p>') in band
+    assert "<img" not in band and "<h2" not in band and "<h3" not in band
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', band) == [
         ("https://phail.ai", "See the leaderboard"),
     ]
@@ -319,16 +318,15 @@ def _newest_posts(count: int) -> list[tuple[str, str]]:
     return [(url, title) for _date, url, title in sorted(posts, reverse=True)[:count]]
 
 
-def test_latest_shows_the_three_newest_blog_posts(site: Path) -> None:
-    band = _band(site, "Latest")
-    cards = re.findall(
-        r'<li><a class="post" href="/([^"]+)"><img src="/[^"]+" alt="" [^>]*loading="lazy">'
-        r'<span class="post-date">[^<]+</span><span class="post-title">([^<]+)</span></a></li>',
-        band,
-    )
-    assert [(url, title.replace("&#39;", "'")) for url, title in cards] == _newest_posts(3)
-    assert '<p class="more"><a href="/blog">All posts</a></p>' in band
-    assert "{LATEST_POSTS}" not in band
+def test_a_thin_bar_at_the_top_names_the_newest_blog_post(site: Path) -> None:
+    main = _main((site / "index.html").read_text())
+    bar = re.search(r'<div class="home">\s*<p class="newbar"><a href="/([^"]+)"><b>New:</b> ([^<]+) · <span>Read more</span></a></p>', main)
+    assert bar, "no New bar at the top"
+    assert [(bar.group(1), bar.group(2).replace("&#39;", "'"))] == _newest_posts(1)
+    assert main.index('class="newbar"') < main.index('<section class="hero">')
+    assert 'class="posts"' not in main and "{LATEST_POSTS}" not in main
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    assert ".home .post" not in css
 
 
 def test_home_title_names_robot_evaluation_and_the_headline(site: Path) -> None:
@@ -388,11 +386,16 @@ def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_prici
     assert pricing.FROM_PLACEHOLDER not in hero
 
 
-def test_what_you_get_is_four_tabs_with_one_picture_each(site: Path) -> None:
-    band = _band(site, "How it works")
+def test_what_you_get_is_a_video_tab_and_three_report_screens(site: Path) -> None:
+    band = _band(site, "What you get")
+    # The Video tab plays a real episode; each other tab is one screen of the report.
+    video = re.search(r'<li class="slide"><figure><video src="/media/([^"]+)" poster="/media/([^"]+)" autoplay muted loop playsinline controls', band)
+    assert video and band.index("<video") < band.index("<img")
+    for media in video.groups():
+        assert (site / "media" / media).is_file(), media
+    assert (ROOT / "content/media" / video.group(1)).stat().st_size < 1_000_000
     images = re.findall(r'<img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">', band)
     assert images == [
-        "report-sample-replay.webp",
         "report-sample-episode.webp",
         "report-sample-successes.webp",
         "report-sample-summary.webp",
@@ -466,9 +469,13 @@ def test_the_home_page_fits_a_phone_screen_in_one_column_of_proofs() -> None:
     assert "claims" not in css
 
 
-def test_the_home_page_ends_with_the_community_on_discord_and_the_blog(site: Path) -> None:
+def test_the_home_page_ends_with_discord_the_paper_and_open_source(site: Path) -> None:
     community = _sections(site)[-1]
     assert "<h2>Join the community</h2>" in community
     assert "<p>People who build and test physical AI share results, tools and research.</p>" in community
-    assert '<a class="act act-primary" href="https://discord.gg/PXvBy4NBgv">Join our Discord</a>' in community
-    assert '<a class="act act-ghost" href="/blog">Read the blog</a>' in community
+    assert re.findall(r'<li><a href="([^"]+)"><b>([^<]+)</b>', community) == [
+        ("https://discord.gg/PXvBy4NBgv", "Discord"),
+        ("https://arxiv.org/abs/2605.29710", "Our paper"),
+        ("https://github.com/Positronic-Robotics/positronic", "Open source"),
+    ]
+    assert '<p class="more"><a href="/blog">Read the blog</a></p>' in community

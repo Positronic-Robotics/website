@@ -308,9 +308,21 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 /* In the hero the quote sits under the line, so it is set smaller than the
    line it follows. */
-.home .quote-hero { margin-top: 20px; padding: 14px 22px; }
-.home .quote-hero blockquote { font-size: 1.04rem; line-height: 1.45; }
-.home .quote-hero figcaption { margin-top: 10px; }
+/* The lead quote: the first thing under the page head, larger than any line around it. */
+.home .lead-quote { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 36px auto 0; padding: 0 32px; }
+.home .quote-lead { margin: 0; padding: 30px 34px; }
+.home .quote-lead blockquote { font-size: 1.6rem; line-height: 1.38; }
+.home .quote-lead figcaption { margin-top: 18px; font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .home .lead-quote { padding: 0 20px; }
+  .home .quote-lead { padding: 20px 22px; }
+  .home .quote-lead blockquote { font-size: 1.2rem; }
+}
+
+/* Public against private: PhAIL is public, a team's own evaluation is not. */
+.home .split { padding: 16px 20px; background: var(--panel); border-left: 2px solid var(--accent, #b1e74f); border-radius: 0 4px 4px 0; color: #e8f0d5; }
+.home .split a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); white-space: nowrap; }
+.home .split a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
 /* A slot with no approved line in it yet. Visibly unfinished on purpose. */
 .home .quote-empty {
@@ -744,15 +756,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 @media (max-width: 900px) {
   .home .slides { margin-left: 0; }
 }
-.home #phail h3 { margin: 32px 0 8px; }
 
-/* Latest: the three newest blog posts, each a card with its image. */
-.home .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.home .post { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 0 0 14px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
-.home .post:hover { border-color: rgba(177, 231, 79, 0.55); }
-.home .post img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0f110d; }
-.home .post-date { padding: 0 14px; font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
-.home .post-title { padding: 0 14px; font-family: var(--display); font-weight: 600; font-size: 0.98rem; line-height: 1.3; color: #e8f0d5; }
 
 
 @media (max-width: 640px) {
@@ -760,7 +764,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .slide figure { padding: 10px 10px 12px; }
   .home .actions-even { grid-template-columns: minmax(0, 1fr); }
   .home .trusted { margin-top: 56px; }
-  .home .posts { grid-template-columns: minmax(0, 1fr); }
   .home .trusted-logos { gap: 16px 24px; }
   .home .trusted-runway svg { width: 76px; }
   .home .trusted-nebius svg { width: 86px; }
@@ -789,7 +792,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .section-links a:hover { color: var(--accent); }
 .home .section-links + .reel { margin-top: 40px; }
 
-/* Why Positronic: the slogan, one line and three proofs, each a link. */
+/* The problem: the slogan and one line. The proofs row closes the page, in Community. */
 .home .slogan { font-size: 64px; line-height: 1; letter-spacing: -0.035em; }
 .home .slogan s { color: #6b6f63; text-decoration-thickness: 4px; text-decoration-color: var(--accent, #b1e74f); }
 .home .mission-line { font-size: 1.2rem; line-height: 1.5; color: #e8f0d5; max-width: 34em; }
@@ -799,6 +802,30 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .proofs b { font-family: var(--display); font-size: 1.3rem; color: #f4f7ee; }
 .home .proofs b::after { content: "\00a0\2192"; color: var(--accent, #b1e74f); }
 .home .proofs span { font-size: 1rem; color: var(--dim); }
+.home .community .proofs { margin-top: 22px; }
+
+/* How we solve it: three short lines under the problem, one sentence each. */
+.home .mission + .solve { margin-top: 36px; }
+.home .solve-lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.home .solve-lines li { padding: 14px 0; border-bottom: 1px solid var(--hair); font-size: 1.1rem; color: #cdd2c4; }
+.home .solve-lines b { margin-right: 6px; font-family: var(--display); font-weight: 600; color: #f4f7ee; }
+
+
+/* The newest blog post: one thin line at the top of the page. */
+.home .newbar { margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; background: var(--panel); border-bottom: 1px solid var(--hair); }
+.home .newbar a { color: #cdd2c4; text-decoration: none; }
+.home .newbar b { color: var(--accent, #b1e74f); font-weight: 600; }
+.home .newbar span { color: #f4f7ee; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .newbar a:hover span { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+
+/* Robots and simulators: secondary, so one short line and one row of small cards. */
+.home .robots-line { font-size: 0.95rem; color: #cdd2c4; }
+.home #robots .envs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.home #robots .env { padding: 12px 14px; gap: 3px; }
+.home #robots .env-name { font-size: 0.98rem; }
+.home #robots .env-kind { font-size: 0.72rem; }
+.home #robots .env-price { font-size: 0.78rem; }
+.home .slide video { display: block; width: 100%; height: auto; max-height: 560px; border-radius: 3px; background: #0f110d; }
 
 
 /* What you get: a row of tabs, and one picture in one frame. */
@@ -831,4 +858,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .shots { grid-template-columns: minmax(0, 1fr); }
   .home .slogan { font-size: 44px; }
   .home .proofs { grid-template-columns: minmax(0, 1fr); }
+  .home .newbar { padding: 8px 16px; }
+}
+@media (max-width: 900px) {
+  .home #robots .envs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

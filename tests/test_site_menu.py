@@ -278,6 +278,7 @@ PHYSICAL_AI_NAMES = re.compile(r"Physical AI\s+(Leaderboard|Competition|Workbenc
 def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
     """The site's own pages; a blog post keeps the title case of its headline."""
     for page in ["index.html", "contact.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "privacy.html", "terms.html"]:
-        text = re.sub(r"<[^>]+>", "", (site / page).read_text())
-        text = PHYSICAL_AI_NAMES.sub("", text)
-        assert not re.search(r"[a-z,]\s+Physical AI", text), page
+        # Inline tags join their words; a block tag ends a line, so a heading can start with a capital.
+        html = re.sub(r"</?(?:em|a|b|strong|span|s)\b[^>]*>", "", (site / page).read_text())
+        text = PHYSICAL_AI_NAMES.sub("", re.sub(r"<[^>]+>", "\n", html))
+        assert not re.search(r"[a-z,][ \t]+Physical AI", text), page
