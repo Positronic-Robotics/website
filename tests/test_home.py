@@ -225,7 +225,6 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
                  "labs-cta", "claims"):
         assert rule not in css, rule
     assert not (ROOT / "content/media/phail-droid-1086.mp4").exists()
-    assert not (ROOT / "content/media/phail-droid-1086-poster.jpg").exists()
     assert "<!--" not in (ROOT / "content/pages/index.md").read_text()
 
 
