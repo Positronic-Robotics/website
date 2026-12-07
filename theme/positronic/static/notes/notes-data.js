@@ -6,8 +6,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "nav[aria-label=\"Site\"]",
-  "change": "Menu: How it works, Pricing, Docs, Team, Blog, Contact. “How it works” replaces “For labs” and opens positronic.ro/physical-ai-evaluation. “Team” replaces “About” and opens the same page as before. “Contact” is new. The menu stays at the top while you scroll.",
-  "why": "Your notes of 7 Dec. The whole site is for labs, and one evaluation page ranks better in Google than two. The About page keeps its address, so old links still work.",
+  "change": "Menu: How it works, Pricing, Docs, Blog, Contact, then Log in and “Evaluate my model”. “How it works” replaces “For labs”. “Team” moves to the footer. “Contact” is new. The menu stays at the top while you scroll.",
+  "why": "Your note of 21:10. Docs stays in the menu: our buyers are engineers, and they read the docs before they pay. Modal and Roboflow also keep Docs in the menu. Modal, Roboflow and Voxel51 have no Team item in the top menu. The Team page keeps its address, and the home line “Built by engineers…” opens it. Papers get no menu item: the PhAIL paper is in the footer.",
   "after": "header.navbar",
   "strip": true
  },
@@ -37,8 +37,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "footer.site-footer",
-  "change": "New links in the footer: GitHub (our open-source tools), Discord and Blog. The menu stays short. The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75.",
-  "why": "Your notes of 7 Dec: GitHub, Discord and the blog in the footer, not in the menu."
+  "change": "Footer links: Discord, PhAIL paper, GitHub, Blog, Contact, Team, Privacy policy, Cookie settings.",
+  "why": "Your plan of 21:13: Discord, paper, GitHub, blog and contact in the footer. Team comes here from the menu (your note of 21:10). The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75."
  },
  {
   "id": "link-cards",
@@ -68,8 +68,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": ".newbar",
-  "change": "New thin bar at the very top: “New: <title of the newest blog post> · Read more”. It changes by itself with each new post.",
-  "why": "Your note of 7 Dec, 20:37. It replaces the “Latest” row lower on the page."
+  "change": "The thin bar at the top now says “New: pay as you go evaluation is live · See pricing” and opens the Pricing page. After the launch, one setting turns it back into the newest blog post.",
+  "why": "Your plan of 21:13: on launch day the bar announces the launch."
  },
  {
   "id": "home-h1",
@@ -77,26 +77,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero h1",
-  "change": "New heading: “The new standard for physical AI evaluation”. It was “Test your physical AI on real robots and in sim.”",
-  "why": "Your pick of 7 Dec, until you choose the final headline. Other options: “Hype-free physical AI.”, “Real-robot evaluation for every team.”, “Know how your robot model performs before you deploy it.” The heading has no full stop, by your earlier rule for headings."
- },
- {
-  "id": "home-lede",
-  "pages": [
-   "home"
-  ],
-  "target": "section.hero .hero-lede",
-  "change": "New line: “Robots seem to be everywhere, or soon will be. How well they will perform is still a guess. Test your model on real robots and in simulation, with a video and a result for every run.”",
-  "why": "Your text of 7 Dec (20:16). “Real robots” and “simulation” stay in the line for search."
- },
- {
-  "id": "home-price",
-  "pages": [
-   "home"
-  ],
-  "target": "section.hero .hero-note",
-  "change": "One small line under the buttons: from the cheapest episode price in simulation, no sales call, no upfront commitment, and “Talk to us”. The price comes from the live price list.",
-  "why": "The price stays on the first screen, but as one small line under the buttons (your notes, 7 Dec). “No upfront commitment” is the accurate claim (your ruling, 3 Dec)."
+  "change": "Block 1, what it is. Heading: “Is your model a top model?”. Under it: “The new standard for physical AI evaluation”, then one sentence: “Test your robot model on real robots and in simulation. See every run, with a video and a score.”",
+  "why": "Your plan of 21:13. “Robots seem to be everywhere…” now opens the How it works page."
  },
  {
   "id": "home-buttons",
@@ -104,26 +86,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .actions",
-  "change": "Two buttons: “Evaluate my model” (it was “Get started”) opens the How it works page, and “See a sample report” opens the report below. “Talk to us” moves into the price line and opens Contact.",
-  "why": "The order of Scale and Foxglove: heading, one line, two buttons (your notes, 7 Dec). The How it works page answers questions before the check-out (your ruling, 3 Dec)."
- },
- {
-  "id": "home-reel",
-  "pages": [
-   "home"
-  ],
-  "target": "section.reel figure",
-  "change": "The dark loop of one run is now a 20-second race: four models do the same task on the same real arm, at real speed. Each time and rank shows when its run ends. The line under it: real robot, real speed (1x), no remote control.",
-  "why": "A compact video with moving parts, real speed and the model names (your notes, 7 Dec). The runs and times come from phail.ai."
- },
- {
-  "id": "home-panel",
-  "pages": [
-   "home"
-  ],
-  "target": "section.reel .toplist",
-  "change": "Panel beside the video: “From PhAIL, the public leaderboard we run”, the top five models with “% success in 4 min”, the human reference, then “Physical AI labs can submit their model to PhAIL. Entries start on phail.ai, and a person reviews each one.” and “See the leaderboard”. It reads phail.ai at each build, so it shows the same numbers.",
-  "why": "Your notes of 7 Dec. “4 min” is the PhAIL rule: a run counts as a success only when the robot finishes the task within 240 seconds. No “Submit” button, and no link from a place on the board to a paid evaluation (the founders’ rule of 3 Dec). The panel stays beside the video on a laptop screen. On this notes page the side list makes the page narrower, so the video and panel sit a little lower here than on the real site."
+  "change": "Two buttons: “Evaluate my model” opens the How it works page, and “See a sample report” goes down to the report tabs. The small price line under the buttons is gone.",
+  "why": "Block 1 ends with the next step. The price comes once, in block 5."
  },
  {
   "id": "home-refs",
@@ -140,26 +104,35 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.trusted .trusted-team",
-  "change": "New line under the logos: “Built by engineers from Google Search, Snowflake and Farfetch”. It opens the Team page.",
-  "why": "Your note of 7 Dec (20:16). The bios on the Team page stay as they are. The investors wait for your answer to D280."
+  "change": "Block 2, why trust it. Under the logos: “Built by engineers from Google Search, Snowflake and Farfetch”. It opens the Team page.",
+  "why": "Your note of 7 Dec (20:16) and your plan of 21:13. The investors stay on the Team page only, as they are now."
  },
  {
-  "id": "home-mission",
+  "id": "home-quote",
   "pages": [
    "home"
   ],
-  "target": "#problem",
-  "change": "Part “The problem”: “Hype” struck out, then “Evidence”, and “A demo shows the best run. We show every run, on a real robot.” The label “Why Positronic” is gone.",
-  "why": "Your note of 7 Dec, 20:37: the page tells the problem first, then how we solve it."
+  "target": "section.trusted .quote-home",
+  "change": "One line from the Runway quote, with “Andy Chen, Head of Robotics, Runway”. It is the first sentence of the full quote on the How it works page.",
+  "why": "Your ruling D281 a: “yes quotes definitely on the home page”. A customer’s own words build more trust than our own claims."
  },
  {
-  "id": "home-solve",
+  "id": "home-proof",
   "pages": [
    "home"
   ],
-  "target": "#solve",
-  "change": "New part “How we solve it”: three short lines. Real robots first: simulation when you need scale. Blind runs: the scoring is fixed before the first run. Independent: we train no models and we sell no robots.",
-  "why": "Your note of 7 Dec, 20:37. The row with PhAIL, the paper and open source moved to the end of the page."
+  "target": "#proof",
+  "change": "Block 3, the proof. Heading: “A demo shows the best run. We show every run.” On the left a real run plays: Runway Praxis-1 puts the banana on the plate. On the right: the PhAIL top five. Under them, three short lines: Real robots (simulation for scale), Blind runs (scoring fixed before the run), Independent (we train no models).",
+  "why": "Your plan of 21:13: “The problem” and “How we solve it” become one proof block. Your note of 20:37: the video and the leaderboard side by side. The short words under each of the three lines are mine. Change them freely."
+ },
+ {
+  "id": "home-panel",
+  "pages": [
+   "home"
+  ],
+  "target": "#proof .toplist",
+  "change": "The panel is short now: “PhAIL, our public leaderboard”, the task and “% success in 4 min”, the top five, the human row, and one link: “See the full leaderboard”. The submit line and the date are gone.",
+  "why": "Your note of 21:13: the panel was too wordy. It reads phail.ai at each build, so the numbers stay current. It makes no offer to submit to PhAIL: a visitor here buys an evaluation."
  },
  {
   "id": "home-headings",
@@ -176,8 +149,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#how",
-  "change": "Part “What you get”, heading “Send your model. See how it performs.”: one line on what you send and how you submit, then four tabs.",
-  "why": "Your note of 7 Dec, 20:37: this part comes after the problem and the solution."
+  "change": "Block 4, what you get: “Send your model. See how it performs.”, the four tabs, and one line: “Results usually the same day.” The paragraph is gone.",
+  "why": "Your plan of 21:13: no paragraph."
  },
  {
   "id": "home-report",
@@ -185,53 +158,35 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "Tabs Video, Robot data, Score, Report. The Video tab plays a real episode: Runway Praxis-1 puts the banana on the plate, at real speed. The other tabs show screens of a real report.",
-  "why": "Your note of 7 Dec, 20:37: a real video in the first tab."
+  "change": "Tabs Video, Robot data, Score, Report. The Video tab plays a second real run: FLUX-mimic-x puts the fork on the plate. The other three tabs show clean screens of a real report, all the same shape.",
+  "why": "Your note of 20:37: a real video in the first tab. The banana run already plays in block 3, so the tab shows another run. With one shape, the frame keeps one height when you switch tabs. I took the operator’s run name out of the screens."
  },
  {
-  "id": "home-robots",
+  "id": "home-price",
   "pages": [
    "home"
   ],
-  "target": "#robots",
-  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”. The part is lower on the page and more compact: four columns in one row.",
-  "why": "It names the true task sources."
+  "target": "#price",
+  "change": "Block 5, the price: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.”, then “Evaluate my model”. “Welcome credits” opens the Pricing page.",
+  "why": "Your plan of 21:13. The two prices come from the live price list at each build, so they stay correct."
  },
  {
-  "id": "home-phail",
+  "id": "home-removed",
   "pages": [
    "home"
   ],
-  "target": "#phail",
-  "change": "PhAIL is one short block: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” and “See the leaderboard”. The progress graph is gone.",
-  "why": "Your note of 7 Dec, 20:37. The How it works page has the same block."
+  "target": "#price",
+  "change": "Gone from the home page: “Robots and simulators” (it is on Pricing), the community cards (Discord, the paper and GitHub are in the footer), the separate PhAIL block, and the box “Running evals at scale? For labs”.",
+  "why": "Your plan of 21:13: each block answers one question of the visitor, so the rest goes."
  },
  {
   "id": "home-phail-word",
   "pages": [
    "home"
   ],
-  "target": "#phail h2",
+  "target": "#proof .toplist",
   "change": "“Leaderboard” everywhere. The word “benchmark” is gone from the site text.",
   "why": "Your note of 7 Dec."
- },
- {
-  "id": "home-community",
-  "pages": [
-   "home"
-  ],
-  "target": "#community",
-  "change": "Last part: “Join the community”, then three cards side by side: Discord, Our paper and Open source. Under them: “Read the blog”.",
-  "why": "Your note of 7 Dec, 20:37: the paper and open source go next to the Discord community."
- },
- {
-  "id": "home-labs-box",
-  "pages": [
-   "home"
-  ],
-  "target": "section.page-cta",
-  "change": "The box “Running evals at scale? For labs” is gone.",
-  "why": "For labs is now part of the How it works page. “Evals” is jargon; the path never uses it."
  },
  {
   "id": "eval-address",
@@ -270,72 +225,35 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "section.page-head .hero-lede",
-  "change": "The line now says “on our real robots and in simulation”. It was “your policy on our robots”.",
-  "why": "We now sell simulation too. Real robots first; “simulation” in full. (A policy is the AI model that controls a robot.)"
+  "change": "New intro under the heading: “Robots seem to be everywhere, or soon will be. How well they will perform is still a guess.” The buttons and the logo row under the heading are gone.",
+  "why": "Your plan of 21:13: this line moves here from the home page. The Google title and description stay as they were."
  },
  {
-  "id": "eval-buttons",
+  "id": "eval-steps",
   "pages": [
    "evaluation"
   ],
-  "target": "section.page-head .actions",
-  "change": "New “Evaluate my model” opens the check-out. “Talk to us” opens Contact. “See the leaderboard” stays.",
-  "why": "This page is the last step before the check-out."
+  "target": "section.flow",
+  "change": "Three steps, each with a picture. 1 Send your model: an endpoint you serve or a container image. 2 We run it on real robots or in simulation: the same tasks for every model, every run blind and filmed. 3 You get the video, the robot data, the score and the report, usually the same day.",
+  "why": "Your plan of 21:13. The steps replace the long parts “Physical AI needs an independent test” and “How teams solve it with us”. No picture shows “sending” a model, so step 1 shows a real run. Tell me if you want another picture."
+ },
+ {
+  "id": "eval-trust",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "#trust",
+  "change": "“Why you can trust it”, in three lines: we train no models and sell no robots; the scoring is fixed before the first run; the method is public, with links to the PhAIL paper and GitHub.",
+  "why": "Your plan of 21:13. The paper and GitHub show the method. The page makes no offer to submit to PhAIL (the self check-out rule)."
  },
  {
   "id": "eval-quote",
   "pages": [
    "evaluation"
   ],
-  "target": "section.lead-quote",
-  "change": "The Runway quote (Andy Chen) is now larger and the first thing under the heading.",
-  "why": "Your note of 7 Dec, 20:37."
- },
- {
-  "id": "eval-standing",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "section.standing .standing-cell:nth-child(2)",
-  "change": "Under PhAIL: “Our public leaderboard”. It was “Our physical AI leaderboard”. Runway and Nebius are grey, with no “Design partner” or “Founding partner of PhAIL”.",
-  "why": "One word for PhAIL on every page: leaderboard. Partner logos in grey with no roles, as on the home page (your notes, 7 Dec).",
-  "after": "section.standing"
- },
- {
-  "id": "eval-sections",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "nav.section-links",
-  "change": "New row of links to the three parts of this page and the price: The problem, How teams solve it, Results, Pricing.",
-  "why": "A long page gets a row of section links (your notes, 7 Dec)."
- },
- {
-  "id": "eval-problem",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#problem",
-  "change": "Part 1, “Physical AI needs an independent test”: your text on the problem. The labels Problem, Method and Protocol are gone, and so is the long text on trials and statistics.",
-  "why": "Your note of 7 Dec: three parts, less narration. Heading: “needs”, not “has no”, because PhAIL is one independent test. Your note of 7 Dec, 20:37: “robot AI” is now “physical AI” in 3 places on this page. “Robot model” and “your model” stay."
- },
- {
-  "id": "eval-solution",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#solution",
-  "change": "Part 2, “How teams solve it with us”, in plain paragraphs: the same robot, objects and tasks for every model; the operator does not know which model runs; the scoring is fixed; every run is filmed. Then pay as you go, with a link to apply for welcome credits. “What you send, what comes back” is folded in.",
-  "why": "Your note of 7 Dec: the method read dry. The text follows Vladimir’s post in pull request #71. The same method band on About is gone, so it shows in one place. Your note of 20:58: the line “built for coding agents” is gone, because the service is built for people. A coding agent stays only as one way to submit, next to the command line tool and the Python client."
- },
- {
-  "id": "eval-results",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#results",
-  "change": "Part 3, “What you get”, opens with: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” Then the video, the robot data, the score and the report, as four screens, and what teams use them for.",
-  "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page. Your note of 20:58: the heading was “What you get and how you use it”. Now it is “What you get”, because each team decides how it uses the results."
+  "target": "section.page-quote",
+  "change": "The full Runway quote (Andy Chen) now comes after the trust lines, just before the price.",
+  "why": "Your plan of 21:13: the quote, then the price line and the buttons."
  },
  {
   "id": "eval-pricing",
@@ -343,8 +261,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#start",
-  "change": "The contact form at the end is gone. Now: “Start on your own and pay as you go”, “No sales call, no upfront commitment”, every way to submit, the check-out button, “See pricing” and “Apply for welcome credits”.",
-  "why": "The price and the path to the check-out sit together. Your note of 7 Dec: offer welcome credits near “See pricing”."
+  "change": "The page ends with the price line “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.” and two buttons: “Evaluate my model” and “Apply for welcome credits”.",
+  "why": "Your plan of 21:13. It is the same line as on the home page, from the same live price list."
  },
  {
   "id": "pricing-commitment",
