@@ -3,8 +3,8 @@
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page's price line names the cheapest simulator episode
-and the real-robot episode, each of the default length, from the same list and the same math. A failed
-read, or a simulator or hosting with no display name, fails the build.
+and the real-robot episode, each of the default length, and `{PRICE_LINE}` gives the same two prices
+as one sentence. A failed read, or a simulator or hosting with no display name, fails the build.
 """
 
 from __future__ import annotations
@@ -19,7 +19,11 @@ from pelican import signals
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 SIM_EPISODE_PLACEHOLDER = "{PRICE_SIM_EPISODE}"
 ROBOT_EPISODE_PLACEHOLDER = "{PRICE_ROBOT_EPISODE}"
-PLACEHOLDERS = (RATES_PLACEHOLDER, SIM_EPISODE_PLACEHOLDER, ROBOT_EPISODE_PLACEHOLDER)
+EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
+LINE_PLACEHOLDER = "{PRICE_LINE}"
+PLACEHOLDERS = (RATES_PLACEHOLDER, SIM_EPISODE_PLACEHOLDER, ROBOT_EPISODE_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER)
+# The run lengths, in minutes, that the Pricing page works out under its table.
+EXAMPLE_MINUTES = (2, 3)
 DEFAULT_LENGTH_SEC = 120
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
@@ -115,12 +119,13 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not any(p in text for p in PLACEHOLDERS):
+    if not text or not any(mark in text for mark in PLACEHOLDERS):
         return
     assert _price_list is not None
-    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list))
+    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
     text = text.replace(SIM_EPISODE_PLACEHOLDER, money(sim_episode(_price_list)))
-    content._content = text.replace(ROBOT_EPISODE_PLACEHOLDER, money(robot_episode(_price_list)))
+    text = text.replace(ROBOT_EPISODE_PLACEHOLDER, money(robot_episode(_price_list)))
+    content._content = text.replace(LINE_PLACEHOLDER, price_line(_price_list))
 
 
 def sim_episode(price_list: dict) -> Decimal:
@@ -131,6 +136,15 @@ def sim_episode(price_list: dict) -> Decimal:
 def robot_episode(price_list: dict) -> Decimal:
     """A real-robot episode of the default length: every rig has the one rate."""
     return episode_total(*_rig_rates(price_list))
+
+
+def price_line(price_list: dict) -> str:
+    """The pay-as-you-go line: the cheapest simulator episode and a real-robot episode, both of the default length."""
+    return (
+        f"Pay as you go: from {money(sim_episode(price_list))} an episode in simulation, "
+        f"{money(robot_episode(price_list))} on a real robot. "
+        "Welcome credits for new teams."
+    )
 
 
 def register() -> None:

@@ -80,8 +80,8 @@ def test_the_sample_report_button_opens_the_report_tab(site: Path) -> None:
     assert 'location.hash' in js and 'addEventListener("hashchange", openHash)' in js
 
 
-def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
-    for page in ("index.html", "labs.html"):
+def test_the_home_headline_has_the_hero_accent(site: Path) -> None:
+    for page in ("index.html",):
         hero = _main((site / page).read_text()).split("</section>", 1)[0]
         assert re.search(r'<section class="hero">(?:<p class="hero-kicker">[^<]+</p>)?<h1>[^<]*<em>[^<]+</em>', hero), page
     assert _css().count(".home h1 em {") == 1

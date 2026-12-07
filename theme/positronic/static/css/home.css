@@ -30,8 +30,7 @@
 .home .band + .band,
 .home .page-head + .band,
 .home .reel + .band,
-.home .cards + .band,
-.home .standing + .band { margin-top: 92px; }
+.home .cards + .band { margin-top: 92px; }
 
 /* A band's name is a reading on the page's scale, not a stamp over the text: it
    keeps its own case, and a graduation hangs off the line above it in the same
@@ -77,11 +76,10 @@
 
 /* ---- Hero ---------------------------------------------------------------- */
 
-/* The hero and the standing band share the reading grid's outer edge, so the
+/* The hero and the page head share the reading grid's outer edge, so the
    page has one left margin from the logo down. */
 .home .hero,
-.home .page-head,
-.home .standing {
+.home .page-head {
   max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px);
   margin: 0 auto;
   padding-left: 32px;
@@ -162,84 +160,6 @@
 
 .home a:focus-visible { outline: 2px solid var(--accent, #b1e74f); outline-offset: 3px; }
 
-/* ---- Standing band: who vouches for us -----------------------------------
-   Three readings off one line. A graduation marks where each entry starts, the
-   mark sits on the ground, and its role is annotated under it. No cells and no
-   panel: the alignment does the work the borders were doing. */
-
-.home .standing { margin-top: 32px; }
-
-.home .standing-inner {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  border-top: 1px solid var(--rule);
-  padding-top: 18px;
-}
-
-.home .standing-cell { position: relative; }
-
-.home .standing-cell::before {
-  content: "";
-  position: absolute;
-  top: -19px;
-  left: 0;
-  width: 1px;
-  height: 9px;
-  background: var(--accent, #b1e74f);
-  opacity: 0.55;
-}
-
-/* The marks are set to a shared baseline rather than a shared box, so the
-   Runway descender hangs below the row instead of lifting the wordmark. */
-.home .standing-mark {
-  display: flex;
-  align-items: flex-end;
-  height: 22px;
-  color: #dfe6d2;
-}
-
-a.standing-mark { text-decoration: none; }
-a.standing-mark:hover { color: var(--accent, #b1e74f); }
-
-/* The partner logos are grey, as in the home logo row, and turn light when you point at them. */
-.home .standing-runway, .home .standing-nebius { color: #8a8a8a; }
-.home .standing-runway:hover, .home .standing-nebius:hover { color: #e6e6e6; }
-
-.home .standing-mark svg { display: block; height: auto; }
-.home .standing-runway svg { width: 98px; margin-bottom: -6px; }
-.home .standing-nebius svg { width: 114px; }
-
-/* PhAIL is a mark plus a wordmark, so the lockup sits on the same baseline as
-   the two wordmarks and the icon overhangs the row upwards. */
-.home .standing-phail { gap: 9px; }
-.home .standing-phail-icon {
-  display: block;
-  width: 28px;
-  height: 32px;
-  border-radius: 6px;
-  background: url("../img/phail-mark.png") center / contain no-repeat;
-}
-.home .standing-phail span {
-  font-family: var(--display);
-  font-size: 1.34rem;
-  font-weight: 700;
-  letter-spacing: -0.012em;
-  line-height: 1;
-}
-.home .standing-phail:hover span { color: var(--accent, #b1e74f); }
-
-/* A measure wide enough to hold each role on one line at the reading width. */
-.home .standing-role {
-  display: block;
-  margin-top: 9px;
-  max-width: 30ch;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--dim);
-  line-height: 1.45;
-}
-
 /* ---- Protocol: the three steps ------------------------------------------- */
 
 /* The three steps break left across the label rail: this is the one place the
@@ -296,23 +216,16 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   color: var(--dim);
 }
 
-/* In the hero the quote sits under the line, so it is set smaller than the
-   line it follows. */
-/* The lead quote: the first thing under the page head, larger than any line around it. */
-.home .lead-quote { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 36px auto 0; padding: 0 32px; }
+/* The page quote: larger than any line around it. */
+.home .page-quote { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 92px auto 0; padding: 0 32px; }
 .home .quote-lead { margin: 0; padding: 30px 34px; }
 .home .quote-lead blockquote { font-size: 1.6rem; line-height: 1.38; }
 .home .quote-lead figcaption { margin-top: 18px; font-size: 0.85rem; }
 @media (max-width: 640px) {
-  .home .lead-quote { padding: 0 20px; }
+  .home .page-quote { margin-top: 64px; padding: 0 20px; }
   .home .quote-lead { padding: 20px 22px; }
   .home .quote-lead blockquote { font-size: 1.2rem; }
 }
-
-/* Public against private: PhAIL is public, a team's own evaluation is not. */
-.home .split { padding: 16px 20px; background: var(--panel); border-left: 2px solid var(--accent, #b1e74f); border-radius: 0 4px 4px 0; color: #e8f0d5; }
-.home .split a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); white-space: nowrap; }
-.home .split a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
 /* Under the logo row the quote is one line, centred as a card with its text on the left. */
 .home .quote-home { max-width: 760px; margin: 30px auto 0; padding: 18px 26px; text-align: left; }
@@ -585,9 +498,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 @media (max-width: 900px) {
   .home .band { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .home .standing-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  /* Stacked, only the first entry still sits under the line. */
-  .home .standing-cell:not(:first-child)::before { display: none; }
   .home .founders { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .home .contact-block { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .home .contact-direct { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--hair); }
@@ -599,16 +509,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 }
 
 @media (max-width: 640px) {
-  /* The partner row stays one row on a phone: smaller marks, shorter gaps. */
-  .home .standing-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .home .standing-cell:not(:first-child)::before { display: block; }
-  .home .standing-mark { height: 18px; }
-  .home .standing-runway svg { width: 64px; margin-bottom: -4px; }
-  .home .standing-nebius svg { width: 76px; }
-  .home .standing-phail { gap: 6px; }
-  .home .standing-phail-icon { width: 20px; height: 23px; }
-  .home .standing-phail span { font-size: 1rem; }
-  .home .standing-role { font-size: 0.66rem; margin-top: 7px; }
   .home .band + .band { margin-top: 64px; }
   .home .act { width: 100%; justify-content: center; }
 }
@@ -756,25 +656,18 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .price-line { font-size: 1.12rem; }
 }
 
-/* The row of links to the sections of a long page. */
-.home .section-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 2rem;
-  /* The width of the partner logos above it. */
-  width: min(calc(var(--rail) + var(--gutter) + var(--col)), calc(100% - 64px));
-  margin: 40px auto 0;
-  padding: 14px 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--mono);
-  font-size: 0.85rem;
-}
+/* ---- How it works: three steps, a picture each ---------------------------- */
 
-.home .section-links a { color: var(--dim); text-decoration: none; }
-.home .section-links a:hover { color: var(--accent); }
-.home .section-links + .reel { margin-top: 40px; }
+/* Every block of the page shares the page head's outer edge. */
+.home .flow,
+.home .trust,
+.home .pay { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 64px auto 0; padding: 0 32px; }
+.home .flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.home .flow-step { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.home .flow-step img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; margin-bottom: 8px; }
+.home .flow-num { font-family: var(--mono); font-size: 0.84rem; font-weight: 500; color: var(--accent, #b1e74f); }
+.home .flow-step h2 { font-size: 1.3rem; line-height: 1.25; }
+.home .flow-step p { font-size: 0.97rem; color: #cdd2c4; }
 
 /* The top bar: a launch line or the newest blog post, one thin line at the top of the page. */
 .home .newbar { margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; background: var(--panel); border-bottom: 1px solid var(--hair); }
@@ -794,24 +687,22 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .tabs .slides-track { overflow-x: hidden; }
 .home .slides-dots { display: flex; gap: 8px; }
 
-/* The sample report: four screens in a 2 by 2 grid that breaks left across the rail. */
-.home .shots {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 24px 20px;
-  margin: 8px 0 0 calc(-1 * (var(--rail) + var(--gutter)));
-  padding: 0;
-}
-.home .shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.home .shots img { display: block; width: 100%; height: auto; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; }
-.home .shots figcaption { font-size: 0.88rem; line-height: 1.45; color: #cdd2c4; }
+.home .trust { margin-top: 92px; }
+.home .trust ul { list-style: none; max-width: var(--col); margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.home .trust li { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.home .trust a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .trust a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+
+.home .pay-line { max-width: var(--col); font-family: var(--display); font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: #e8f0d5; }
+.home .pay .actions { justify-content: flex-start; }
 
 @media (max-width: 900px) {
-  .home .shots { margin-left: 0; }
+  .home .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
 
 @media (max-width: 640px) {
   .home .newbar { padding: 8px 16px; }
+  .home .flow { margin-top: 48px; }
+  .home .trust { margin-top: 64px; }
+  .home .pay-line { font-size: 1.15rem; }
 }

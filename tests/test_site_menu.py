@@ -94,6 +94,14 @@ def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) ->
         assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
 
 
+def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
+        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Team", "Privacy policy", "Cookie settings"], page
+        assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
+
+
 def test_the_team_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> None:
     """A small team keeps its page out of the top menu, as product sites do; the footer links it."""
     for page in PAGES:
