@@ -63,11 +63,11 @@
 
 .home h2 {
   font-family: var(--display);
-  font-size: 30px;
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--bright, #e8f0d5);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #f4f7ee;
   margin: 0;
   text-wrap: balance;
 }
@@ -660,8 +660,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .hero .hero-note { margin-top: 14px; font-size: 0.8rem; color: var(--dim); }
 .home .hero + .trusted { margin-top: 36px; }
 .home .hero + .trusted .trusted-logos { margin-top: 12px; }
-.home .hero + .trusted .trusted-independent { margin-top: 14px; font-size: 0.8rem; }
-.home .trusted-independent a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.45); }
 .home .trusted + .reel {
   max-width: 1180px;
   margin-top: 40px;
@@ -702,26 +700,18 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 /* Customers and partners: one muted row of logos, each a link to a page of that company. */
 .home .trusted { margin: 72px auto 0; padding: 0 32px; text-align: center; }
-.home .trusted-label { font-family: var(--mono); font-size: 0.8rem; color: var(--dim); }
 .home .trusted-logos { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px 56px; }
 .home .trusted-logos li { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 52px; justify-content: center; }
-.home .trusted-role { font-family: var(--mono); font-size: 0.74rem; color: var(--dim); }
-.home .trusted-logos a { display: block; color: #99a189; transition: color 0.15s ease; }
-.home .trusted-logos a:hover { color: #e8f0d5; }
+.home .trusted-logos a { display: block; color: #8a8a8a; transition: color 0.15s ease; }
+.home .trusted-logos a:hover { color: #e6e6e6; }
 .home .trusted-logos svg { display: block; height: auto; }
 .home .trusted-runway svg { width: 104px; }
 .home .trusted-nebius svg { width: 116px; }
 .home .trusted-mimic svg { width: 96px; }
-.home .trusted-independent { margin: 26px 0 0; font-family: var(--mono); font-size: 0.85rem; color: var(--accent, #b1e74f); }
+.home .trusted-bfl svg { width: 150px; }
 
 
 
-/* How it works: what you submit and what you get, side by side. */
-.home .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.home .flow li { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; }
-.home .flow-verb { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent, #b1e74f); }
-.home .flow p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #cdd2c4; }
-.home .flow-note { margin: 18px 0 0; font-family: var(--display); font-weight: 600; color: #e8f0d5; }
 
 /* The sample report: one slide at a time, the arrows and the dots under it. The track
    takes the width of the band, so the screens stay readable. */
@@ -732,13 +722,9 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .slide figure { margin: 0; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; }
 .home .slide img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 3px; }
 .home .slide figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: 0.9rem; color: #cdd2c4; }
-.home .slide-tag { padding: 3px 9px; border-radius: 3px; background: var(--accent, #b1e74f); color: #111111; font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .home .slides-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
 .home .slides-nav > button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hair); background: var(--panel); color: #e8f0d5; font-size: 1rem; cursor: pointer; }
 .home .slides-nav > button:hover { border-color: var(--accent, #b1e74f); color: var(--accent, #b1e74f); }
-.home .slides-dots { display: flex; gap: 8px; }
-.home .slides-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #3a3f33; cursor: pointer; }
-.home .slides-dots button[aria-current="true"] { background: var(--accent, #b1e74f); }
 /* A narrow screen has no rail: the slides take the column width. */
 @media (max-width: 900px) {
   .home .slides { margin-left: 0; }
@@ -756,7 +742,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 @media (max-width: 640px) {
   .home .envs { grid-template-columns: minmax(0, 1fr); }
-  .home .flow { grid-template-columns: minmax(0, 1fr); }
   .home .slide figure { padding: 10px 10px 12px; }
   .home .actions-even { grid-template-columns: minmax(0, 1fr); }
   .home .trusted { margin-top: 56px; }
@@ -765,6 +750,10 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .trusted-runway svg { width: 76px; }
   .home .trusted-nebius svg { width: 86px; }
   .home .trusted-mimic svg { width: 70px; }
+  .home .trusted-bfl svg { width: 110px; }
+  .home h2 { font-size: 30px; }
+  .home .slogan { font-size: 44px; }
+  .home .proofs, .home .claims-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The row of links to the sections of a long page. */
@@ -786,3 +775,52 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .section-links a { color: var(--dim); text-decoration: none; }
 .home .section-links a:hover { color: var(--accent); }
 .home .section-links + .reel { margin-top: 40px; }
+
+/* Why evaluate: the slogan, one line and three proofs, each a link. */
+.home .slogan { font-size: 64px; line-height: 1; letter-spacing: -0.035em; }
+.home .slogan s { color: #6b6f63; text-decoration-thickness: 4px; text-decoration-color: var(--accent, #b1e74f); }
+.home .mission-line { font-size: 1.2rem; line-height: 1.5; color: #e8f0d5; max-width: 34em; }
+.home .proofs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home .proofs a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
+.home .proofs a:hover { border-color: var(--accent, #b1e74f); }
+.home .proofs b { font-family: var(--display); font-size: 1.1rem; color: #f4f7ee; }
+.home .proofs b::after { content: " \2192"; color: var(--accent, #b1e74f); }
+.home .proofs span { font-size: 0.9rem; color: var(--dim); }
+
+/* How we are different: three bold claims, no heading. */
+.home .claims { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 72px auto 0; padding: 0 32px; box-sizing: border-box; }
+.home .claims-row { list-style: none; margin: 0; padding: 26px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.home .claims-row li { display: flex; flex-direction: column; gap: 6px; }
+.home .claims-row b { font-family: var(--display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent, #b1e74f); }
+.home .claims-row span { font-size: 0.95rem; color: #cdd2c4; }
+.home .claims + .band { margin-top: 92px; }
+.home .band + .claims { margin-top: 72px; }
+
+/* What you get: a row of tabs, and one picture in one frame. */
+.home .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.home .tabs-row button { padding: 8px 16px; border: 1px solid var(--hair); border-radius: 999px; background: var(--panel); color: #cdd2c4; font-family: var(--mono); font-size: 0.82rem; cursor: pointer; }
+.home .tabs-row button:hover { border-color: var(--accent, #b1e74f); color: #f4f7ee; }
+.home .tabs-row button[aria-current="true"] { background: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); color: #111111; }
+.home .tabs .slides-track { overflow-x: hidden; }
+.home .slides-dots { display: flex; gap: 8px; }
+/* The sample report: four screens in a 2 by 2 grid that breaks left across the rail. */
+.home .shots {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 20px;
+  margin: 8px 0 0 calc(-1 * (var(--rail) + var(--gutter)));
+  padding: 0;
+}
+.home .shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.home .shots img { display: block; width: 100%; height: auto; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; }
+.home .shots figcaption { font-size: 0.88rem; line-height: 1.45; color: #cdd2c4; }
+
+@media (max-width: 900px) {
+  .home .shots { margin-left: 0; }
+}
+
+@media (max-width: 640px) {
+  .home .shots { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,4 +1,4 @@
-"""The evaluation page at /physical-ai-evaluation carries the For labs section and leads to the console, Docs and Pricing."""
+"""The Product page at /physical-ai-evaluation: the problem, how teams solve it with us, the results, and Pricing."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from conftest import build_site
 
+ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
 ADDRESS = "https://positronic.ro/physical-ai-evaluation"
 
@@ -69,37 +70,81 @@ def test_the_page_leads_to_the_console_docs_pricing_and_the_leaderboard(site: Pa
         assert href in hrefs, href
 
 
-def test_the_bands_come_in_order_with_the_for_labs_section(site: Path) -> None:
+SECTIONS = [
+    ("problem", "The problem", "Robot AI needs an independent test"),
+    ("solution", "How teams solve it", "How teams solve it with us"),
+    ("results", "Results", "What you get and how you use it"),
+    ("start", "Pricing", "Start on your own and pay as you go"),
+]
+REPORT_SCREENS = ["summary", "successes", "replay", "episode"]
+
+
+def test_the_page_has_three_parts_and_pricing_in_order(site: Path) -> None:
     main = _main(_page(site))
     anchors = re.findall(r'<section class="band(?: close)?" id="([^"]+)">', main)
-    assert anchors == ["for-labs", "problem", "method", "protocol", "start"]
-    assert "<h2>Robot policy evaluation for labs</h2>" in _section(main, "for-labs")
+    assert anchors == [anchor for anchor, _, _ in SECTIONS]
+    for anchor, _, heading in SECTIONS:
+        assert f"<h2>{heading}</h2>" in _section(main, anchor)
 
 
-def test_the_page_keeps_the_for_labs_content(site: Path) -> None:
+def test_the_three_parts_carry_headings_only_and_no_cards(site: Path) -> None:
+    main = _main(_page(site))
+    for anchor, _, _ in SECTIONS[:3]:
+        assert '<div class="rail"></div>' in _section(main, anchor), anchor
+    assert '<span class="label">Pricing</span>' in _section(main, "start")
+    for gone in ('class="cards"', 'class="card"', "card-label", 'id="for-labs"', 'id="method"', 'id="protocol"'):
+        assert gone not in main, gone
+
+
+def test_the_page_keeps_its_head_partners_and_reel(site: Path) -> None:
     main = _main(_page(site))
     assert "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption>" in main
     assert '<section class="standing">' in main
+    assert '<span class="standing-role">Our public leaderboard</span>' in main
     assert '<source src="/media/hero-droid-grid.mp4" type="video/mp4">' in main
-    assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in main
-    assert '<a class="act act-ghost" href="https://phail.ai">See the benchmark' in main
+    assert '<a class="act act-ghost" href="https://phail.ai">See the leaderboard' in main
     assert "<form" not in main
 
 
-def test_each_card_opens_its_band_on_the_page(site: Path) -> None:
-    main = _main(_page(site))
-    cards = re.findall(r'<a class="card" href="([^"]+)"><span class="card-label">([^<]+)</span>', main)
-    assert cards == [("#problem", "Problem"), ("#method", "Method"), ("#protocol", "Protocol")]
-    for anchor, label in cards:
-        assert f'<span class="label">{label}</span>' in _section(main, anchor[1:])
-    steps = re.findall(r'<span class="step-verb">([^<]+)</span>', _section(main, "protocol"))
-    assert steps == ["You send", "We run", "You get"]
+def test_how_teams_solve_it_links_the_paper_and_the_harness(site: Path) -> None:
+    solution = _section(_main(_page(site)), "solution")
+    assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in solution
+    assert '<a href="https://github.com/Positronic-Robotics/positronic">on GitHub</a>' in solution
+    text = _text(solution)
+    for fact in ("a served endpoint, the weights or a container image", "the operator does not know which model runs",
+                 "The scoring is fixed before the first run.", "Every run is on video.", "We train no models and we sell no robots."):
+        assert fact in text, fact
 
 
-def test_the_page_sells_evaluation_and_names_phail_as_the_benchmark(site: Path) -> None:
-    text = _text(_main(_page(site)))
-    assert "PhAIL is our public benchmark for physical AI models." in text
-    assert "evals" not in text.lower()
+def test_results_say_what_you_get_and_show_the_sample_report(site: Path) -> None:
+    results = _section(_main(_page(site)), "results")
+    text = _text(results)
+    assert "a video of every run, the robot data, a score and a report" in text
+    assert "pick the best checkpoint, find where the model fails, track progress through training" in text
+    assert "show evidence to customers and investors" in text
+    shots = re.findall(r'<li><figure><img src="/media/report-sample-([a-z]+)\.webp" alt="[^"]+"[^>]*><figcaption>[^<]+</figcaption></figure></li>', results)
+    assert shots == REPORT_SCREENS
+    for screen in REPORT_SCREENS:
+        assert (site / "media" / f"report-sample-{screen}.webp").is_file(), screen
+
+
+def test_the_sample_report_is_two_by_two_and_one_column_on_a_phone() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    assert re.search(r"\.home \.shots \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);", css)
+    phone = css[css.rindex("@media (max-width: 640px)"):]
+    assert ".home .shots { grid-template-columns: minmax(0, 1fr); }" in phone
+
+
+def test_the_page_says_leaderboard_and_never_benchmark(site: Path) -> None:
+    html = _page(site)
+    assert "benchmark" not in html.lower()
+    assert "evals" not in _text(_main(html)).lower()
+
+
+def test_the_page_offers_no_place_on_the_leaderboard(site: Path) -> None:
+    text = _text(_main(_page(site))).lower()
+    for offer in ("submit to the leaderboard", "on the leaderboard", "to the leaderboard"):
+        assert offer not in text, offer
 
 
 def test_headings_write_simulation_in_full(site: Path) -> None:
@@ -111,7 +156,7 @@ def test_headings_write_simulation_in_full(site: Path) -> None:
 def test_the_page_says_in_simulation_where_it_names_no_tool(site: Path) -> None:
     main = _main(_page(site))
     assert "in simulators" not in main
-    assert main.count("on our real robots and in simulation") == 2
+    assert main.count("on our real robots and in simulation") == 1
 
 
 def test_the_evaluation_page_close_names_every_way_to_submit_and_no_commitment(site: Path) -> None:
@@ -128,10 +173,7 @@ def test_a_row_of_links_leads_to_each_section_of_the_page(site: Path) -> None:
     row = re.search(r'<nav class="section-links" aria-label="On this page">(.*?)</nav>', main, re.DOTALL)
     assert row
     links = re.findall(r'<a href="#([^"]+)">([^<]+)</a>', row.group(1))
-    assert links == [
-        ("for-labs", "For labs"), ("problem", "Why it is hard"), ("method", "How it works"),
-        ("protocol", "What you get"), ("start", "Pricing"),
-    ]
+    assert links == [(anchor, label) for anchor, label, _ in SECTIONS]
     for anchor, _ in links:
         _section(main, anchor)
     # The row sits under the partner logos, above the clip, so it shows near the top of the page.
