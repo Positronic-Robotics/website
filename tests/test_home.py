@@ -403,10 +403,13 @@ def test_what_you_get_is_a_video_tab_and_three_report_screens(site: Path) -> Non
     assert (ROOT / "content/media" / video.group(1)).stat().st_size < 1_000_000
     images = re.findall(r'<img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">', band)
     assert images == [
-        "report-sample-episode.webp",
-        "report-sample-successes.webp",
-        "report-sample-summary.webp",
+        "home-tab-robot-data.webp",
+        "home-tab-score.webp",
+        "home-tab-report.webp",
     ]
+    # Each screen has the shape of the episode video, so the tab frame keeps one height.
+    for width, height in re.findall(r'<img src="/media/home-tab-[^"]+" alt="[^"]+" width="(\d+)" height="(\d+)"', band):
+        assert int(width) * 9 == int(height) * 16
     for image in images:
         assert (ROOT / "content/media" / image).stat().st_size < 80_000
         assert (site / "media" / image).is_file()
