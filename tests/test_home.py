@@ -213,15 +213,14 @@ def test_the_mimic_quote_slot_says_it_is_a_placeholder(site: Path) -> None:
     )
 
 
-def test_the_partner_row_names_black_forest_labs_only_as_the_evaluator_of_flux_3_action(site: Path) -> None:
+def test_the_partner_row_ends_on_the_independence_line_and_names_no_black_forest_labs(site: Path) -> None:
     trusted = _section(site, "trusted")
     assert trusted.endswith(
-        '<p class="trusted-refs"><a href="https://bfl.ai/models/flux-3-action">'
-        "Black Forest Labs names Positronic as the independent evaluator of FLUX 3 Action</a></p>"
-        '<p class="trusted-independent">Independent: we train no models and we sell no robots.</p></section>'
+        '</ul><p class="trusted-independent">Independent: we train no models and we sell no robots.</p></section>'
     )
-    # Black Forest Labs is not a partner, so it has no logo in the row.
-    assert "trusted-bfl" not in trusted
+    # Black Forest Labs is not a partner: no logo, no line and no link in the row.
+    assert "trusted-bfl" not in trusted and "trusted-refs" not in trusted
+    assert "bfl.ai" not in trusted and "Black Forest Labs" not in trusted
     assert "before its release" not in (site / "index.html").read_text()
 
 
