@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 import phail_board
+import pricing
 from conftest import PHAIL_PAGE, PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -196,7 +197,7 @@ def test_the_phail_panel_shows_the_top_five_of_the_public_board(site: Path) -> N
     ]
     assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
     assert '<p class="toplist-foot">Updated 1 Dec 2026 · <a href="https://phail.ai">See the leaderboard</a></p>' in panel
-    assert "{PHAIL_BOARD}" not in (site / "index.html").read_text()
+    assert phail_board.PLACEHOLDER not in (site / "index.html").read_text()
 
 
 def _section(site: Path, cls: str) -> str:
@@ -271,7 +272,7 @@ def test_the_hero_names_the_real_robots_first_and_only_the_simulators_the_price_
     build_site(tmp_path / "out", source).check_returncode()
     hero = _sections(tmp_path / "out")[0]
     assert "Run it on a real Franka DROID arm or a two-arm YAM, and in the RoboLab simulator." in hero
-    assert "MolmoSpaces" not in hero and "{PRICE_PLACES}" not in hero
+    assert "MolmoSpaces" not in hero and pricing.PLACES_PLACEHOLDER not in hero
 
 
 def test_the_phail_band_links_the_leaderboard_only(site: Path) -> None:
@@ -385,7 +386,7 @@ def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_prici
     assert len(rig) == 1
     hero = _sections(tmp_path / "out")[0]
     assert f'<p class="hero-note">Pay as you go, <a href="/pricing">from ${sim:f} an episode in simulation</a>. ' in hero
-    assert "{PRICE_FROM}" not in hero
+    assert pricing.FROM_PLACEHOLDER not in hero
 
 
 def test_the_sample_report_is_four_small_slides(site: Path) -> None:
