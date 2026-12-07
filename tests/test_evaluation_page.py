@@ -73,7 +73,7 @@ def test_the_page_leads_to_the_console_docs_pricing_and_the_leaderboard(site: Pa
 SECTIONS = [
     ("problem", "The problem", "Physical AI needs an independent test"),
     ("solution", "How teams solve it", "How teams solve it with us"),
-    ("results", "Results", "What you get and how you use it"),
+    ("results", "Results", "What you get"),
     ("start", "Pricing", "Start on your own and pay as you go"),
 ]
 REPORT_SCREENS = ["summary", "successes", "replay", "episode"]
@@ -129,13 +129,13 @@ def test_how_teams_solve_it_links_the_paper_and_the_harness(site: Path) -> None:
         "a served endpoint, the weights or a container image",
         "Every model gets the same robot, the same objects and the same tasks.",
         "The operator does not know which model runs, the scoring is fixed before the first run, and every run is filmed.",
-        "It is built for coding agents: your agent submits the model, follows the run and reads the results.",
-        "Teams tell us it takes a few prompts to get a model running.",
         "You pay as you go, for each run, with nothing up front.",
         "We train no models and we sell no robots",
     ):
         assert fact in text, fact
     assert 'class="point"' not in solution
+    # The service is built for people; a coding agent is only one way to submit.
+    assert "built for coding agents" not in text.lower() and "few prompts" not in text
     assert '<a href="/contact?topic=welcome-credits">apply for welcome credits</a>' in solution
 
 
