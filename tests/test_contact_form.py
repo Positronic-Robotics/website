@@ -59,7 +59,7 @@ def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -
 
 def test_the_contact_page_names_custom_requests_and_large_volumes(site: Path) -> None:
     html = (site / "contact.html").read_text()
-    assert "<title>Contact Positronic Robotics: custom robot evaluation</title>" in html
+    assert "<title>Contact Positronic Robotics: evaluations, partnerships, press</title>" in html
     head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
     assert "<h1>Contact</h1>" in head
     assert "For custom requests, large volumes or other questions" in head

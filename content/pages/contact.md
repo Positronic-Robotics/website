@@ -1,9 +1,9 @@
-Title: Contact Positronic Robotics: custom robot evaluation
+Title: Contact Positronic Robotics: evaluations, partnerships, press
 Slug: contact
 Template: home
-Description: Write to Positronic Robotics about a custom robot evaluation, large volumes or other questions. Use the form, email hi@positronic.ro or book a call.
+Description: Talk to Positronic Robotics about custom robot evaluations, advice on physical AI models, partnerships, research or press, by form or email.
 Card_title: Contact
-Card_line: Custom requests, large volumes, other questions
+Card_line: Evaluations, partnerships, research and press
 
 <section class="page-head"><h1>Contact</h1><p class="hero-lede">For custom requests, large volumes or other questions, use the form or write to us.</p></section>
 
