@@ -391,3 +391,11 @@ def test_the_sample_report_is_four_small_slides(site: Path) -> None:
     assert (site / "theme/positronic/static/js/slides.js").is_file()
     # A share link of a run expires after 7 days, so the sample is pictures only.
     assert "app.positronic.ro" not in band
+
+
+def test_the_slides_fit_the_column_on_a_narrow_screen() -> None:
+    """The wide-screen rule pulls the slides left into the rail; a narrow screen has no rail, so a later rule undoes it."""
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    base = css.index(".home .slides { margin: 22px 0 0 calc(-1 * (var(--rail) + var(--gutter))); }")
+    narrow = css.rfind("@media (max-width: 900px) {\n  .home .slides { margin-left: 0; }\n}")
+    assert narrow > base
