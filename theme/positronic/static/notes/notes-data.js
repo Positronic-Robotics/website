@@ -63,6 +63,15 @@ window.LAUNCH_NOTES = [
   "strip": true
  },
  {
+  "id": "home-newbar",
+  "pages": [
+   "home"
+  ],
+  "target": ".newbar",
+  "change": "New thin bar at the very top: “New: <title of the newest blog post> · Read more”. It changes by itself with each new post.",
+  "why": "Your note of 7 Dec, 20:37. It replaces the “Latest” row lower on the page."
+ },
+ {
   "id": "home-h1",
   "pages": [
    "home"
@@ -114,7 +123,7 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.reel .toplist",
   "change": "Panel beside the video: “From PhAIL, the public leaderboard we run”, the top five models with “% success in 4 min”, the human reference, then “Physical AI labs can submit their model to PhAIL. Entries start on phail.ai, and a person reviews each one.” and “See the leaderboard”. It reads phail.ai at each build, so it shows the same numbers.",
-  "why": "Your notes of 7 Dec. “4 min” is the PhAIL rule: a run counts as a success only when the robot finishes the task within 240 seconds. No “Submit” button, and no link from a place on the board to a paid evaluation (the founders’ rule of 3 Dec)."
+  "why": "Your notes of 7 Dec. “4 min” is the PhAIL rule: a run counts as a success only when the robot finishes the task within 240 seconds. No “Submit” button, and no link from a place on the board to a paid evaluation (the founders’ rule of 3 Dec). The panel stays beside the video on a laptop screen. On this notes page the side list makes the page narrower, so the video and panel sit a little lower here than on the real site."
  },
  {
   "id": "home-refs",
@@ -139,9 +148,18 @@ window.LAUNCH_NOTES = [
   "pages": [
    "home"
   ],
-  "target": "#why",
-  "change": "Section “Why Positronic”, after How it works: “Hype” struck out, then “Evidence”; the line “A demo shows the best run. We show every run, on a real robot.”; and three bigger links: PhAIL, our paper, our open-source tools on GitHub.",
-  "why": "Your notes of 7 Dec (20:16). The order is now: heading, logos, the race video with the PhAIL panel, How it works, Why Positronic. The video stays above How it works, so the first screen keeps its proof."
+  "target": "#problem",
+  "change": "Part “The problem”: “Hype” struck out, then “Evidence”, and “A demo shows the best run. We show every run, on a real robot.” The label “Why Positronic” is gone.",
+  "why": "Your note of 7 Dec, 20:37: the page tells the problem first, then how we solve it."
+ },
+ {
+  "id": "home-solve",
+  "pages": [
+   "home"
+  ],
+  "target": "#solve",
+  "change": "New part “How we solve it”: three short lines. Real robots first: simulation when you need scale. Blind runs: the scoring is fixed before the first run. Independent: we train no models and we sell no robots.",
+  "why": "Your note of 7 Dec, 20:37. The row with PhAIL, the paper and open source moved to the end of the page."
  },
  {
   "id": "home-headings",
@@ -158,8 +176,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#how",
-  "change": "Section “How it works”, heading “Send your model. See how it performs.”: one line on what you send and how you submit (command line tool, Python client or a coding agent), the tabs below, and a link to the full list on the How it works page.",
-  "why": "Your notes of 7 Dec (20:16). It comes before Why Positronic. The heading keeps its two full stops, as you wrote it."
+  "change": "Part “What you get”, heading “Send your model. See how it performs.”: one line on what you send and how you submit, then four tabs.",
+  "why": "Your note of 7 Dec, 20:37: this part comes after the problem and the solution."
  },
  {
   "id": "home-report",
@@ -167,8 +185,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "“What you get” is now one row of tabs: Video, Robot data, Score, Report. A click shows one picture in one frame. “See a sample report” opens the Report tab. The long screens moved to the How it works page.",
-  "why": "Your note of 7 Dec: visual and compact. The screens are our own run: no customer name, no other client’s run."
+  "change": "Tabs Video, Robot data, Score, Report. The Video tab plays a real episode: Runway Praxis-1 puts the banana on the plate, at real speed. The other tabs show screens of a real report.",
+  "why": "Your note of 7 Dec, 20:37: a real video in the first tab."
  },
  {
   "id": "home-robots",
@@ -176,7 +194,7 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#robots",
-  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”.",
+  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”. The part is lower on the page and more compact: four columns in one row.",
   "why": "It names the true task sources."
  },
  {
@@ -185,8 +203,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#phail",
-  "change": "PhAIL section: heading “We make PhAIL, the public leaderboard for physical AI”, what it ranks, “A model on PhAIL gets a public, independent check.”, the latest result with its chart, and “See the leaderboard”. No “Submit your model” button.",
-  "why": "Your note of 7 Dec. The line on how entries start on phail.ai is now in the panel at the top, so it does not show twice. The How it works page and the check-out make no leaderboard offer."
+  "change": "PhAIL is one short block: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” and “See the leaderboard”. The progress graph is gone.",
+  "why": "Your note of 7 Dec, 20:37. The How it works page has the same block."
  },
  {
   "id": "home-phail-word",
@@ -198,22 +216,13 @@ window.LAUNCH_NOTES = [
   "why": "Your note of 7 Dec."
  },
  {
-  "id": "home-latest",
-  "pages": [
-   "home"
-  ],
-  "target": "#latest",
-  "change": "New row: the three newest blog posts, with picture, date and title. It updates by itself.",
-  "why": "A visitor sees an active company and finds the news."
- },
- {
   "id": "home-community",
   "pages": [
    "home"
   ],
   "target": "#community",
-  "change": "New last part before the close: “Join the community. People who build and test physical AI share results, tools and research.”, with “Join our Discord” and “Read the blog”.",
-  "why": "Your note of 7 Dec. Discord and the blog also stay in the footer."
+  "change": "Last part: “Join the community”, then three cards side by side: Discord, Our paper and Open source. Under them: “Read the blog”.",
+  "why": "Your note of 7 Dec, 20:37: the paper and open source go next to the Discord community."
  },
  {
   "id": "home-labs-box",
@@ -274,6 +283,15 @@ window.LAUNCH_NOTES = [
   "why": "This page is the last step before the check-out."
  },
  {
+  "id": "eval-quote",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "section.lead-quote",
+  "change": "The Runway quote (Andy Chen) is now larger and the first thing under the heading.",
+  "why": "Your note of 7 Dec, 20:37."
+ },
+ {
   "id": "eval-standing",
   "pages": [
    "evaluation"
@@ -298,8 +316,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#problem",
-  "change": "Part 1, “Robot AI needs an independent test”: your text on the problem. The labels Problem, Method and Protocol are gone, and so is the long text on trials and statistics.",
-  "why": "Your note of 7 Dec: three parts, less narration. Heading: “needs”, not “has no”, because PhAIL is one independent test."
+  "change": "Part 1, “Physical AI needs an independent test”: your text on the problem. The labels Problem, Method and Protocol are gone, and so is the long text on trials and statistics.",
+  "why": "Your note of 7 Dec: three parts, less narration. Heading: “needs”, not “has no”, because PhAIL is one independent test. Your note of 7 Dec, 20:37: “robot AI” is now “physical AI” in 3 places on this page. “Robot model” and “your model” stay."
  },
  {
   "id": "eval-solution",
@@ -316,7 +334,7 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#results",
-  "change": "Part 3: the video, the robot data, the score and the report, as four screens in a 2 by 2 grid, and what teams use them for. The results go to you alone.",
+  "change": "Part 3 opens with: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” Then the video, the robot data, the score and the report, as four screens, and what teams use them for.",
   "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page."
  },
  {
