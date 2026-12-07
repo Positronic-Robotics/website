@@ -390,3 +390,11 @@ def test_no_internal_link_names_labs(site: Path) -> None:
     for page in sorted(site.rglob("*.html")):
         hrefs = re.findall(r'href="([^"]+)"', page.read_text())
         assert [h for h in hrefs if re.match(r"(https://positronic\.ro)?/labs\b", h)] == [], page.relative_to(site)
+
+
+def test_the_slides_fit_the_column_on_a_narrow_screen() -> None:
+    """The wide-screen rule pulls the slides left into the rail; a narrow screen has no rail, so a later rule undoes it."""
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    base = css.index(".home .slides { margin: 22px 0 0 calc(-1 * (var(--rail) + var(--gutter))); }")
+    narrow = css.rfind("@media (max-width: 900px) {\n  .home .slides { margin-left: 0; }\n}")
+    assert narrow > base
