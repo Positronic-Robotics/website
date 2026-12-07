@@ -37,8 +37,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "footer.site-footer",
-  "change": "No change. The social links (LinkedIn, X, YouTube, GitHub) are a separate proposal: pull request #75.",
-  "why": "You can review the two proposals apart."
+  "change": "New “GitHub” link in the footer. It opens our open-source tools. The menu stays short. The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75.",
+  "why": "Your note of 7 Dec: GitHub in the footer and in the mission row, not in the menu."
  },
  {
   "id": "link-cards",
@@ -68,8 +68,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero h1",
-  "change": "New heading. It was “Test your physical AI on real robots and in sim.” The heading has no full stop.",
-  "why": "The first screen says what we sell, with the search word “evaluate” and “simulation” in full. Your note of 7 Dec: headings take no full stop. A small line above it asks “Is your model a top model?”."
+  "change": "New heading: “The new standard for physical AI evaluation”. It was “Test your physical AI on real robots and in sim.”",
+  "why": "Your pick of 7 Dec, until you choose the final headline. Other options: “Hype-free physical AI.”, “Real-robot evaluation for every team.”, “Know how your robot model performs before you deploy it.” The heading has no full stop, by your earlier rule for headings."
  },
  {
   "id": "home-lede",
@@ -77,8 +77,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .hero-lede",
-  "change": "New line: real robots first (a Franka DROID arm or a two-arm YAM), then the RoboLab and MolmoSpaces simulators, and what you get. “Detailed report” opens the sample report below. It was “Your coding agent submits your model…”",
-  "why": "Less text on top, real robots before simulation, and both robots we sell, not only the Franka arm (your notes, 7 Dec)."
+  "change": "New line: “Robots are everywhere. How well they will perform is still a guess. Test your model on real robots and in simulation, with a video and a score for every run.”",
+  "why": "Your text of 7 Dec. “Real robots” and “simulation” stay in the line for search."
  },
  {
   "id": "home-price",
@@ -122,17 +122,35 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.trusted .trusted-logos",
-  "change": "The logo row moves up, under the buttons, into the first screen. “Trusted by” is now “Customers and partners”: Runway (design partner), mimic, and Nebius (founding partner of PhAIL).",
-  "why": "Proof on the first screen (your notes, 7 Dec). Each company allows only these words. Runway: name and logo as design partner, no quote, no numbers."
+  "change": "One grey row of four logos under the buttons: Runway, Black Forest Labs, Nebius, mimic. No labels and no roles. Each logo opens the page where that company names us. The logos turn white when you point at them.",
+  "why": "Your notes of 7 Dec: one subtle row, black and white, no “design partner” or “founding partner”. Black Forest Labs names us as the evaluator on its FLUX 3 Action page. We have no written OK from them for the logo. A mimic quote goes under this row when mimic sends one."
  },
  {
-  "id": "home-independent",
+  "id": "home-mission",
   "pages": [
    "home"
   ],
-  "target": "section.trusted .trusted-independent",
-  "change": "New line under the logos: “Makers of the PhAIL leaderboard · Independent: we train no models and we sell no robots.” The PhAIL line was under the logo in the menu bar.",
-  "why": "You asked to move the PhAIL line into the proof row (your notes, 7 Dec) and to keep independence visible. Black Forest Labs stays off the row (your ruling, 7 Dec)."
+  "target": "#why",
+  "change": "New section “Why evaluate”, early on the page: “Hype” struck out, then “Evidence”; the line “Teams deploy robot AI models blind. We show how each model really performs on a real robot.”; and three links: PhAIL, our paper, our open-source tools on GitHub.",
+  "why": "Your note of 7 Dec: the mission early, with proof that links out. No offer of a place on the leaderboard."
+ },
+ {
+  "id": "home-claims",
+  "pages": [
+   "home"
+  ],
+  "target": "section.claims",
+  "change": "Three short bold claims, with no heading: Real robots first, Blind runs, Independent. Each has one short line under it.",
+  "why": "Your note of 7 Dec: “How we are different” as three claims that do not repeat “What you get”. They replace the line “Makers of the PhAIL leaderboard · Independent” under the logos, so no point shows twice."
+ },
+ {
+  "id": "home-headings",
+  "pages": [
+   "home"
+  ],
+  "target": "#how h2",
+  "change": "All section headings on the home page are bigger and bolder.",
+  "why": "Your note of 7 Dec: stronger headings."
  },
  {
   "id": "home-how",
@@ -140,8 +158,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#how",
-  "change": "“What you get” and “How it works” are now one short block: “You submit” and “You get”, then “No sales call, no upfront commitment. Built to work with coding agents.”",
-  "why": "The page was too long (your note, 7 Dec). The coding-agent point stays, with no “self-serve” and no “pay-as-you-go model” in a heading."
+  "change": "Section “How to evaluate”: one line on what you send and how you submit (command line tool, Python client or a coding agent), the tabs below, and a link to the full list on the Product page.",
+  "why": "Section headings in a “Why evaluate” / “How to evaluate” style (your note, 7 Dec). Only the most important things, with no repeats."
  },
  {
   "id": "home-report",
@@ -149,8 +167,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "The sample report is now a slideshow of four screens: report, successes, replay, one episode. Arrows and dots move it. The files are 164 KB in all.",
-  "why": "Shorter and more visual, like a demo. The screens are our own GR00T run: no customer name, no email, no other client’s run."
+  "change": "“What you get” is now one row of tabs: Video, Robot data, Score, Report. A click shows one picture in one frame. “See a sample report” opens the Report tab. The long screens moved to the Product page.",
+  "why": "Your note of 7 Dec: visual and compact. The screens are our own run: no customer name, no other client’s run."
  },
  {
   "id": "home-robots",
@@ -158,8 +176,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#robots",
-  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”, and the section “How we are different” is gone.",
-  "why": "It names the true task sources. Each point of “How we are different” is now in another section."
+  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”.",
+  "why": "It names the true task sources."
  },
  {
   "id": "home-phail",
@@ -167,8 +185,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#phail",
-  "change": "New PhAIL section: what it is, who it is for, the latest result (GPT-6.2 Astra first on DROID: Everyday tasks, 1 Dec) with its chart, and one link “See the leaderboard”. No “Submit your model”.",
-  "why": "PhAIL proves we measure well, and the latest result shows it is active. A leaderboard entry starts only on phail.ai, and a person reviews it (founders, 3 Dec)."
+  "change": "PhAIL section: heading “We make PhAIL, the public leaderboard for physical AI”, what it ranks, “A model on PhAIL gets a public, independent check. Entries start on phail.ai, and a person reviews each one.”, the latest result with its chart, and “See the leaderboard”. No “Submit your model” button.",
+  "why": "Your note of 7 Dec. This line is on the home page only: the Product page and the check-out make no leaderboard offer."
  },
  {
   "id": "home-phail-word",
@@ -176,8 +194,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#phail h2",
-  "change": "The heading says “benchmark”. The draft said “leaderboard”.",
-  "why": "Word rule: “benchmark” in a heading that names the test."
+  "change": "“Leaderboard” everywhere. The word “benchmark” is gone from the site text.",
+  "why": "Your note of 7 Dec."
  },
  {
   "id": "home-latest",
@@ -243,8 +261,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "section.page-head .actions",
-  "change": "New “Evaluate my model” opens the check-out. “Talk to us” opens Contact. “See the leaderboard” is now “See the benchmark”.",
-  "why": "This page is the last step before the check-out. “Benchmark” is our word for what we measure."
+  "change": "New “Evaluate my model” opens the check-out. “Talk to us” opens Contact. “See the leaderboard” stays.",
+  "why": "This page is the last step before the check-out."
  },
  {
   "id": "eval-standing",
@@ -252,8 +270,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "section.standing .standing-cell:nth-child(2)",
-  "change": "Under PhAIL: “Our public benchmark”. It was “Our physical AI leaderboard”.",
-  "why": "Word rule: “benchmark” for what we measure.",
+  "change": "Under PhAIL: “Our public leaderboard”. It was “Our physical AI leaderboard”.",
+  "why": "One word for PhAIL on every page: leaderboard.",
   "after": "section.standing"
  },
  {
@@ -262,26 +280,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "nav.section-links",
-  "change": "New row of links to the sections of this page: For labs, Why it is hard, How it works, What you get, Pricing.",
+  "change": "New row of links to the three parts of this page and the price: The problem, How teams solve it, Results, Pricing.",
   "why": "A long page gets a row of section links (your notes, 7 Dec)."
- },
- {
-  "id": "eval-for-labs",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#for-labs",
-  "change": "New section “Robot policy evaluation for labs”: the For labs content moves here.",
-  "why": "A lab reads one page, from the problem to the price."
- },
- {
-  "id": "eval-cards",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#for-labs + .cards",
-  "change": "The three cards open sections on this page, not the About page.",
-  "why": "The visitor stays on the path to the check-out."
  },
  {
   "id": "eval-problem",
@@ -289,26 +289,26 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#problem",
-  "change": "New section “Why physical AI evaluation is hard”. “Not simulation” is gone from the list of what does not count.",
-  "why": "It answers the “why” of the title. We now sell simulation, so we do not dismiss it."
+  "change": "Part 1, “Robot AI needs an independent test”: your text on the problem. The labels Problem, Method and Protocol are gone, and so is the long text on trials and statistics.",
+  "why": "Your note of 7 Dec: three parts, less narration. Heading: “needs”, not “has no”, because PhAIL is one independent test."
  },
  {
-  "id": "eval-method",
+  "id": "eval-solution",
   "pages": [
    "evaluation"
   ],
-  "target": "#method",
-  "change": "New section “How we evaluate robot models”: blind runs, fixed scoring, video, independence.",
-  "why": "It answers the “how” of the title. (Blind: the operator does not know which model runs.)"
+  "target": "#solution",
+  "change": "Part 2, “How teams solve it with us”: you send a model, we run it blind on real robots and in simulation with fixed scoring, and your own robots and operators stay on data collection.",
+  "why": "Your note of 7 Dec: the second part says how teams solve the problem with us."
  },
  {
-  "id": "eval-protocol",
+  "id": "eval-results",
   "pages": [
    "evaluation"
   ],
-  "target": "#protocol",
-  "change": "New section “What you send, what comes back”.",
-  "why": "A buyer sees what they give and get before they pay."
+  "target": "#results",
+  "change": "Part 3, “What you get and how you use it”: the video, the robot data, the score and the report, as four screens in a 2 by 2 grid, and what teams use them for. The results go to you alone.",
+  "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page."
  },
  {
   "id": "eval-pricing",
@@ -375,11 +375,15 @@ window.LAUNCH_TERMS = [
   "one try of a model at one task, 2 minutes by default."
  ],
  [
-  "Benchmark",
-  "fixed tasks and scores that compare models. PhAIL is ours."
- ],
- [
   "Simulation",
   "a computer copy of a robot and its scene."
+ ],
+ [
+  "Leaderboard",
+  "a public ranking of models on the same tasks and scores. PhAIL is ours."
+ ],
+ [
+  "Blind run",
+  "the operator does not know which model runs."
  ]
 ];
