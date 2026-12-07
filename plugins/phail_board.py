@@ -152,7 +152,7 @@ def panel(board: Board) -> str:
         '<aside class="toplist" aria-labelledby="toplist-title">'
         '<p class="toplist-kicker">From PhAIL, the public leaderboard we run</p>'
         '<h2 class="toplist-title" id="toplist-title">Top models on a real robot</h2>'
-        '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4 min</p>'
+        '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>'
         f'<ol class="toplist-rows">{rows}</ol>{ref}'
         '<p class="toplist-entry">Physical AI labs can submit their model to PhAIL. '
         'Entries start on <a href="https://phail.ai">phail.ai</a>, and a person reviews each one.</p>'
