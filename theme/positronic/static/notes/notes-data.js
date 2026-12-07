@@ -1,24 +1,13 @@
 // The review comments of the launch preview: what changes from positronic.ro, and why.
 window.LAUNCH_NOTES = [
  {
-  "id": "maker",
-  "pages": [
-   "*"
-  ],
-  "target": ".navbar-maker",
-  "change": "New line under the logo: “Makers of the PhAIL leaderboard”, linked to phail.ai.",
-  "why": "A credential on every page. It offers nothing to buy or join.",
-  "after": "header.navbar",
-  "strip": true
- },
- {
   "id": "menu",
   "pages": [
    "*"
   ],
   "target": "nav[aria-label=\"Site\"]",
-  "change": "Menu: Evaluation, Pricing, Docs, About, Blog, Contact. “Evaluation” replaces “For labs”; “Contact” is new.",
-  "why": "The whole site is for labs. One evaluation page ranks better in Google than two.",
+  "change": "Menu: Product, Pricing, Docs, About, Blog, Contact. “Product” replaces “For labs” and opens positronic.ro/physical-ai-evaluation; “Contact” is new. The menu stays at the top while you scroll.",
+  "why": "The whole site is for labs. One evaluation page ranks better in Google than two. “Product” and a menu that stays in view, as on Scale and Foxglove (your notes, 7 Dec).",
   "after": "header.navbar",
   "strip": true
  },
@@ -28,8 +17,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": ".navbar-app",
-  "change": "New button “Evaluate my model”: it opens the Evaluation page (on that page, the check-out). “Log in / Sign up” is now “Log in”.",
-  "why": "The Evaluation page explains the service, then ends with the check-out (your ruling, 3 Dec).",
+  "change": "New button “Evaluate my model”: it opens the Product page (on that page, the check-out). “Log in / Sign up” is now “Log in”.",
+  "why": "The Product page explains the service, then ends with the check-out (your ruling, 3 Dec).",
   "after": "header.navbar",
   "strip": true
  },
@@ -80,7 +69,7 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.hero h1",
   "change": "New heading. It was “Test your physical AI on real robots and in sim.” The heading has no full stop.",
-  "why": "The first screen says what we sell, with the search word “evaluate” and “simulation” in full. Your note of 7 Dec: headings take no full stop."
+  "why": "The first screen says what we sell, with the search word “evaluate” and “simulation” in full. Your note of 7 Dec: headings take no full stop. A small line above it asks “Is your model a top model?”."
  },
  {
   "id": "home-lede",
@@ -88,8 +77,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .hero-lede",
-  "change": "New line: a pay-as-you-go platform, two simulators and a real robot arm, on commercially relevant manipulation tasks, and what you get. It was “Your coding agent submits your model…”",
-  "why": "The old line read as if you need a coding agent. Your note of 7 Dec: broader words than “a real Franka arm”."
+  "change": "New line: real robots first (a Franka DROID arm or a two-arm YAM), then the RoboLab and MolmoSpaces simulators, and what you get. “Detailed report” opens the sample report below. It was “Your coding agent submits your model…”",
+  "why": "Less text on top, real robots before simulation, and both robots we sell, not only the Franka arm (your notes, 7 Dec)."
  },
  {
   "id": "home-price",
@@ -97,8 +86,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .hero-note",
-  "change": "New price line: from $0.08 an episode in simulation, no sales call, no upfront commitment. The price comes from the live price list.",
-  "why": "Pay-as-you-go evaluation is the launch. “No upfront commitment” is the accurate claim (your ruling, 3 Dec)."
+  "change": "One small line under the buttons: from the cheapest episode price in simulation, no sales call, no upfront commitment, and “Talk to us”. The price comes from the live price list.",
+  "why": "The price stays on the first screen, but as one small line under the buttons (your notes, 7 Dec). “No upfront commitment” is the accurate claim (your ruling, 3 Dec)."
  },
  {
   "id": "home-buttons",
@@ -106,17 +95,26 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .actions",
-  "change": "“Get started” is now “Evaluate my model”; it opens the Evaluation page. “Talk to us” opens the Contact page.",
-  "why": "The name says what happens next. The Evaluation page answers questions before the check-out (your ruling, 3 Dec)."
+  "change": "Two buttons: “Evaluate my model” (it was “Get started”) opens the Product page, and “See a sample report” opens the report below. “Talk to us” moves into the price line and opens Contact.",
+  "why": "The order of Scale and Foxglove: heading, one line, two buttons (your notes, 7 Dec). The Product page answers questions before the check-out (your ruling, 3 Dec)."
  },
  {
   "id": "home-reel",
   "pages": [
    "home"
   ],
-  "target": "section.reel",
-  "change": "The dark loop of one run is now an 18-second reel: a real Franka arm, runs of nine models, a report.",
-  "why": "Brighter, and it shows what we sell: real robots, a video of every run, a report."
+  "target": "section.reel figure",
+  "change": "The dark loop of one run is now a 20-second race: four models do the same task on the same real arm, at real speed. Each time and rank shows when its run ends. The line under it: real robot, real speed (1x), no remote control.",
+  "why": "A compact video with moving parts, real speed and the model names (your notes, 7 Dec). The runs and times come from phail.ai."
+ },
+ {
+  "id": "home-panel",
+  "pages": [
+   "home"
+  ],
+  "target": "section.reel .toplist",
+  "change": "New panel beside the video: the top five models of the PhAIL board, with % success, the human reference and “See the leaderboard”. It reads phail.ai at each build, so it shows the same numbers.",
+  "why": "Proof on the first screen: results only, with no offer of a place on the board (your notes, 7 Dec)."
  },
  {
   "id": "home-refs",
@@ -124,17 +122,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.trusted .trusted-logos",
-  "change": "“Trusted by” is now “Customers and partners”: Runway (design partner), mimic, and Nebius (founding partner of PhAIL). Black Forest Labs has no logo here.",
-  "why": "Each company allows only these words. Runway: name and logo as design partner, no quote, no numbers. Black Forest Labs is not a partner."
- },
- {
-  "id": "home-bfl",
-  "pages": [
-   "home"
-  ],
-  "target": "section.trusted .trusted-refs",
-  "change": "New line: “Black Forest Labs names Positronic as the independent evaluator of FLUX 3 Action”, linked to its page. “Referenced by…” and the Black Forest Labs quote are gone. The Runway quote is gone too.",
-  "why": "Our strongest outside proof, in words that Black Forest Labs’ own page supports. It waits for your choice of the words for this row."
+  "change": "The logo row moves up, under the buttons, into the first screen. “Trusted by” is now “Customers and partners”: Runway (design partner), mimic, and Nebius (founding partner of PhAIL).",
+  "why": "Proof on the first screen (your notes, 7 Dec). Each company allows only these words. Runway: name and logo as design partner, no quote, no numbers."
  },
  {
   "id": "home-independent",
@@ -142,18 +131,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.trusted .trusted-independent",
-  "change": "New line: “Independent: we train no models and we sell no robots.”",
-  "why": "It was a card in “How we are different”. You asked to keep independence visible."
- },
- {
-  "id": "home-mimic",
-  "pages": [
-   "home"
-  ],
-  "target": "section.testimonial .quote-empty",
-  "change": "New slot for a quote from mimic, marked “placeholder, not yet asked”.",
-  "why": "We will ask mimic for a quote. Nobody has asked yet, so we write no words for mimic. A real quote needs mimic’s written OK.",
-  "after": "section.testimonial"
+  "change": "New line under the logos: “Makers of the PhAIL leaderboard · Independent: we train no models and we sell no robots.” The PhAIL line was under the logo in the menu bar.",
+  "why": "You asked to move the PhAIL line into the proof row (your notes, 7 Dec) and to keep independence visible. Black Forest Labs stays off the row (your ruling, 7 Dec)."
  },
  {
   "id": "home-how",
@@ -216,7 +195,7 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.page-cta",
   "change": "The box “Running evals at scale? For labs” is gone.",
-  "why": "For labs is now part of the Evaluation page. “Evals” is jargon; the path never uses it."
+  "why": "For labs is now part of the Product page. “Evals” is jargon; the path never uses it."
  },
  {
   "id": "eval-address",
@@ -276,6 +255,15 @@ window.LAUNCH_NOTES = [
   "change": "Under PhAIL: “Our public benchmark”. It was “Our physical AI leaderboard”.",
   "why": "Word rule: “benchmark” for what we measure.",
   "after": "section.standing"
+ },
+ {
+  "id": "eval-sections",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "nav.section-links",
+  "change": "New row of links to the sections of this page: For labs, Why it is hard, How it works, What you get, Pricing.",
+  "why": "A long page gets a row of section links (your notes, 7 Dec)."
  },
  {
   "id": "eval-for-labs",
