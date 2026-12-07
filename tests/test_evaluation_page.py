@@ -112,15 +112,24 @@ def test_how_teams_solve_it_links_the_paper_and_the_harness(site: Path) -> None:
     assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in solution
     assert '<a href="https://github.com/Positronic-Robotics/positronic">on GitHub</a>' in solution
     text = _text(solution)
-    for fact in ("a served endpoint, the weights or a container image", "the operator does not know which model runs",
-                 "The scoring is fixed before the first run.", "Every run is on video.", "We train no models and we sell no robots."):
+    for fact in (
+        "a served endpoint, the weights or a container image",
+        "Every model gets the same robot, the same objects and the same tasks.",
+        "The operator does not know which model runs, the scoring is fixed before the first run, and every run is filmed.",
+        "It is built for coding agents: your agent submits the model, follows the run and reads the results.",
+        "Teams tell us it takes a few prompts to get a model running.",
+        "You pay as you go, for each run, with nothing up front.",
+        "We train no models and we sell no robots",
+    ):
         assert fact in text, fact
+    assert 'class="point"' not in solution
+    assert '<a href="/contact?topic=welcome-credits">apply for welcome credits</a>' in solution
 
 
-def test_results_say_what_you_get_and_show_the_sample_report(site: Path) -> None:
+def test_results_say_how_teams_use_them_and_show_the_sample_report(site: Path) -> None:
     results = _section(_main(_page(site)), "results")
     text = _text(results)
-    assert "a video of every run, the robot data, a score and a report" in text
+    assert "The results go to you alone." in text
     assert "pick the best checkpoint, find where the model fails, track progress through training" in text
     assert "show evidence to customers and investors" in text
     shots = re.findall(r'<li><figure><img src="/media/report-sample-([a-z]+)\.webp" alt="[^"]+"[^>]*><figcaption>[^<]+</figcaption></figure></li>', results)
@@ -179,3 +188,9 @@ def test_a_row_of_links_leads_to_each_section_of_the_page(site: Path) -> None:
         _section(main, anchor)
     # The row sits under the partner logos, above the clip, so it shows near the top of the page.
     assert main.index('class="standing"') < main.index("section-links") < main.index('class="reel"')
+
+
+def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> None:
+    about = (site / "about.html").read_text()
+    assert 'id="how-it-works"' not in about
+    assert "nobody picks" not in about.lower()

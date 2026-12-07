@@ -17,6 +17,8 @@ CHANNELS = [
     "social",
     "search",
     "referral",
+    "phail",
+    "event",
     "other",
 ]
 
@@ -57,12 +59,28 @@ def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -
     assert "contact-alt" not in html
 
 
-def test_the_contact_page_names_custom_requests_and_large_volumes(site: Path) -> None:
+# The topics the page head names, in its order, and the form's topic list with them.
+TOPICS = [
+    ("evaluations", "Large-volume or custom evaluations"),
+    ("advice", "Advice on physical AI models"),
+    ("partnerships", "Partnerships"),
+    ("research", "Research with universities"),
+    ("press", "Press and media"),
+    ("welcome-credits", "Welcome credits"),
+    ("other", "Other"),
+]
+
+
+def test_the_contact_page_lists_what_we_talk_about(site: Path) -> None:
     html = (site / "contact.html").read_text()
-    assert "<title>Contact Positronic Robotics: custom robot evaluation</title>" in html
+    assert "<title>Contact Positronic Robotics: evaluations, partnerships, press</title>" in html
     head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
     assert "<h1>Contact</h1>" in head
-    assert "For custom requests, large volumes or other questions" in head
+    assert (
+        "Talk to us about large-volume or custom evaluations, advice on physical AI models based on our data, "
+        "partnerships, research with universities, or press and media." in head
+    )
+    assert "custom requests" not in html
     assert "https://positronic.ro/contact" in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
 
 
@@ -73,11 +91,51 @@ def test_the_script_counts_clicks_on_the_book_a_call_link_the_page_shows(site: P
     assert holder and 'href="https://calendar.notion.so/' in holder.group(1)
 
 
-def test_the_form_asks_the_channel_as_a_list_of_ticks_above_the_fields(site: Path) -> None:
+def test_the_form_opens_with_the_topic_list(site: Path) -> None:
+    form = _form((site / "contact.html").read_text())
+    select = re.search(r'<select id="contact-topic" name="topic">(.*?)</select>', form, re.S)
+    assert select, "no topic list"
+    assert "required" not in select.group(0).split(">")[0]
+    options = re.findall(r'<option value="([^"]*)">([^<]+)</option>', select.group(1))
+    assert options == [("", "What is it about?"), *TOPICS]
+    assert form.index('name="topic"') < form.index("contact-heard") < form.index('name="email"')
+
+
+def test_welcome_credits_ask_what_the_team_builds_and_on_which_robot(site: Path) -> None:
+    form = _form((site / "contact.html").read_text())
+    credits = re.search(r'<div class="contact-credits" hidden>(.*?)</div>', form, re.S)
+    assert credits, "no hidden welcome-credits fields"
+    assert re.findall(r'<input [^>]*name="([^"]+)"', credits.group(1)) == ["builds", "robot"]
+    assert 'placeholder="What does your team build?"' in credits.group(1)
+    assert 'placeholder="Which robot or simulator?"' in credits.group(1)
+    script = SCRIPT.read_text()
+    assert 'var WELCOME_CREDITS = "welcome-credits";' in script
+    assert "form.elements.builds.required = asked;" in script
+    assert "form.elements.robot.required = asked;" in script
+
+
+def test_a_topic_link_opens_the_form_on_that_topic() -> None:
+    script = SCRIPT.read_text()
+    assert 'new URLSearchParams(window.location.search).get("topic")' in script
+    assert "body.note = noteWithTopic();" in script
+    assert 'lines.push("Topic: " + topic.options[topic.selectedIndex].text);' in script
+
+
+@pytest.mark.parametrize("page", ["pricing.html", "physical-ai-evaluation.html"])
+def test_welcome_credit_buttons_open_the_form_on_that_topic(site: Path, page: str) -> None:
+    html = (site / page).read_text()
+    assert '<a class="act act-ghost" href="/contact?topic=welcome-credits">Apply for welcome credits</a>' in html or (
+        '<a class="act act-primary" href="/contact?topic=welcome-credits">Apply for welcome credits</a>' in html
+    )
+    assert "welcome-credits" in dict(TOPICS)
+
+
+def test_the_form_asks_the_channel_as_an_optional_list_of_ticks_above_the_fields(site: Path) -> None:
     form = _form((site / "contact.html").read_text())
     heard = re.search(r'<fieldset class="contact-heard">(.*?)</fieldset>', form, re.S)
     assert heard, "no channel ticks"
-    assert "<select" not in form
+    assert "<select" not in heard.group(1)
+    assert '<span class="contact-optional">(optional)</span>' in heard.group(1)
     assert re.findall(r'<input type="checkbox" name="heard_from" value="([^"]*)"', heard.group(1)) == CHANNELS
     detail = re.search(r'<input [^>]*name="heard_from_detail"[^>]*>', heard.group(1))
     assert detail, "no detail field for Other"
@@ -94,9 +152,10 @@ def test_the_browser_posts_the_lead_straight_to_phail_with_its_source_and_page()
     assert "body.page = window.location.pathname;" in script
 
 
-def test_the_browser_sends_nothing_until_a_channel_is_ticked() -> None:
+def test_the_browser_sends_the_form_with_no_channel_ticked() -> None:
     script = SCRIPT.read_text()
-    assert script.index("if (!heard.length)") < script.index("fetch(LEADS_URL,")
+    assert "if (!heard.length)" not in script
+    assert "body.heard_from = heard;" in script
 
 
 def test_no_function_stands_between_the_form_and_phail() -> None:
