@@ -3,6 +3,7 @@ Slug: index
 Template: home
 Card_title: Robot evaluation
 Card_line: Your model on real robots and in simulation
+Close: none
 
 <section class="hero"><h1>Is your model a <em>top model</em>?</h1><p class="hero-sub">The new standard for physical AI evaluation</p><p class="hero-lede">Test your robot model on real robots and in simulation. See every run, with a video and a score.</p><div class="actions actions-even"><a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a><a class="act act-ghost" href="#report">See a sample report</a></div></section>
 
