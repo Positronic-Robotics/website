@@ -28,7 +28,7 @@ SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
 RIG_NAMES = ["Real robot: Franka DROID", "Real robot: two-arm YAM"]
 ROBOT_NAMES = ["Franka FR3 (DROID)", "Bimanual YAM"]
-HERO_ROBOT = "a real Franka arm"
+HERO_ROBOT = "a real robot arm"
 
 _price_list: dict | None = None
 
