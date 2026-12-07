@@ -37,10 +37,10 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
-            ("Product", "https://positronic.ro/physical-ai-evaluation"),
+            ("How it works", "https://positronic.ro/physical-ai-evaluation"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("About", "https://positronic.ro/about"),
+            ("Team", "https://positronic.ro/about"),
             ("Blog", "https://positronic.ro/blog"),
             ("Contact", "https://positronic.ro/contact"),
         ], page
@@ -57,11 +57,11 @@ def test_the_menu_has_no_for_labs_item(site: Path) -> None:
         assert "For labs" not in header and "positronic.ro/labs" not in header, page
 
 
-def test_product_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
+def test_how_it_works_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
         site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("Product" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("How it works" in current) == (page == "physical-ai-evaluation.html"), page
         assert ("Contact" in current) == (page == "contact.html"), page
 
 
@@ -269,3 +269,15 @@ def test_pricing_offers_welcome_credits_with_no_amount(site: Path) -> None:
     assert "A person reviews each request and replies from hi@positronic.ro." in credits
     assert '<a class="act act-primary" href="/contact?topic=welcome-credits">Apply for welcome credits</a>' in credits
     assert "$" not in credits
+
+
+# A name keeps its capitals: the leaderboard, the competition, a partner's product.
+PHYSICAL_AI_NAMES = re.compile(r"Physical AI\s+(Leaderboard|Competition|Workbench)")
+
+
+def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
+    """The site's own pages; a blog post keeps the title case of its headline."""
+    for page in ["index.html", "contact.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "privacy.html", "terms.html"]:
+        text = re.sub(r"<[^>]+>", "", (site / page).read_text())
+        text = PHYSICAL_AI_NAMES.sub("", text)
+        assert not re.search(r"[a-z,]\s+Physical AI", text), page
