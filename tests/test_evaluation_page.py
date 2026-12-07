@@ -67,7 +67,7 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head", "flow", "trust", "page-quote", "price"]
+SECTIONS = ["page-head", "flow", "trust", "page-quote", "pay"]
 
 
 def test_the_page_runs_intro_steps_trust_quote_price_and_nothing_else(site: Path) -> None:
@@ -126,14 +126,14 @@ def test_the_runway_quote_sits_between_trust_and_the_price_line(site: Path) -> N
     quote = _section(main, "page-quote")
     assert quote.startswith('<section class="page-quote"><figure class="quote quote-lead"><blockquote>Positronic lets us evaluate checkpoints continuously')
     assert "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption>" in quote
-    assert main.index('class="trust"') < main.index('class="page-quote"') < main.index('class="price"')
+    assert main.index('class="trust"') < main.index('class="page-quote"') < main.index('class="pay"')
     assert main.count("<blockquote>") == 1
 
 
 def test_the_page_closes_with_the_price_line_and_two_buttons(site: Path) -> None:
-    price = _section(_main(_page(site)), "price")
+    price = _section(_main(_page(site)), "pay")
     # The fixture: $0.21 for the cheapest simulator episode, $30 for a real-robot episode, both of 2 minutes.
-    assert ('<p class="price-line">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot. '
+    assert ('<p class="pay-line">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot. '
             "Welcome credits for new teams.</p>") in price
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', price) == [
         (f"{APP}/start", "Evaluate my model"),

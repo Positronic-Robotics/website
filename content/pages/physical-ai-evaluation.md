@@ -11,4 +11,4 @@ Description: Why physical AI models need evaluation on real robots and in simula
 
 <section class="page-quote"><figure class="quote quote-lead"><blockquote>Positronic lets us evaluate checkpoints continuously as we train, so we can course-correct our research quickly. Day-to-day evaluation doesn’t compete with our robot fleet or operators for time, which keeps them focused on data collection and real-world deployment.</blockquote><figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>
 
-<section class="price" id="start"><p class="price-line">{PRICE_LINE}</p><div class="actions"><a class="act act-primary" href="{APP_URL}/start">Evaluate my model</a><a class="act act-ghost" href="/contact?topic=welcome-credits">Apply for welcome credits</a></div></section>
+<section class="pay" id="start"><p class="pay-line">{PRICE_LINE}</p><div class="actions"><a class="act act-primary" href="{APP_URL}/start">Evaluate my model</a><a class="act act-ghost" href="/contact?topic=welcome-credits">Apply for welcome credits</a></div></section>
