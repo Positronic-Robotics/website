@@ -34,8 +34,8 @@ def test_every_page_closes_with_evaluate_my_model_above_the_footer(site: Path) -
         evaluate = f"{APP}/start" if page.name == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
         assert f'<a class="page-cta-button" href="{evaluate}">Evaluate my model</a>' in close, page.name
         assert html.index("</main>") < html.index(close) < html.index('<footer class="site-footer">'), page.name
-        assert "No sales call, no upfront commitment. For custom requests" in close, page.name
-        assert "For custom requests, large volumes or other questions, use the" in close, page.name
+        assert "No sales call, no upfront commitment. To talk to us, use the" in close, page.name
+        assert "custom requests" not in close, page.name
         assert '<a href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in close, page.name
 
 
@@ -44,7 +44,7 @@ def test_the_close_links_the_contact_page(site: Path) -> None:
         assert 'use the <a href="https://positronic.ro/contact">contact form</a>' in _close(page.read_text()), page.name
 
 
-def test_about_shows_the_founders_after_how_it_works_and_independence(site: Path) -> None:
+def test_about_shows_the_founders_after_independence(site: Path) -> None:
     labels = re.findall(r'<span class="label">([^<]+)</span>', (site / "about.html").read_text())
-    assert labels == ["How it works", "Independence", "Founders", "Backing"]
+    assert labels == ["Independence", "Founders", "Backing"]
     assert 'src="theme/positronic/static/img/founder-sergey.jpg"' in (site / "about.html").read_text()
