@@ -604,7 +604,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 /* ---- Home: the product, step by step -------------------------------------- */
 
 .home .hero + .band,
-.home .testimonial + .band { margin-top: 92px; }
+.home .reel + .band { margin-top: 92px; }
 
 /* The two hero buttons share one width and one height. */
 .home .actions-even { display: grid; grid-template-columns: repeat(2, 13rem); }
@@ -630,9 +630,52 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .env-name { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #e8f0d5; }
 .home .env-price { font-size: 0.85rem; color: var(--dim); }
 
-/* The clip takes the width of the text above it. */
-.home .hero + .reel { margin-top: 48px; }
-.home .hero + .reel figure { max-width: none; }
+/* The first screen: the hero, the proof row, then the clip beside the PhAIL panel. The
+   hero is short, so the logo row and the top of the clip fit in a 1440x900 window. */
+.home .hero { padding-top: 28px; text-align: center; }
+.home .hero .hero-lede { max-width: 52em; margin-left: auto; margin-right: auto; font-size: 1.12rem; margin-top: 20px; }
+.home .hero-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent, #b1e74f); }
+.home .hero-lede a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
+.home .hero-lede a:hover { color: var(--accent, #b1e74f); }
+.home .hero .actions { margin-top: 22px; }
+.home .hero .hero-note { margin-top: 14px; font-size: 0.8rem; color: var(--dim); }
+.home .hero + .trusted { margin-top: 36px; }
+.home .hero + .trusted .trusted-logos { margin-top: 12px; }
+.home .hero + .trusted .trusted-independent { margin-top: 14px; font-size: 0.8rem; }
+.home .trusted-independent a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.45); }
+.home .trusted + .reel {
+  max-width: 1180px;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.home .trusted + .reel figure { max-width: none; margin: 0; }
+
+/* The PhAIL panel: the top five models of the real-robot board, with the numbers phail.ai shows. */
+.home .toplist { padding: 16px 18px 14px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; text-align: left; }
+.home .toplist-kicker { margin: 0; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent, #b1e74f); }
+.home .toplist-title { margin: 6px 0 0; font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: #f2f5ea; }
+.home .toplist-sub { margin: 4px 0 10px; font-size: 0.78rem; color: var(--dim); }
+.home .toplist-rows { list-style: none; margin: 0; padding: 0; }
+.home .toplist-row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-rows: auto 4px; column-gap: 10px; row-gap: 4px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--hair); }
+.home .toplist-rank { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
+.home .toplist-model { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 7px; min-width: 0; text-align: left; }
+.home .toplist-name { font-size: 0.92rem; font-weight: 600; color: #e8f0d5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home .toplist-maker { font-size: 0.72rem; color: var(--dim); }
+.home .toplist-score { font-family: var(--mono); font-size: 0.95rem; color: #e8f0d5; }
+.home .toplist-row-lead .toplist-score, .home .toplist-row-lead .toplist-rank { color: var(--accent, #b1e74f); }
+.home .toplist-bar { grid-column: 2 / 4; height: 4px; background: #23271f; border-radius: 2px; overflow: hidden; }
+.home .toplist-bar span { display: block; height: 100%; background: #6f8a3c; }
+.home .toplist-row-lead .toplist-bar span { background: var(--accent, #b1e74f); }
+.home .toplist-ref { margin: 8px 0 0; font-family: var(--mono); font-size: 0.74rem; color: var(--dim); }
+.home .toplist-foot { margin: 8px 0 0; font-size: 0.8rem; color: var(--dim); }
+.home .toplist-foot a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .toplist-foot a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+@media (max-width: 900px) {
+  .home .trusted + .reel { grid-template-columns: minmax(0, 1fr); }
+}
 
 .home .more { font-size: 0.95rem; }
 .home .more a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
@@ -652,14 +695,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .trusted-mimic svg { width: 96px; }
 .home .trusted-independent { margin: 26px 0 0; font-family: var(--mono); font-size: 0.85rem; color: var(--accent, #b1e74f); }
 
-/* The marked slot for a mimic quote, under the logos. */
-.home .testimonial {
-  max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px);
-  margin: 46px auto 0;
-  padding: 0 32px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
 
 
 /* How it works: what you submit and what you get, side by side. */
@@ -705,10 +740,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .flow { grid-template-columns: minmax(0, 1fr); }
   .home .slide figure { padding: 10px 10px 12px; }
   .home .actions-even { grid-template-columns: minmax(0, 1fr); }
-  .home .hero + .reel { margin-top: 36px; }
   .home .trusted { margin-top: 56px; }
-  .home .testimonial .quote { padding: 18px 20px; }
-  .home .testimonial .quote blockquote { font-size: 1.08rem; }
   .home .posts { grid-template-columns: minmax(0, 1fr); }
   .home .trusted-logos { gap: 16px 24px; }
   .home .trusted-runway svg { width: 76px; }

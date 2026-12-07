@@ -8,7 +8,8 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from conftest import PRICE_LIST, build_site
+import phail_board
+from conftest import PHAIL_PAGE, PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
@@ -37,24 +38,29 @@ def _band(site: Path, label: str) -> str:
     return bands[0]
 
 
-def test_home_opens_on_the_headline_the_offer_a_pay_as_you_go_line_and_two_buttons(site: Path) -> None:
-    # The fixture: the cheapest 2-min sim episode is MolmoSpaces at $0.21, a 2-min rig episode is $30.
+def test_home_opens_on_the_headline_one_short_line_two_buttons_and_a_small_price_line(site: Path) -> None:
+    # The fixture: the cheapest 2-min sim episode is MolmoSpaces at $0.21.
     assert _sections(site)[0] == (
-        '<section class="hero"><h1>Evaluate your physical AI model on <em>real robots</em> and in simulation</h1>'
-        '<p class="hero-lede">A pay-as-you-go platform to evaluate your physical AI model in RoboLab, MolmoSpaces and on a real robot arm, '
-        'on commercially relevant manipulation tasks. You get a video of every episode, a score and, on a real robot, a detailed report.</p>'
-        '<p class="hero-note">Pay as you go: from $0.21 an episode in simulation, no sales call, no upfront commitment. '
-        '<a href="/pricing">See pricing</a></p>'
+        '<section class="hero"><p class="hero-kicker">Is your model a top model?</p>'
+        '<h1>Evaluate your physical AI model on <em>real robots</em> and in simulation</h1>'
+        '<p class="hero-lede">Run it on a real Franka DROID arm or a two-arm YAM, and in the RoboLab and MolmoSpaces simulators. '
+        'You get a video of every episode, a score and, from a real robot, a <a href="#report">detailed report</a>.</p>'
         '<div class="actions actions-even">'
         '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a>'
-        '<a class="act act-ghost" href="/labs#talk">Talk to us</a></div></section>'
+        '<a class="act act-ghost" href="#report">See a sample report</a></div>'
+        '<p class="hero-note">Pay as you go, <a href="/pricing">from $0.21 an episode in simulation</a>. '
+        'No sales call, no upfront commitment. <a href="/labs#talk">Talk to us</a></p></section>'
     )
+
+
+def test_the_detailed_report_link_lands_on_the_sample_report(site: Path) -> None:
+    assert 'id="report"' in _band(site, "Sample report")
 
 
 def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
     for page in ("index.html", "labs.html"):
         hero = _main((site / page).read_text()).split("</section>", 1)[0]
-        assert re.search(r'<section class="hero"><h1>[^<]*<em>[^<]+</em>', hero), page
+        assert re.search(r'<section class="hero">(?:<p class="hero-kicker">[^<]+</p>)?<h1>[^<]*<em>[^<]+</em>', hero), page
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert css.count(".home h1 em {") == 1
 
@@ -64,8 +70,10 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
         label = re.search(r'<span class="label">([^<]+)</span>', section)
         return label.group(1) if label else re.match(r'<section class="([^"]+)"', section).group(1)
 
+    # The logo row comes before the clip, so both fit the first screen of a 1440x900 window.
+
     assert [name(s) for s in _sections(site)] == [
-        "hero", "reel", "trusted", "testimonial", "How it works", "Sample report", "Robots and simulators", "PhAIL", "Latest",
+        "hero", "trusted", "reel", "How it works", "Sample report", "Robots and simulators", "PhAIL", "Latest",
     ]
     main = _main((site / "index.html").read_text())
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
@@ -159,8 +167,8 @@ def test_where_it_runs_lists_only_the_simulators_the_price_list_names(tmp_path: 
     assert re.findall(r'<span class="env-name">([^<]+)</span>', html) == ["Franka FR3 (DROID)", "Bimanual YAM", "RoboLab"]
 
 
-def test_the_clip_of_one_public_phail_run_sits_under_the_buttons(site: Path) -> None:
-    reel = _sections(site)[1]
+def test_the_clip_and_the_phail_panel_sit_under_the_logo_row(site: Path) -> None:
+    reel = _section(site, "reel")
     assert re.findall(r'<video [^>]*src="([^"]+)"', reel) == ["/media/phail-droid-1086.mp4"]
     assert 'poster="/media/phail-droid-1086-poster.jpg"' in reel
     assert "<figcaption" not in reel
@@ -168,10 +176,27 @@ def test_the_clip_of_one_public_phail_run_sits_under_the_buttons(site: Path) -> 
     assert clip.stat().st_size < 5_000_000
     assert (site / "media/phail-droid-1086.mp4").is_file() and (site / "media/phail-droid-1086-poster.jpg").is_file()
     assert not (ROOT / "content/media/episode-1086.mp4").exists()
-    # The clip sits in the hero's box, so it takes the width of the headline and the sub-line.
+    assert reel.endswith("</figure>" + phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text())) + "</section>")
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
-    assert ".home .hero + .reel figure { max-width: none; }" in css
-    assert "1064px" not in css and "1000px" not in css
+    assert ".home .trusted + .reel {" in css
+    assert ".home .hero + .reel" not in css
+
+
+def test_the_phail_panel_shows_the_top_five_of_the_public_board(site: Path) -> None:
+    panel = _section(site, "reel").split("</figure>", 1)[1]
+    rows = re.findall(
+        r'<span class="toplist-rank">([^<]+)</span><span class="toplist-model"><span class="toplist-name">([^<]+)</span>'
+        r'<span class="toplist-maker">([^<]+)</span></span><span class="toplist-score">([^<]+)</span>', panel)
+    assert rows == [
+        ("1", "GPT-6.2 Astra", "OpenAI", "80.9"),
+        ("2–5", "FLUX-mimic-x", "mimic", "68.1"),
+        ("2–6", "Cosmos3 Nano", "NVIDIA", "64.4"),
+        ("2–6", "Praxis-1", "Runway", "62.8"),
+        ("2–8", "Claude Fable 5.2", "Anthropic", "60.7"),
+    ]
+    assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
+    assert '<p class="toplist-foot">Updated 1 Dec 2026 · <a href="https://phail.ai">See the leaderboard</a></p>' in panel
+    assert "{PHAIL_BOARD}" not in (site / "index.html").read_text()
 
 
 def _section(site: Path, cls: str) -> str:
@@ -198,22 +223,14 @@ def test_the_home_page_quotes_no_partner(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     assert "Andy Chen" not in main and "Referenced by" not in main
     assert "independent third-party evaluations" not in main
-    assert re.findall(r"<blockquote>([^<]+)</blockquote>", main) == ["Quote from mimic: placeholder, not yet asked."]
+    assert "<blockquote" not in main and "placeholder" not in main.lower() and "testimonial" not in main
 
 
-def test_the_mimic_quote_slot_says_it_is_a_placeholder(site: Path) -> None:
-    """Nobody has asked mimic for a quote yet, so the slot puts no words in mimic's name."""
-    card = _section(site, "testimonial")
-    assert card == (
-        '<section class="testimonial"><figure class="quote quote-empty"><blockquote>Quote from mimic: placeholder, not yet asked.</blockquote>'
-        "<figcaption>mimic</figcaption></figure></section>"
-    )
-
-
-def test_the_partner_row_ends_on_the_independence_line_and_names_no_black_forest_labs(site: Path) -> None:
+def test_the_partner_row_ends_on_the_phail_and_independence_line_and_names_no_black_forest_labs(site: Path) -> None:
     trusted = _section(site, "trusted")
     assert trusted.endswith(
-        '</ul><p class="trusted-independent">Independent: we train no models and we sell no robots.</p></section>'
+        '</ul><p class="trusted-independent"><a href="https://phail.ai">Makers of the PhAIL leaderboard</a> · '
+        "Independent: we train no models and we sell no robots.</p></section>"
     )
     # Black Forest Labs is not a partner: no logo, no line and no link in the row.
     assert "trusted-bfl" not in trusted and "trusted-refs" not in trusted
@@ -246,14 +263,14 @@ def test_the_home_page_never_says_evals(site: Path) -> None:
     assert re.search(r"\bevals\b", (ROOT / "content/pages/index.md").read_text(), re.IGNORECASE) is None
 
 
-def test_the_hero_names_only_the_simulators_the_price_list_names(tmp_path: Path) -> None:
+def test_the_hero_names_the_real_robots_first_and_only_the_simulators_the_price_list_names(tmp_path: Path) -> None:
     price_list = json.loads(PRICE_LIST.read_text())
     price_list["sim"] = [line for line in price_list["sim"] if line["simulator"] == "robolab"]
     source = tmp_path / "pricing.json"
     source.write_text(json.dumps(price_list))
     build_site(tmp_path / "out", source).check_returncode()
     hero = _sections(tmp_path / "out")[0]
-    assert "evaluate your physical AI model in RoboLab and on a real robot arm, on commercially relevant manipulation tasks." in hero
+    assert "Run it on a real Franka DROID arm or a two-arm YAM, and in the RoboLab simulator." in hero
     assert "MolmoSpaces" not in hero and "{PRICE_PLACES}" not in hero
 
 
@@ -367,7 +384,7 @@ def test_the_hero_price_line_takes_the_cheapest_sim_and_the_rig_total_from_prici
     rig = {total for row, total in totals if row.startswith("Real robot")}
     assert len(rig) == 1
     hero = _sections(tmp_path / "out")[0]
-    assert f'<p class="hero-note">Pay as you go: from ${sim:f} an episode in simulation, no sales call, no upfront commitment. ' in hero
+    assert f'<p class="hero-note">Pay as you go, <a href="/pricing">from ${sim:f} an episode in simulation</a>. ' in hero
     assert "{PRICE_FROM}" not in hero
 
 
