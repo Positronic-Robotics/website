@@ -28,8 +28,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "section.page-cta",
-  "change": "New close on every page: an “Evaluate my model” button, “No sales call, no upfront commitment.”, and a line for custom requests and large volumes.",
-  "why": "Every page ends with the next step and the promise that you can start alone. A buyer with custom needs finds the contact (your ruling, 3 Dec: “no sales call, no upfront commitment” on every page)."
+  "change": "New close on every page: an “Evaluate my model” button, “No sales call, no upfront commitment.”, and “To talk to us, use the contact form or write to hi@positronic.ro”.",
+  "why": "Every page ends with the next step and the promise that you can start alone. Your note of 7 Dec: the old line “For custom requests, large volumes or other questions” went, so the close does not repeat the Contact page topics."
  },
  {
   "id": "footer",
@@ -37,8 +37,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "footer.site-footer",
-  "change": "New “GitHub” link in the footer. It opens our open-source tools. The menu stays short. The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75.",
-  "why": "Your note of 7 Dec: GitHub in the footer and in the mission row, not in the menu."
+  "change": "New links in the footer: GitHub (our open-source tools), Discord and Blog. The menu stays short. The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75.",
+  "why": "Your notes of 7 Dec: GitHub, Discord and the blog in the footer, not in the menu."
  },
  {
   "id": "link-cards",
@@ -207,6 +207,15 @@ window.LAUNCH_NOTES = [
   "why": "A visitor sees an active company and finds the news."
  },
  {
+  "id": "home-community",
+  "pages": [
+   "home"
+  ],
+  "target": "#community",
+  "change": "New last part before the close: “Join the community. People who build and test physical AI share results, tools and research.”, with “Join our Discord” and “Read the blog”.",
+  "why": "Your note of 7 Dec. Discord and the blog also stay in the footer."
+ },
+ {
   "id": "home-labs-box",
   "pages": [
    "home"
@@ -298,8 +307,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#solution",
-  "change": "Part 2, “How teams solve it with us”: you send a model, we run it blind on real robots and in simulation with fixed scoring, and your own robots and operators stay on data collection.",
-  "why": "Your note of 7 Dec: the second part says how teams solve the problem with us."
+  "change": "Part 2, “How teams solve it with us”, in plain paragraphs: the same robot, objects and tasks for every model; the operator does not know which model runs; the scoring is fixed; every run is filmed. Then: built for coding agents, “a few prompts to get a model running”, and pay as you go, with a link to apply for welcome credits. “What you send, what comes back” is folded in.",
+  "why": "Your note of 7 Dec: the method read dry. The text follows Vladimir’s post in pull request #71. The same method band on About is gone, so it shows in one place."
  },
  {
   "id": "eval-results",
@@ -307,7 +316,7 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#results",
-  "change": "Part 3, “What you get and how you use it”: the video, the robot data, the score and the report, as four screens in a 2 by 2 grid, and what teams use them for. The results go to you alone.",
+  "change": "Part 3: the video, the robot data, the score and the report, as four screens in a 2 by 2 grid, and what teams use them for. The results go to you alone.",
   "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page."
  },
  {
@@ -316,8 +325,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#start",
-  "change": "The contact form at the end is gone. Now: “Start on your own and pay as you go”, “No sales call, no upfront commitment”, every way to submit (command line tool, Python client or coding agent), and the check-out button.",
-  "why": "The price and the path to the check-out sit together. Before, no page showed both. A coding agent is one way to submit, not the only one."
+  "change": "The contact form at the end is gone. Now: “Start on your own and pay as you go”, “No sales call, no upfront commitment”, every way to submit, the check-out button, “See pricing” and “Apply for welcome credits”.",
+  "why": "The price and the path to the check-out sit together. Your note of 7 Dec: offer welcome credits near “See pricing”."
  },
  {
   "id": "pricing-commitment",
@@ -327,6 +336,33 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head .hero-lede",
   "change": "New in the price line: “No sales call, no upfront commitment.”",
   "why": "Your ruling, 3 Dec: this line on every page of the path. Volume discounts still need committed spend, so the line says “upfront”."
+ },
+ {
+  "id": "pricing-account",
+  "pages": [
+   "pricing"
+  ],
+  "target": "section.page-head .pf-steps",
+  "change": "“Sign up” is now “Create an account”, with one line under it: “Create a free account, add funds or apply for welcome credits, then submit your model.”",
+  "why": "Your note of 7 Dec: the button now says what the account is for."
+ },
+ {
+  "id": "pricing-example",
+  "pages": [
+   "pricing"
+  ],
+  "target": "#rates .pf-example",
+  "change": "New line under the table: “On a real robot, each run costs a fixed $6, plus $3 for each minute the robot works. A 2-minute run costs $12, a 3-minute run $15.” The figures come from the live price list.",
+  "why": "Your note of 7 Dec: “+ $3 per minute” alone was not clear. The line names the real robot, because a simulator has other rates."
+ },
+ {
+  "id": "pricing-credits",
+  "pages": [
+   "pricing"
+  ],
+  "target": "#welcome-credits",
+  "change": "New part “Welcome credits: apply”. The button opens the contact form with the topic “Welcome credits” chosen. The form then asks what the team builds and on which robot or simulator. No amount shows.",
+  "why": "Your note of 7 Dec. A person reviews each request and replies from hi@positronic.ro."
  },
  {
   "id": "pricing-talk",
@@ -343,8 +379,26 @@ window.LAUNCH_NOTES = [
    "contact"
   ],
   "target": "section.page-head",
-  "change": "New page positronic.ro/contact. Today this address shows “page not found”.",
-  "why": "A short address works in bios and posts. You approved this content on 3 Dec."
+  "change": "New page positronic.ro/contact. Its first line: “Talk to us about large-volume or custom evaluations, advice on physical AI models based on our data, partnerships, research with universities, or press and media.”",
+  "why": "Your note of 7 Dec. Today this address shows “page not found”."
+ },
+ {
+  "id": "contact-topic",
+  "pages": [
+   "contact"
+  ],
+  "target": "#contact-topic",
+  "change": "New list “What is it about?” with the same topics, plus “Welcome credits” and “Other”. “Welcome credits” adds two fields: what the team builds, and the robot or simulator.",
+  "why": "Your note of 7 Dec. The topic arrives at hi@ at the top of the message."
+ },
+ {
+  "id": "contact-heard",
+  "pages": [
+   "contact"
+  ],
+  "target": ".contact-heard",
+  "change": "“How did you hear about us?” is now optional, with two new answers: “The PhAIL leaderboard” and “An event”.",
+  "why": "Your note of 7 Dec. Until phail.ai pull request #213 is live, these two answers are saved as “Other”, with the answer kept."
  },
  {
   "id": "contact-form",
