@@ -576,7 +576,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
   .home .step { border-right: 0; border-bottom: 1px solid var(--hair); padding: 18px 0; }
   .home .step:not(:first-child) { padding-left: 0; }
   .home .step:last-child { border-bottom: 0; }
-  .home .slides { margin-left: 0; }
 }
 
 @media (max-width: 640px) {
@@ -708,6 +707,10 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .slides-dots { display: flex; gap: 8px; }
 .home .slides-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #3a3f33; cursor: pointer; }
 .home .slides-dots button[aria-current="true"] { background: var(--accent, #b1e74f); }
+/* A narrow screen has no rail: the slides take the column width. */
+@media (max-width: 900px) {
+  .home .slides { margin-left: 0; }
+}
 .home #phail h3 { margin: 32px 0 8px; }
 
 /* Latest: the three newest blog posts, each a card with its image. */
