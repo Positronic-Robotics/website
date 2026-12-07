@@ -365,7 +365,6 @@ def test_how_we_are_different_has_three_top_points_then_the_rest(site: Path) -> 
     ]
     also = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', section)
     assert also == [
-        ("/docs", "Built for coding agents"),
         ("#trusted", "Trusted by top labs"),
         ("#phail", "We run PhAIL, the public leaderboard"),
     ]
