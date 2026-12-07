@@ -150,10 +150,12 @@ def panel(board: Board) -> str:
     updated = f"Updated {_updated(board.updated)} · " if board.updated else ""
     return (
         '<aside class="toplist" aria-labelledby="toplist-title">'
-        '<p class="toplist-kicker">PhAIL, the public leaderboard</p>'
+        '<p class="toplist-kicker">From PhAIL, the public leaderboard we run</p>'
         '<h2 class="toplist-title" id="toplist-title">Top models on a real robot</h2>'
-        '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success</p>'
+        '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4 min</p>'
         f'<ol class="toplist-rows">{rows}</ol>{ref}'
+        '<p class="toplist-entry">Physical AI labs can submit their model to PhAIL. '
+        'Entries start on <a href="https://phail.ai">phail.ai</a>, and a person reviews each one.</p>'
         f'<p class="toplist-foot">{updated}<a href="https://phail.ai">See the leaderboard</a></p>'
         "</aside>"
     )
