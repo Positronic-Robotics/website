@@ -28,7 +28,7 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "section.page-cta",
-  "change": "New close on every page: an “Evaluate my model” button, “No sales call, no upfront commitment.”, and “To talk to us, use the contact form or write to hi@positronic.ro”.",
+  "change": "New close on every page except the home page and the How it works page: an “Evaluate my model” button, “No sales call, no upfront commitment.”, and “To talk to us, use the contact form or write to hi@positronic.ro”.",
   "why": "Every page ends with the next step and the promise that you can start alone. Your note of 7 Dec: the old line “For custom requests, large volumes or other questions” went, so the close does not repeat the Contact page topics."
  },
  {
@@ -167,8 +167,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#price",
-  "change": "Block 5, the price: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.”, then “Evaluate my model”. “Welcome credits” opens the Pricing page.",
-  "why": "Your plan of 21:13. The two prices come from the live price list at each build, so they stay correct."
+  "change": "Block 5, the price: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.”, then “Evaluate my model”. “Welcome credits” opens the Pricing page. The close band with a second “Evaluate my model” button is gone from this page.",
+  "why": "Your plan of 21:13. The two prices come from the live price list at each build, so they stay correct. Your last note: one button, next to the price."
  },
  {
   "id": "home-removed",
@@ -261,8 +261,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#start",
-  "change": "The page ends with the price line “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.” and two buttons: “Evaluate my model” and “Apply for welcome credits”.",
-  "why": "Your plan of 21:13. It is the same line as on the home page, from the same live price list."
+  "change": "The page ends with the price line “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.” and two buttons: “Evaluate my model” and “Apply for welcome credits”. The close band with a second “Evaluate my model” button is gone from this page.",
+  "why": "Your plan of 21:13. It is the same line as on the home page, from the same live price list. Your last note: one button, next to the price."
  },
  {
   "id": "pricing-commitment",
