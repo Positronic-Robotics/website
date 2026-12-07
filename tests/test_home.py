@@ -203,7 +203,7 @@ def test_the_phail_panel_shows_the_top_five_of_the_public_board(site: Path) -> N
     ]
     assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
     assert '<p class="toplist-kicker">From PhAIL, the public leaderboard we run</p>' in panel
-    assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4 min</p>' in panel
+    assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>' in panel
     assert ('<p class="toplist-entry">Physical AI labs can submit their model to PhAIL. Entries start on '
             '<a href="https://phail.ai">phail.ai</a>, and a person reviews each one.</p>') in panel
     assert '<p class="toplist-foot">Updated 1 Dec 2026 · <a href="https://phail.ai">See the leaderboard</a></p>' in panel
