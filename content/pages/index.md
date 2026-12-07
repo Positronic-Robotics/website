@@ -1,6 +1,7 @@
 Title: Positronic Robotics: physical AI evaluation on real robots and in sim
 Slug: index
 Template: home
+Close: none
 
 <section class="hero"><h1>Test your physical AI on <em>real robots</em> and in sim.</h1><p class="hero-lede">Your coding agent submits your model. We run it and send back a video, the robot data and a score for every episode.</p><div class="actions actions-even"><a class="act act-primary" href="{APP_URL}/start">Get started</a><a class="act act-ghost" href="/contact">Talk to us</a></div></section>
 
