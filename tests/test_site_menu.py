@@ -40,7 +40,6 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
             ("How it works", "https://positronic.ro/physical-ai-evaluation"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("Team", "https://positronic.ro/about"),
             ("Blog", "https://positronic.ro/blog"),
             ("Contact", "https://positronic.ro/contact"),
         ], page
@@ -93,6 +92,23 @@ def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) ->
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
         assert '<a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>' in footer, page
         assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
+
+
+def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
+        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Team", "Privacy policy", "Cookie settings"], page
+        assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
+
+
+def test_the_team_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> None:
+    """A small team keeps its page out of the top menu, as product sites do; the footer links it."""
+    for page in PAGES:
+        html = (site / page).read_text()
+        footer = _block(html, r'<footer class="site-footer">.*?</footer>')
+        assert '<a href="https://positronic.ro/about" class="site-footer-link">Team</a>' in footer, page
+        assert "/about" not in _block(html, r'<header class="navbar">.*?</header>'), page
 
 
 def test_the_logo_goes_home(site: Path) -> None:

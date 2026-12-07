@@ -16,10 +16,16 @@ sys.path.insert(0, str(ROOT / "plugins"))
 
 
 def build_site(
-    out: Path, price_list: Path = PRICE_LIST, console_script: Path = CONSOLE_SCRIPT, content: Path = ROOT / "content"
+    out: Path,
+    price_list: Path = PRICE_LIST,
+    console_script: Path = CONSOLE_SCRIPT,
+    content: Path = ROOT / "content",
+    extra_settings: list[str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
+    """`extra_settings` are Pelican's `-e` overrides, each `NAME=<JSON value>`."""
+    extra = ["-e", *extra_settings] if extra_settings else []
     return subprocess.run(
-        [sys.executable, "-m", "pelican", str(content), "-s", "publishconf.py", "-o", str(out), "-q"],
+        [sys.executable, "-m", "pelican", str(content), "-s", "publishconf.py", "-o", str(out), "-q", *extra],
         cwd=ROOT,
         env={
             "PYTHONPATH": str(ROOT),

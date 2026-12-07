@@ -2,9 +2,9 @@
 
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
-JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
-of the default length, from the same list and the same math. Its hero names the cheapest simulator
-episode. A failed read, or a simulator or hosting with no display name, fails the build.
+JSON file (the tests pass a fixture). The home page's price line names the cheapest simulator episode
+and the real-robot episode, each of the default length, and `{PRICE_LINE}` gives the same two prices
+as one sentence. A failed read, or a simulator or hosting with no display name, fails the build.
 """
 
 from __future__ import annotations
@@ -17,10 +17,11 @@ from pathlib import Path
 from pelican import signals
 
 RATES_PLACEHOLDER = "{PRICE_RATES}"
-ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
-FROM_PLACEHOLDER = "{PRICE_FROM}"
+SIM_EPISODE_PLACEHOLDER = "{PRICE_SIM_EPISODE}"
+ROBOT_EPISODE_PLACEHOLDER = "{PRICE_ROBOT_EPISODE}"
 EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
-PLACEHOLDERS = (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, FROM_PLACEHOLDER, EXAMPLE_PLACEHOLDER)
+LINE_PLACEHOLDER = "{PRICE_LINE}"
+PLACEHOLDERS = (RATES_PLACEHOLDER, SIM_EPISODE_PLACEHOLDER, ROBOT_EPISODE_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER)
 # The run lengths, in minutes, that the Pricing page works out under its table.
 EXAMPLE_MINUTES = (2, 3)
 DEFAULT_LENGTH_SEC = 120
@@ -28,7 +29,6 @@ DEFAULT_LENGTH_SEC = 120
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
 RIG_NAMES = ["Real robot: Franka DROID", "Real robot: two-arm YAM"]
-ROBOT_NAMES = ["Franka FR3 (DROID)", "Bimanual YAM"]
 
 _price_list: dict | None = None
 
@@ -119,36 +119,32 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not any(p in text for p in PLACEHOLDERS):
+    if not text or not any(mark in text for mark in PLACEHOLDERS):
         return
     assert _price_list is not None
     text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
-    text = text.replace(FROM_PLACEHOLDER, price_from(_price_list))
-    content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
+    text = text.replace(SIM_EPISODE_PLACEHOLDER, money(sim_episode(_price_list)))
+    text = text.replace(ROBOT_EPISODE_PLACEHOLDER, money(robot_episode(_price_list)))
+    content._content = text.replace(LINE_PLACEHOLDER, price_line(_price_list))
 
 
-def _environment(kind: str, name: str, total: Decimal) -> str:
+def sim_episode(price_list: dict) -> Decimal:
+    """The cheapest simulator episode of the default length, at any hosting."""
+    return min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
+
+
+def robot_episode(price_list: dict) -> Decimal:
+    """A real-robot episode of the default length: every rig has the one rate."""
+    return episode_total(*_rig_rates(price_list))
+
+
+def price_line(price_list: dict) -> str:
+    """The pay-as-you-go line: the cheapest simulator episode and a real-robot episode, both of the default length."""
     return (
-        f'<li class="env"><span class="env-kind">{kind}</span><span class="env-name">{name}</span>'
-        f'<span class="env-price">from {money(total)} per {DEFAULT_LENGTH_SEC // 60}-min episode</span></li>'
+        f"Pay as you go: from {money(sim_episode(price_list))} an episode in simulation, "
+        f"{money(robot_episode(price_list))} on a real robot. "
+        "Welcome credits for new teams."
     )
-
-
-def environments(price_list: dict) -> str:
-    """The home page list: the real robots, then each simulator in the list at its cheapest hosting."""
-    rig_total = episode_total(*_rig_rates(price_list))
-    items = [_environment("Real robot", name, rig_total) for name in ROBOT_NAMES]
-    for simulator, name in SIMULATOR_NAMES.items():
-        totals = [episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"] if line["simulator"] == simulator]
-        if totals:
-            items.append(_environment("Simulator", name, min(totals)))
-    return "".join(items)
-
-
-def price_from(price_list: dict) -> str:
-    """The home hero line: the cheapest simulator episode, at the default length."""
-    sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
-    return f"from {money(sim_total)} an episode in simulation"
 
 
 def register() -> None:
