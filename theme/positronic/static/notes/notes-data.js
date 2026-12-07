@@ -270,8 +270,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "section.standing .standing-cell:nth-child(2)",
-  "change": "Under PhAIL: “Our public leaderboard”. It was “Our physical AI leaderboard”.",
-  "why": "One word for PhAIL on every page: leaderboard.",
+  "change": "Under PhAIL: “Our public leaderboard”. It was “Our physical AI leaderboard”. Runway and Nebius are grey, with no “Design partner” or “Founding partner of PhAIL”.",
+  "why": "One word for PhAIL on every page: leaderboard. Partner logos in grey with no roles, as on the home page (your notes, 7 Dec).",
   "after": "section.standing"
  },
  {
