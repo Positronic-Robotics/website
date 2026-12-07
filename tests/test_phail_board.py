@@ -11,7 +11,6 @@ from conftest import PHAIL_PAGE
 
 def test_the_board_holds_the_ranked_rows_and_the_human_reference_of_the_droid_board_only() -> None:
     board = phail_board.parse(PHAIL_PAGE.read_text())
-    assert board.updated == "2026-12-01"
     assert board.reference == phail_board.Row("–", "Human operator", "", "95.5", reference=True)
     assert [(row.rank, row.name, row.maker, row.score) for row in board.models] == [
         ("1", "GPT-6.2 Astra", "OpenAI", "80.9"),
@@ -45,13 +44,11 @@ def test_a_page_without_the_board_fails_the_build() -> None:
         phail_board.parse("<html><body><p>Maintenance</p></body></html>")
 
 
-def test_the_panel_sends_entries_to_phail_and_sells_no_place_on_the_board() -> None:
-    """An entry starts on phail.ai and a person reviews it; the panel ties no place to a paid evaluation."""
+def test_the_panel_links_to_phail_once_and_sells_no_place_on_the_board() -> None:
+    """The panel makes no offer to submit a model; it ties no place to a paid evaluation."""
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
-    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [
-        ("https://phail.ai", "phail.ai"),
-        ("https://phail.ai", "See the leaderboard"),
-    ]
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [("https://phail.ai", "See the full leaderboard")]
+    assert "submit" not in panel.lower() and "Updated" not in panel
     assert 'class="act' not in panel and "<button" not in panel
     assert "$" not in panel and "pricing" not in panel and "evaluat" not in panel.lower()
     assert panel.count('<li class="toplist-row') == phail_board.SHOWN
