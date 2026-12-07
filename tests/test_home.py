@@ -78,7 +78,7 @@ def test_home_sections_come_in_the_approved_order(site: Path) -> None:
     # The logo row comes before the clip, so both fit the first screen of a 1440x900 window.
 
     assert [name(s) for s in _sections(site)] == [
-        "hero", "trusted", "reel", "Why evaluate", "claims", "How to evaluate", "Robots and simulators", "PhAIL", "Latest",
+        "hero", "trusted", "reel", "Why evaluate", "claims", "How to evaluate", "Robots and simulators", "PhAIL", "Latest", "Community",
     ]
     main = _main((site / "index.html").read_text())
     assert "Proof" not in main and "What you get back" not in main and "Where it runs" not in main
@@ -261,7 +261,8 @@ def test_the_price_line_is_quieter_than_the_name(site: Path) -> None:
 def test_home_has_no_for_labs_card_and_no_closing_call_to_action(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     assert "labs-cta" not in main and "home-more" not in main
-    assert '<section class="band" id="latest">' in _sections(site)[-1]
+    assert '<section class="band" id="latest">' in _sections(site)[-2]
+    assert '<section class="band community" id="community">' in _sections(site)[-1]
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert "labs-cta" not in css
 
@@ -466,3 +467,11 @@ def test_the_home_page_fits_a_phone_screen_in_one_column_of_claims() -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     phone = [sel for media, sel, _ in _css_rules(css) if "max-width: 640px" in media]
     assert ".home .proofs, .home .claims-row" in phone
+
+
+def test_the_home_page_ends_with_the_community_on_discord_and_the_blog(site: Path) -> None:
+    community = _sections(site)[-1]
+    assert "<h2>Join the community</h2>" in community
+    assert "<p>People who build and test physical AI share results, tools and research.</p>" in community
+    assert '<a class="act act-primary" href="https://discord.gg/PXvBy4NBgv">Join our Discord</a>' in community
+    assert '<a class="act act-ghost" href="/blog">Read the blog</a>' in community
