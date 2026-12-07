@@ -45,8 +45,13 @@ def test_a_page_without_the_board_fails_the_build() -> None:
         phail_board.parse("<html><body><p>Maintenance</p></body></html>")
 
 
-def test_the_panel_shows_results_only_and_offers_no_place_on_the_board() -> None:
+def test_the_panel_sends_entries_to_phail_and_sells_no_place_on_the_board() -> None:
+    """An entry starts on phail.ai and a person reviews it; the panel ties no place to a paid evaluation."""
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
-    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [("https://phail.ai", "See the leaderboard")]
-    assert "submit" not in panel.lower() and "your model" not in panel.lower()
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [
+        ("https://phail.ai", "phail.ai"),
+        ("https://phail.ai", "See the leaderboard"),
+    ]
+    assert 'class="act' not in panel and "<button" not in panel
+    assert "$" not in panel and "pricing" not in panel and "evaluat" not in panel.lower()
     assert panel.count('<li class="toplist-row') == phail_board.SHOWN
