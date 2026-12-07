@@ -18,6 +18,9 @@ from pelican import signals
 
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
+EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
+# The run lengths, in minutes, that the Pricing page works out under its table.
+EXAMPLE_MINUTES = (2, 3)
 DEFAULT_LENGTH_SEC = 120
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
@@ -95,6 +98,16 @@ def rate_rows(price_list: dict) -> str:
     return "".join(rows)
 
 
+def example(price_list: dict) -> str:
+    """The real-robot rates in words, with the cost of a run of each length in `EXAMPLE_MINUTES`."""
+    episode, minute = _rig_rates(price_list)
+    first, second = (money(episode + minute * m) for m in EXAMPLE_MINUTES)
+    return (
+        f"On a real robot, each run costs a fixed {money(episode)}, plus {money(minute)} for each minute the robot works. "
+        f"A {EXAMPLE_MINUTES[0]}-minute run costs {first}, a {EXAMPLE_MINUTES[1]}-minute run {second}."
+    )
+
+
 def _read(pelican) -> None:
     global _price_list
     settings = pelican.settings
@@ -104,10 +117,10 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not (RATES_PLACEHOLDER in text or ENVIRONMENTS_PLACEHOLDER in text):
+    if not text or not any(mark in text for mark in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, EXAMPLE_PLACEHOLDER)):
         return
     assert _price_list is not None
-    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list))
+    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
     content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
 
 

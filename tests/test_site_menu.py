@@ -88,6 +88,13 @@ def test_every_footer_links_the_toolkit_on_github_and_the_menu_does_not(site: Pa
         assert "github.com" not in _block(html, r'<header class="navbar">.*?</header>'), page
 
 
+def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        assert '<a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>' in footer, page
+        assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
+
+
 def test_the_logo_goes_home(site: Path) -> None:
     header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
     assert '<a href="https://positronic.ro/" class="navbar-brand">' in header
@@ -104,7 +111,9 @@ def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: P
 
 def test_pricing_centers_its_buttons_like_the_home_page(site: Path) -> None:
     hero = _block((site / "pricing.html").read_text(), r'<section class="page-head">.*?</section>')
-    assert f'<div class="actions"><a class="act act-primary" href="{APP}/signin">Sign up</a>' in hero
+    assert f'<div class="actions"><a class="act act-primary" href="{APP}/signin">Create an account</a>' in hero
+    assert '<p class="pf-steps">Create a free account, add funds or apply for welcome credits, then submit your model.</p>' in hero
+    assert "Sign up" not in hero
     assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in hero
     css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
     assert "justify-content: flex-start" not in css
@@ -239,3 +248,24 @@ def test_a_simulator_with_no_display_name_fails_the_build(tmp_path: Path) -> Non
 
 def test_an_unreadable_price_list_fails_the_build(tmp_path: Path) -> None:
     assert build_site(tmp_path / "out", tmp_path / "missing.json").returncode != 0
+
+
+def test_pricing_works_out_a_real_robot_run_from_the_live_rates(site: Path) -> None:
+    # The fixture's real-robot rates: $10 a run and $10 a minute.
+    html = (site / "pricing.html").read_text()
+    rates = _block(html, r'<section class="band close" id="rates">.*?</section>')
+    assert rates.index("</table>") < rates.index('<p class="pf-example">')
+    assert (
+        '<p class="pf-example">On a real robot, each run costs a fixed $10, plus $10 for each minute the robot works. '
+        "A 2-minute run costs $30, a 3-minute run $40.</p>" in rates
+    )
+    assert "{PRICE_EXAMPLE}" not in html
+
+
+def test_pricing_offers_welcome_credits_with_no_amount(site: Path) -> None:
+    html = (site / "pricing.html").read_text()
+    credits = _block(html, r'<section class="band" id="welcome-credits">.*?</section>')
+    assert "<h2>Welcome credits: apply</h2>" in credits
+    assert "A person reviews each request and replies from hi@positronic.ro." in credits
+    assert '<a class="act act-primary" href="/contact?topic=welcome-credits">Apply for welcome credits</a>' in credits
+    assert "$" not in credits
