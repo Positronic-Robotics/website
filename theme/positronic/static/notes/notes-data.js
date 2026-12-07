@@ -325,8 +325,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#solution",
-  "change": "Part 2, “How teams solve it with us”, in plain paragraphs: the same robot, objects and tasks for every model; the operator does not know which model runs; the scoring is fixed; every run is filmed. Then: built for coding agents, “a few prompts to get a model running”, and pay as you go, with a link to apply for welcome credits. “What you send, what comes back” is folded in.",
-  "why": "Your note of 7 Dec: the method read dry. The text follows Vladimir’s post in pull request #71. The same method band on About is gone, so it shows in one place."
+  "change": "Part 2, “How teams solve it with us”, in plain paragraphs: the same robot, objects and tasks for every model; the operator does not know which model runs; the scoring is fixed; every run is filmed. Then pay as you go, with a link to apply for welcome credits. “What you send, what comes back” is folded in.",
+  "why": "Your note of 7 Dec: the method read dry. The text follows Vladimir’s post in pull request #71. The same method band on About is gone, so it shows in one place. Your note of 20:58: the line “built for coding agents” is gone, because the service is built for people. A coding agent stays only as one way to submit, next to the command line tool and the Python client."
  },
  {
   "id": "eval-results",
@@ -334,8 +334,8 @@ window.LAUNCH_NOTES = [
    "evaluation"
   ],
   "target": "#results",
-  "change": "Part 3 opens with: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” Then the video, the robot data, the score and the report, as four screens, and what teams use them for.",
-  "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page."
+  "change": "Part 3, “What you get”, opens with: “PhAIL is our public leaderboard. Your own evaluation is private: the results go to you alone.” Then the video, the robot data, the score and the report, as four screens, and what teams use them for.",
+  "why": "Your note of 7 Dec: the results, and what the team does with them. The long screens moved here from the home page. Your note of 20:58: the heading was “What you get and how you use it”. Now it is “What you get”, because each team decides how it uses the results."
  },
  {
   "id": "eval-pricing",
