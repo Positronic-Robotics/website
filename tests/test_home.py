@@ -390,3 +390,8 @@ def test_every_phone_rule_of_the_home_page_comes_after_its_base_rule() -> None:
     assert late == []
 
 
+
+
+def test_the_proof_video_and_the_video_tab_play_different_runs(site: Path) -> None:
+    clips = re.findall(r'<video src="/media/([^"]+)"', _main((site / "index.html").read_text()))
+    assert len(clips) == 2 and len(set(clips)) == 2, clips
