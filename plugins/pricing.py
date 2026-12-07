@@ -3,8 +3,8 @@
 The console serves the list at `<APP_URL>/api/pricing.get` with no key, and its own Pricing page reads
 the same list, so the website carries no copy of a price. `PRICING_SOURCE` names another URL or a local
 JSON file (the tests pass a fixture). The home page lists each environment at the cost of one episode
-of the default length, from the same list and the same math. Its hero names the simulators in the list
-beside the real robot, and the cheapest simulator episode. A failed read, or
+of the default length, from the same list and the same math. Its hero names the real robots, then the
+simulators in the list, and the cheapest simulator episode. A failed read, or
 a simulator or hosting with no display name, fails the build.
 """
 
@@ -28,7 +28,7 @@ SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
 RIG_NAMES = ["Real robot: Franka DROID", "Real robot: two-arm YAM"]
 ROBOT_NAMES = ["Franka FR3 (DROID)", "Bimanual YAM"]
-HERO_ROBOT = "a real robot arm"
+HERO_ROBOTS = "a real Franka DROID arm or a two-arm YAM"
 
 _price_list: dict | None = None
 
@@ -143,11 +143,11 @@ def _simulators(price_list: dict) -> list[str]:
 
 
 def places(price_list: dict) -> str:
-    """The home hero's places: each simulator in the list, then the real robot."""
+    """The home hero's places: the real robots first, then each simulator in the list."""
     simulators = _simulators(price_list)
     if not simulators:
-        return f"on {HERO_ROBOT}"
-    return f"in {', '.join(simulators)} and on {HERO_ROBOT}"
+        return f"on {HERO_ROBOTS}"
+    return f"on {HERO_ROBOTS}, and in the {' and '.join(simulators)} simulator{'s' if len(simulators) > 1 else ''}"
 
 
 def price_from(price_list: dict) -> str:
