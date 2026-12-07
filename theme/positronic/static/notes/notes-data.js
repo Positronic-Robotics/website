@@ -79,8 +79,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero h1",
-  "change": "New heading. It was “Test your physical AI on real robots and in sim.”",
-  "why": "The first screen says what we sell, with the search word “evaluate” and “simulation” in full."
+  "change": "New heading. It was “Test your physical AI on real robots and in sim.” The heading has no full stop.",
+  "why": "The first screen says what we sell, with the search word “evaluate” and “simulation” in full. Your note of 7 Dec: headings take no full stop."
  },
  {
   "id": "home-lede",
@@ -88,8 +88,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "section.hero .hero-lede",
-  "change": "New line: a pay-as-you-go platform, two simulators and a real Franka arm (a common lab robot), and what you get. It was “Your coding agent submits your model…”",
-  "why": "The old line read as if you need a coding agent. The new one says what you buy and get."
+  "change": "New line: a pay-as-you-go platform, two simulators and a real robot arm, on commercially relevant manipulation tasks, and what you get. It was “Your coding agent submits your model…”",
+  "why": "The old line read as if you need a coding agent. Your note of 7 Dec: broader words than “a real Franka arm”."
  },
  {
   "id": "home-price",
@@ -123,18 +123,27 @@ window.LAUNCH_NOTES = [
   "pages": [
    "home"
   ],
-  "target": "section.trusted .trusted-refs",
-  "change": "New line: “Referenced by Black Forest Labs and Runway”. Each name links to its page that names us.",
-  "why": "Two known AI companies wrote about our evaluation. A visitor can check it in one click."
+  "target": "section.trusted .trusted-logos",
+  "change": "“Trusted by” is now “Customers and partners”: Runway (design partner), mimic, and Nebius (founding partner of PhAIL). Black Forest Labs has no logo here.",
+  "why": "Each company allows only these words. Runway: name and logo as design partner, no quote, no numbers. Black Forest Labs is not a partner."
  },
  {
   "id": "home-bfl",
   "pages": [
    "home"
   ],
-  "target": "section.trusted .trusted-quote",
-  "change": "New quote from the Black Forest Labs FLUX 3 Action page: “independent third-party evaluations”.",
-  "why": "An outside company calls our work independent, in its own words."
+  "target": "section.trusted .trusted-refs",
+  "change": "New line: “Black Forest Labs names Positronic as the independent evaluator of FLUX 3 Action”, linked to its page. “Referenced by…” and the Black Forest Labs quote are gone. The Runway quote is gone too.",
+  "why": "Our strongest outside proof, in words that Black Forest Labs’ own page supports. It waits for your choice of the words for this row."
+ },
+ {
+  "id": "home-independent",
+  "pages": [
+   "home"
+  ],
+  "target": "section.trusted .trusted-independent",
+  "change": "New line: “Independent: we train no models and we sell no robots.”",
+  "why": "It was a card in “How we are different”. You asked to keep independence visible."
  },
  {
   "id": "home-mimic",
@@ -143,17 +152,17 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.testimonial .quote-empty",
   "change": "New slot for a quote from mimic, marked “placeholder, not yet asked”.",
-  "why": "We will ask mimic for a quote. Nobody has asked yet, so we write no words for mimic.",
+  "why": "We will ask mimic for a quote. Nobody has asked yet, so we write no words for mimic. A real quote needs mimic’s written OK.",
   "after": "section.testimonial"
  },
  {
-  "id": "home-get",
+  "id": "home-how",
   "pages": [
    "home"
   ],
-  "target": "#what-you-get",
-  "change": "New section “What you get”: video, robot data, a score, a report, status and cost. The cost line now names the email at the start and the end of each run.",
-  "why": "A buyer sees what the money buys, not only a video."
+  "target": "#how",
+  "change": "“What you get” and “How it works” are now one short block: “You submit” and “You get”, then “No sales call, no upfront commitment. Built to work with coding agents.”",
+  "why": "The page was too long (your note, 7 Dec). The coding-agent point stays, with no “self-serve” and no “pay-as-you-go model” in a heading."
  },
  {
   "id": "home-report",
@@ -161,35 +170,17 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#report",
-  "change": "New section “What you get after a run”: three screens of our own run on the Franka arm (two GR00T versions, 160 episodes): the report, the list of episodes and one episode with every camera and the robot data. Below them, a chart of how far each episode got.",
-  "why": "You asked to show what customers get (3 Dec). The pictures are our own run, not a customer's. A run's link expires after 7 days, so the page shows pictures, not a link."
+  "change": "The sample report is now a slideshow of four screens: report, successes, replay, one episode. Arrows and dots move it. The files are 164 KB in all.",
+  "why": "Shorter and more visual, like a demo. The screens are our own GR00T run: no customer name, no email, no other client’s run."
  },
  {
-  "id": "home-how",
+  "id": "home-robots",
   "pages": [
    "home"
   ],
-  "target": "ol.howto",
-  "change": "Step 3 is now “Submit”: with our command line tool, its Python client or a coding agent. It was “Choose where it runs”.",
-  "why": "The old page named only a coding agent. Now it names every way to submit."
- },
- {
-  "id": "home-different",
-  "pages": [
-   "home"
-  ],
-  "target": "#different",
-  "change": "New section “How we are different”, moved from About. Top three: real robots and simulation; commercially relevant tasks; detailed reports with video.",
-  "why": "Your notes of 3 Dec: front and center, in this order. No “score for each stage”: the product does not confirm it yet."
- },
- {
-  "id": "home-commitment",
-  "pages": [
-   "home"
-  ],
-  "target": "#different .cards-lower .card",
-  "change": "It was “…no sales call and no commitment”. Now: “…no upfront commitment”.",
-  "why": "The accurate claim: volume discounts need committed spend (your ruling, 3 Dec)."
+  "target": "#robots",
+  "change": "New line: “Common manipulation tasks: tasks from the DROID dataset on the Franka arm, and the RoboLab and MolmoSpaces task sets in simulation.” It replaces “Tasks from real work”, and the section “How we are different” is gone.",
+  "why": "It names the true task sources. Each point of “How we are different” is now in another section."
  },
  {
   "id": "home-phail",
@@ -197,8 +188,8 @@ window.LAUNCH_NOTES = [
    "home"
   ],
   "target": "#phail",
-  "change": "New PhAIL section: what it is, who it is for, one link “See the leaderboard”. No “Submit your model”.",
-  "why": "PhAIL proves we measure well. A leaderboard entry starts only on phail.ai, and a person reviews it (founders, 3 Dec)."
+  "change": "New PhAIL section: what it is, who it is for, the latest result (GPT-6.2 Astra first on DROID: Everyday tasks, 1 Dec) with its chart, and one link “See the leaderboard”. No “Submit your model”.",
+  "why": "PhAIL proves we measure well, and the latest result shows it is active. A leaderboard entry starts only on phail.ai, and a person reviews it (founders, 3 Dec)."
  },
  {
   "id": "home-phail-word",
