@@ -303,10 +303,19 @@ a:hover {
 }
 
 /* Navbar */
+/* The menu stays at the top of the window while the page scrolls. */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid var(--border-subtle);
   padding: 1rem 0;
+}
+
+/* An anchor link scrolls its section to just under the menu. */
+html {
+  scroll-padding-top: 88px;
 }
 
 .navbar-inner {
@@ -371,26 +380,6 @@ a:hover {
   bottom: 0;
   height: 2px;
   background: var(--accent);
-}
-
-/* The brand, with a small line under it that names the leaderboard we run. */
-.navbar-id {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.navbar-maker {
-  margin-left: 44px;
-  font-size: 0.75rem;
-  color: #8f9584;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.15s;
-}
-
-.navbar-maker:hover {
-  color: var(--accent);
 }
 
 /* The links to the platform web app sit at the right end of the bar. */
@@ -470,16 +459,11 @@ a:hover {
   }
 }
 
-/* On a phone the platform links stay next to the brand, the site links take their own row,
-   and the leaderboard line closes the bar. */
+/* On a phone the platform links stay next to the brand, and the site links take their own row. */
 @media (max-width: 480px) {
   .navbar-inner {
     gap: 0.75rem;
     padding: 0 1rem;
-  }
-
-  .navbar-id {
-    display: contents;
   }
 
   .navbar-app {
@@ -488,6 +472,10 @@ a:hover {
 
   .navbar nav.navbar-app {
     gap: 0.75rem;
+  }
+
+  html {
+    scroll-padding-top: 120px;
   }
 
   .navbar nav a.navbar-start {
@@ -500,11 +488,6 @@ a:hover {
     flex-basis: 100%;
     flex-wrap: wrap;
     gap: 0.25rem 0.85rem;
-  }
-
-  .navbar-maker {
-    order: 3;
-    margin-left: 0;
   }
 }
 
