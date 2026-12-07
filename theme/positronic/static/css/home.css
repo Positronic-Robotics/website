@@ -803,3 +803,24 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .tabs-row button[aria-current="true"] { background: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); color: #111111; }
 .home .tabs .slides-track { overflow-x: hidden; }
 .home .slides-dots { display: flex; gap: 8px; }
+/* The sample report: four screens in a 2 by 2 grid that breaks left across the rail. */
+.home .shots {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 20px;
+  margin: 8px 0 0 calc(-1 * (var(--rail) + var(--gutter)));
+  padding: 0;
+}
+.home .shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.home .shots img { display: block; width: 100%; height: auto; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; }
+.home .shots figcaption { font-size: 0.88rem; line-height: 1.45; color: #cdd2c4; }
+
+@media (max-width: 900px) {
+  .home .shots { margin-left: 0; }
+}
+
+@media (max-width: 640px) {
+  .home .shots { grid-template-columns: minmax(0, 1fr); }
+}

@@ -80,6 +80,14 @@ def test_the_menu_stays_at_the_top_while_the_page_scrolls() -> None:
     assert "scroll-padding-top:" in css
 
 
+def test_every_footer_links_the_toolkit_on_github_and_the_menu_does_not(site: Path) -> None:
+    for page in PAGES:
+        html = (site / page).read_text()
+        footer = _block(html, r'<footer class="site-footer">.*?</footer>')
+        assert '<a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-link">GitHub</a>' in footer, page
+        assert "github.com" not in _block(html, r'<header class="navbar">.*?</header>'), page
+
+
 def test_the_logo_goes_home(site: Path) -> None:
     header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
     assert '<a href="https://positronic.ro/" class="navbar-brand">' in header

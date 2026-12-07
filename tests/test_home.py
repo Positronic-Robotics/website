@@ -1,4 +1,4 @@
-"""The home page leads with the product, and its For labs card opens /physical-ai-evaluation#for-labs."""
+"""The home page leads with the product, and its For labs card opens /physical-ai-evaluation#results."""
 
 from __future__ import annotations
 
