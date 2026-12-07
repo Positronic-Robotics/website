@@ -1,7 +1,7 @@
 // Keep the run video playing: the autoplay attribute alone is not enough.
 // A browser may refuse it, and Chrome stops one it judges off screen.
 (function () {
-  var video = document.querySelector(".reel video");
+  var video = document.querySelector(".reel video, .proof video");
   if (!video) return;
 
   function play() {

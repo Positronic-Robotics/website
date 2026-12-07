@@ -10,8 +10,9 @@
 
 {% block content %}
 <div class="home">
-  {# The newest blog post, as one line at the top of the page. #}
-  {% if articles %}<p class="newbar"><a href="/{{ articles[0].url }}"><b>New:</b> {{ articles[0].title }} · <span>Read more</span></a></p>{% endif %}
+  {# One line at the top of the page: the HOME_NEWS setting, else the newest blog post. #}
+  {% if HOME_NEWS %}<p class="newbar"><a href="{{ HOME_NEWS.url }}"><b>New:</b> {{ HOME_NEWS.text }} · <span>{{ HOME_NEWS.more }}</span></a></p>
+  {% elif articles %}<p class="newbar"><a href="/{{ articles[0].url }}"><b>New:</b> {{ articles[0].title }} · <span>Read more</span></a></p>{% endif %}
   {{ page.content | replace('{APP_URL}', APP_URL) }}
 </div>
 {% endblock %}

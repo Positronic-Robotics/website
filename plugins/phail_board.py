@@ -13,7 +13,6 @@ from __future__ import annotations
 import html
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -38,7 +37,6 @@ class Row:
 
 @dataclass
 class Board:
-    updated: str = ""
     rows: list[Row] = field(default_factory=list)
 
     @property
@@ -51,7 +49,7 @@ class Board:
 
 
 class _BoardParser(HTMLParser):
-    """Collects the rows of one board and the page's "Updated" date."""
+    """Collects the rows of one board."""
 
     FIELDS = {"rank": "rank", "model-name": "name", "model-maker": "maker", "score-value": "score"}
 
@@ -62,15 +60,10 @@ class _BoardParser(HTMLParser):
         self._section_depth = 0
         self._field: str | None = None
         self._row: Row | None = None
-        self._in_updated_span = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr = dict(attrs)
         classes = (attr.get("class") or "").split()
-        if tag == "time" and self._in_updated_span:
-            self.board.updated = attr.get("datetime") or ""
-        if tag == "span" and "hero-updated" in classes:
-            self._in_updated_span = True
         if tag == "section":
             if self._in_board:
                 self._section_depth += 1
@@ -97,8 +90,6 @@ class _BoardParser(HTMLParser):
                 self._in_board = False
             else:
                 self._section_depth -= 1
-        if tag == "time":
-            self._in_updated_span = False
 
     def handle_data(self, data: str) -> None:
         if self._in_board and self._field and self._row:
@@ -125,11 +116,6 @@ def parse(page: str) -> Board:
     return board
 
 
-def _updated(iso: str) -> str:
-    """`2026-12-01` as the page writes dates: `1 Dec 2026`."""
-    return date.fromisoformat(iso).strftime("%-d %b %Y")
-
-
 def _row(row: Row, lead: bool) -> str:
     esc = html.escape
     maker = f'<span class="toplist-maker">{esc(row.maker)}</span>' if row.maker else ""
@@ -147,16 +133,12 @@ def panel(board: Board) -> str:
     ref = (
         f'<p class="toplist-ref">{html.escape(reference.name)}: {html.escape(reference.score)}</p>' if reference else ""
     )
-    updated = f"Updated {_updated(board.updated)} · " if board.updated else ""
     return (
         '<aside class="toplist" aria-labelledby="toplist-title">'
-        '<p class="toplist-kicker">From PhAIL, the public leaderboard we run</p>'
-        '<h2 class="toplist-title" id="toplist-title">Top models on a real robot</h2>'
+        '<h3 class="toplist-title" id="toplist-title">PhAIL, our public leaderboard</h3>'
         '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>'
         f'<ol class="toplist-rows">{rows}</ol>{ref}'
-        '<p class="toplist-entry">Physical AI labs can submit their model to PhAIL. '
-        'Entries start on <a href="https://phail.ai">phail.ai</a>, and a person reviews each one.</p>'
-        f'<p class="toplist-foot">{updated}<a href="https://phail.ai">See the leaderboard</a></p>'
+        '<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a></p>'
         "</aside>"
     )
 
