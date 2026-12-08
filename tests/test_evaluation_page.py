@@ -1,4 +1,4 @@
-"""The How it works page at /physical-ai-evaluation: the method in the first screen, two steps, a real report, the founders' story, public proof and the price line."""
+"""The How it works page at /physical-ai-evaluation: the method in the first screen, two steps, a real report, public proof and the price line."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def test_the_page_has_its_own_title_heading_and_address(site: Path) -> None:
     assert "<title>Physical AI evaluation: how we test robot models</title>" in html
     assert f'<link rel="canonical" href="{ADDRESS}" />' in html
     headings = re.findall(r"<h1>(.*?)</h1>", _main(html))
-    assert [_text(h) for h in headings] == ["Physical AI evaluation: the same tasks, blind runs, every run on video"]
+    assert [_text(h) for h in headings] == ["Physical AI evaluation, without the hype"]
 
 
 def test_the_page_is_in_the_sitemap(site: Path) -> None:
@@ -67,18 +67,18 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "story", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "trust", "pay"]
 
 
-def test_the_page_runs_method_steps_report_story_proof_price(site: Path) -> None:
+def test_the_page_runs_method_steps_report_proof_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
 def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    assert ('<p class="hero-lede">Send your model. We run it on real robots or in simulation, and you get a report '
-            "with the video, the robot data and the score of every run.</p>") in head
+    assert ('<p class="hero-lede">The same tasks, blind runs, every run on video. Run your evals on real robots or in simulation, '
+            "and get real-world insight into your model.</p>") in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -86,8 +86,12 @@ def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(sit
 
 
 STEPS = [
-    ("droid-praxis-1-banana-plate-poster.jpg", "Send your model", "An endpoint you serve or a container image."),
-    ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation", "The same tasks for every model. Every run is blind and filmed."),
+    ("droid-praxis-1-banana-plate-poster.jpg", "Send your model",
+     "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
+     "/docs", "How to send it"),
+    ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
+     "Every model gets the same robot, the same objects and the same tasks. Every run is blind and filmed. "
+     "In simulation, a model runs many more episodes at a lower price. ", "/pricing", "Our robots and simulators"),
 ]
 
 
@@ -95,9 +99,9 @@ def test_two_steps_each_with_a_picture_a_number_a_heading_and_one_line(site: Pat
     flow = _section(_main(_page(site)), "flow")
     steps = re.findall(
         r'<li class="flow-step"(?: id="[^"]+")?><img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">'
-        r'<span class="flow-num">(\d)</span><h2>([^<]+)</h2><p>([^<]+)</p></li>', flow)
-    assert steps == [(image, str(n), heading, line) for n, (image, heading, line) in enumerate(STEPS, 1)]
-    for image, _, _ in STEPS:
+        r'<span class="flow-num">(\d)</span><h2>([^<]+)</h2><p>([^<]+)<a href="([^"]+)">([^<]+)</a></p></li>', flow)
+    assert steps == [(image, str(n), heading, line, href, label) for n, (image, heading, line, href, label) in enumerate(STEPS, 1)]
+    for image, *_ in STEPS:
         assert (site / "media" / image).is_file(), image
 
 
@@ -106,19 +110,13 @@ SAMPLES = ["report-sample-summary.webp", "report-sample-successes.webp", "report
 
 def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     report = _section(_main(_page(site)), "report")
-    assert report.startswith('<section class="report" id="results"><span class="flow-num">3</span><h2>You get the report</h2>')
+    assert report.startswith('<section class="report" id="results"><span class="flow-num">3</span><h2>You get in-depth data on each run</h2>')
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
+    assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
+    assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
-
-
-def test_the_founders_story_says_why_we_build_it(site: Path) -> None:
-    story = re.search(r'<section class="story" id="why">.*?</section>', _main(_page(site)), re.S)
-    assert story
-    assert "<h2>There is no easy way to evaluate physical AI models in the real world</h2>" in story.group(0)
-    assert "We met at Google, and we both worked on Search there." in story.group(0)
-    assert "Physical AI does not have one yet, so we are building it." in story.group(0)
 
 
 def test_the_page_ends_on_public_proof_then_the_button(site: Path) -> None:
@@ -127,6 +125,7 @@ def test_the_page_ends_on_public_proof_then_the_button(site: Path) -> None:
     assert "<h2>See every run for yourself</h2>" in proof
     assert f'<a href="{PAPER}">PhAIL paper</a>' in proof and f'<a href="{GITHUB}">GitHub</a>' in proof
     assert "We train no models and sell no robots" in proof
+    assert "It already ranks models from OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic" in proof
     assert '<a class="act act-ghost" href="https://phail.ai">See the PhAIL leaderboard</a>' in proof
     assert main.index('class="trust"') < main.index('class="pay"')
 
@@ -144,6 +143,7 @@ def test_the_runway_quote_stays_on_the_home_page_only(site: Path) -> None:
 
 def test_the_page_closes_with_the_price_line_and_two_buttons(site: Path) -> None:
     price = _section(_main(_page(site)), "pay")
+    assert "<h2>Is your model a top model?</h2>" in price
     # The fixture: $0.21 for the cheapest simulator episode, $30 for a real-robot episode, both of 2 minutes.
     assert ('<p class="pay-line">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot. '
             "Welcome credits for new teams.</p>") in price
@@ -180,11 +180,6 @@ def test_the_long_blocks_are_gone(site: Path) -> None:
         assert gone not in main, gone
 
 
-def test_the_page_is_not_built_for_coding_agents(site: Path) -> None:
-    text = _text(_main(_page(site)))
-    assert "built for coding agents" not in text.lower() and "few prompts" not in text
-
-
 def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_phone() -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert re.search(r"\.home \.flow-steps \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);", css)
@@ -202,7 +197,6 @@ def test_the_page_says_physical_ai_for_the_field() -> None:
 def test_the_page_says_leaderboard_and_never_benchmark(site: Path) -> None:
     html = _page(site)
     assert "benchmark" not in html.lower()
-    assert "evals" not in _text(_main(html)).lower()
 
 
 def test_the_page_offers_no_place_on_the_leaderboard(site: Path) -> None:
@@ -224,8 +218,10 @@ def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> No
     assert "nobody picks" not in about.lower()
 
 
-def test_the_stories_are_our_method_and_why_we_build_it(site: Path) -> None:
+def test_the_method_opens_on_the_same_treatment_for_every_model(site: Path) -> None:
     main = _main(_page(site))
     heads = re.findall(r'<section class="story" id="([a-z]+)"><h2>([^<]+)</h2>', main)
-    assert heads == [("method", "Our method"), ("why", "There is no easy way to evaluate physical AI models in the real world")]
-    assert "The operator does not know which model runs, the scoring is fixed before the first run" in main
+    assert heads == [("method", "Our method")]
+    assert ("Every model gets the same treatment. The operator does not know which model runs, each episode goes to all models "
+            "one after another in random order, and the scoring is fixed before the first run.") in main
+    assert "We met at Google" not in main
