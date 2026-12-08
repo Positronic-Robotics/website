@@ -98,16 +98,16 @@ def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
         links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
-        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Team", "Privacy policy", "Cookie settings"], page
+        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "About", "Privacy policy", "Cookie settings"], page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
-def test_the_team_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> None:
-    """A small team keeps its page out of the top menu, as product sites do; the footer links it."""
+def test_the_about_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> None:
+    """The company page, with the team on it, stays out of the top menu, as on product sites; the footer links it."""
     for page in PAGES:
         html = (site / page).read_text()
         footer = _block(html, r'<footer class="site-footer">.*?</footer>')
-        assert '<a href="https://positronic.ro/about" class="site-footer-link">Team</a>' in footer, page
+        assert '<a href="https://positronic.ro/about" class="site-footer-link">About</a>' in footer, page
         assert "/about" not in _block(html, r'<header class="navbar">.*?</header>'), page
 
 
