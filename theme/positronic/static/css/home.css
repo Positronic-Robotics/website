@@ -557,9 +557,7 @@
 /* The first screen: the question, the line under it, one sentence and two buttons, then the logo row. */
 .home .hero { padding-top: 40px; text-align: center; }
 .home .hero .hero-lede { max-width: 52em; margin-left: auto; margin-right: auto; font-size: 1.12rem; margin-top: 16px; }
-.home .hero-makers { margin: 0 0 16px; font-size: 0.95rem; letter-spacing: 0.01em; }
-.home .hero-makers a { color: var(--accent, #b1e74f); text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
-.home .hero-makers a:hover { border-bottom-color: var(--accent, #b1e74f); }
+.home .hero-price { margin: 18px 0 0; font-size: 0.95rem; color: #cdd2c4; }
 .home .hero-lede a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .hero-lede a:hover { color: var(--accent, #b1e74f); }
 .home .hero .actions { margin-top: 22px; }

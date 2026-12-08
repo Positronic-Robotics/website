@@ -3,7 +3,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["pillow==10.4.0", "numpy<3"]
 # ///
-"""Render the home page hero reel: four AI models do one task on the PhAIL DROID arm, side by side, at real speed.
+"""Render the home page reel of the proof block: four AI models do one task on the PhAIL DROID arm, side by side, at real speed.
 
 Usage
   nice -n 19 scripts/render_home_hero_reel.py content/media/home-hero-reel.mp4
