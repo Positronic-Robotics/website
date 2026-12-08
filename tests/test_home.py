@@ -152,7 +152,7 @@ def test_the_clip_of_one_public_phail_run_sits_under_the_buttons(site: Path) -> 
     assert "1064px" not in css and "1000px" not in css
 
 
-def test_trusted_by_links_each_logo_to_where_it_names_us(site: Path) -> None:
+def test_trusted_by_links_each_logo_to_its_page(site: Path) -> None:
     trusted = _sections(site)[2]
     assert '<p class="trusted-label">Trusted by</p>' in trusted
     links = re.findall(r'<a class="trusted-(\w+)" href="([^"]+)"><svg [^>]*aria-label="([^"]+)"', trusted)
@@ -160,6 +160,7 @@ def test_trusted_by_links_each_logo_to_where_it_names_us(site: Path) -> None:
         ("runway", "https://runway.com/research/praxis-1-video-pretraining-to-robot-control#real", "Runway"),
         ("bfl", "https://bfl.ai/models/flux-3-action", "Black Forest Labs"),
         ("nebius", "https://nebius.com/blog/posts/nebius-partners-with-positronic-on-physical-ai-leaderboard", "Nebius"),
+        ("mimic", "https://www.mimicrobotics.com/", "mimic"),
     ]
 
 
@@ -189,11 +190,20 @@ def test_home_title_names_physical_ai_evaluation_and_the_headline(site: Path) ->
     assert "<title>Positronic Robotics: physical AI evaluation on real robots and in sim</title>" in html
 
 
-def test_home_keeps_the_banner_and_the_footer(site: Path) -> None:
+def test_home_keeps_the_footer(site: Path) -> None:
     html = (site / "index.html").read_text()
-    assert '<aside class="announce" id="announce"' in html
     assert '<footer class="site-footer">' in html
     assert 'id="contact-form"' not in html
+
+
+def test_no_page_shows_the_competition_strip(site: Path) -> None:
+    pages = sorted(site.rglob("*.html"))
+    assert pages
+    for page in pages:
+        html = page.read_text()
+        assert 'class="announce' not in html, page.name
+        assert "utm_medium=banner" not in html, page.name
+    assert ".announce" not in (ROOT / "theme/positronic/static/css/style.css").read_text()
 
 
 def test_labs_carries_the_old_home_page(site: Path) -> None:
