@@ -62,14 +62,15 @@ def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "proof", "how", "price"]
 
 
-def test_what_it_is_is_the_makers_line_the_question_one_sentence_and_two_buttons(site: Path) -> None:
+def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price(site: Path) -> None:
+    # The fixture prices: $0.21 a simulation episode, $30 a real-robot episode.
     assert _sections(site)[0] == (
-        '<section class="hero"><p class="hero-makers"><a href="https://phail.ai">From the makers of PhAIL, the public physical AI leaderboard</a></p>'
-        '<h1>Is your model a <em>top model</em>?</h1>'
+        '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
-        'Get the data of every run, with a video and a score.</p>'
+        'Get an independent, third-party result, usually the same day, and see what to improve.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
-        '<a class="act act-ghost" href="/pricing">See pricing</a></div></section>'
+        '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
+        '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p></section>'
     )
 
 
@@ -102,7 +103,7 @@ def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> No
     assert ".home .actions-even .act { justify-content: center; white-space: nowrap; }" in css
 
 
-def test_why_trust_it_is_the_logos_the_team_line_and_one_runway_quote(site: Path) -> None:
+def test_why_trust_it_is_the_logos_the_team_line_and_the_full_runway_quote(site: Path) -> None:
     trusted = _section(site, "trusted")
     links = re.findall(r'<a class="trusted-(\w+)" href="([^"]+)"><svg [^>]*aria-label="([^"]+)"', trusted)
     assert links == [
@@ -113,9 +114,10 @@ def test_why_trust_it_is_the_logos_the_team_line_and_one_runway_quote(site: Path
     ]
     assert trusted.endswith(
         '</ul><p class="trusted-team"><a href="/about">Built by engineers from Google Search, Snowflake and Farfetch</a> · '
-        '<a href="https://github.com/Positronic-Robotics/positronic">Our evaluation code is open source</a></p>'
+        'Independent, transparent and <a href="https://github.com/Positronic-Robotics/positronic">open source</a></p>'
         '<figure class="quote quote-home"><blockquote>Positronic lets us evaluate checkpoints continuously '
-        'as we train, so we can course-correct our research quickly.</blockquote>'
+        'as we train, so we can course-correct our research quickly. Day-to-day evaluation doesn’t compete with our '
+        'robot fleet or operators for time, which keeps them focused on data collection and real-world deployment.</blockquote>'
         '<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>'
     )
     assert "trusted-role" not in trusted and "trusted-label" not in trusted and "partner" not in _text(trusted)
@@ -126,12 +128,12 @@ def test_why_trust_it_is_the_logos_the_team_line_and_one_runway_quote(site: Path
     assert ".home .trusted-logos a { display: block; color: #8a8a8a;" in _css()
 
 
-def test_the_proof_is_the_real_run_beside_the_phail_top_five_and_three_short_points(site: Path) -> None:
+def test_the_proof_is_four_models_on_one_task_beside_the_phail_top_five_and_three_short_points(site: Path) -> None:
     proof = _section(site, "proof")
     assert proof.startswith('<section class="block proof" id="proof"><h2>A demo shows the best run. We show every run.</h2>'
-                            '<div class="proof-row"><figure class="run"><video src="/media/droid-praxis-1-banana-plate.mp4" '
-                            'poster="/media/droid-praxis-1-banana-plate-poster.jpg" autoplay muted loop playsinline controls ')
-    assert "Runway Praxis-1 puts the banana on the plate" in proof
+                            '<div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
+                            'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
+    assert "Four models on the same task on one Franka arm" in proof
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
     assert f"</video></figure>{panel}</div>" in proof
     assert proof.endswith(
@@ -139,14 +141,15 @@ def test_the_proof_is_the_real_run_beside_the_phail_top_five_and_three_short_poi
         '<li><b>Blind runs</b><span>Scoring fixed before the run</span></li>'
         '<li><b>Independent</b><span>We train no models</span></li></ul></section>'
     )
-    for media in ("droid-praxis-1-banana-plate.mp4", "droid-praxis-1-banana-plate-poster.jpg"):
+    for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
+    assert (ROOT / "content/media/home-hero-reel.mp4").stat().st_size < 1_500_000
     assert ".proof video" in (ROOT / "theme/positronic/static/js/reel.js").read_text()
 
 
 def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(site: Path) -> None:
     panel = _section(site, "proof").split("</figure>", 1)[1]
-    assert '<h3 class="toplist-title" id="toplist-title">PhAIL, our public leaderboard</h3>' in panel
+    assert '<h3 class="toplist-title" id="toplist-title">From the makers of PhAIL, the public physical AI leaderboard</h3>' in panel
     assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>' in panel
     rows = re.findall(
         r'<span class="toplist-rank">([^<]+)</span><span class="toplist-model"><span class="toplist-name">([^<]+)</span>'
@@ -176,12 +179,11 @@ def test_what_you_get_is_the_heading_the_report_tabs_and_one_short_line(site: Pa
     assert re.search(r"<h[1-4][^>]*>[^<]*(pay-as-you-go|pay as you go|self-serve)", main, re.IGNORECASE) is None
 
 
-def test_what_it_costs_is_one_price_line_and_the_evaluate_button(site: Path) -> None:
-    # The fixture: 1000 units a credit, $5 a credit. A 2-min rig episode is 2000 + 2 x 2000 units = $30;
-    # the cheapest 2-min sim episode is MolmoSpaces at 2 + 2 x 20 units = $0.21.
+def test_the_close_is_one_line_and_the_evaluate_button(site: Path) -> None:
+    # The prices sit in the first screen; the close repeats no figure.
     assert _section(site, "price") == (
-        '<section class="block price" id="price"><p class="price-line">Pay as you go: from $0.21 an episode in simulation, '
-        '$30 on a real robot. <a href="/pricing">Welcome credits</a> for new teams.</p>'
+        '<section class="block price" id="price"><p class="price-line">Pay per episode, with no sales call. '
+        '<a href="/pricing">Welcome credits</a> for new teams.</p>'
         f'<div class="actions">{EVALUATE}</div></section>'
     )
 
@@ -201,8 +203,8 @@ def test_the_price_line_takes_the_cheapest_sim_and_the_rig_total_from_pricing(tm
     sim = min(Decimal(total) for row, total in totals if " simulator" in row)
     rig = {total for row, total in totals if row.startswith("Real robot")}
     assert len(rig) == 1
-    line = _section(tmp_path / "out", "price")
-    assert f"Pay as you go: from ${sim:f} an episode in simulation, ${rig.pop()} on a real robot. " in line
+    line = _sections(tmp_path / "out")[0]
+    assert f"Pay as you go: from ${sim:f} an episode in simulation, ${rig.pop()} on a real robot.</p>" in line
     index = (tmp_path / "out" / "index.html").read_text()
     assert pricing.SIM_EPISODE_PLACEHOLDER not in index and pricing.ROBOT_EPISODE_PLACEHOLDER not in index
 
@@ -217,9 +219,9 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
         assert gone not in text, gone
     for href in ("discord.gg", "arxiv.org", "/labs#talk", "/docs", "/start"):
         assert href not in main, href
-    assert main.count("github.com") == main.count('<a href="https://github.com/Positronic-Robotics/positronic">Our evaluation code is open source</a>') == 1
+    assert main.count("github.com") == main.count('<a href="https://github.com/Positronic-Robotics/positronic">open source</a>') == 1
     for cls in ("hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
-                "robots-line", "proofs", 'class="more"', 'class="band', "reel"):
+                "robots-line", "proofs", 'class="more"', 'class="band', 'class="reel'):
         assert cls not in main, cls
     css = _css()
     for rule in (".home .hero-note", ".home .hero-kicker", ".home .slogan", ".home .mission", ".home .solve",
