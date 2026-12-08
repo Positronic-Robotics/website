@@ -1062,11 +1062,11 @@ html {
 }
 
 /* The top bar on every page: a launch line or the newest blog post, one thin lime line under the menu. */
-.newbar { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; line-height: 1.4; background: #b1e74f; }
-.newbar a { color: #111111; text-decoration: none; }
-.newbar b { font-weight: 700; }
-.newbar span { font-weight: 600; border-bottom: 1px solid rgba(17, 17, 17, 0.6); }
-.newbar a:hover span { border-color: #111111; }
+.newbar { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; line-height: 1.4; background: repeating-linear-gradient(90deg, #1b1b1b 0 1px, #141414 1px 12px); border-bottom: 1px solid #242424; }
+.newbar a { color: #eeeeee; text-decoration: none; }
+.newbar b { font-weight: 700; color: #b1e74f; }
+.newbar span { font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+.newbar a:hover span { border-color: #ffffff; }
 @media (max-width: 640px) {
   .newbar { padding: 8px 16px; }
 }

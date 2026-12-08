@@ -163,11 +163,11 @@ def test_why_trust_it_is_three_logos_and_the_full_runway_quote(site: Path) -> No
 def test_the_proof_offers_an_evaluation_and_shows_four_models_beside_the_phail_top_five(site: Path) -> None:
     proof = _section(site, "proof")
     assert proof.startswith('<section class="block proof" id="proof"><h2>Get your model evaluated</h2>'
-                            '<p class="block-lede">A demo shows the best run. We show every run.</p><div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
+                            '<p class="block-lede">And <a href="https://phail.ai/eval">submit it to our public leaderboard</a>.</p><div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
                             'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
     assert "Four models on the same task on one Franka arm" in proof
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
-    assert f"</video><figcaption>Every episode is filmed, at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption></figure>{panel}</div>" in proof
+    assert f"</video><figcaption>A demo shows the best run. We show every run, filmed at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption></figure>{panel}</div>" in proof
     assert proof.endswith("</div></section>") and "proof-points" not in proof
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
@@ -280,11 +280,12 @@ def test_the_home_page_sells_no_place_on_the_leaderboard(site: Path) -> None:
     """A leaderboard entry starts on phail.ai with a conversation, and a person reviews it: no paid path leads there."""
     main = _main((site / "index.html").read_text())
     assert "benchmark" not in main.lower()
-    assert re.findall(r'<a href="(https://phail\.ai/[^"]*)"', main) == ["https://phail.ai/eval"]
+    assert re.findall(r'<a href="(https://phail\.ai/[^"]*)"', main) == ["https://phail.ai/eval"] * 2
     assert ('<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a>'
             '<a href="https://phail.ai/eval">Submit your model</a></p>') in main
     proof = _section(site, "proof")
-    assert "leaderboard" not in proof.split('<div class="proof-row">', 1)[0].lower()
+    assert proof.split('<div class="proof-row">', 1)[0].endswith(
+        '<p class="block-lede">And <a href="https://phail.ai/eval">submit it to our public leaderboard</a>.</p>')
     price = _section(site, "price")
     assert "leaderboard" not in price.lower() and "phail" not in price.lower()
 
@@ -429,5 +430,5 @@ def test_every_phone_rule_of_the_home_page_comes_after_its_base_rule() -> None:
 def test_the_page_plays_one_video_the_four_model_reel_over_the_background_film(site: Path) -> None:
     clips = re.findall(r'<video src="/media/([^"]+)"', _main((site / "index.html").read_text()))
     assert clips == ["home-hero-reel.mp4"]
-    assert "<figcaption>Every episode is filmed, at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption>" in _section(site, "proof")
+    assert "<figcaption>A demo shows the best run. We show every run, filmed at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption>" in _section(site, "proof")
 
