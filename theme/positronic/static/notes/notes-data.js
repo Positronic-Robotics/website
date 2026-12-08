@@ -18,7 +18,7 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": ".ln-bar",
-  "before": "Most pages share one Google description, and a positronic.ro link on LinkedIn, X or Slack shows only the small logo. The home title says “test your physical AI on real robots and in sim”.",
+  "before": "The home page and For labs share one Google description. A positronic.ro link on LinkedIn, X or Slack shows only the small logo. The home title says “test your physical AI on real robots and in sim”.",
   "why": "A shared link with no picture gets fewer clicks. People search for “robot evaluation” and “physical AI evaluation”, and the titles do not use these words.",
   "now": "Each page has its own Google title, description and link picture. The home title is “Robot evaluation on real robots and in simulation”.",
   "after": ".ln-bar",
