@@ -54,3 +54,12 @@ def test_about_opens_on_the_lab_film(site: Path) -> None:
     html = (site / "about.html").read_text()
     assert 'class="ev-film-video"' in html
     assert "film.js" in html
+
+
+def test_the_renamed_evaluation_post_redirects_to_its_new_address(site: Path) -> None:
+    rules = [line.split() for line in (site / "_redirects").read_text().splitlines()]
+    new = "/everything-about-physical-ai-evaluation"
+    assert ["/everything-about-physical-intelligence-evaluation", new, "301"] in rules
+    assert ["/everything-about-physical-intelligence-evaluation.html", new, "301"] in rules
+    assert (site / "everything-about-physical-ai-evaluation.html").is_file()
+    assert not (site / "everything-about-physical-intelligence-evaluation.html").exists()

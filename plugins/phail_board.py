@@ -138,9 +138,8 @@ def panel(board: Board) -> str:
         '<h3 class="toplist-title" id="toplist-title">Positronic Robotics, the makers of the PhAIL leaderboard</h3>'
         '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>'
         f'<ol class="toplist-rows">{rows}</ol>{ref}'
-        '<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a></p>'
-        '<p class="toplist-submit">Or <a href="https://phail.ai/eval">submit your model to our public leaderboard</a>. '
-        "Every entry starts with a conversation.</p>"
+        '<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a>'
+        '<a href="https://phail.ai/eval">Submit your model</a></p>'
         "</aside>"
     )
 
