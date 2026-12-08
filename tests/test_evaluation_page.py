@@ -67,10 +67,10 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head", "flow", "trust", "page-quote", "pay"]
+SECTIONS = ["page-head", "story", "story", "flow", "story", "trust", "page-quote", "pay"]
 
 
-def test_the_page_runs_intro_steps_trust_quote_price_and_nothing_else(site: Path) -> None:
+def test_the_page_runs_intro_problem_method_steps_results_trust_quote_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
@@ -104,11 +104,12 @@ def test_the_home_page_link_to_results_lands_on_the_third_step(site: Path) -> No
     assert '<li class="flow-step" id="results"><img src="/media/phail-droid-1086-poster.jpg"' in flow
 
 
-def test_why_you_can_trust_it_is_three_lines_and_links_the_method(site: Path) -> None:
+def test_why_you_can_trust_it_names_independence_the_team_and_the_public_method(site: Path) -> None:
     trust = _section(_main(_page(site)), "trust")
     assert "<h2>Why you can trust it</h2>" in trust
     assert re.findall(r"<li>(.*?)</li>", trust) == [
-        "We train no models and sell no robots.",
+        "We train no models and sell no robots, so no result is a result about us.",
+        '<a href="/about">Built by engineers from Google Search, Snowflake and Farfetch</a>.',
         "The scoring is fixed before the first run.",
         f'The method is public: the <a href="{PAPER}">PhAIL paper</a> and <a href="{GITHUB}">GitHub</a>.',
     ]
@@ -207,3 +208,10 @@ def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> No
     about = (site / "about.html").read_text()
     assert 'id="how-it-works"' not in about
     assert "nobody picks" not in about.lower()
+
+
+def test_the_story_is_the_problem_our_method_and_what_you_get(site: Path) -> None:
+    main = _main(_page(site))
+    heads = re.findall(r'<section class="story" id="([a-z]+)"><h2>([^<]+)</h2>', main)
+    assert heads == [("problem", "The problem: no independent test"), ("method", "Our method"), ("get", "What you get")]
+    assert "The operator does not know which model runs, the scoring is fixed before the first run" in main

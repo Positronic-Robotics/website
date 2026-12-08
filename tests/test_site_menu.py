@@ -45,8 +45,8 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         ], page
         # The button opens the evaluation page; on that page it opens the check-out.
         evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
-        assert _links(app_nav) == [("Log in", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
-        assert f'<a href="{APP}/signin" class="navbar-login">Log in</a>' in app_nav, page
+        assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
+        assert f'<a href="{APP}/signin" class="navbar-login">Log in / Sign up</a>' in app_nav, page
         assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
@@ -125,22 +125,24 @@ def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: P
         assert console <= {"/signin", "/start", "/account"}, (page, console)
 
 
-def test_pricing_centers_its_buttons_like_the_home_page(site: Path) -> None:
-    hero = _block((site / "pricing.html").read_text(), r'<section class="page-head">.*?</section>')
-    assert f'<div class="actions"><a class="act act-primary" href="{APP}/signin">Create an account</a>' in hero
-    assert '<p class="pf-steps">Create a free account, add funds or apply for welcome credits, then submit your model.</p>' in hero
-    assert "Sign up" not in hero
-    assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in hero
+def test_pricing_offers_three_ways_to_start_side_by_side(site: Path) -> None:
+    plans = _block((site / "pricing.html").read_text(), r'<section class="plans" id="plans".*?</section>')
+    cards = re.findall(r'<div class="plan[^"]*"><h2>([^<]+)</h2><p>[^<]+</p><a class="act (act-\w+)" href="([^"]+)">([^<]+)</a></div>', plans)
+    assert cards == [
+        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for welcome credits"),
+        ("Pay as you go", "act-primary", f"{APP}/signin", "Create an account"),
+        ("Large volumes", "act-ghost", "/contact", "Talk to us"),
+    ]
+    assert "A person reviews each request and replies from hi@positronic.ro." in plans
+    assert "Sign up" not in plans and "$" not in plans
     css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
-    assert "justify-content: flex-start" not in css
+    assert ".platform .plans {" in css and "grid-template-columns: repeat(3, minmax(0, 1fr))" in css
 
 
 GUIDE = "https://github.com/Positronic-Robotics/positronic/blob/main/client/README.md"
 
 
 DOCS_SECTIONS = [("quick-start", "Quick start"), ("what-the-agent-does", "What the agent does"), ("full-guide", "Full guide")]
-
-
 def test_docs_sections_take_the_label_rail_like_the_other_pages(site: Path) -> None:
     main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
     assert "docs-nav" not in main and "<h2" not in main
@@ -211,12 +213,12 @@ def test_pricing_rates_come_from_the_price_list(site: Path) -> None:
     ]
 
 
-def test_pricing_names_volume_discounts_once_above_a_plain_talk_to_us_button(site: Path) -> None:
+def test_pricing_offers_a_volume_discount_with_no_commitment_word_beside_it(site: Path) -> None:
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
-    assert "Volume discounts for committed spend.</p>" in head
-    assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in head
-    assert html.count("Volume discounts for committed spend.</p>") == 1
+    assert ("with no sales call and no upfront commitment. "
+            "For large volumes, talk to us about a discount.</p>") in head
+    assert "committed spend" not in html
 
 
 def test_pricing_does_not_name_the_credit_price(site: Path) -> None:
@@ -276,15 +278,6 @@ def test_pricing_works_out_a_real_robot_run_from_the_live_rates(site: Path) -> N
         "A 2-minute run costs $30, a 3-minute run $40.</p>" in rates
     )
     assert "{PRICE_EXAMPLE}" not in html
-
-
-def test_pricing_offers_welcome_credits_with_no_amount(site: Path) -> None:
-    html = (site / "pricing.html").read_text()
-    credits = _block(html, r'<section class="band" id="welcome-credits">.*?</section>')
-    assert "<h2>Welcome credits: apply</h2>" in credits
-    assert "A person reviews each request and replies from hi@positronic.ro." in credits
-    assert '<a class="act act-primary" href="/contact?topic=welcome-credits">Apply for welcome credits</a>' in credits
-    assert "$" not in credits
 
 
 # A name keeps its capitals: the leaderboard, the competition, a partner's product.
