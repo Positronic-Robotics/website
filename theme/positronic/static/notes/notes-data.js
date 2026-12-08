@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#why",
   "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
   "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
-  "now": "One short block, “Hype → Evidence” (“Hype” struck through): every week brings a new model, a new demo and a new claim. How well a model works on a real robot is usually shown not by an independent evaluator but by a polished video, which slows down model iteration and holds back real deployments. Then our answer: an independent result, with the method public in the PhAIL paper and the code open source on GitHub."
+  "now": "One short block, “Hype → Evidence” (“Hype” struck through). It opens on one big line: “There is no easy way to evaluate physical AI models in the real world.” Every week brings a new model, a new demo and a new claim. How well a model works on a real robot is often a guess, based on a polished video and not on an independent evaluation. That slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a whole engineering discipline; physical AI does not have one yet, so we are building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
  },
  {
   "id": "home-proof",
@@ -122,17 +122,17 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen states the method: “Physical AI evaluation: the same tasks, blind runs, every run on video”, one line on what a team sends and gets back, and two buttons, “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, without the hype”, then one line: the same tasks, blind runs, every run on video; run evals on real robots or in simulation and get real-world insight into the model. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
   "pages": [
    "evaluation"
   ],
-  "target": "#problem",
+  "target": "#method",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The page opens on the method: the same robot, objects and tasks for every model, blind runs, scoring fixed before the first run, every run filmed. Then two steps with pictures: send your model, we run it on real robots or in simulation. Step 3 is the report itself, in four screens from a real run (two models, 20 tasks, 160 episodes): the summary, the success rates, a run replay and one episode. Then the founders’ story: “There is no easy way to evaluate physical AI models in the real world”, about evaluation at Google Search and why physical AI needs it. The problem and the Runway quote are on the home page only, so no block repeats."
+  "now": "The page opens on the method: every model gets the same treatment, the operator does not know which model runs, each episode goes to all models in random order, and the scoring is fixed before the first run. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it: the same robot, objects and tasks for every model, every run blind and filmed, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes); each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
  },
  {
   "id": "eval-end",
@@ -142,7 +142,7 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends on proof: “See every run for yourself”. The same robots and method run the public PhAIL leaderboard, with a video of every run, the method in the PhAIL paper and the code on GitHub. We train no models and sell no robots. Then the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on proof: “See every run for yourself”. The same robots and method run the public PhAIL leaderboard, which already ranks models from OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, with a video of every run, the method in the PhAIL paper and the code on GitHub. We train no models and sell no robots. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
  },
  {
   "id": "pricing-head",
