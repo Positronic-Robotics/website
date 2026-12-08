@@ -12,8 +12,6 @@ Summary: Four months of physical AI evaluation at Positronic: why I joined, what
 
 I joined Positronic this August. Here I’ll try to reflect on why I did it, and how both Positronic and I have evolved since.
 
-## INTELLIGENT DESIGN OR CHAOTIC EVOLUTION: HOW TO RUN AN AGENTIC-FIRST BUSINESS
-
 <a class="person-chip" href="https://www.linkedin.com/in/sergeyarkhangelskiy/"><img src="{static}/media/avatar-sergey.jpg" alt="" width="64" height="64">Sergey</a> approached me at the right moment: I’d been vibe-coding at home for a few months and rapidly turned from the biggest LLM sceptic to Homer
 
 <figure class="post-meme" style="max-width: 400px;">
@@ -24,11 +22,14 @@ I joined Positronic this August. Here I’ll try to reflect on why I did it, and
 
 I saw the superpowers I was getting as a software engineer and how a big corporate environment was not the right place for me.
 
+## How to run an agentic-first business
+
 At Positronic I spent the first few weeks porting my home agentic environment to work on top of Positronic Slack (it used to work on top of Telegram). That’s when the main development dilemma hit us for the first time. I’ll put it in almost religious form here:
 
-## INTELLIGENT DESIGN OR CHAOTIC EVOLUTION?
+**INTELLIGENT DESIGN OR CHAOTIC EVOLUTION?**
+{: .post-shout }
 
-I built my home-grown tool to support a variety of hobby projects and to automate mundane family tasks. It was clear that in this form it was not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the **perfect way to run an agentic-first business and software development**.
+I built my home-grown tool to support a variety of hobby projects and to automate mundane family tasks. It was clear that in this form it was not the right solution for a serious development tool supporting even 2 co-founders, let alone a bigger mix of engineers and non-engineering teammates. So we spent some time arguing hard about the perfect way to run an agentic-first business and software development.
 
 - It should be constantly self-improving.
 - It should have a flexible access policy.
@@ -75,13 +76,13 @@ Thanks for coming to my TED talk
 
 ### Who needs external physical AI evaluation, and who pays for it?
 
-We know that people are willing to pay for it, for different reasons.
+We know such people, and they’re willing to pay for it, for different reasons.
 
 **Foundation model builders**:
 
 [Runway](https://runway.com), our design partner, is a great example of a company entering the pack of leading foundation model providers.
 
-They need to **iterate quickly and get a signal on what works and how well**. Many companies build a full evaluation loop in-house, but we believe both options are viable: as a specialized vendor **we can bring a working solution immediately**, so researchers can focus on what they do best: research, not on scaling operations, fixing camera mounts and resetting scenes.
+They need to iterate quickly and get a signal on what works and how well. Many companies build a full evaluation loop in-house, but we believe both options are viable: as a specialized vendor we can bring a working solution immediately, so researchers can focus on what they do best: research, not on scaling operations, fixing camera mounts and resetting scenes.
 
 We also provide [open-source robot control middleware](https://github.com/Positronic-Robotics/positronic) that saves a lot of time on **bootstrapping boring engineering**, such as passing signals and commands around, handling the collected data, teleoperation, validation in simulation, drivers for popular embodiments etc.
 
