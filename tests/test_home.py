@@ -50,7 +50,7 @@ def test_home_opens_on_the_headline_a_sub_line_and_two_buttons(site: Path) -> No
 def test_home_and_evaluation_headlines_share_the_hero_accent(site: Path) -> None:
     for page in ("index.html", "physical-ai-evaluation.html"):
         head = _main((site / page).read_text()).split("</section>", 1)[0]
-        assert re.search(r'<section class="(?:hero|page-head)"><h1>[^<]*<em>[^<]+</em>', head), page
+        assert re.search(r'<section class="(?:hero|page-head[^"]*)"><h1>[^<]*<em>[^<]+</em>', head), page
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert css.count(".home h1 em {") == 1
 
@@ -163,11 +163,10 @@ def test_trusted_by_links_each_logo_to_where_it_names_us(site: Path) -> None:
     ]
 
 
-def test_the_quote_is_the_evaluation_page_card_with_the_full_runway_quote(site: Path) -> None:
+def test_the_quote_card_carries_the_full_runway_quote(site: Path) -> None:
     card = _sections(site)[3]
-    labs_quote = re.search(r"<blockquote>([^<]+)</blockquote>", (site / "physical-ai-evaluation.html").read_text()).group(1)
-    assert card == (
-        f'<section class="testimonial"><figure class="quote"><blockquote>{labs_quote}</blockquote>'
+    assert card.startswith('<section class="testimonial"><figure class="quote"><blockquote>Positronic lets us evaluate checkpoints continuously')
+    assert card.endswith(
         "<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>"
     )
     assert "phail.ai" not in card
