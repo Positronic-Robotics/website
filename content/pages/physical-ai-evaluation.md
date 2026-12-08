@@ -2,7 +2,7 @@ Title: Physical AI evaluation: how we test robot models
 Slug: physical-ai-evaluation
 Template: home
 Close: none
-Description: Physical AI evaluation without the hype: run your evals on real robots or in simulation, with the same tasks, blind runs, a video of every run and a full report.
+Description: Physical AI evaluation without the hype: real robots or simulation, the same tasks, blind runs, a video of every run and a full report.
 Card_title: Physical AI evaluation
 Card_line: How we test robot models
 
