@@ -59,6 +59,15 @@ def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -
     assert "contact-alt" not in html
 
 
+def test_discord_is_the_first_way_to_reach_us_next_to_the_form(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
+    links = re.findall(r'<a class="(contact-[a-z]+)"', direct)
+    assert links == ["contact-discord", "contact-mail", "contact-call"]
+    assert '<a class="contact-discord" href="https://discord.gg/PXvBy4NBgv">Join our Discord</a>' in direct
+    assert 'Or ask us on <a href="https://discord.gg/PXvBy4NBgv">Discord</a>.</p>' in html
+
+
 # The topics the page head names, in its order, and the form's topic list with them.
 TOPICS = [
     ("evaluations", "Large-volume or custom evaluations"),

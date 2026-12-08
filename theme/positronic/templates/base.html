@@ -107,13 +107,17 @@
         <a href="{{ SITEURL }}/contact"{% if section == 'contact' %} class="is-current" aria-current="page"{% endif %}>Contact</a>
       </nav>
       <nav class="navbar-app" aria-label="Platform">
-        <a href="{{ APP_URL }}/signin" class="navbar-login">Log in</a>
+        <a href="{{ APP_URL }}/signin" class="navbar-login">Log in / Sign up</a>
         <a href="{{ evaluate_url }}" class="navbar-start">Evaluate my model</a>
       </nav>
     </div>
   </header>
   <div class="scale" aria-hidden="true"></div>
   <main>
+    {# One line at the top of every page: the HOME_NEWS setting, else the newest blog post. A page it links to does not show it. #}
+    {% if HOME_NEWS %}{% set newbar = HOME_NEWS %}{% elif articles %}{% set newbar = {"url": "/" ~ articles[0].url, "text": articles[0].title, "more": "Read more"} %}{% else %}{% set newbar = None %}{% endif %}
+    {% set here = "/" ~ (page.url if page is defined else (article.url if article is defined else "")) %}
+    {% if newbar and newbar.url != here %}<p class="newbar"><a href="{{ newbar.url }}"><b>New:</b> {{ newbar.text }} · <span>{{ newbar.more }}</span></a></p>{% endif %}
     {% block content %}{% endblock %}
   </main>
   {% if not (page and page.close == "none") %}
