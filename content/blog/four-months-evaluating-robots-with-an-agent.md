@@ -156,7 +156,7 @@ Now you can [pay via credit card and run a bunch of rollouts](https://console.po
   <img src="{static}/media/four-months-sales-call.jpg" alt="Dwight Schrute from The Office, with the text: This could’ve been an email. The caption below says: me after every sales call.">
 </figure>
 
-I personally hate the B2B sales process, when you need to fill out some obscure form for a sales manager to reach out to you (or not) and then spend hours on a generic presentation and negotiations, that could have been an email (or an .md file). But I totally love talking to our customers, so you can use our platform both ways: buy credits and send rollouts without ever learning who we are, or [talk to us]({filename}/pages/labs.md#talk) and get white-glove treatment for your precise needs.
+I personally hate the B2B sales process, when you need to fill out some obscure form for a sales manager to reach out to you (or not) and then spend hours on a generic presentation and negotiations, that could have been an email (or an .md file). But I totally love talking to our customers, so you can use our platform both ways: buy credits and send rollouts without ever learning who we are, or [talk to us](/contact) and get white-glove treatment for your precise needs.
 
 ### Fast
 
@@ -289,7 +289,7 @@ This is one of the scarier parts. Real applications are very diverse, both task-
 
 I believe that this requirement creates space for multiple players in the field that complement each other. No two evaluation shops will do identical scenes, embodiments, protocols etc. We already see a variety of amazing and diverse players in the field, which was empty just a year ago, and there will be more. There will be more niches than a few players can fill and the builders of truly universal cross-embodiment models will be able to combine evaluations from multiple sources to get a comprehensive picture.
 
-We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are [happy]({filename}/pages/labs.md#talk) [to](mailto:hi@positronic.ro) [chat](https://discord.gg/PXvBy4NBgv) about collaborations.
+We do aim to provide tools to set up your evaluation or deployment quickly, both open source and secret sauce, and we are [happy](/contact) [to](mailto:hi@positronic.ro) [chat](https://discord.gg/PXvBy4NBgv) about collaborations.
 
 ## What’s next?
 
