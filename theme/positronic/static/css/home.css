@@ -650,6 +650,7 @@
 
 .home .pay-line { max-width: var(--col); font-family: var(--display); font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: #e8f0d5; }
 .home .pay .actions { justify-content: flex-start; }
+.home .pay h2 { margin: 0 0 12px; }
 
 /* The page opens big and goes straight to the buttons. */
 .home .page-head-strong { padding-top: 96px; }
@@ -666,6 +667,10 @@
 .home .report-samples figure { margin: 0; }
 .home .report-samples img { display: block; width: 100%; height: auto; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; }
 .home .report-samples figcaption { margin-top: 10px; font-size: 0.92rem; color: #aab2a0; }
+.home .report-zoom { display: block; cursor: zoom-in; }
+.home .report-zoom:hover img { border-color: var(--accent); }
+.home .report .report-custom { margin-top: 28px; }
+.home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .home .story .story-sign { font-family: var(--mono); font-size: 0.86rem; color: #aab2a0; }
 .home .story-sign a, .home .trust p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .trust p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
