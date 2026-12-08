@@ -585,6 +585,8 @@
 .home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
 .home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
 .home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .why .why-lead { margin-top: 18px; font-family: var(--display); font-size: 1.45rem; line-height: 1.3; color: #f2f5ea; }
+.home .why .why-sign { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; color: var(--dim); }
 .home .block-lede { max-width: 40em; margin: 12px auto 0; font-size: 1.1rem; color: #cdd2c4; }
 
 /* Proof: the real run beside the PhAIL top five. */

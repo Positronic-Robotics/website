@@ -62,12 +62,17 @@ def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "why", "proof", "how", "price"]
 
 
-def test_the_why_block_strikes_hype_for_evidence_and_names_the_public_method(site: Path) -> None:
+def test_the_why_block_states_the_problem_and_the_founders_story(site: Path) -> None:
     why = _section(site, "why")
     assert '<h2 aria-label="From hype to evidence"><s>Hype</s> Evidence</h2>' in why
     assert "Physical AI moves fast. Every week brings a new model, a new demo and a new claim." in why
-    assert "usually shown not by an independent evaluator but by a polished video. That slows down model iteration" in why
-    assert re.findall(r'<a href="([^"]+)">', why) == ["https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic"]
+    assert '<p class="why-lead">There is no easy way to evaluate physical AI models in the real world.</p>' in why
+    assert "is often a guess, based not on an independent evaluation but on a polished video" in why
+    assert "it makes it hard for the industry to plan deployments" in why
+    assert "We met at Google, where we both worked on Search." in why
+    assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/about">founders</a></p>' in why
+    assert re.findall(r'<a href="([^"]+)">', why) == [
+        "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/about"]
 
 
 HERO_FILM = (
