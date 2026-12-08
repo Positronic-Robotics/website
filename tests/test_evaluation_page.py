@@ -48,7 +48,7 @@ def test_the_page_has_its_own_title_heading_and_address(site: Path) -> None:
     assert "<title>Physical AI evaluation: how we test robot models</title>" in html
     assert f'<link rel="canonical" href="{ADDRESS}" />' in html
     headings = re.findall(r"<h1>(.*?)</h1>", _main(html))
-    assert [_text(h) for h in headings] == ["Physical AI evaluation, without the hype"]
+    assert [_text(h) for h in headings] == ["Physical AI evaluation, done properly"]
 
 
 def test_the_page_is_in_the_sitemap(site: Path) -> None:
@@ -67,18 +67,18 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "pay"]
 
 
-def test_the_page_runs_method_steps_report_proof_price(site: Path) -> None:
+def test_the_page_runs_method_steps_report_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
 def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    assert ('<p class="hero-lede">The same tasks, blind runs, every run on video. Run your evals on real robots or in simulation, '
-            "and get real-world insight into your model.</p>") in head
+    assert ('<p class="hero-lede">Run your evals on real robots or in simulation, '
+            "and equip yourself with independent, actionable data on your model.</p>") in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -90,8 +90,8 @@ STEPS = [
      "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
      "/docs", "How to send it"),
     ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "Every model gets the same robot, the same objects and the same tasks. Every run is blind and filmed. "
-     "In simulation, a model runs many more episodes at a lower price. ", "/pricing", "Our robots and simulators"),
+     "Choose real robot arms or simulation. In simulation, a model runs many more episodes at a lower price. ",
+     "/pricing", "Our robots and simulators"),
 ]
 
 
@@ -105,7 +105,7 @@ def test_two_steps_each_with_a_picture_a_number_a_heading_and_one_line(site: Pat
         assert (site / "media" / image).is_file(), image
 
 
-SAMPLES = ["report-sample-summary.webp", "report-sample-successes.webp", "report-sample-replay.webp", "report-sample-episode.webp"]
+SAMPLES = ["report-sample-episode.webp", "report-sample-summary.webp", "report-sample-successes.webp", "report-sample-replay.webp"]
 
 
 def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
@@ -114,20 +114,17 @@ def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
+    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["shot-wide", "shot-light", "shot-light", ""]
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
 
 
-def test_the_page_ends_on_public_proof_then_the_button(site: Path) -> None:
+def test_the_page_leaves_the_public_leaderboard_to_phail(site: Path) -> None:
+    """The private evaluation offer does not lean on the PhAIL leaderboard; Home and phail.ai carry that proof."""
     main = _main(_page(site))
-    proof = _section(main, "trust")
-    assert "<h2>See every run for yourself</h2>" in proof
-    assert f'<a href="{PAPER}">PhAIL paper</a>' in proof and f'<a href="{GITHUB}">GitHub</a>' in proof
-    assert "We train no models and sell no robots" in proof
-    assert "It already ranks models from OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic" in proof
-    assert '<a class="act act-ghost" href="https://phail.ai">See the PhAIL leaderboard</a>' in proof
-    assert main.index('class="trust"') < main.index('class="pay"')
+    assert "See every run for yourself" not in main and "phail.ai" not in main
+    assert 'class="trust"' not in main
 
 
 def test_the_method_links_are_the_footer_links(site: Path) -> None:
@@ -187,6 +184,8 @@ def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_p
     assert ".home .flow-steps { grid-template-columns: minmax(0, 1fr);" in narrow
     assert ".home .flow-steps.flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }" in css
     assert ".home .report-samples { grid-template-columns: minmax(0, 1fr); }" in narrow
+    assert ".home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
+    assert ".home .report-samples .shot-wide { grid-column: 1 / -1; }" in css
 
 
 def test_the_page_says_physical_ai_for_the_field() -> None:
@@ -222,6 +221,9 @@ def test_the_method_opens_on_the_same_treatment_for_every_model(site: Path) -> N
     main = _main(_page(site))
     heads = re.findall(r'<section class="story" id="([a-z]+)"><h2>([^<]+)</h2>', main)
     assert heads == [("method", "Our method")]
-    assert ("Every model gets the same treatment. The operator does not know which model runs, each episode goes to all models "
-            "one after another in random order, and the scoring is fixed before the first run.") in main
+    method = _section(main, "story")
+    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same treatment.", "Blind runs.", "Fixed scoring, on video."]
+    text = _text(main)
+    # The method is said once: no other block repeats the blind runs or the same treatment.
+    assert text.lower().count("blind") == 1 and text.count("same treatment") == 1
     assert "We met at Google" not in main
