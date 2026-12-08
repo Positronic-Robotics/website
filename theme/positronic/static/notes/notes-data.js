@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer as “Team”. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -42,7 +42,7 @@ window.LAUNCH_NOTES = [
   "target": "footer.site-footer",
   "before": "The footer has only the PhAIL paper, the privacy policy and the cookie settings.",
   "why": "Discord, GitHub, the blog and our social accounts are hard to find. Google and AI assistants cannot connect the site to our accounts.",
-  "now": "The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, Team, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
+  "now": "The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, About, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
  },
  {
   "id": "home-newbar",
@@ -61,8 +61,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
-  "why": "It says what we do, but not why a visitor should trust the result. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "A small line opens the screen: “From the makers of PhAIL, the public physical AI leaderboard”. The heading asks “Is your model a top model?”. One sentence follows: “Evaluate your physical AI model on real robots and in simulation. Get the data of every run, with a video and a score.” The buttons are “Evaluate my model” and “See pricing”."
+  "why": "It says what we do, but not why a visitor should trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
+  "now": "The heading asks “Is your model a top model?”. One sentence follows: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, usually the same day, and see what to improve.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
@@ -71,8 +71,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.trusted .trusted-logos",
   "before": "A “Trusted by” row of logos, then the full Runway quote.",
-  "why": "The long quote pushes the rest of the page down. A visitor cannot check what the logos mean, or who builds the service.",
-  "now": "One grey row of four logos: Runway, Black Forest Labs, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the Team page, and “Our evaluation code is open source”, which opens GitHub. Then one line of the Runway quote."
+  "why": "A visitor cannot check what the logos mean, who builds the service, or whether the result is independent.",
+  "now": "One grey row of four logos: Runway, Black Forest Labs, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the About page, and “Independent, transparent and open source”, where “open source” opens our evaluation code on GitHub. Then the full Runway quote."
  },
  {
   "id": "home-proof",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “A demo shows the best run. We show every run.” A real robot run plays next to the PhAIL top five, which update at each build. Three short lines: real robots, blind runs, independent."
+  "now": "A proof block: “A demo shows the best run. We show every run.” A short video shows four models at the same task on one robot arm, side by side, each with its time and its place. Next to it are the PhAIL top five, under the title “From the makers of PhAIL, the public physical AI leaderboard”. They update at each build. Three short lines: real robots, blind runs, independent."
  },
  {
   "id": "home-how",
@@ -102,7 +102,7 @@ window.LAUNCH_NOTES = [
   "target": "#price",
   "before": "The page ends with four robot and simulator cards with prices, a “See pricing” link and a box “Running evals at scale? For labs”.",
   "why": "Many blocks and no single next step. The “For labs” box sends buyers into a sales talk.",
-  "now": "One price line, “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot. Welcome credits for new teams.”, and one “Evaluate my model” button. The robot list moves to Pricing."
+  "now": "One line, “Pay per episode, with no sales call. Welcome credits for new teams.”, and one “Evaluate my model” button. The prices are in the first screen, and the robot list moves to Pricing."
  },
  {
   "id": "eval-page",
