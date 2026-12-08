@@ -62,7 +62,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, and see how to make your model even better.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, and equip yourself with actionable data on your model.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
@@ -122,7 +122,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, without the hype”, then one line: the same tasks, blind runs, every run on video; run evals on real robots or in simulation and get real-world insight into the model. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then one line: run evals on real robots or in simulation, and get independent, actionable data on the model. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -132,7 +132,7 @@ window.LAUNCH_NOTES = [
   "target": "#method",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The page opens on the method: every model gets the same treatment, the operator does not know which model runs, each episode goes to all models in random order, and the scoring is fixed before the first run. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it: the same robot, objects and tasks for every model, every run blind and filmed, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes); each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+  "now": "The page opens on the method, said once, in three short points: the same treatment (the same robot, objects and tasks for every model), blind runs (the operator does not know which model runs, and each episode goes to all models in random order), and fixed scoring with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
  },
  {
   "id": "eval-end",
@@ -142,7 +142,7 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends on proof: “See every run for yourself”. The same robots and method run the public PhAIL leaderboard, which already ranks models from OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, with a video of every run, the method in the PhAIL paper and the code on GitHub. We train no models and sell no robots. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
  },
  {
   "id": "pricing-head",
