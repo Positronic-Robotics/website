@@ -167,3 +167,16 @@ def test_the_browser_sends_the_form_with_no_channel_ticked() -> None:
 
 def test_no_function_stands_between_the_form_and_phail() -> None:
     assert not (ROOT / "functions" / "api" / "contact.js").exists()
+
+
+def test_the_contact_page_shows_the_two_founders_who_answer_and_links_about(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    row = re.search(r'<div class="contact-founders">.*?</div>', html, re.DOTALL)
+    assert row, "no founders row"
+    assert '<p class="contact-direct-label">You talk to the founders</p>' in row.group(0)
+    assert re.findall(r"<b>([^<]+)</b>", row.group(0)) == ["Sergey Arkhangelskiy", "Vladimir Yakunin"]
+    assert '<a class="contact-founders-more" href="/about">More about us</a>' in row.group(0)
+    for face in ("founder-sergey.jpg", "founder-vladimir.jpg"):
+        assert f'src="/theme/positronic/static/img/{face}"' in row.group(0)
+        assert (Path(__file__).parents[1] / "theme/positronic/static/img" / face).is_file(), face
+    assert html.index('id="contact-form"') < html.index('class="contact-founders"')
