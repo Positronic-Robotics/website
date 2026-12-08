@@ -64,13 +64,6 @@ def test_how_it_works_and_contact_are_current_only_on_their_own_pages(site: Path
         assert ("Contact" in current) == (page == "contact.html"), page
 
 
-def test_the_header_carries_the_brand_and_the_menus_only(site: Path) -> None:
-    """The PhAIL line sits in the home page's logo row, not under the brand."""
-    for page in PAGES:
-        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
-        assert "Makers of the PhAIL leaderboard" not in header and "navbar-maker" not in header, page
-
-
 def test_the_menu_stays_at_the_top_while_the_page_scrolls() -> None:
     css = (ROOT / "theme/positronic/static/css/style.css").read_text()
     navbar = _block(css, r"\n\.navbar \{.*?\}")
@@ -114,6 +107,15 @@ def test_the_about_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> No
 def test_the_logo_goes_home(site: Path) -> None:
     header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
     assert '<a href="https://positronic.ro/" class="navbar-brand">' in header
+
+
+def test_every_page_says_under_the_logo_that_we_make_the_phail_leaderboard(site: Path) -> None:
+    for page in PAGES:
+        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
+        brand = _block(header, r'<div class="brand">.*?</div>')
+        assert brand.index('class="navbar-brand"') < brand.index(
+            '<a class="brand-tag" href="https://phail.ai">Makers of the PhAIL leaderboard</a>'
+        ), page
 
 
 def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: Path) -> None:
