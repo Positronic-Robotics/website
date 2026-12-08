@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from conftest import build_site
 
-POST = "everything-about-physical-intelligence-evaluation.html"
+POST = "everything-about-physical-ai-evaluation.html"
 
 
 @pytest.fixture(scope="module")
