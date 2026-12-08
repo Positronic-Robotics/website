@@ -52,7 +52,7 @@ window.LAUNCH_NOTES = [
   "target": ".newbar",
   "before": "The home page has no announcement bar.",
   "why": "On launch day, a visitor must see at once that pay-as-you-go evaluation is live. A dark bar blends into the page.",
-  "now": "A thin lime bar under the menu says “New: pay as you go evaluation is live · See pricing”. It shows on every page except Pricing, where it would point to itself. After the launch, it shows the newest blog post."
+  "now": "A thin lime bar under the menu says “New: pay-as-you-go evaluation is live · See pricing”. It shows on every page except Pricing, where it would point to itself. After the launch, it shows the newest blog post."
  },
  {
   "id": "home-hero",
@@ -61,8 +61,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
-  "why": "It says what we do, but not why a visitor should trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The heading asks “Is your model a top model?”. One sentence follows: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, usually the same day, and see what to improve.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "why": "It does not show a real robot, does not say who the service is for, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it says how it works and who it is for: “We run your model on real robot arms and in simulation. You get an independent result, with a video of every run, usually the same day. Labs use it to improve their models. Teams that deploy robots use it to choose one.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “A demo shows the best run. We show every run.” One short video, the only one on the page, shows four models at the same task on one robot arm, side by side, each with its time and its place. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”. They update at each build. Three short lines: real robots, blind runs, independent."
+  "now": "A proof block: “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”. They update at each build. Three short lines: real robots (Franka and the two-arm YAM, plus simulation), blind runs, and independent (“We train no models and sell no robots”)."
  },
  {
   "id": "home-how",
@@ -112,7 +112,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The heading uses the search words: “Why physical AI models need evaluation on real robots and in simulation”."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The heading says what the page answers, “How physical AI evaluation works”, and one line says who it helps: labs that improve their models, and teams that deploy robots. The Google title keeps the search words “physical AI evaluation”."
  },
  {
   "id": "eval-steps",
@@ -171,8 +171,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
-  "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find.",
-  "now": "One Contact page: the form with a “What is it about?” list, and beside it “Join our Discord” first, then hi@positronic.ro and “Book a call”. On a phone, these come above the form. Every “Talk to us” button opens the page."
+  "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
+  "now": "One Contact page: the form with a “What is it about?” list, and beside it “Join our Discord” first, then hi@positronic.ro and “Book a call”. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and links to About. Every “Talk to us” button opens the page."
  }
 ];
 window.LAUNCH_TERMS = [
