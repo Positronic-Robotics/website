@@ -73,9 +73,9 @@ def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price(site:
     # The fixture prices: $0.21 a simulation episode, $30 a real-robot episode.
     assert _sections(site)[0] == (
         '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
-        '<p class="hero-lede">We run your model on real robot arms and in simulation. '
-        'You get an independent result, with a video of every run, usually the same day. '
-        'Labs use it to improve their models. Teams that deploy robots use it to choose one.</p>'
+        '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
+        'Get an independent, third-party result, and see how to make your model even better.</p>'
+        '<p class="hero-points">We score each model in blind runs on real robot arms, and we train no models and sell no robots.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
         '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
         '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p>'
@@ -123,7 +123,7 @@ def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> No
     assert ".home .actions-even .act { justify-content: center; white-space: nowrap; }" in css
 
 
-def test_why_trust_it_is_three_logos_the_team_line_and_the_full_runway_quote(site: Path) -> None:
+def test_why_trust_it_is_three_logos_and_the_full_runway_quote(site: Path) -> None:
     trusted = _section(site, "trusted")
     links = re.findall(r'<a class="trusted-(\w+)" href="([^"]+)"><svg [^>]*aria-label="([^"]+)"', trusted)
     assert links == [
@@ -132,9 +132,7 @@ def test_why_trust_it_is_three_logos_the_team_line_and_the_full_runway_quote(sit
         ("mimic", "https://www.mimicrobotics.com/", "mimic"),
     ]
     assert trusted.endswith(
-        '</ul><p class="trusted-team"><a href="/about">Built by engineers from Google Search, Snowflake and Farfetch</a> · '
-        'Independent, transparent and <a href="https://github.com/Positronic-Robotics/positronic">open source</a></p>'
-        '<figure class="quote quote-home"><blockquote>Positronic lets us evaluate checkpoints continuously '
+        '</ul><figure class="quote quote-home"><blockquote>Positronic lets us evaluate checkpoints continuously '
         'as we train, so we can course-correct our research quickly. Day-to-day evaluation doesn’t compete with our '
         'robot fleet or operators for time, which keeps them focused on data collection and real-world deployment.</blockquote>'
         '<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>'
@@ -145,21 +143,19 @@ def test_why_trust_it_is_three_logos_the_team_line_and_the_full_runway_quote(sit
     main = _main(page)
     assert main.count("<blockquote") == 1 and "placeholder" not in main.lower()
     assert ".home .trusted-logos a { display: block; color: #8a8a8a;" in _css()
+    # The founders' background is on Contact, not on the home page.
+    assert "Built by engineers" not in page and "trusted-team" not in _css()
 
 
-def test_the_proof_is_four_models_on_one_task_beside_the_phail_top_five_and_three_short_points(site: Path) -> None:
+def test_the_proof_offers_a_private_evaluation_and_shows_four_models_beside_the_phail_top_five(site: Path) -> None:
     proof = _section(site, "proof")
-    assert proof.startswith('<section class="block proof" id="proof"><h2>A demo shows the best run. We show every run.</h2>'
-                            '<div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
+    assert proof.startswith('<section class="block proof" id="proof"><h2>Get a private evaluation of your model</h2>'
+                            '<p class="block-lede">A demo shows the best run. We show every run.</p><div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
                             'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
     assert "Four models on the same task on one Franka arm" in proof
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
     assert f"</video><figcaption>Every episode is filmed, at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption></figure>{panel}</div>" in proof
-    assert proof.endswith(
-        '<ul class="proof-points"><li><b>Real robots</b><span>Franka and two-arm YAM, plus simulation</span></li>'
-        '<li><b>Blind runs</b><span>Scoring fixed before the run</span></li>'
-        '<li><b>Independent</b><span>We train no models and sell no robots</span></li></ul></section>'
-    )
+    assert proof.endswith("</div></section>") and "proof-points" not in proof
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
     assert (ROOT / "content/media/home-hero-reel.mp4").stat().st_size < 1_500_000
@@ -186,12 +182,12 @@ def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(si
     assert phail_board.PLACEHOLDER not in (site / "index.html").read_text()
 
 
-def test_what_you_get_is_the_heading_the_report_tabs_and_one_short_line(site: Path) -> None:
+def test_what_you_get_is_the_heading_and_the_report_tabs(site: Path) -> None:
     how = _section(site, "how")
     assert how.startswith('<section class="block" id="how"><h2>Send your model. See how it performs.</h2><div class="slides tabs"')
     assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Robot data", "Score", "Report"]
-    assert how.endswith('</ol></div><p class="block-note">Results usually the same day.</p></section>')
-    assert re.findall(r"<p\b[^>]*>([^<]*)</p>", how) == ["Results usually the same day."]
+    assert how.endswith("</ol></div></section>") and "same day" not in how
+    assert "<figcaption>Granular data on commercially relevant manipulation tasks: each camera, the joints and the path of the arm.</figcaption>" in how
     main = _main((site / "index.html").read_text())
     assert "<pre" not in main and "<code" not in main and "positronic eval" not in main
     # The name of the offer is not a heading.
@@ -201,7 +197,7 @@ def test_what_you_get_is_the_heading_the_report_tabs_and_one_short_line(site: Pa
 def test_the_close_is_one_line_and_the_evaluate_button(site: Path) -> None:
     # The prices sit in the first screen; the close repeats no figure.
     assert _section(site, "price") == (
-        '<section class="block price" id="price"><p class="price-line">Pay per episode, with no sales call. '
+        '<section class="block price" id="price"><p class="price-line">'
         '<a href="/pricing">Welcome credits</a> for new teams.</p>'
         f'<div class="actions">{EVALUATE}</div></section>'
     )
@@ -238,7 +234,7 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
         assert gone not in text, gone
     for href in ("discord.gg", "arxiv.org", "/labs#talk", "/docs", "/start"):
         assert href not in main, href
-    assert main.count("github.com") == main.count('<a href="https://github.com/Positronic-Robotics/positronic">open source</a>') == 1
+    assert "github.com" not in main
     for cls in ("hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
                 "robots-line", "proofs", 'class="more"', 'class="band', 'class="reel'):
         assert cls not in main, cls
