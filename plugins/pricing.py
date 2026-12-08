@@ -21,9 +21,12 @@ RATES_PLACEHOLDER = "{PRICE_RATES}"
 ENVIRONMENTS_PLACEHOLDER = "{PRICE_ENVIRONMENTS}"
 EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
 LINE_PLACEHOLDER = "{PRICE_LINE}"
+BUDGET_PLACEHOLDER = "{PRICE_BUDGET}"
 # The run lengths, in minutes, that the Pricing page works out under its table.
 EXAMPLE_MINUTES = (2, 3)
 DEFAULT_LENGTH_SEC = 120
+# The episode count of the whole-evaluation line under the Pricing table.
+BUDGET_EPISODES = 100
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
@@ -110,6 +113,22 @@ def example(price_list: dict) -> str:
     )
 
 
+def budget(price_list: dict) -> str:
+    """The cost of a whole evaluation of `BUDGET_EPISODES` default-length episodes: a real robot, then each simulator with the model on our servers."""
+    parts = [f"{whole_dollars(episode_total(*_rig_rates(price_list)) * BUDGET_EPISODES)} on a real robot"]
+    for line in price_list["sim"]:
+        if line["hosting"] == "hosted":
+            total = episode_total(*_sim_rates(line, price_list)) * BUDGET_EPISODES
+            parts.append(f"{whole_dollars(total)} in {SIMULATOR_NAMES[line['simulator']]}")
+    costs = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    tail = ", with the model on our servers" if len(parts) > 1 else ""
+    return f"A whole evaluation of {BUDGET_EPISODES} episodes of {DEFAULT_LENGTH_SEC // 60} minutes costs {costs}{tail}."
+
+
+def whole_dollars(amount: Decimal) -> str:
+    return f"${amount:,.0f}"
+
+
 def _read(pelican) -> None:
     global _price_list
     settings = pelican.settings
@@ -119,11 +138,11 @@ def _read(pelican) -> None:
 
 def _fill(content) -> None:
     text = getattr(content, "_content", None)
-    if not text or not any(mark in text for mark in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER)):
+    if not text or not any(mark in text for mark in (RATES_PLACEHOLDER, ENVIRONMENTS_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER, BUDGET_PLACEHOLDER)):
         return
     assert _price_list is not None
     text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
-    text = text.replace(LINE_PLACEHOLDER, price_line(_price_list))
+    text = text.replace(LINE_PLACEHOLDER, price_line(_price_list)).replace(BUDGET_PLACEHOLDER, budget(_price_list))
     content._content = text.replace(ENVIRONMENTS_PLACEHOLDER, environments(_price_list))
 
 
