@@ -186,6 +186,8 @@ def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_p
     assert ".home .report-samples { grid-template-columns: minmax(0, 1fr); }" in narrow
     assert ".home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
     assert ".home .report-samples .shot-wide { grid-column: 1 / -1; }" in css
+    assert ".home .method-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
+    assert ".home .method-points { grid-template-columns: minmax(0, 1fr);" in narrow
 
 
 def test_the_page_says_physical_ai_for_the_field() -> None:
