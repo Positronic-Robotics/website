@@ -2,7 +2,7 @@ Title: Physical AI evaluation: why and how to evaluate robot models
 Slug: physical-ai-evaluation
 Template: home
 Close: none
-Description: How we evaluate physical AI models on real robots and in simulation, for labs and for teams that deploy robots: blind runs, fixed scoring and a video of every run.
+Description: How we evaluate physical AI models on real robots and in simulation, for labs and teams that deploy robots: blind runs, fixed scoring, video of every run.
 Card_title: Physical AI evaluation
 Card_line: Why and how to evaluate robot models
 
