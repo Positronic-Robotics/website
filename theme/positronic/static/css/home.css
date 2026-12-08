@@ -575,8 +575,8 @@
 .home .hero-lede a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .hero-lede a:hover { color: var(--accent, #b1e74f); }
 .home .hero .actions { margin-top: 22px; }
-.home .hero + .trusted { margin-top: 44px; }
-.home .hero + .trusted .trusted-logos { margin-top: 12px; }
+.home .hero + .trusted { margin-top: 20px; }
+.home .hero + .trusted .trusted-logos { margin-top: 0; }
 
 /* Each home block after the logo row: one centred column, a heading and one thing to see. */
 .home .block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
@@ -622,7 +622,7 @@
 }
 
 /* Customers and partners: one muted row of logos, each a link to a page of that company. */
-.home .trusted { margin: 32px auto 0; padding: 0 32px; text-align: center; }
+.home .trusted { margin: 72px auto 0; padding: 0 32px; text-align: center; }
 .home .trusted-logos { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px 56px; }
 .home .trusted-logos li { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 52px; justify-content: center; }
 .home .trusted-logos a { display: block; color: #8a8a8a; transition: color 0.15s ease; }
@@ -744,7 +744,7 @@
   isolation: isolate;
   overflow: hidden;
   max-width: none;
-  padding: 72px 32px 64px;
+  padding: 72px 32px 48px;
 }
 .home .hero > :not(.hero-film) { position: relative; max-width: 52em; margin-left: auto; margin-right: auto; }
 .home .hero-film {
