@@ -48,7 +48,7 @@ def test_the_page_has_its_own_title_heading_and_address(site: Path) -> None:
     assert "<title>Physical AI evaluation: why and how to evaluate robot models</title>" in html
     assert f'<link rel="canonical" href="{ADDRESS}" />' in html
     headings = re.findall(r"<h1>(.*?)</h1>", _main(html))
-    assert [_text(h) for h in headings] == ["Why physical AI models need evaluation on real robots and in simulation"]
+    assert [_text(h) for h in headings] == ["How physical AI evaluation works"]
 
 
 def test_the_page_is_in_the_sitemap(site: Path) -> None:
@@ -75,10 +75,11 @@ def test_the_page_runs_intro_problem_method_steps_results_trust_quote_price(site
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
-def test_the_intro_is_two_short_lines_and_no_buttons(site: Path) -> None:
+def test_the_intro_says_who_it_helps_and_has_no_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head")
-    assert ('<p class="hero-lede">Robots seem to be everywhere, or soon will be. '
-            "How well they will perform is still a guess.</p>") in head
+    assert ('<p class="hero-lede">We help labs improve their models, and teams that deploy robots choose the right one, '
+            "with independent tests on real robots and in simulation.</p>") in head
+    assert "Robots seem to be everywhere" not in _page(site)
     assert "<a " not in head
 
 

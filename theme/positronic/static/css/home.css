@@ -352,6 +352,16 @@
 .home .contact-discord { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
 .home .contact-direct-label + p + .contact-direct-label { margin-top: 18px; }
 
+/* A short row under the form: the two people who answer. */
+.home .contact-founders { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.home .contact-founders ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.home .contact-founders li { display: flex; gap: 14px; align-items: flex-start; }
+.home .contact-founders img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.home .contact-founders span { font-size: 0.92rem; line-height: 1.45; color: #cdd2c4; }
+.home .contact-founders b { display: block; font-family: var(--display); color: #f2f5ea; font-size: 1rem; }
+.home .contact-founders-more { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 0.85rem; color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+@media (max-width: 760px) { .home .contact-founders ul { grid-template-columns: 1fr; } }
+
 .home .footer-links {
   font-family: var(--mono);
   font-size: 0.88rem;
@@ -703,4 +713,39 @@
   .home .story { margin-top: 56px; }
   .home .trust { margin-top: 64px; }
   .home .pay-line { font-size: 1.15rem; }
+}
+
+/* ---- Hero film ----------------------------------------------------------- */
+
+/* The first screen runs full width over a muted film of the lab, darkened so
+   the text keeps its contrast. The text keeps the reading grid's width. */
+.home .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  padding: 72px 32px 64px;
+}
+.home .hero > :not(.hero-film) { position: relative; max-width: 52em; margin-left: auto; margin-right: auto; }
+.home .hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.70) 0%, rgba(17, 17, 17, 0.80) 70%, var(--bg, #111111) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .hero-film { display: none; }
+  .home .hero { background: url("/media/home-hero-film-poster.jpg") center / cover; }
+}
+@media (max-width: 760px) {
+  .home .hero { padding: 48px 20px 44px; }
 }
