@@ -61,7 +61,7 @@
   });
 
   barText.appendChild(el('b', null, 'Launch preview with comments. '));
-  barText.appendChild(document.createTextNode(items.length + ' numbered comments on this page say what changes from positronic.ro today, and why. Nothing here is live.'));
+  barText.appendChild(document.createTextNode(items.length + ' numbered comments on this page say what positronic.ro shows today, why it is not good, and what the new version does. Nothing here is live.'));
 
   var column = el('div', 'ln-col');
   column.setAttribute('aria-label', 'Review comments');
@@ -74,8 +74,9 @@
     var box = el('aside', 'ln-note');
     box.id = 'ln-note-' + n;
     box.appendChild(el('span', 'ln-num', n));
-    box.appendChild(line('Change:', item.note.change));
-    box.appendChild(line('Why:', item.note.why));
+    box.appendChild(line('Before:', item.note.before));
+    box.appendChild(line('Why it was not good:', item.note.why));
+    box.appendChild(line('Now:', item.note.now));
     item.box = box;
     if (item.note.strip) {
       var strip = strips.get(item.after);
