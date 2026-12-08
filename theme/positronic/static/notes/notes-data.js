@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in, and a button “Evaluate my model”. About moves to the footer as “Team”. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer as “Team”. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -51,8 +51,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": ".newbar",
   "before": "The home page has no announcement bar.",
-  "why": "On launch day, a visitor must see at once that pay-as-you-go evaluation is live.",
-  "now": "A thin bar at the top says “New: pay as you go evaluation is live · See pricing”. After the launch, it shows the newest blog post."
+  "why": "On launch day, a visitor must see at once that pay-as-you-go evaluation is live. A dark bar blends into the page.",
+  "now": "A thin lime bar at the top says “New: pay as you go evaluation is live · See pricing”. After the launch, it shows the newest blog post."
  },
  {
   "id": "home-hero",
@@ -62,7 +62,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It says what we do, but not why a visitor should trust the result. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "A small line opens the screen: “From the makers of PhAIL, the public physical AI leaderboard”. The heading asks “Is your model a top model?”, and one sentence says what we do. The buttons are “Evaluate my model” and “See a sample report”."
+  "now": "A small line opens the screen: “From the makers of PhAIL, the public physical AI leaderboard”. The heading asks “Is your model a top model?”. One sentence follows: “Evaluate your physical AI model on real robots and in simulation. Get the data of every run, with a video and a score.” The buttons are “Evaluate my model” and “See pricing”."
  },
  {
   "id": "home-trust",
@@ -71,8 +71,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.trusted .trusted-logos",
   "before": "A “Trusted by” row of logos, then the full Runway quote.",
-  "why": "The long quote pushes the rest of the page down. A visitor cannot check what the logos mean.",
-  "now": "One grey row of four logos: Runway, Black Forest Labs, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, and one line of the Runway quote."
+  "why": "The long quote pushes the rest of the page down. A visitor cannot check what the logos mean, or who builds the service.",
+  "now": "One grey row of four logos: Runway, Black Forest Labs, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the Team page, and “Our evaluation code is open source”, which opens GitHub. Then one line of the Runway quote."
  },
  {
   "id": "home-proof",
