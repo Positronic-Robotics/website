@@ -58,8 +58,16 @@ EVALUATE = '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate m
 
 
 def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -> None:
-    # What it is, why trust it, the proof, what you get, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "proof", "how", "price"]
+    # What it is, who trusts it, why it is needed, the proof and the ways in, what you get, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "why", "proof", "how", "price"]
+
+
+def test_the_why_block_strikes_hype_for_evidence_and_names_the_public_method(site: Path) -> None:
+    why = _section(site, "why")
+    assert '<h2 aria-label="From hype to evidence"><s>Hype</s> Evidence</h2>' in why
+    assert "Physical AI moves fast. Every week brings a new model, a new demo and a new claim." in why
+    assert "Labs need to know it to improve their models." in why
+    assert re.findall(r'<a href="([^"]+)">', why) == ["https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic"]
 
 
 HERO_FILM = (
@@ -177,17 +185,22 @@ def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(si
         ("2–8", "Claude Fable 5.2", "Anthropic", "60.7"),
     ]
     assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
-    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [("https://phail.ai", "See the full leaderboard")]
-    assert "submit" not in panel.lower() and "toplist-entry" not in panel and "toplist-kicker" not in panel
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [
+        ("https://phail.ai", "See the full leaderboard"),
+        ("https://phail.ai/eval", "submit your model to our public leaderboard"),
+    ]
+    assert "toplist-entry" not in panel and "toplist-kicker" not in panel
     assert phail_board.PLACEHOLDER not in (site / "index.html").read_text()
 
 
 def test_what_you_get_is_the_heading_and_the_report_tabs(site: Path) -> None:
     how = _section(site, "how")
-    assert how.startswith('<section class="block" id="how"><h2>Send your model. See how it performs.</h2><div class="slides tabs"')
+    assert how.startswith('<section class="block" id="how"><h2>Send your model. See how it performs.</h2>'
+                          '<p class="block-lede">Robot evaluation at scale becomes an API call.</p>'
+                          '<div class="slides tabs"')
     assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Robot data", "Score", "Report"]
     assert how.endswith("</ol></div></section>") and "same day" not in how
-    assert "<figcaption>Granular data on commercially relevant manipulation tasks: each camera, the joints and the path of the arm.</figcaption>" in how
+    assert "<figcaption>Granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success.</figcaption>" in how
     main = _main((site / "index.html").read_text())
     assert "<pre" not in main and "<code" not in main and "positronic eval" not in main
     # The name of the offer is not a heading.
@@ -228,13 +241,12 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     text = _text(main)
     for gone in ("Robots seem to be everywhere", "Robots and simulators", "Join the community", "The problem",
-                 "How we solve it", "Hype", "PhAIL is our public leaderboard", "Physical AI labs can submit",
+                 "How we solve it", "PhAIL is our public leaderboard", "Physical AI labs can submit",
                  "From PhAIL, the public leaderboard we run", "Top models on a real robot", "Talk to us",
                  "no upfront commitment", "Send a container image", "What you get, in full", "Read the blog"):
         assert gone not in text, gone
-    for href in ("discord.gg", "arxiv.org", "/labs#talk", "/docs", "/start"):
+    for href in ("discord.gg", "/labs#talk", "/docs", "/start"):
         assert href not in main, href
-    assert "github.com" not in main
     for cls in ("hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
                 "robots-line", "proofs", 'class="more"', 'class="band', 'class="reel'):
         assert cls not in main, cls
@@ -259,13 +271,15 @@ def test_home_headings_are_large_and_bold(site: Path) -> None:
     assert "font-size: 40px;" in h2 and "font-weight: 700;" in h2
 
 
-def test_the_home_page_offers_no_place_on_the_leaderboard(site: Path) -> None:
-    """A leaderboard entry starts on phail.ai, and a person reviews it: the home page only evaluates."""
-    page = (site / "index.html").read_text()
-    main = _main(page)
-    assert "benchmark" not in main.lower() and "submit" not in main.lower()
-    assert "phail.ai/eval" not in page and "phail.ai/submit" not in page
-    assert "Submit your model" not in page
+def test_the_home_page_sells_no_place_on_the_leaderboard(site: Path) -> None:
+    """A leaderboard entry starts on phail.ai with a conversation, and a person reviews it: no paid path leads there."""
+    main = _main((site / "index.html").read_text())
+    assert "benchmark" not in main.lower()
+    assert re.findall(r'<a href="(https://phail\.ai/[^"]*)"', main) == ["https://phail.ai/eval"]
+    assert ('<p class="toplist-submit">Or <a href="https://phail.ai/eval">submit your model to our public leaderboard</a>. '
+            "Every entry starts with a conversation.</p>") in main
+    price = _section(site, "price")
+    assert "leaderboard" not in price.lower() and "phail" not in price.lower()
 
 
 def _newest_posts(count: int) -> list[tuple[str, str]]:
