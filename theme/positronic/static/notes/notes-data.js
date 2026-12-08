@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. Under the logo, a small line “Makers of the PhAIL leaderboard” opens phail.ai on every page. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -42,7 +42,7 @@ window.LAUNCH_NOTES = [
   "target": "footer.site-footer",
   "before": "The footer has only the PhAIL paper, the privacy policy and the cookie settings.",
   "why": "Discord, GitHub, the blog and our social accounts are hard to find. Google and AI assistants cannot connect the site to our accounts.",
-  "now": "The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, About, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
+  "now": "The “Keep in touch” sign-up for our news sits in a lime-edged band, so a visitor sees it. The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, About, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
  },
  {
   "id": "home-newbar",
@@ -61,8 +61,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
-  "why": "It does not show a real robot, does not say who the service is for, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it says how it works and who it is for: “We run your model on real robot arms and in simulation. You get an independent result, with a video of every run, usually the same day. Labs use it to improve their models. Teams that deploy robots use it to choose one.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, and see how to make your model even better.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
@@ -72,7 +72,7 @@ window.LAUNCH_NOTES = [
   "target": "section.trusted .trusted-logos",
   "before": "A “Trusted by” row of logos, then the full Runway quote.",
   "why": "A visitor cannot check what the logos mean, who builds the service, or whether the result is independent. A row of logos reads as a list of customers and partners.",
-  "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the About page, and “Independent, transparent and open source”, where “open source” opens our evaluation code on GitHub. Then the full Runway quote."
+  "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Then the full Runway quote. The founders and their background are on the Contact page."
  },
  {
   "id": "home-proof",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”. They update at each build. Three short lines: real robots (Franka and the two-arm YAM, plus simulation), blind runs, and independent (“We train no models and sell no robots”)."
+  "now": "A proof block: “Get a private evaluation of your model”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, with “See the full leaderboard”. They update at each build."
  },
  {
   "id": "home-how",
@@ -92,7 +92,7 @@ window.LAUNCH_NOTES = [
   "target": "#how",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“Send your model. See how it performs.” Three tabs show a real report: Robot data, Score, Report. The video is in the proof block above, so the page plays one video. One line: “Results usually the same day.” The headings on the home page are bigger."
+  "now": "“Send your model. See how it performs.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: each camera, the joints and the path of the arm), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
  },
  {
   "id": "home-price",
@@ -102,7 +102,7 @@ window.LAUNCH_NOTES = [
   "target": "#price",
   "before": "The page ends with four robot and simulator cards with prices, a “See pricing” link and a box “Running evals at scale? For labs”.",
   "why": "Many blocks and no single next step. The “For labs” box sends buyers into a sales talk.",
-  "now": "One line, “Pay per episode, with no sales call. Welcome credits for new teams.”, and one “Evaluate my model” button. The prices are in the first screen, and the robot list moves to Pricing."
+  "now": "One line, “Welcome credits for new teams.”, and one “Evaluate my model” button. The prices are in the first screen, and the robot list moves to Pricing."
  },
  {
   "id": "eval-page",
@@ -152,7 +152,7 @@ window.LAUNCH_NOTES = [
   "target": "#rates .pf-example",
   "before": "The table gives a rate per episode and a rate per minute.",
   "why": "A buyer must do the arithmetic to plan a budget.",
-  "now": "Two lines under the table give the cost of one run on a real robot and of a whole evaluation of 100 episodes. The figures come from the live price list."
+  "now": "A calculator under the table: the visitor enters the number of episodes and picks a robot or a simulator, and sees the total at the chosen episode length. Two lines give the cost of one run on a real robot and of a whole evaluation of 100 episodes. The figures come from the live price list."
  },
  {
   "id": "pricing-credits",
@@ -172,7 +172,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
   "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
-  "now": "One Contact page: the form with a “What is it about?” list, and beside it “Join our Discord” first, then hi@positronic.ro and “Book a call”. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and links to About. Every “Talk to us” button opens the page."
+  "now": "One Contact page. Its first line: “Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. We are happy to give data and analysis to press and media too.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and links to About. Every “Talk to us” button opens the page."
  }
 ];
 window.LAUNCH_TERMS = [
