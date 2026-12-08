@@ -1,7 +1,7 @@
-Title: Everything you need to know about physical intelligence evaluation
+Title: Everything you need to know about physical AI evaluation
 Date: 2026-12-03
 Category: Blog
-Slug: everything-about-physical-intelligence-evaluation
+Slug: everything-about-physical-ai-evaluation
 Author: Vladimir Yakunin
 Image: media/four-months-work-lunch-poster.jpg
 Header_image: no
