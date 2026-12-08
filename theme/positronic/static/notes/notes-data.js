@@ -142,7 +142,7 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends on “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on the open PhAIL board: “Compare models on data, not on demos”. We launched the PhAIL leaderboard, with Nebius and Toloka as partners, as an open, independent source of truth that helps teams decide what to deploy and levels the playing field. It names the companies the board ranks, OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, each linked to its model on phail.ai, with the PhAIL paper and the code on GitHub. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
  },
  {
   "id": "pricing-head",
