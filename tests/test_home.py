@@ -66,7 +66,7 @@ def test_the_why_block_strikes_hype_for_evidence_and_names_the_public_method(sit
     why = _section(site, "why")
     assert '<h2 aria-label="From hype to evidence"><s>Hype</s> Evidence</h2>' in why
     assert "Physical AI moves fast. Every week brings a new model, a new demo and a new claim." in why
-    assert "Labs need to know it to improve their models." in why
+    assert "usually shown not by an independent evaluator but by a polished video. That slows down model iteration" in why
     assert re.findall(r'<a href="([^"]+)">', why) == ["https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic"]
 
 
@@ -118,7 +118,7 @@ def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
 
 
 def test_no_one_phrase_home_heading_ends_with_a_full_stop(site: Path) -> None:
-    """A heading of two sentences keeps both full stops: "Send your model. See how it performs."."""
+    """A heading of two sentences keeps both full stops; a question keeps its question mark."""
     headings = re.findall(r"<h[1-4][^>]*>(.*?)</h[1-4]>", _main((site / "index.html").read_text()), re.DOTALL)
     assert headings
     texts = [re.sub(r"<[^>]+>", "", h).strip() for h in headings]
@@ -155,9 +155,9 @@ def test_why_trust_it_is_three_logos_and_the_full_runway_quote(site: Path) -> No
     assert "Built by engineers" not in page and "trusted-team" not in _css()
 
 
-def test_the_proof_offers_a_private_evaluation_and_shows_four_models_beside_the_phail_top_five(site: Path) -> None:
+def test_the_proof_offers_an_evaluation_and_shows_four_models_beside_the_phail_top_five(site: Path) -> None:
     proof = _section(site, "proof")
-    assert proof.startswith('<section class="block proof" id="proof"><h2>Get a private evaluation of your model</h2>'
+    assert proof.startswith('<section class="block proof" id="proof"><h2>Get your model evaluated</h2>'
                             '<p class="block-lede">A demo shows the best run. We show every run.</p><div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
                             'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
     assert "Four models on the same task on one Franka arm" in proof
@@ -170,7 +170,7 @@ def test_the_proof_offers_a_private_evaluation_and_shows_four_models_beside_the_
     assert ".proof video" in (ROOT / "theme/positronic/static/js/reel.js").read_text()
 
 
-def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(site: Path) -> None:
+def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_two_links(site: Path) -> None:
     panel = _section(site, "proof").split("</figure>", 1)[1]
     assert '<h3 class="toplist-title" id="toplist-title">Positronic Robotics, the makers of the PhAIL leaderboard</h3>' in panel
     assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>' in panel
@@ -187,7 +187,7 @@ def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(si
     assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [
         ("https://phail.ai", "See the full leaderboard"),
-        ("https://phail.ai/eval", "submit your model to our public leaderboard"),
+        ("https://phail.ai/eval", "Submit your model"),
     ]
     assert "toplist-entry" not in panel and "toplist-kicker" not in panel
     assert phail_board.PLACEHOLDER not in (site / "index.html").read_text()
@@ -195,7 +195,7 @@ def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(si
 
 def test_what_you_get_is_the_heading_and_the_report_tabs(site: Path) -> None:
     how = _section(site, "how")
-    assert how.startswith('<section class="block" id="how"><h2>Send your model. See how it performs.</h2>'
+    assert how.startswith('<section class="block" id="how"><h2>What does an evaluation include?</h2>'
                           '<p class="block-lede">Robot evaluation at scale becomes an API call.</p>'
                           '<div class="slides tabs"')
     assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Robot data", "Score", "Report"]
@@ -276,8 +276,10 @@ def test_the_home_page_sells_no_place_on_the_leaderboard(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     assert "benchmark" not in main.lower()
     assert re.findall(r'<a href="(https://phail\.ai/[^"]*)"', main) == ["https://phail.ai/eval"]
-    assert ('<p class="toplist-submit">Or <a href="https://phail.ai/eval">submit your model to our public leaderboard</a>. '
-            "Every entry starts with a conversation.</p>") in main
+    assert ('<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a>'
+            '<a href="https://phail.ai/eval">Submit your model</a></p>') in main
+    proof = _section(site, "proof")
+    assert "leaderboard" not in proof.split('<div class="proof-row">', 1)[0].lower()
     price = _section(site, "price")
     assert "leaderboard" not in price.lower() and "phail" not in price.lower()
 
