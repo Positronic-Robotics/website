@@ -715,12 +715,21 @@
 .home .report { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
 .home .report h2 { margin-top: 6px; }
 .home .report p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
-.home .report-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+.home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
 .home .report-samples figure { margin: 0; }
-.home .report-samples img { display: block; width: 100%; height: auto; background: #0f110d; border: 1px solid var(--hair); border-radius: 4px; }
-.home .report-samples figcaption { margin-top: 10px; font-size: 0.92rem; color: #aab2a0; }
-.home .report-zoom { display: block; cursor: zoom-in; }
-.home .report-zoom:hover img { border-color: var(--accent); }
+.home .report-samples .shot-wide { grid-column: 1 / -1; }
+/* Each screen sits in an app window: a title bar with three dots, a soft shadow, the same frame size. */
+.home .report-zoom { display: block; cursor: zoom-in; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #0f110d; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); transition: transform 0.2s ease, border-color 0.2s ease; }
+.home .report-zoom::before { content: ""; display: block; height: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: radial-gradient(circle, #565c4e 3.5px, transparent 4px) 12px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, #565c4e 3.5px, transparent 4px) 28px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, #565c4e 3.5px, transparent 4px) 44px 50% / 10px 10px no-repeat, #1a1d16; }
+.home .report-zoom:hover { transform: translateY(-3px); border-color: rgba(177, 231, 79, 0.6); }
+.home .report-samples img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.home .report-samples .shot-wide img { aspect-ratio: auto; object-fit: fill; }
+.home .report-samples .shot-light img { object-fit: contain; object-position: top center; background: #ffffff; }
+.home .report-samples figcaption { margin-top: 12px; font-size: 0.92rem; color: #aab2a0; }
 .home .report .report-custom { margin-top: 28px; }
 .home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .home .story .story-sign { font-family: var(--mono); font-size: 0.86rem; color: #aab2a0; }
