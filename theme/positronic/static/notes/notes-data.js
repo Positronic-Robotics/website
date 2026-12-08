@@ -72,7 +72,7 @@ window.LAUNCH_NOTES = [
   "target": "section.trusted .trusted-logos",
   "before": "A “Trusted by” row of logos, then the full Runway quote.",
   "why": "A visitor cannot check what the logos mean, who builds the service, or whether the result is independent. A row of logos reads as a list of customers and partners.",
-  "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Then the full Runway quote. The founders and their background are on the Contact page."
+  "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Then the full Runway quote. The founders and their background are on the Contact page. The row sits close under the first screen."
  },
  {
   "id": "home-why",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#why",
   "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
   "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
-  "now": "One short block, “Hype → Evidence” (“Hype” struck through): physical AI moves fast, and how well a model works on a real robot is usually shown by a polished video or by its maker’s own test. Labs need to know it to improve their models, so we give them an independent result. The method is public in the PhAIL paper, and the code is open source on GitHub."
+  "now": "One short block, “Hype → Evidence” (“Hype” struck through): every week brings a new model, a new demo and a new claim. How well a model works on a real robot is usually shown not by an independent evaluator but by a polished video, which slows down model iteration and holds back real deployments. Then our answer: an independent result, with the method public in the PhAIL paper and the code open source on GitHub."
  },
  {
   "id": "home-proof",
@@ -92,7 +92,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “Get a private evaluation of your model”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, with “See the full leaderboard” and “Or submit your model to our public leaderboard. Every entry starts with a conversation.” The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
+  "now": "A proof block: “Get your model evaluated”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, and two links side by side in one font: “See the full leaderboard” and “Submit your model”. The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
  },
  {
   "id": "home-how",
@@ -102,7 +102,7 @@ window.LAUNCH_NOTES = [
   "target": "#how",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“Send your model. See how it performs.” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success, the measure of the PhAIL paper), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
+  "now": "“What does an evaluation include?” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success, the measure of the PhAIL paper), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
  },
  {
   "id": "home-price",
