@@ -37,8 +37,8 @@ window.LAUNCH_NOTES = [
    "*"
   ],
   "target": "footer.site-footer",
-  "change": "Footer links: Discord, PhAIL paper, GitHub, Blog, Contact, Team, Privacy policy, Cookie settings.",
-  "why": "Your plan of 21:13: Discord, paper, GitHub, blog and contact in the footer. Team comes here from the menu (your note of 21:10). The other social links (LinkedIn, X, YouTube) are a separate proposal: pull request #75."
+  "change": "Footer links: Discord, PhAIL paper, GitHub, Blog, Contact, Team, Privacy policy, Cookie settings. New: a row with our accounts on LinkedIn, X, YouTube, GitHub and Discord.",
+  "why": "Your plan of 21:13: Discord, paper, GitHub, blog and contact in the footer. Team comes here from the menu (your note of 21:10). The account row (open question D8) helps Google and AI assistants connect the site to our accounts. Remove it if you do not want it."
  },
  {
   "id": "link-cards",
@@ -70,6 +70,15 @@ window.LAUNCH_NOTES = [
   "target": ".newbar",
   "change": "The thin bar at the top now says “New: pay as you go evaluation is live · See pricing” and opens the Pricing page. After the launch, one setting turns it back into the newest blog post.",
   "why": "Your plan of 21:13: on launch day the bar announces the launch."
+ },
+ {
+  "id": "home-makers",
+  "pages": [
+   "home"
+  ],
+  "target": "section.hero .hero-makers",
+  "change": "New small line above the heading: “From the makers of PhAIL, the public physical AI leaderboard”. It opens phail.ai.",
+  "why": "Your note of 8 Dec. PhAIL is proof that a visitor can check, so it goes first, above the question. The menu stays clean."
  },
  {
   "id": "home-h1",
@@ -290,6 +299,15 @@ window.LAUNCH_NOTES = [
   "target": "#rates .pf-example",
   "change": "New line under the table: “On a real robot, each run costs a fixed $6, plus $3 for each minute the robot works. A 2-minute run costs $12, a 3-minute run $15.” The figures come from the live price list.",
   "why": "Your note of 7 Dec: “+ $3 per minute” alone was not clear. The line names the real robot, because a simulator has other rates."
+ },
+ {
+  "id": "pricing-budget",
+  "pages": [
+   "pricing"
+  ],
+  "target": "#rates .pf-budget",
+  "change": "New line under the table: “A whole evaluation of 100 episodes of 2 minutes costs $1,200 on a real robot, $16 in MolmoSpaces and $135 in RoboLab, with the model on our servers.” The figures come from the live price list.",
+  "why": "Open question D278. A buyer plans a budget for a whole evaluation, not for one episode. Foxglove and Roboflow show the cost of a whole job in the same way."
  },
  {
   "id": "pricing-credits",
