@@ -67,10 +67,10 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "pay"]
+SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "trust", "pay"]
 
 
-def test_the_page_runs_method_steps_report_price(site: Path) -> None:
+def test_the_page_runs_method_steps_report_open_board_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
@@ -120,11 +120,24 @@ def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     assert "You get the results" not in _main(_page(site))
 
 
-def test_the_page_leaves_the_public_leaderboard_to_phail(site: Path) -> None:
-    """The private evaluation offer does not lean on the PhAIL leaderboard; Home and phail.ai carry that proof."""
+PHAIL_MODELS = {
+    "OpenAI": "OpenAI%20GPT-6.2%20Astra", "Anthropic": "Anthropic%20Claude%20Fable%205.2", "NVIDIA": "NVIDIA%20Cosmos3%20Nano",
+    "Physical Intelligence": "Physical%20Intelligence%20%CF%80%E2%82%80.%E2%82%85", "Runway": "Runway%20Praxis-1",
+    "mimic": "mimic%20FLUX-mimic-x",
+}
+
+
+def test_the_open_board_block_compares_on_data_and_links_each_ranked_company(site: Path) -> None:
     main = _main(_page(site))
-    assert "See every run for yourself" not in main and "phail.ai" not in main
-    assert 'class="trust"' not in main
+    board = _section(main, "trust")
+    assert board.startswith('<section class="trust" id="open"><h2>Compare models on data, not on demos</h2>')
+    assert "with Nebius and Toloka as partners" in board
+    links = re.findall(r'<a href="https://phail\.ai/model/([^"]+)">([^<]+)</a>', board)
+    assert [(name, slug) for slug, name in links] == list(PHAIL_MODELS.items())
+    assert f'<a href="{PAPER}">PhAIL paper</a>' in board and f'<a href="{GITHUB}">GitHub</a>' in board
+    assert '<a class="act act-ghost" href="https://phail.ai">See the PhAIL leaderboard</a>' in board
+    assert "See every run for yourself" not in main
+    assert main.index('class="trust"') < main.index('class="pay"')
 
 
 def test_the_method_links_are_the_footer_links(site: Path) -> None:
