@@ -52,7 +52,7 @@ window.LAUNCH_NOTES = [
   "target": ".newbar",
   "before": "The home page has no announcement bar.",
   "why": "On launch day, a visitor must see at once that pay-as-you-go evaluation is live. A dark bar blends into the page.",
-  "now": "A thin lime bar under the menu says “New: pay-as-you-go evaluation is live · See pricing”. It shows on every page except Pricing, where it would point to itself. After the launch, it shows the newest blog post."
+  "now": "A thin dark bar under the menu, in the ruler pattern of the header, says “New: pay-as-you-go evaluation is live · See pricing”, with only the word “New:” in lime. It shows on every page except Pricing, where it would point to itself. After the launch, it shows the newest blog post."
  },
  {
   "id": "home-hero",
@@ -92,7 +92,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “Get your model evaluated”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, and two links side by side in one font: “See the full leaderboard” and “Submit your model”. The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
+  "now": "A proof block: “Get your model evaluated”, then “And submit it to our public leaderboard”, which opens the PhAIL entry page. One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “A demo shows the best run. We show every run, filmed at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, and two links side by side in one font: “See the full leaderboard” and “Submit your model”. The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
  },
  {
   "id": "home-how",
