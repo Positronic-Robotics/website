@@ -129,7 +129,7 @@ def test_pricing_offers_three_ways_to_start_side_by_side(site: Path) -> None:
     plans = _block((site / "pricing.html").read_text(), r'<section class="plans" id="plans".*?</section>')
     cards = re.findall(r'<div class="plan[^"]*"><h2>([^<]+)</h2><p>[^<]+</p><a class="act (act-\w+)" href="([^"]+)">([^<]+)</a></div>', plans)
     assert cards == [
-        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for welcome credits"),
+        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for credits"),
         ("Pay as you go", "act-primary", f"{APP}/signin", "Create an account"),
         ("Large volumes", "act-ghost", "/contact", "Talk to us"),
     ]
