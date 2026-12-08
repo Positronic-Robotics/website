@@ -713,12 +713,6 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 }
 
 
-/* The top bar: a launch line or the newest blog post, one thin lime line at the top of the page. */
-.home .newbar { margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; background: var(--accent, #b1e74f); }
-.home .newbar a { color: #111111; text-decoration: none; }
-.home .newbar b { font-weight: 700; }
-.home .newbar span { font-weight: 600; border-bottom: 1px solid rgba(17, 17, 17, 0.6); }
-.home .newbar a:hover span { border-color: #111111; }
 
 .home .slide video { display: block; width: 100%; height: auto; max-height: 560px; border-radius: 3px; background: #0f110d; }
 
@@ -731,6 +725,3 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .tabs .slides-track { overflow-x: hidden; }
 .home .slides-dots { display: flex; gap: 8px; }
 
-@media (max-width: 640px) {
-  .home .newbar { padding: 8px 16px; }
-}

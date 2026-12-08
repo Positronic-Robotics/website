@@ -830,3 +830,13 @@ a:hover {
 
   .consent-button { flex: 1; }
 }
+
+/* The top bar on every page: a launch line or the newest blog post, one thin lime line under the menu. */
+.newbar { margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; line-height: 1.4; background: #b1e74f; }
+.newbar a { color: #111111; text-decoration: none; }
+.newbar b { font-weight: 700; }
+.newbar span { font-weight: 600; border-bottom: 1px solid rgba(17, 17, 17, 0.6); }
+.newbar a:hover span { border-color: #111111; }
+@media (max-width: 640px) {
+  .newbar { padding: 8px 16px; }
+}

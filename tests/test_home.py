@@ -263,15 +263,21 @@ def _newest_posts(count: int) -> list[tuple[str, str]]:
 
 def test_the_top_bar_announces_the_launch_and_links_to_pricing(site: Path) -> None:
     main = _main((site / "index.html").read_text())
-    assert re.search(r'<div class="home">\s*<p class="newbar"><a href="/pricing"><b>New:</b> pay as you go evaluation is live · '
-                     r'<span>See pricing</span></a></p>\s*<section class="hero">', main)
+    assert re.search(r'^\s*<p class="newbar"><a href="/pricing"><b>New:</b> pay as you go evaluation is live · '
+                     r'<span>See pricing</span></a></p>\s*<div class="home">\s*<section class="hero">', main)
     assert main.count('class="newbar"') == 1
+
+
+def test_the_top_bar_shows_on_every_page_but_the_one_it_links_to(site: Path) -> None:
+    for page in ("docs.html", "blog.html", "about.html"):
+        assert _main((site / page).read_text()).count('<p class="newbar"><a href="/pricing">') == 1, page
+    assert 'class="newbar"' not in _main((site / "pricing.html").read_text())
 
 
 def test_one_setting_switches_the_top_bar_back_to_the_newest_blog_post(tmp_path: Path) -> None:
     build_site(tmp_path / "out", extra_settings=["HOME_NEWS=null"]).check_returncode()
     main = _main((tmp_path / "out" / "index.html").read_text())
-    bar = re.search(r'<div class="home">\s*<p class="newbar"><a href="/([^"]+)"><b>New:</b> ([^<]+) · <span>Read more</span></a></p>', main)
+    bar = re.search(r'^\s*<p class="newbar"><a href="/([^"]+)"><b>New:</b> ([^<]+) · <span>Read more</span></a></p>', main)
     assert bar, "no New bar at the top"
     assert [(bar.group(1), bar.group(2).replace("&#39;", "'"))] == _newest_posts(1)
     assert main.index('class="newbar"') < main.index('<section class="hero">')
