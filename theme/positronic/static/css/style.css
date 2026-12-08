@@ -315,7 +315,7 @@ a:hover {
 
 /* An anchor link scrolls its section to just under the menu. */
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 104px;
 }
 
 .navbar-inner {
@@ -345,6 +345,24 @@ html {
   height: 32px;
   width: auto;
 }
+
+/* The brand, and under its name a small link to the leaderboard we make. */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand a.brand-tag {
+  margin-left: 44px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand a.brand-tag:hover { text-decoration: underline; }
 
 .navbar nav {
   display: flex;
@@ -475,7 +493,7 @@ html {
   }
 
   html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: 136px;
   }
 
   .navbar nav a.navbar-start {
@@ -800,7 +818,7 @@ html {
 
 .site-footer-link:hover { color: var(--accent); }
 
-/* The "Keep in touch" form: a full row above the footer links. */
+/* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
 .updates-form {
   flex: 1 1 100%;
   display: flex;
@@ -808,8 +826,17 @@ html {
   justify-content: center;
   align-items: center;
   gap: 0.6rem 0.8rem;
-  font-size: 0.85rem;
+  max-width: 56rem;
+  margin: 0 auto 0.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(177, 231, 79, 0.45);
+  border-radius: 6px;
+  background: rgba(177, 231, 79, 0.08);
+  font-size: 0.95rem;
+  scroll-margin-top: 140px;
 }
+
+.updates-form .updates-text { color: #f2f2f2; font-weight: 600; }
 
 /* 16 px: a smaller input makes iOS Safari zoom in on focus. */
 .updates-form input[type="email"] {

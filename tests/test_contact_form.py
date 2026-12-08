@@ -59,19 +59,22 @@ def test_the_block_puts_the_email_and_a_call_link_next_to_the_form(site: Path) -
     assert "contact-alt" not in html
 
 
-def test_discord_is_the_first_way_to_reach_us_next_to_the_form(site: Path) -> None:
+def test_the_email_comes_first_next_to_the_form_then_discord_then_the_updates_form(site: Path) -> None:
     html = (site / "contact.html").read_text()
     direct = re.search(r'<div class="contact-direct">(.*?)</div>', _block(html), re.S).group(1)
     links = re.findall(r'<a class="(contact-[a-z]+)"', direct)
-    assert links == ["contact-discord", "contact-mail", "contact-call"]
-    assert '<a class="contact-discord" href="https://discord.gg/PXvBy4NBgv">Join our Discord</a>' in direct
-    assert 'Or ask us on <a href="https://discord.gg/PXvBy4NBgv">Discord</a>.</p>' in html
+    assert links == ["contact-mail", "contact-call", "contact-discord", "contact-news"]
+    assert '<a class="contact-discord" href="https://discord.gg/PXvBy4NBgv">Join Discord</a>' in direct
+    assert '<a class="contact-news" href="#updates-form">Subscribe to updates</a>' in direct
+    assert 'id="updates-form"' in html
+    # Discord shows once on the page, next to the form, and the page names no "users".
+    assert html.split("<footer")[0].count("discord.gg/PXvBy4NBgv") == 1
+    assert "users" not in _block(html)
 
 
 # The topics the page head names, in its order, and the form's topic list with them.
 TOPICS = [
-    ("evaluations", "Large-volume or custom evaluations"),
-    ("advice", "Advice on physical AI models"),
+    ("evaluations", "Custom or large-volume evaluations"),
     ("partnerships", "Partnerships"),
     ("research", "Research with universities"),
     ("press", "Press and media"),
@@ -86,9 +89,10 @@ def test_the_contact_page_lists_what_we_talk_about(site: Path) -> None:
     head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
     assert "<h1>Contact</h1>" in head
     assert (
-        "Talk to us about large-volume or custom evaluations, advice on physical AI models based on our data, "
-        "partnerships, research with universities, or press and media." in head
+        "Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. "
+        "We are happy to give data and analysis to press and media too." in head
     )
+    assert "advice" not in head.lower() and "discord" not in head.lower()
     assert "custom requests" not in html
     assert "https://positronic.ro/contact" in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
 
