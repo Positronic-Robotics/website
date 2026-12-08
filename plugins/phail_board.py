@@ -135,7 +135,7 @@ def panel(board: Board) -> str:
     )
     return (
         '<aside class="toplist" aria-labelledby="toplist-title">'
-        '<h3 class="toplist-title" id="toplist-title">From the makers of PhAIL, the public physical AI leaderboard</h3>'
+        '<h3 class="toplist-title" id="toplist-title">Positronic Robotics, the makers of the PhAIL leaderboard</h3>'
         '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>'
         f'<ol class="toplist-rows">{rows}</ol>{ref}'
         '<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a></p>'

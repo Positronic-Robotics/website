@@ -573,6 +573,7 @@
 .home .proof-row { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 32px; text-align: left; }
 .home .proof-row figure { margin: 0; }
 .home .proof-row video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
+.home .proof-row figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
 .home .proof-points { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 1px solid var(--rule); text-align: left; }
 .home .proof-points li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; }
 .home .proof-points b { font-family: var(--display); font-size: 1.2rem; font-weight: 600; color: #f4f7ee; }
@@ -616,8 +617,7 @@
 .home .trusted-runway svg { width: 104px; }
 .home .trusted-nebius svg { width: 116px; }
 .home .trusted-mimic svg { width: 96px; }
-.home .trusted-bfl svg { width: 150px; }
-/* The team line under the logos: who builds the service, linked to the Team page. */
+/* The team line under the logos: who builds the service, linked to the About page. */
 .home .trusted-team { margin: 22px 0 0; font-size: 0.95rem; }
 .home .trusted-team a { color: #cdd2c4; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .trusted-team a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
@@ -647,7 +647,6 @@
   .home .trusted-runway svg { width: 76px; }
   .home .trusted-nebius svg { width: 86px; }
   .home .trusted-mimic svg { width: 70px; }
-  .home .trusted-bfl svg { width: 110px; }
   .home h2 { font-size: 30px; }
   .home .block { margin-top: 72px; padding: 0 16px; }
   .home .proof-points { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -668,12 +667,6 @@
 .home .flow-step h2 { font-size: 1.3rem; line-height: 1.25; }
 .home .flow-step p { font-size: 0.97rem; color: #cdd2c4; }
 
-/* The top bar: a launch line or the newest blog post, one thin lime line at the top of the page. */
-.home .newbar { margin: 0; padding: 8px 32px; text-align: center; font-size: 0.88rem; background: var(--accent, #b1e74f); }
-.home .newbar a { color: #111111; text-decoration: none; }
-.home .newbar b { font-weight: 700; }
-.home .newbar span { font-weight: 600; border-bottom: 1px solid rgba(17, 17, 17, 0.6); }
-.home .newbar a:hover span { border-color: #111111; }
 
 .home .slide video { display: block; width: 100%; height: auto; max-height: 560px; border-radius: 3px; background: #0f110d; }
 
@@ -700,7 +693,6 @@
 }
 
 @media (max-width: 640px) {
-  .home .newbar { padding: 8px 16px; }
   .home .flow { margin-top: 48px; }
   .home .trust { margin-top: 64px; }
   .home .pay-line { font-size: 1.15rem; }
