@@ -211,12 +211,13 @@ def test_pricing_rates_come_from_the_price_list(site: Path) -> None:
     ]
 
 
-def test_pricing_names_volume_discounts_once_above_a_plain_talk_to_us_button(site: Path) -> None:
+def test_pricing_offers_a_volume_discount_with_no_commitment_word_beside_it(site: Path) -> None:
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
-    assert "Volume discounts for committed spend.</p>" in head
+    assert ("with no sales call and no upfront commitment. "
+            "For large volumes, talk to us about a discount.</p>") in head
     assert '<a class="act act-ghost" href="/contact">Talk to us</a>' in head
-    assert html.count("Volume discounts for committed spend.</p>") == 1
+    assert "committed spend" not in html
 
 
 def test_pricing_does_not_name_the_credit_price(site: Path) -> None:
