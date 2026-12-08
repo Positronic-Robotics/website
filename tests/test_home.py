@@ -272,6 +272,8 @@ def test_the_top_bar_shows_on_every_page_but_the_one_it_links_to(site: Path) -> 
     for page in ("docs.html", "blog.html", "about.html"):
         assert _main((site / page).read_text()).count('<p class="newbar"><a href="/pricing">') == 1, page
     assert 'class="newbar"' not in _main((site / "pricing.html").read_text())
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    assert ".newbar { flex: 0 0 100%;" in css and "  flex-wrap: wrap;\n" in css
 
 
 def test_one_setting_switches_the_top_bar_back_to_the_newest_blog_post(tmp_path: Path) -> None:
