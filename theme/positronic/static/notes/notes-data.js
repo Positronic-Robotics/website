@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -52,7 +52,7 @@ window.LAUNCH_NOTES = [
   "target": ".newbar",
   "before": "The home page has no announcement bar.",
   "why": "On launch day, a visitor must see at once that pay-as-you-go evaluation is live. A dark bar blends into the page.",
-  "now": "A thin lime bar at the top says “New: pay as you go evaluation is live · See pricing”. After the launch, it shows the newest blog post."
+  "now": "A thin lime bar under the menu says “New: pay as you go evaluation is live · See pricing”. It shows on every page except Pricing, where it would point to itself. After the launch, it shows the newest blog post."
  },
  {
   "id": "home-hero",
@@ -71,8 +71,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.trusted .trusted-logos",
   "before": "A “Trusted by” row of logos, then the full Runway quote.",
-  "why": "A visitor cannot check what the logos mean, who builds the service, or whether the result is independent.",
-  "now": "One grey row of four logos: Runway, Black Forest Labs, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the About page, and “Independent, transparent and open source”, where “open source” opens our evaluation code on GitHub. Then the full Runway quote."
+  "why": "A visitor cannot check what the logos mean, who builds the service, or whether the result is independent. A row of logos reads as a list of customers and partners.",
+  "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Under it: “Built by engineers from Google Search, Snowflake and Farfetch”, which opens the About page, and “Independent, transparent and open source”, where “open source” opens our evaluation code on GitHub. Then the full Runway quote."
  },
  {
   "id": "home-proof",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “A demo shows the best run. We show every run.” A short video shows four models at the same task on one robot arm, side by side, each with its time and its place. Next to it are the PhAIL top five, under the title “From the makers of PhAIL, the public physical AI leaderboard”. They update at each build. Three short lines: real robots, blind runs, independent."
+  "now": "A proof block: “A demo shows the best run. We show every run.” One short video, the only one on the page, shows four models at the same task on one robot arm, side by side, each with its time and its place. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”. They update at each build. Three short lines: real robots, blind runs, independent."
  },
  {
   "id": "home-how",
@@ -92,7 +92,7 @@ window.LAUNCH_NOTES = [
   "target": "#how",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“Send your model. See how it performs.” Four tabs show a real report: Video, Robot data, Score, Report. One line: “Results usually the same day.” The headings on the home page are bigger."
+  "now": "“Send your model. See how it performs.” Three tabs show a real report: Robot data, Score, Report. The video is in the proof block above, so the page plays one video. One line: “Results usually the same day.” The headings on the home page are bigger."
  },
  {
   "id": "home-price",
@@ -119,10 +119,10 @@ window.LAUNCH_NOTES = [
   "pages": [
    "evaluation"
   ],
-  "target": "section.flow",
+  "target": "#problem",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
-  "why": "A visitor reads a lot before learning what to send and what comes back.",
-  "now": "Three steps with pictures: send your model, we run it, you get the results. Then “Why you can trust it” in three lines, with links to the PhAIL paper and GitHub."
+  "why": "A visitor reads a lot before learning what to send and what comes back, and the problem reads like a research paper.",
+  "now": "The page tells one story in short parts. The problem: there is no independent test, so a model is judged by its maker’s demo. Our method: the same robot, objects and tasks for every model, blind runs, scoring fixed before the first run, every run filmed. Then three steps with pictures: send your model, we run it, you get the results. Then what a team gets and what it does with it. Then “Why you can trust it”: we train no models and sell no robots, the team, the fixed scoring and the public method."
  },
  {
   "id": "eval-end",
@@ -141,8 +141,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.page-head .hero-lede",
   "before": "“Pay as you go, per episode and per minute. Volume discounts for committed spend.”, with the buttons “Sign up” and “Talk to us”.",
-  "why": "“Sign up” does not say what the account is for. A buyer can fear a sales process before the first run.",
-  "now": "The line adds “No sales call, no upfront commitment.” “Create an account” comes with one line: create a free account, add funds or apply for welcome credits, then submit the model. “Talk to us” opens the Contact page."
+  "why": "“Sign up” does not say what the account is for. “Committed spend” sounds like a contract, and a buyer can fear a sales process before the first run.",
+  "now": "The line reads “Pay as you go, per episode and per minute, with no sales call and no upfront commitment. For large volumes, talk to us about a discount.” Under it, three cards side by side: Welcome credits (apply), Pay as you go (create an account, add funds, submit the model) and Large volumes (talk to us)."
  },
  {
   "id": "pricing-examples",
@@ -159,10 +159,10 @@ window.LAUNCH_NOTES = [
   "pages": [
    "pricing"
   ],
-  "target": "#welcome-credits",
+  "target": "#plans .plan",
   "before": "The site gives no way to ask for welcome credits.",
   "why": "A new team that wants to try first has no path to start.",
-  "now": "A “Welcome credits: apply” part. Its button opens the contact form with the topic chosen. A person reviews each request."
+  "now": "The first Pricing card offers welcome credits. Its button opens the contact form with the topic chosen. A person reviews each request."
  },
  {
   "id": "contact",
@@ -171,8 +171,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
-  "why": "A visitor with a partnership, press or volume question has no clear place to write.",
-  "now": "One Contact page: the form with a “What is it about?” list, hi@positronic.ro, “Book a call”, and all our links. Every “Talk to us” button opens it."
+  "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find.",
+  "now": "One Contact page: the form with a “What is it about?” list, and beside it “Join our Discord” first, then hi@positronic.ro and “Book a call”. On a phone, these come above the form. Every “Talk to us” button opens the page."
  }
 ];
 window.LAUNCH_TERMS = [
