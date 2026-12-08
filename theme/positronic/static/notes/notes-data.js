@@ -75,6 +75,16 @@ window.LAUNCH_NOTES = [
   "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Then the full Runway quote. The founders and their background are on the Contact page."
  },
  {
+  "id": "home-why",
+  "pages": [
+   "home"
+  ],
+  "target": "#why",
+  "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
+  "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
+  "now": "One short block, “Hype → Evidence” (“Hype” struck through): physical AI moves fast, and how well a model works on a real robot is usually shown by a polished video or by its maker’s own test. Labs need to know it to improve their models, so we give them an independent result. The method is public in the PhAIL paper, and the code is open source on GitHub."
+ },
+ {
   "id": "home-proof",
   "pages": [
    "home"
@@ -82,7 +92,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “Get a private evaluation of your model”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, with “See the full leaderboard”. They update at each build."
+  "now": "A proof block: “Get a private evaluation of your model”, then “A demo shows the best run. We show every run.” One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “Every episode is filmed, at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, with “See the full leaderboard” and “Or submit your model to our public leaderboard. Every entry starts with a conversation.” The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
  },
  {
   "id": "home-how",
@@ -92,7 +102,7 @@ window.LAUNCH_NOTES = [
   "target": "#how",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“Send your model. See how it performs.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: each camera, the joints and the path of the arm), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
+  "now": "“Send your model. See how it performs.” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success, the measure of the PhAIL paper), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
  },
  {
   "id": "home-price",
@@ -112,7 +122,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The heading says what the page answers, “How physical AI evaluation works”, and one line says who it helps: labs that improve their models, and teams that deploy robots. The Google title keeps the search words “physical AI evaluation”."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen states the method: “Physical AI evaluation: the same tasks, blind runs, every run on video”, one line on what a team sends and gets back, and two buttons, “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -121,8 +131,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "#problem",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
-  "why": "A visitor reads a lot before learning what to send and what comes back, and the problem reads like a research paper.",
-  "now": "The page tells one story in short parts. The problem: there is no independent test, so a model is judged by its maker’s demo. Our method: the same robot, objects and tasks for every model, blind runs, scoring fixed before the first run, every run filmed. Then three steps with pictures: send your model, we run it, you get the results. Then what a team gets and what it does with it. Then “Why you can trust it”: we train no models and sell no robots, the team, the fixed scoring and the public method."
+  "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
+  "now": "The page opens on the method: the same robot, objects and tasks for every model, blind runs, scoring fixed before the first run, every run filmed. Then two steps with pictures: send your model, we run it on real robots or in simulation. Step 3 is the report itself, in four screens from a real run (two models, 20 tasks, 160 episodes): the summary, the success rates, a run replay and one episode. Then the founders’ story: “There is no easy way to evaluate physical AI models in the real world”, about evaluation at Google Search and why physical AI needs it. The problem and the Runway quote are on the home page only, so no block repeats."
  },
  {
   "id": "eval-end",
@@ -132,7 +142,7 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends with the full Runway quote, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on proof: “See every run for yourself”. The same robots and method run the public PhAIL leaderboard, with a video of every run, the method in the PhAIL paper and the code on GitHub. We train no models and sell no robots. Then the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
  },
  {
   "id": "pricing-head",
