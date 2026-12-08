@@ -64,7 +64,8 @@ def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -
 
 def test_what_it_is_is_the_question_one_line_one_sentence_and_two_buttons(site: Path) -> None:
     assert _sections(site)[0] == (
-        '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
+        '<section class="hero"><p class="hero-makers"><a href="https://phail.ai">From the makers of PhAIL, the public physical AI leaderboard</a></p>'
+        '<h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-sub">The new standard for physical AI evaluation</p>'
         '<p class="hero-lede">Test your robot model on real robots and in simulation. See every run, with a video and a score.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
@@ -83,7 +84,7 @@ def test_the_sample_report_button_opens_the_report_tab(site: Path) -> None:
 def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
     for page in ("index.html", "labs.html"):
         hero = _main((site / page).read_text()).split("</section>", 1)[0]
-        assert re.search(r'<section class="hero">(?:<p class="hero-kicker">[^<]+</p>)?<h1>[^<]*<em>[^<]+</em>', hero), page
+        assert re.search(r'<section class="hero">(?:<p class="hero-(?:kicker|makers)">.*?</p>)?<h1>[^<]*<em>[^<]+</em>', hero), page
     assert _css().count(".home h1 em {") == 1
 
 
