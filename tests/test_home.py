@@ -103,12 +103,11 @@ def test_the_two_hero_buttons_share_one_size_and_keep_one_line(site: Path) -> No
     assert ".home .actions-even .act { justify-content: center; white-space: nowrap; }" in css
 
 
-def test_why_trust_it_is_the_logos_the_team_line_and_the_full_runway_quote(site: Path) -> None:
+def test_why_trust_it_is_three_logos_the_team_line_and_the_full_runway_quote(site: Path) -> None:
     trusted = _section(site, "trusted")
     links = re.findall(r'<a class="trusted-(\w+)" href="([^"]+)"><svg [^>]*aria-label="([^"]+)"', trusted)
     assert links == [
         ("runway", "https://runwayml.com/product/robotics", "Runway"),
-        ("bfl", "https://bfl.ai/models/flux-3-action", "Black Forest Labs"),
         ("nebius", "https://nebius.com/blog/posts/nebius-partners-with-positronic-on-physical-ai-leaderboard", "Nebius"),
         ("mimic", "https://www.mimicrobotics.com/", "mimic"),
     ]
@@ -149,7 +148,7 @@ def test_the_proof_is_four_models_on_one_task_beside_the_phail_top_five_and_thre
 
 def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(site: Path) -> None:
     panel = _section(site, "proof").split("</figure>", 1)[1]
-    assert '<h3 class="toplist-title" id="toplist-title">From the makers of PhAIL, the public physical AI leaderboard</h3>' in panel
+    assert '<h3 class="toplist-title" id="toplist-title">Positronic Robotics, the makers of the PhAIL leaderboard</h3>' in panel
     assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>' in panel
     rows = re.findall(
         r'<span class="toplist-rank">([^<]+)</span><span class="toplist-model"><span class="toplist-name">([^<]+)</span>'
