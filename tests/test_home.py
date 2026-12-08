@@ -62,18 +62,18 @@ def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "proof", "how", "price"]
 
 
-def test_what_it_is_is_the_question_one_line_one_sentence_and_two_buttons(site: Path) -> None:
+def test_what_it_is_is_the_makers_line_the_question_one_sentence_and_two_buttons(site: Path) -> None:
     assert _sections(site)[0] == (
         '<section class="hero"><p class="hero-makers"><a href="https://phail.ai">From the makers of PhAIL, the public physical AI leaderboard</a></p>'
         '<h1>Is your model a <em>top model</em>?</h1>'
-        '<p class="hero-sub">The new standard for physical AI evaluation</p>'
-        '<p class="hero-lede">Test your robot model on real robots and in simulation. See every run, with a video and a score.</p>'
+        '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
+        'Get the data of every run, with a video and a score.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
-        '<a class="act act-ghost" href="#report">See a sample report</a></div></section>'
+        '<a class="act act-ghost" href="/pricing">See pricing</a></div></section>'
     )
 
 
-def test_the_sample_report_button_opens_the_report_tab(site: Path) -> None:
+def test_a_report_link_opens_the_report_tab(site: Path) -> None:
     band = _section(site, "how")
     assert '<div class="slides tabs" id="report" data-slides>' in band
     assert '<button type="button" role="tab" data-hash="report">Report</button>' in band
@@ -112,7 +112,8 @@ def test_why_trust_it_is_the_logos_the_team_line_and_one_runway_quote(site: Path
         ("mimic", "https://www.mimicrobotics.com/", "mimic"),
     ]
     assert trusted.endswith(
-        '</ul><p class="trusted-team"><a href="/about">Built by engineers from Google Search, Snowflake and Farfetch</a></p>'
+        '</ul><p class="trusted-team"><a href="/about">Built by engineers from Google Search, Snowflake and Farfetch</a> · '
+        '<a href="https://github.com/Positronic-Robotics/positronic">Our evaluation code is open source</a></p>'
         '<figure class="quote quote-home"><blockquote>Positronic lets us evaluate checkpoints continuously '
         'as we train, so we can course-correct our research quickly.</blockquote>'
         '<figcaption>Andy Chen, Head of Robotics, Runway</figcaption></figure></section>'
@@ -214,8 +215,9 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
                  "From PhAIL, the public leaderboard we run", "Top models on a real robot", "Talk to us",
                  "no upfront commitment", "Send a container image", "What you get, in full", "Read the blog"):
         assert gone not in text, gone
-    for href in ("discord.gg", "arxiv.org", "github.com", "/labs#talk", "/docs", "/start"):
+    for href in ("discord.gg", "arxiv.org", "/labs#talk", "/docs", "/start"):
         assert href not in main, href
+    assert main.count("github.com") == main.count('<a href="https://github.com/Positronic-Robotics/positronic">Our evaluation code is open source</a>') == 1
     for cls in ("hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
                 "robots-line", "proofs", 'class="more"', 'class="band', "reel"):
         assert cls not in main, cls
