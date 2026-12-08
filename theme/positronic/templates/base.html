@@ -75,7 +75,7 @@
     "url": "{{ ABSOLUTE_BASE_URL }}/",
     "logo": "{{ site_icon }}",
     "description": "{{ SITEDESCRIPTION | escape }}",
-    "sameAs": ["https://github.com/Positronic-Robotics"]
+    "sameAs": {{ COMPANY_ACCOUNTS | map('last') | list | tojson }}
   }
   </script>
 {% endif %}
@@ -138,6 +138,11 @@
     <a href="{{ SITEURL }}/about" class="site-footer-link">Team</a>
     <a href="{{ SITEURL }}/privacy" class="site-footer-link">Privacy policy</a>
     <button type="button" class="site-footer-link" data-consent-open>Cookie settings</button>
+    <nav class="site-footer-accounts" aria-label="Positronic accounts">
+{% for name, url in COMPANY_ACCOUNTS %}
+      <a href="{{ url }}" class="site-footer-account">{{ name }}</a>
+{% endfor %}
+    </nav>
   </footer>
   <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
     <p class="consent-text">This site uses Google Analytics cookies to count visits and to see how people find us. The cookies are set only if you accept. To change your choice later, use &ldquo;Cookie settings&rdquo; at the bottom of any page.</p>
