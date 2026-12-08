@@ -631,6 +631,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .proof-row { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 32px; text-align: left; }
 .home .proof-row figure { margin: 0; }
 .home .proof-row video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
+.home .proof-row figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
 .home .proof-points { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 1px solid var(--rule); text-align: left; }
 .home .proof-points li { display: flex; flex-direction: column; gap: 4px; padding-top: 16px; }
 .home .proof-points b { font-family: var(--display); font-size: 1.2rem; font-weight: 600; color: #f4f7ee; }

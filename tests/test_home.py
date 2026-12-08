@@ -135,7 +135,7 @@ def test_the_proof_is_four_models_on_one_task_beside_the_phail_top_five_and_thre
                             'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
     assert "Four models on the same task on one Franka arm" in proof
     panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
-    assert f"</video></figure>{panel}</div>" in proof
+    assert f"</video><figcaption>Every episode is filmed, at real speed. Here: four models on the same task.</figcaption></figure>{panel}</div>" in proof
     assert proof.endswith(
         '<ul class="proof-points"><li><b>Real robots</b><span>Simulation for scale</span></li>'
         '<li><b>Blind runs</b><span>Scoring fixed before the run</span></li>'
@@ -170,7 +170,7 @@ def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_one_link(si
 def test_what_you_get_is_the_heading_the_report_tabs_and_one_short_line(site: Path) -> None:
     how = _section(site, "how")
     assert how.startswith('<section class="block" id="how"><h2>Send your model. See how it performs.</h2><div class="slides tabs"')
-    assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Video", "Robot data", "Score", "Report"]
+    assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Robot data", "Score", "Report"]
     assert how.endswith('</ol></div><p class="block-note">Results usually the same day.</p></section>')
     assert re.findall(r"<p\b[^>]*>([^<]*)</p>", how) == ["Results usually the same day."]
     main = _main((site / "index.html").read_text())
@@ -329,21 +329,17 @@ def test_labs_is_in_the_sitemap(site: Path) -> None:
     assert "https://positronic.ro/" in locs
 
 
-def test_what_you_get_is_a_video_tab_and_three_report_screens(site: Path) -> None:
+def test_what_you_get_is_three_report_screens_and_no_second_video(site: Path) -> None:
     band = _section(site, "how")
-    # The Video tab plays a real episode; each other tab is one screen of the report.
-    video = re.search(r'<li class="slide"><figure><video src="/media/([^"]+)" poster="/media/([^"]+)" autoplay muted loop playsinline controls', band)
-    assert video and band.index("<video") < band.index("<img")
-    for media in video.groups():
-        assert (site / "media" / media).is_file(), media
-    assert (ROOT / "content/media" / video.group(1)).stat().st_size < 1_000_000
+    # The proof reel is the one video on the page; each tab is one screen of the report.
+    assert "<video" not in band
     images = re.findall(r'<img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">', band)
     assert images == [
         "home-tab-robot-data.webp",
         "home-tab-score.webp",
         "home-tab-report.webp",
     ]
-    # Each screen has the shape of the episode video, so the tab frame keeps one height.
+    # Each screen is 16:9, so the tab frame keeps one height.
     for width, height in re.findall(r'<img src="/media/home-tab-[^"]+" alt="[^"]+" width="(\d+)" height="(\d+)"', band):
         assert int(width) * 9 == int(height) * 16
     for image in images:
@@ -396,6 +392,8 @@ def test_every_phone_rule_of_the_home_page_comes_after_its_base_rule() -> None:
 
 
 
-def test_the_proof_video_and_the_video_tab_play_different_runs(site: Path) -> None:
+def test_the_page_plays_one_video_the_four_model_reel(site: Path) -> None:
     clips = re.findall(r'<video src="/media/([^"]+)"', _main((site / "index.html").read_text()))
-    assert len(clips) == 2 and len(set(clips)) == 2, clips
+    assert clips == ["home-hero-reel.mp4"]
+    assert "<figcaption>Every episode is filmed, at real speed. Here: four models on the same task.</figcaption>" in _section(site, "proof")
+
