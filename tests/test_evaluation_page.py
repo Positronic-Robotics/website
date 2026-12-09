@@ -77,9 +77,10 @@ def test_the_page_runs_method_steps_report_open_board_price(site: Path) -> None:
 
 def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    # The Home first screen sells the result; this one opens on how we get it.
-    assert "hero-lede" not in head
-    assert head.index("</h1>") < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
+    # The Home first screen sells the result; this one says what we do in one line, then how.
+    lede = '<p class="hero-lede">We evaluate your model. You compare data, not claims.</p>'
+    assert lede in head
+    assert head.index("</h1>") < head.index(lede) < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -233,14 +234,16 @@ def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> No
     assert "nobody picks" not in about.lower()
 
 
-def test_the_method_opens_on_the_same_treatment_for_every_model(site: Path) -> None:
+def test_the_method_opens_on_standardized_tasks_for_every_model(site: Path) -> None:
     main = _main(_page(site))
     method = _section(main, "page-head page-head-strong")
     assert '<section class="page-head page-head-strong" id="method">' in main
-    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same treatment.", "Blind runs.", "Fixed scoring, on video."]
+    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["Standardized tasks.", "Blind, randomized runs.", "Scoring fixed in advance."]
     text = _text(main)
-    # The method is said once: no other block repeats the blind runs or the same treatment.
-    assert text.lower().count("blind") == 1 and text.count("same treatment") == 1
+    # The method is said once: no other block repeats the blind runs or the standardized tasks.
+    assert text.lower().count("blind") == 1 and text.lower().count("standardized") == 1
+    # "Demos" belongs to the open-board close; the first screen says "claims".
+    assert text.count("not demos") == 0 and text.count("not claims") == 1
     assert "We met at Google" not in main
 
 
