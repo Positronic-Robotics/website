@@ -937,6 +937,7 @@ html {
 .site-footer-account {
   color: var(--text);
   font-size: 0.85rem;
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
