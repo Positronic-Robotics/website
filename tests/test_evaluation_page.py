@@ -117,7 +117,9 @@ SUPPORT = [
 
 def test_the_support_block_names_each_robot_and_simulator_a_customer_can_pick(site: Path) -> None:
     support = _section(_main(_page(site)), "support")
-    assert support.startswith('<section class="support" id="support"><h2>Robots, simulators and tasks</h2>')
+    # The block sits between steps 2 and 3, so it is a framed insert and keeps no step number.
+    assert support.startswith('<section class="support" id="support"><div class="support-panel"><h2>Robots, simulators and tasks</h2>')
+    assert "flow-num" not in support
     items = re.findall(r"<li><b>([^<]+)</b>([^<]+)</li>", support)
     assert [name for name, _ in items] == [name for name, _ in SUPPORT]
     for (_, line), (_, start) in zip(items, SUPPORT):
