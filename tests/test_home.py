@@ -70,9 +70,9 @@ def test_the_why_block_states_the_problem_and_the_founders_story(site: Path) -> 
     assert "is often a guess, based not on an independent evaluation but on a polished video" in why
     assert "it makes it hard for the industry to plan deployments" in why
     assert "We met at Google, where we both worked on Search." in why
-    assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/about">founders</a></p>' in why
+    assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></p>' in why
     assert re.findall(r'<a href="([^"]+)">', why) == [
-        "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/about"]
+        "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
 
 
 HERO_FILM = (
