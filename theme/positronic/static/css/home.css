@@ -568,10 +568,6 @@
 /* The first screen: the question, the line under it, one sentence and two buttons, then the logo row. */
 .home .hero { padding-top: 40px; text-align: center; }
 .home .hero .hero-lede { max-width: 52em; margin-left: auto; margin-right: auto; font-size: 1.12rem; margin-top: 16px; }
-/* The three proof points as one sentence under the lede, in the accent colour. */
-.home .hero .hero-points { max-width: 52em; margin: 10px auto 0; font-size: 1rem; font-weight: 600; color: var(--accent, #b1e74f); }
-.home .hero .hero-points a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.home .hero .hero-points a:hover { color: #e8f0d5; }
 .home .hero-price { margin: 18px 0 0; font-size: 0.95rem; color: #cdd2c4; }
 .home .hero-lede a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .hero-lede a:hover { color: var(--accent, #b1e74f); }
@@ -582,45 +578,30 @@
 /* Each home block after the logo row: one centred column, a heading and one thing to see. */
 .home .block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
 .home .block h2 { max-width: 22em; margin: 0 auto; }
-/* The problem: hype struck through, evidence instead. */
-.home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
-.home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
-.home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
-.home .why .why-sign { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; color: var(--dim); }
 .home .block-lede { max-width: 40em; margin: 12px auto 0; font-size: 1.1rem; color: #cdd2c4; }
 
-/* Proof: the real run beside the PhAIL top five. */
-.home .proof-row { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 32px; text-align: left; }
-.home .proof-row figure { margin: 0; }
-.home .proof-row video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
-.home .proof-row figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
+/* Two doors: one for a team that builds a model, one for a company that deploys robots. */
+.home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home .door { padding: 32px 28px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; }
+.home .door h2 { font-size: 30px; }
+.home .door p { max-width: 26em; margin: 12px auto 0; font-size: 1.05rem; line-height: 1.55; color: #cdd2c4; }
+.home .door .actions { margin-top: 22px; justify-content: center; }
+
+/* Why evaluation matters: the four-model reel, then one link to every run on PhAIL. */
+.home .proof .run { max-width: 960px; margin: 32px auto 0; }
+.home .proof video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
+.home .proof figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
+.home .proof-link { margin: 18px 0 0; font-size: 1rem; }
+.home .proof-link a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .proof-link a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
 /* What it costs: one line and one button. */
 .home .price-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }
 .home .price-line a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .price-line a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
-/* The PhAIL panel: the top five models of the real-robot board, with the numbers phail.ai shows. */
-.home .toplist { padding: 16px 18px 14px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; text-align: left; }
-.home .toplist-title { margin: 0; font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: #f2f5ea; }
-.home .toplist-sub { margin: 4px 0 10px; font-size: 0.78rem; color: var(--dim); }
-.home .toplist-rows { list-style: none; margin: 0; padding: 0; }
-.home .toplist-row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; grid-template-rows: auto 4px; column-gap: 10px; row-gap: 4px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--hair); }
-.home .toplist-rank { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
-.home .toplist-model { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 7px; min-width: 0; text-align: left; }
-.home .toplist-name { font-size: 0.92rem; font-weight: 600; color: #e8f0d5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.home .toplist-maker { font-size: 0.72rem; color: var(--dim); }
-.home .toplist-score { font-family: var(--mono); font-size: 0.95rem; color: #e8f0d5; }
-.home .toplist-row-lead .toplist-score, .home .toplist-row-lead .toplist-rank { color: var(--accent, #b1e74f); }
-.home .toplist-bar { grid-column: 2 / 4; height: 4px; background: #23271f; border-radius: 2px; overflow: hidden; }
-.home .toplist-bar span { display: block; height: 100%; background: #6f8a3c; }
-.home .toplist-row-lead .toplist-bar span { background: var(--accent, #b1e74f); }
-.home .toplist-ref { margin: 8px 0 0; font-family: var(--mono); font-size: 0.74rem; color: var(--dim); }
-.home .toplist-foot { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0 0; font-size: 0.8rem; color: var(--dim); }
-.home .toplist-foot a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
-.home .toplist-foot a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
-@media (max-width: 900px) {
-  .home .proof-row { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .home .doors-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Customers and partners: one muted row of logos, each a link to a page of that company. */
@@ -736,9 +717,7 @@
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 28px 50% / 10px 10px no-repeat,
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 44px 50% / 10px 10px no-repeat, #1a1d16; }
 .home .report-zoom:hover { transform: translateY(-3px); border-color: rgba(177, 231, 79, 0.6); }
-.home .report-samples img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-.home .report-samples .shot-wide img { aspect-ratio: auto; object-fit: fill; }
-.home .report-samples .shot-light img { object-fit: contain; object-position: top center; background: #ffffff; }
+.home .report-samples img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111111; }
 .home .report-samples figcaption { margin-top: 12px; font-size: 0.92rem; color: #aab2a0; }
 .home .report .report-custom { margin-top: 28px; }
 .home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -797,4 +776,27 @@
 }
 @media (max-width: 760px) {
   .home .hero { padding: 48px 20px 44px; }
+}
+
+/* "Our method" closes the labs page as a short list, before the price line. */
+.home .method { margin-top: 80px; }
+.home .method h2 { margin: 0; }
+.home .method .method-points { margin-top: 18px; }
+.home .method .method-points li { font-size: 0.95rem; }
+.home .method .method-points b { font-size: 1rem; }
+
+/* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
+.home .deploy-do .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .deploy-block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
+.home .deploy-block h2 { max-width: 22em; margin: 0 auto; }
+/* The problem: hype struck through, evidence instead. */
+.home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
+.home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
+.home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .why .why-sign { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; color: var(--dim); }
+.home .deploy-close-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }
+.home .deploy-close .actions { margin-top: 22px; }
+@media (max-width: 760px) {
+  .home .deploy-do .method-points { grid-template-columns: minmax(0, 1fr); }
+  .home .deploy-block { margin-top: 72px; padding: 0 20px; }
 }

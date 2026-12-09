@@ -25,9 +25,10 @@
 {% set evaluate_url = APP_URL ~ '/start' if section == 'physical-ai-evaluation' else SITEURL ~ '/physical-ai-evaluation' %}
 {% set canonical = ABSOLUTE_BASE_URL ~ '/' ~ head_path %}
 {% set site_icon = ABSOLUTE_BASE_URL ~ '/icon-512.png' %}
-<html lang="{{ DEFAULT_LANG | default('en') }}">
+<html lang="{{ DEFAULT_LANG | default('en') }}" class="no-js">
 <head>
   <meta charset="utf-8" />
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 {% block head_meta %}{% endblock %}
 {% if article and article.robots %}
@@ -79,6 +80,19 @@
   }
   </script>
 {% endif %}
+{% if section == 'robot-deployment' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Physical AI model evaluation for robot deployments",
+    "serviceType": "Robot model evaluation and deployment advice",
+    "url": "{{ ABSOLUTE_BASE_URL }}/robot-deployment",
+    "description": "{{ page.description | escape }}",
+    "provider": {"@type": "Organization", "name": "{{ SITENAME }}", "url": "{{ ABSOLUTE_BASE_URL }}/"}
+  }
+  </script>
+{% endif %}
   <!-- Privacy-friendly analytics by Plausible - only load on production -->
   <script>
     if (window.location.hostname === 'positronic.ro' || window.location.hostname === 'www.positronic.ro') {
@@ -99,17 +113,20 @@
         <img src="{{ SITEURL }}/theme/positronic/static/img/logo.png" alt="Positronic Logo" />
         <span class="brand-text">Positronic Robotics</span>
       </a>
-      <nav aria-label="Site">
-        <a href="{{ SITEURL }}/physical-ai-evaluation"{% if section == 'physical-ai-evaluation' %} class="is-current" aria-current="page"{% endif %}>How it works</a>
+      <nav aria-label="Site" id="site-menu">
+        <a href="{{ SITEURL }}/physical-ai-evaluation"{% if section == 'physical-ai-evaluation' %} class="is-current" aria-current="page"{% endif %}>For labs</a>
+        <a href="{{ SITEURL }}/robot-deployment"{% if section == 'robot-deployment' %} class="is-current" aria-current="page"{% endif %}>For industry</a>
         <a href="{{ SITEURL }}/pricing"{% if section == 'pricing' %} class="is-current" aria-current="page"{% endif %}>Pricing</a>
         <a href="{{ SITEURL }}/docs"{% if section == 'docs' %} class="is-current" aria-current="page"{% endif %}>Docs</a>
-        <a href="{{ SITEURL }}/{{ INDEX_URL }}"{% if section == 'blog' %} class="is-current" aria-current="page"{% endif %}>Blog</a>
+        <a href="https://phail.ai" class="navbar-ext" target="_blank" rel="noopener">Leaderboard<svg class="ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M4.5 2.5H2.5v7h7v-2M7 1.5h3.5V5M10.5 1.5 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (phail.ai, opens in a new tab)</span></a>
         <a href="{{ SITEURL }}/contact"{% if section == 'contact' %} class="is-current" aria-current="page"{% endif %}>Contact</a>
+        <a href="{{ APP_URL }}/signin" class="navbar-login-menu">Log in / Sign up</a>
       </nav>
       <nav class="navbar-app" aria-label="Platform">
         <a href="{{ APP_URL }}/signin" class="navbar-login">Log in / Sign up</a>
         <a href="{{ evaluate_url }}" class="navbar-start">Evaluate my model</a>
       </nav>
+      <button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg class="toggle-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="toggle-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </header>
   <div class="scale" aria-hidden="true"></div>
@@ -156,6 +173,7 @@
       <button type="button" class="consent-button consent-accept" data-consent="granted">Accept</button>
     </div>
   </div>
+  <script src="{{ SITEURL }}/theme/positronic/static/js/menu.js"></script>
   <script src="{{ SITEURL }}/theme/positronic/static/js/consent.js"></script>
   <script src="{{ SITEURL }}/theme/positronic/static/js/subscribe.js"></script>
   <script src="{{ SITEURL }}/theme/positronic/static/js/track.js"></script>

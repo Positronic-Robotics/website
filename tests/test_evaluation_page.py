@@ -1,4 +1,4 @@
-"""The How it works page at /physical-ai-evaluation: the method in the first screen, two steps, a real report, public proof and the price line."""
+"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, a real report, the method and the price line."""
 
 from __future__ import annotations
 
@@ -67,20 +67,19 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "trust method", "pay"]
 
 
-def test_the_page_runs_method_steps_support_report_open_board_price(site: Path) -> None:
+def test_the_page_runs_steps_support_report_method_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
-def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
+def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    # The Home first screen sells the result; this one names the method in a short line, then says how.
     lede = '<p class="hero-lede">Blind runs. Standardized tasks. Compare data, not demos.</p>'
-    assert lede in head
-    assert head.index("</h1>") < head.index(lede) < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
+    assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
+    assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -127,7 +126,7 @@ def test_the_support_block_names_each_robot_and_simulator_a_customer_can_pick(si
     assert '<a href="/pricing">Pricing</a>' in support
 
 
-SAMPLES = ["report-sample-episode.webp", "report-sample-summary.webp", "report-sample-successes.webp", "report-sample-replay.webp"]
+SAMPLES = ["report-episode.webp", "report-summary.webp", "report-score.webp", "report-replay.webp"]
 
 
 def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
@@ -136,10 +135,14 @@ def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
-    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["shot-wide", "shot-light", "shot-light", ""]
+    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["shot-wide", "", "", ""]
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
+
+
+def test_the_old_light_report_screens_are_gone(site: Path) -> None:
+    assert not list((site / "media").glob("report-sample-*")), "the dark screens replace the light ones"
 
 
 PHAIL_MODELS = {
@@ -149,17 +152,10 @@ PHAIL_MODELS = {
 }
 
 
-def test_the_open_board_block_links_each_ranked_company(site: Path) -> None:
+def test_the_page_pitches_no_leaderboard_and_lists_no_other_models(site: Path) -> None:
     main = _main(_page(site))
-    board = _section(main, "trust")
-    assert board.startswith('<section class="trust" id="open"><h2>Open evaluation for the whole field</h2>')
-    assert "with Nebius and Toloka as partners" in board
-    links = re.findall(r'<a href="https://phail\.ai/model/([^"]+)">([^<]+)</a>', board)
-    assert [(name, slug) for slug, name in links] == list(PHAIL_MODELS.items())
-    assert f'<a href="{PAPER}">PhAIL paper</a>' in board and f'<a href="{GITHUB}">GitHub</a>' in board
-    assert '<a class="act act-ghost" href="https://phail.ai">See the PhAIL leaderboard</a>' in board
-    assert "See every run for yourself" not in main
-    assert main.index('class="trust"') < main.index('class="pay"')
+    assert "phail.ai/model/" not in main and "Open evaluation for the whole field" not in main
+    assert "See the PhAIL leaderboard" not in main and "submit" not in _text(main).lower()
 
 
 def test_the_method_links_are_the_footer_links(site: Path) -> None:
@@ -256,15 +252,16 @@ def test_the_site_has_no_about_page_to_repeat_the_method(site: Path) -> None:
     assert not (site / "about.html").exists()
 
 
-def test_the_method_opens_on_standardized_tasks_for_every_model(site: Path) -> None:
+def test_the_method_closes_the_page_just_before_the_price_line(site: Path) -> None:
     main = _main(_page(site))
-    method = _section(main, "page-head page-head-strong")
-    assert '<section class="page-head page-head-strong" id="method">' in main
+    method = _section(main, "trust method")
+    assert method.startswith('<section class="trust method" id="method"><h2>Our method</h2>')
     assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same tasks for every model.", "The operator does not know the model.", "Scoring fixed in advance."]
+    assert f'<a href="{PAPER}">PhAIL paper</a>' in method and '<a href="https://phail.ai">phail.ai</a>' in method
+    assert main.index('class="report"') < main.index('class="trust method"') < main.index('class="pay"')
     text = _text(main)
     # The subtext names the blind runs and the standardized tasks once; the method says how, in other words.
     assert text.lower().count("blind") == 1 and text.lower().count("standardized") == 1
-    # The first screen says "data, not demos" once, and the close does not say it again.
     assert text.count("not demos") == 1 and "claims" not in text
     assert "We met at Google" not in main
 

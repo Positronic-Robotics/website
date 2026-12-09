@@ -1,4 +1,4 @@
-"""One build of the site for every test module, from a fake price list, a fake console script and a saved phail.ai page, so no test reads the network."""
+"""One build of the site for every test module, from a fake price list and a fake console script, so no test reads the network."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRICE_LIST = ROOT / "tests/fixtures/pricing.json"
 CONSOLE_SCRIPT = ROOT / "tests/fixtures/console_script.js"
-PHAIL_PAGE = ROOT / "tests/fixtures/phail.html"
 # The plugins are plain modules on Pelican's PLUGIN_PATHS, so the tests import them from there too.
 sys.path.insert(0, str(ROOT / "plugins"))
 
@@ -32,7 +31,6 @@ def build_site(
             "PATH": os.environ.get("PATH", ""),
             "PRICING_SOURCE": str(price_list),
             "AGENT_PROMPT_SOURCE": str(console_script),
-            "PHAIL_SOURCE": str(PHAIL_PAGE),
         },
         capture_output=True,
         text=True,
