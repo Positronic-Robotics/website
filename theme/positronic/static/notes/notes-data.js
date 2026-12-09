@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. Under the logo, a small line “Makers of the PhAIL leaderboard” opens phail.ai on every page. The logo opens the home page, so the menu has no Home item. About moves to the footer. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. Under the logo, a small line “Makers of the PhAIL leaderboard” opens phail.ai on every page. The logo opens the home page, so the menu has no Home item. The site has no About page: the method is on How it works, the founders' story on Home, and the founders and the backing on Contact. The old /about address opens Contact. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -42,7 +42,7 @@ window.LAUNCH_NOTES = [
   "target": "footer.site-footer",
   "before": "The footer has only the PhAIL paper, the privacy policy and the cookie settings.",
   "why": "Discord, GitHub, the blog and our social accounts are hard to find. Google and AI assistants cannot connect the site to our accounts.",
-  "now": "The “Keep in touch” sign-up for our news sits in a lime-edged band, so a visitor sees it. The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, About, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
+  "now": "The “Keep in touch” sign-up for our news sits in a lime-edged band, so a visitor sees it. The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
  },
  {
   "id": "home-newbar",
@@ -182,9 +182,46 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
   "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
-  "now": "One Contact page. Its first line: “Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. We are happy to give data and analysis to press and media too.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and links to About. Every “Talk to us” button opens the page."
+  "now": "One Contact page. Its first line: “Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. We are happy to give data and analysis to press and media too.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing, the lab in Cyprus, and that we train no models and sell no robots. Every “Talk to us” button opens the page."
  }
 ];
+// The summary for the founders at the top of the home page of the notes copy.
+window.LAUNCH_SUMMARY = {
+ "title": "The new positronic.ro",
+ "lede": "The old site explained who we are. The new site sells evaluation: a visitor sees the method, a real report and the price, and starts an evaluation alone. Baselines are for the 30 days before the launch.",
+ "items": [
+  {
+   "head": "A visitor starts an evaluation alone, with no sales call.",
+   "why": "The old site had no button that started an evaluation. “For labs” led to a sales talk, and the price was on one page only. Buyers who want to try a model first had no way in.",
+   "expect": "An “Evaluate my model” button on every page, the price on the first screen, three ways to start on Pricing (welcome credits, pay as you go, large volumes) and a cost calculator.",
+   "measure": "Clicks from the site to check-out (Plausible). Baseline: 43 clicks from 863 visitors."
+  },
+  {
+   "head": "The buyer sees a real result before paying.",
+   "why": "The old site described a report but showed none. A buyer had to trust our words to know what an evaluation returns.",
+   "expect": "How it works shows four screens of a real report, and the public PhAIL leaderboard shows where each ranked model stands.",
+   "measure": "The share of How it works visitors who go on to check-out (Plausible)."
+  },
+  {
+   "head": "The site is found for the words buyers search.",
+   "why": "Almost every Google click came from a search for our name: fewer than 5 of 127 clicks in 28 days came from other words. Searches such as “robot policy validation” showed the site and got no clicks. A shared link showed only a small logo.",
+   "expect": "Titles and descriptions use “robot evaluation” and “physical AI evaluation”, and each page has its own link picture for LinkedIn, X and Slack.",
+   "measure": "Google clicks from searches without our name (Search Console). Baseline: fewer than 5 in 28 days."
+  },
+  {
+   "head": "One clear story in fewer pages.",
+   "why": "For labs, the evaluation page and About said the same things in our own words, so a visitor read the method three times and still had to look for the price.",
+   "expect": "Five menu items: How it works, Pricing, Docs, Blog, Contact. The method reads in industry terms: standardized tasks, blind and randomized runs, scoring fixed in advance. For labs and About are merged into other pages, and their old addresses redirect.",
+   "measure": "Home page bounce rate, the share of visitors who leave after one page (Plausible). Baseline: 53%."
+  },
+  {
+   "head": "Every reason to talk to us has one Contact page.",
+   "why": "The old site had few contact topics, no way to ask for welcome credits, and no face behind the company.",
+   "expect": "One form for welcome credits, custom and large-volume evaluations, partnerships, research and press, with hi@positronic.ro, a call booking link and the two founders.",
+   "measure": "Contact forms sent (Plausible “Lead”), and welcome-credit requests among them. Baseline: 3 forms."
+  }
+ ]
+};
 window.LAUNCH_TERMS = [
  [
   "Check-out",

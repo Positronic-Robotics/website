@@ -58,6 +58,19 @@ html.ln-side:not(.ln-off) .page-inner { margin: 0; padding: 64px 32px 200px; }
 /* Narrow screen: each note sits under its part, in the flow of the page. */
 html.ln-inline .ln-note { display: block; max-width: 720px; margin: 14px auto; width: calc(100% - 32px); }
 
+/* The founder summary: a white card under the bar on the home page. */
+.ln-summary {
+  box-sizing: border-box; padding: 22px 24px 18px; background: #ffffff; color: var(--ln-ink);
+  border-bottom: 3px solid var(--ln-lime); font-family: "Inter", system-ui, sans-serif; text-align: left;
+}
+.ln-summary-title { margin: 0; color: var(--ln-ink); font: 700 22px/1.25 "Inter", system-ui, sans-serif; }
+.ln-summary-lede { max-width: 80ch; margin: 6px 0 14px; color: var(--ln-grey); font-size: 14px; line-height: 1.45; }
+.ln-summary-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 18px; margin: 0; padding: 0 0 0 18px; }
+.ln-summary-list li { color: var(--ln-ink); font-size: 13px; line-height: 1.45; }
+.ln-summary-list h3 { margin: 0 0 4px; color: var(--ln-ink); font: 700 14.5px/1.35 "Inter", system-ui, sans-serif; }
+.ln-summary-list .ln-line { font-size: 13px; }
+.ln-summary-link { color: var(--ln-ink); font-weight: 700; }
+
 /* Hidden: no note, no badge, no outline. */
-html.ln-off .ln-note, html.ln-off .ln-badges, html.ln-off .ln-col, html.ln-off .ln-strip, html.ln-off .ln-terms { display: none; }
+html.ln-off .ln-note, html.ln-off .ln-badges, html.ln-off .ln-col, html.ln-off .ln-strip, html.ln-off .ln-terms, html.ln-off .ln-summary { display: none; }
 html.ln-off .ln-target { outline: none; }

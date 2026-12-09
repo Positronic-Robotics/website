@@ -44,6 +44,26 @@
   bar.appendChild(terms);
   document.body.insertBefore(bar, document.body.firstChild);
 
+  // The founder summary: on the home page under the bar, elsewhere a link to it.
+  var SUMMARY = window.LAUNCH_SUMMARY;
+  if (SUMMARY && page === 'home') {
+    var summary = el('section', 'ln-summary');
+    summary.id = 'ln-summary';
+    summary.appendChild(el('h2', 'ln-summary-title', SUMMARY.title));
+    summary.appendChild(el('p', 'ln-summary-lede', SUMMARY.lede));
+    var list = el('ol', 'ln-summary-list');
+    SUMMARY.items.forEach(function (item) {
+      var li = el('li');
+      li.appendChild(el('h3', null, item.head));
+      li.appendChild(line('Why:', item.why));
+      li.appendChild(line('What the site does now:', item.expect));
+      li.appendChild(line('How we measure it:', item.measure));
+      list.appendChild(li);
+    });
+    summary.appendChild(list);
+    bar.parentNode.insertBefore(summary, bar.nextSibling);
+  }
+
   var items = [];
   NOTES.forEach(function (note, order) {
     if (note.pages.indexOf('*') < 0 && note.pages.indexOf(page) < 0) return;
@@ -62,6 +82,12 @@
 
   barText.appendChild(el('b', null, 'Launch preview with comments. '));
   barText.appendChild(document.createTextNode(items.length + ' numbered comments on this page say what positronic.ro shows today, why it is not good, and what the new version does. Nothing here is live.'));
+  if (SUMMARY && page !== 'home') {
+    var back = el('a', 'ln-summary-link', 'Summary of the new site');
+    back.href = '/#ln-summary';
+    barText.appendChild(document.createTextNode(' '));
+    barText.appendChild(back);
+  }
 
   var column = el('div', 'ln-col');
   column.setAttribute('aria-label', 'Review comments');
