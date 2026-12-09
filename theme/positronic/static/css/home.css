@@ -683,9 +683,7 @@
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 28px 50% / 10px 10px no-repeat,
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 44px 50% / 10px 10px no-repeat, #1a1d16; }
 .home .report-zoom:hover { transform: translateY(-3px); border-color: rgba(177, 231, 79, 0.6); }
-.home .report-samples img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-.home .report-samples .shot-wide img { aspect-ratio: auto; object-fit: fill; }
-.home .report-samples .shot-light img { object-fit: contain; object-position: top center; background: #ffffff; }
+.home .report-samples img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111111; }
 .home .report-samples figcaption { margin-top: 12px; font-size: 0.92rem; color: #aab2a0; }
 .home .report .report-custom { margin-top: 28px; }
 .home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -710,3 +708,10 @@
   .home .support { margin-top: 56px; padding: 0 20px; }
   .home .support-panel { padding: 20px 18px; }
 }
+
+/* "Our method" closes the labs page as a short list, before the price line. */
+.home .method { margin-top: 80px; }
+.home .method h2 { margin: 0; }
+.home .method .method-points { margin-top: 18px; }
+.home .method .method-points li { font-size: 0.95rem; }
+.home .method .method-points b { font-size: 1rem; }
