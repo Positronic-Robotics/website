@@ -748,6 +748,7 @@
 
 @media (max-width: 900px) {
   .home .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .home .flow-steps.flow-two { grid-template-columns: minmax(0, 1fr); }
   .home .report-samples { grid-template-columns: minmax(0, 1fr); }
   .home .method-points { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .home .support .method-points { grid-template-columns: minmax(0, 1fr); }

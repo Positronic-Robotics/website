@@ -218,6 +218,10 @@ def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_p
     narrow = css[css.rindex("@media (max-width: 900px)"):]
     assert ".home .flow-steps { grid-template-columns: minmax(0, 1fr);" in narrow
     assert ".home .flow-steps.flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }" in css
+    # The two-step rule is more specific than the narrow one-column rule, so the narrow block repeats it;
+    # without it the two steps stay side by side on a phone and their links run off the screen.
+    assert ".home .flow-steps.flow-two { grid-template-columns: minmax(0, 1fr); }" in narrow
+    assert ".home .support .method-points { grid-template-columns: minmax(0, 1fr); }" in narrow
     assert ".home .report-samples { grid-template-columns: minmax(0, 1fr); }" in narrow
     assert ".home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
     assert ".home .report-samples .shot-wide { grid-column: 1 / -1; }" in css
