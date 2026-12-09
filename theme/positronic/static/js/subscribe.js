@@ -29,6 +29,7 @@
         if (!response.ok) throw new Error(response.status);
         form.reset();
         say("Thanks, you are on the list.");
+        if (window.plausible) window.plausible("Subscribe", { props: { page: window.location.pathname } });
       })
       .catch(function () {
         say("That did not go through. Write to hi@positronic.ro.", false);
