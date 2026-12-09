@@ -544,7 +544,7 @@ a:hover {
 
 /* An anchor link scrolls its section to just under the menu. */
 html {
-  scroll-padding-top: 104px;
+  scroll-padding-top: 88px;
 }
 
 .navbar-inner {
@@ -574,24 +574,6 @@ html {
   height: 32px;
   width: auto;
 }
-
-/* The brand, and under its name a small link to the leaderboard we make. */
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand a.brand-tag {
-  margin-left: 44px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.brand a.brand-tag:hover { text-decoration: underline; }
 
 .navbar nav {
   display: flex;
@@ -722,7 +704,7 @@ html {
   }
 
   html {
-    scroll-padding-top: 136px;
+    scroll-padding-top: 120px;
   }
 
   .navbar nav a.navbar-start {

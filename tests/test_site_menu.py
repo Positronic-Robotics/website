@@ -118,13 +118,10 @@ def test_the_logo_goes_home(site: Path) -> None:
     assert '<a href="https://positronic.ro/" class="navbar-brand">' in header
 
 
-def test_every_page_says_under_the_logo_that_we_make_the_phail_leaderboard(site: Path) -> None:
+def test_the_header_carries_only_the_logo_and_the_menu(site: Path) -> None:
     for page in PAGES:
         header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
-        brand = _block(header, r'<div class="brand">.*?</div>')
-        assert brand.index('class="navbar-brand"') < brand.index(
-            '<a class="brand-tag" href="https://phail.ai">Makers of the PhAIL leaderboard</a>'
-        ), page
+        assert "brand-tag" not in header and "PhAIL" not in header, page
 
 
 def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: Path) -> None:
