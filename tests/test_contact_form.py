@@ -75,6 +75,7 @@ def test_the_email_comes_first_next_to_the_form_then_discord_then_the_updates_fo
 # The topics the page head names, in its order, and the form's topic list with them.
 TOPICS = [
     ("evaluations", "Custom or large-volume evaluations"),
+    ("deployment", "Robot deployment"),
     ("partnerships", "Partnerships"),
     ("research", "Research with universities"),
     ("press", "Press and media"),

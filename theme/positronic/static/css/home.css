@@ -736,9 +736,7 @@
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 28px 50% / 10px 10px no-repeat,
     radial-gradient(circle, #565c4e 3.5px, transparent 4px) 44px 50% / 10px 10px no-repeat, #1a1d16; }
 .home .report-zoom:hover { transform: translateY(-3px); border-color: rgba(177, 231, 79, 0.6); }
-.home .report-samples img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-.home .report-samples .shot-wide img { aspect-ratio: auto; object-fit: fill; }
-.home .report-samples .shot-light img { object-fit: contain; object-position: top center; background: #ffffff; }
+.home .report-samples img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111111; }
 .home .report-samples figcaption { margin-top: 12px; font-size: 0.92rem; color: #aab2a0; }
 .home .report .report-custom { margin-top: 28px; }
 .home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -797,4 +795,27 @@
 }
 @media (max-width: 760px) {
   .home .hero { padding: 48px 20px 44px; }
+}
+
+/* "Our method" closes the labs page as a short list, before the price line. */
+.home .method { margin-top: 80px; }
+.home .method h2 { margin: 0; }
+.home .method .method-points { margin-top: 18px; }
+.home .method .method-points li { font-size: 0.95rem; }
+.home .method .method-points b { font-size: 1rem; }
+
+/* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
+.home .deploy-do .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .deploy-block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
+.home .deploy-block h2 { max-width: 22em; margin: 0 auto; }
+/* The problem: hype struck through, evidence instead. */
+.home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
+.home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
+.home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .why .why-sign { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; color: var(--dim); }
+.home .deploy-close-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }
+.home .deploy-close .actions { margin-top: 22px; }
+@media (max-width: 760px) {
+  .home .deploy-do .method-points { grid-template-columns: minmax(0, 1fr); }
+  .home .deploy-block { margin-top: 72px; padding: 0 20px; }
 }
