@@ -45,7 +45,7 @@ Contact for every privacy request: hi@positronic.ro.
 | **Contact form on positronic.ro**: the email address and the note that the visitor types, where the visitor says they heard of Positronic, and the first and the last arrival of the visitor on the site: the tags of the link, the referring site and the landing page of each (section 13) | To answer the visitor, and to count which channels bring requests | Steps at the person's request before a contract (Art. 6(1)(b)); legitimate interest in answering requests (Art. 6(1)(f)) |
 | **Updates list**: the email address that a person gives in the "Keep in touch" form in the footer of positronic.ro or of phail.ai (section 13) | To send news and updates from Positronic and from the PhAIL leaderboard, for example new models on the board | Consent (Art. 6(1)(a)), which the person withdraws with the unsubscribe link in each update |
 | **Call booking**: the name, the email address and the time that a visitor gives on the booking page for a call (section 13) | To hold the call | Steps at the person's request before a contract; legitimate interest in answering requests |
-| **Website analytics**: the pages visited on positronic.ro, and one event when a visitor clicks the link to book a call or sends the contact form (section 13) | To count and understand visits, and to count how many visits lead to a contact | Consent for Google Analytics; legitimate interest for Plausible, which sets no cookies |
+| **Website analytics**: the pages visited on positronic.ro, and one event when a visitor clicks the link to book a call, sends the contact form, signs up for updates, or clicks a call-to-action button or a link to another site (section 13) | To count and understand visits, and to count how many visits lead to a contact, a sign-up or the console | Consent for Google Analytics; legitimate interest for Plausible, which sets no cookies |
 
 To use the platform, a person must give the sign-in data. To buy credits, the payer gives payment
 data to Stripe. All other data comes from the use of the platform.
@@ -195,6 +195,10 @@ The website <https://positronic.ro> is hosted on Cloudflare Pages.
   action (the booking link or the contact form), for the form the channel that the visitor
   picked, and the source of the first and of the last arrival (a link tag or a referring site). It
   holds no email address and no note.
+- When a visitor clicks a call-to-action button or a link to another site (such as
+  console.positronic.ro, phail.ai or Discord), or signs up in the "Keep in touch" form, the site
+  reports one event to Plausible. The event names the action, the text and the address of the
+  link, and the page. It holds no email address.
 
 The contact form sends the email address and the note that the visitor types to Positronic's
 server. It also sends the answer to "How did you hear about us?", the place that the visitor

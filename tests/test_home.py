@@ -57,9 +57,9 @@ def _css() -> str:
 EVALUATE = '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a>'
 
 
-def test_home_is_five_blocks_in_the_order_of_the_visitor_questions(site: Path) -> None:
-    # What it is, who trusts it, why it is needed, the proof and the ways in, what you get, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "why", "proof", "how", "price"]
+def test_home_puts_the_ways_in_right_after_the_logos_and_the_founders_note_before_the_price(site: Path) -> None:
+    # What it is, who trusts it, the proof and the ways in, what you get, why we do it, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "proof", "how", "why", "price"]
 
 
 def test_the_why_block_states_the_problem_and_the_founders_story(site: Path) -> None:
@@ -93,7 +93,7 @@ def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price(site:
         '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
         'Get an independent, third-party score and in-depth, actionable data for future improvement.</p>'
-        '<p class="hero-points">We score each model in blind runs on real robot arms, and we train no models and sell no robots.</p>'
+        '<p class="hero-points">We run the public <a href="https://phail.ai">PhAIL leaderboard</a>. We score each model in blind runs on real robot arms, and we train no models and sell no robots.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
         '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
         '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p>'
