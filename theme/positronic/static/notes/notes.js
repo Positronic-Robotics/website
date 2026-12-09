@@ -46,6 +46,7 @@
 
   // The founder summary: on the home page under the bar, elsewhere a link to it.
   var SUMMARY = window.LAUNCH_SUMMARY;
+  var barEnd = bar;
   if (SUMMARY && page === 'home') {
     var summary = el('section', 'ln-summary');
     summary.id = 'ln-summary';
@@ -62,6 +63,7 @@
     });
     summary.appendChild(list);
     bar.parentNode.insertBefore(summary, bar.nextSibling);
+    barEnd = summary;
   }
 
   var items = [];
@@ -108,7 +110,8 @@
       var strip = strips.get(item.after);
       if (!strip) {
         strip = el('div', 'ln-strip');
-        item.after.parentNode.insertBefore(strip, item.after.nextSibling);
+        var stripAfter = item.after === bar ? barEnd : item.after;
+        stripAfter.parentNode.insertBefore(strip, stripAfter.nextSibling);
         strips.set(item.after, strip);
       }
       strip.appendChild(box);
