@@ -62,7 +62,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party result, and equip yourself with actionable data on your model.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score and in-depth, actionable data for future improvement.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
