@@ -69,7 +69,7 @@ def test_a_narrow_screen_folds_the_menu_into_one_button(site: Path) -> None:
     assert '<html lang="en" class="no-js">' in html and 'classList.replace("no-js", "js")' in html
     assert "/theme/positronic/static/js/menu.js" in html
     css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
-    fold = _block(css, r"@media \(max-width: 1023px\) \{.*?\n\}\n")
+    fold = _block(css, r"@media \(max-width: 1099px\) \{.*?\n\}\n")
     # Without scripts the links stay reachable on their own row; with scripts they open from the button.
     assert ".no-js .navbar nav[aria-label=\"Site\"]" in fold and ".js .menu-open nav[aria-label=\"Site\"]" in fold
 
