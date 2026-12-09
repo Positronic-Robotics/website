@@ -91,7 +91,7 @@ STEPS = [
      "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
      "/docs", "How to send it"),
     ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "Choose real robot arms or simulation. In simulation, a model runs many more episodes at a lower price. ",
+     "Run your evals on real robot arms or in simulation. In simulation, a model runs many more episodes at a lower price. ",
      "/pricing", "Our robots and simulators"),
 ]
 
