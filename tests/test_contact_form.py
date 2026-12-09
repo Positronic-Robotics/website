@@ -89,8 +89,8 @@ def test_the_contact_page_lists_what_we_talk_about(site: Path) -> None:
     head = re.search(r'<section class="page-head">.*?</section>', html, re.S).group(0)
     assert "<h1>Contact</h1>" in head
     assert (
-        "Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. "
-        "We are happy to give data and analysis to press and media too." in head
+        "Say hi! Reach out for custom evaluations—including high-volume requests—as well as partnerships or research. "
+        "We’re also happy to share data and analysis with the press and media." in head
     )
     assert "advice" not in head.lower() and "discord" not in head.lower()
     assert "custom requests" not in html
