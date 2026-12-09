@@ -142,7 +142,7 @@ window.LAUNCH_NOTES = [
   "target": "#support",
   "before": "The page named no robot, simulator or task. The robot cards were on Home, with prices only.",
   "why": "A lab decides first whether we run its robot and its kind of task. A page that names them answers that at once, and the names are the words a lab searches for.",
-  "now": "A block “Robots, simulators and tasks” after the two steps names what a customer can pick, with the tasks of each: the Franka FR3 in the DROID setup (tabletop tasks with everyday objects, and pick-and-place), the two-arm YAM, RoboLab on NVIDIA Isaac Lab (120 tasks in three categories) and MolmoSpaces (pick, pick-and-place, open and close tasks in household scenes). The names come from the live price list and the platform’s catalogue of evaluations. A link goes to the prices on Pricing."
+  "now": "A block “Robots, simulators and tasks” after the two steps, in a light frame so the steps 1-2-3 still read as one sequence, names what a customer can pick, with the tasks of each: the Franka FR3 in the DROID setup (tabletop tasks with everyday objects, and pick-and-place), the two-arm YAM, RoboLab on NVIDIA Isaac Lab (120 tasks in three categories) and MolmoSpaces (pick, pick-and-place, open and close tasks in household scenes). The names come from the live price list and the platform’s catalogue of evaluations. A link goes to the prices on Pricing."
  },
  {
   "id": "eval-end",
@@ -192,7 +192,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
   "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
-  "now": "One Contact page. Its first line: “Say hi! Reach out for custom evaluations—including high-volume requests—as well as partnerships or research. We’re also happy to share data and analysis with the press and media.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing, the lab in Cyprus, and that we train no models and sell no robots. Every “Talk to us” button opens the page."
+  "now": "One Contact page. Its first line: “Say hi! Reach out for custom evaluations—including high-volume requests—as well as partnerships or research. We’re also happy to share data and analysis with the press and media.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing and our lab in the EU. That we train no models and sell no robots is said once, on Home. Every “Talk to us” button opens the page."
  }
 ];
 // The summary for the founders at the top of the home page of the notes copy.
