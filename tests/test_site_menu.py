@@ -95,6 +95,18 @@ def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site:
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
+def test_every_footer_puts_the_subscribe_form_first_and_all_links_in_one_row_under_it(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        form, row = footer.index('<form class="updates-form"'), footer.index('<div class="site-footer-links">')
+        assert form < row, page
+        assert footer.count('class="site-footer-link"') == footer[row:].count('class="site-footer-link"') == 7, page
+    css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
+    rule = _block(css, r"\.site-footer \{[^}]*\}")
+    assert "flex-direction: column;" in rule
+    assert "flex-wrap: wrap;" in _block(css, r"\.site-footer-links \{[^}]*\}")
+
+
 def test_no_page_links_the_removed_about_page(site: Path) -> None:
     """The founders, the backing and the lab are on Contact; /about answers with a 301 there."""
     for page in PAGES:
