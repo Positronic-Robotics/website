@@ -617,6 +617,8 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .hero .hero-lede { max-width: 52em; margin-left: auto; margin-right: auto; font-size: 1.12rem; margin-top: 16px; }
 /* The three proof points as one sentence under the lede, in the accent colour. */
 .home .hero .hero-points { max-width: 52em; margin: 10px auto 0; font-size: 1rem; font-weight: 600; color: var(--accent, #b1e74f); }
+.home .hero .hero-points a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.home .hero .hero-points a:hover { color: #e8f0d5; }
 .home .hero-price { margin: 18px 0 0; font-size: 0.95rem; color: #cdd2c4; }
 .home .hero-lede a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .hero-lede a:hover { color: var(--accent, #b1e74f); }
