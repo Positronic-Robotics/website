@@ -30,9 +30,8 @@ APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.posit
 # The Pricing page reads the console's public price list at build time (plugins/pricing.py).
 # The Docs page reads the console's coding-agent prompt at build time (plugins/agent_prompt.py).
 PLUGIN_PATHS = ["plugins"]
-PLUGINS = ["pricing", "agent_prompt", "phail_board"]
+PLUGINS = ["pricing", "agent_prompt"]
 PRICING_SOURCE = os.getenv("PRICING_SOURCE", "").strip()
-PHAIL_SOURCE = os.getenv("PHAIL_SOURCE", "").strip()
 AGENT_PROMPT_SOURCE = os.getenv("AGENT_PROMPT_SOURCE", "").strip()
 
 # The bar at the top of the home page. None shows the newest blog post there.

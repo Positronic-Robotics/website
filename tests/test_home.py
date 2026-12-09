@@ -1,4 +1,4 @@
-"""The home page is five blocks, each the answer to one question of a visitor; the old home page is the For labs page at /labs."""
+"""The home page sells evaluation: the question, the logos, two doors (labs and industry), what an evaluation includes, why it matters, the price."""
 
 from __future__ import annotations
 
@@ -8,9 +8,8 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-import phail_board
 import pricing
-from conftest import PHAIL_PAGE, PRICE_LIST, build_site
+from conftest import PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
@@ -57,27 +56,29 @@ def _css() -> str:
 EVALUATE = '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a>'
 
 
-def test_home_puts_the_ways_in_right_after_the_logos_and_the_founders_note_before_the_price(site: Path) -> None:
-    # What it is, who trusts it, the proof and the ways in, what you get, why we do it, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "proof", "how", "why", "price"]
+def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_before_the_price(site: Path) -> None:
+    # What it is, who trusts it, which door is yours, what you get, why it matters, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "how", "proof", "price"]
 
 
-def test_the_why_block_states_the_problem_and_the_founders_story(site: Path) -> None:
-    why = _section(site, "why")
-    assert '<h2 aria-label="From hype to evidence"><s>Hype</s> Evidence</h2>' in why
-    assert (
-        "<p>Physical AI moves fast. Every week brings a new model, a new demo, and a new claim. How well a model will "
-        "actually perform in the real world is often a guess. This slows down model improvement and makes it hard for "
-        "the industry to plan deployments.</p>"
-    ) in why
-    assert "why-lead" not in why
-    assert (
-        "<p>We met at Google, where we both worked on Search. There, evaluation is a full engineering discipline—something "
-        "we took for granted for years. Physical AI doesn’t have one yet, so we’re building it. Our method is public in the "
-    ) in why
-    assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></p>' in why
-    assert re.findall(r'<a href="([^"]+)">', why) == [
-        "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
+def test_the_two_doors_lead_a_model_team_to_the_labs_page_and_a_deploying_company_to_the_industry_page(site: Path) -> None:
+    doors = _section(site, "doors")
+    assert doors.startswith('<section class="block doors" id="doors" aria-label="Who we work with"><div class="doors-row">')
+    found = re.findall(r'<div class="door"><h2>([^<]+)</h2><p>([^<]+)</p><div class="actions"><a class="act act-primary" href="([^"]+)">([^<]+)</a></div></div>', doors)
+    assert found == [
+        ("Building a model?", "Test it on real robots and in simulation. Get an independent score and the data of every episode.",
+         "/physical-ai-evaluation", "Evaluate my model"),
+        ("Deploying robots?", "We run custom evaluations on your own tasks and objects, and advise you on which model to deploy.",
+         "/robot-deployment", "Talk to us"),
+    ]
+    # Both buttons are `.act` links, so Plausible counts each click as a CTA click.
+    assert ".home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));" in _css()
+    assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
+
+
+def test_the_founders_evidence_block_left_the_home_page(site: Path) -> None:
+    main = _main((site / "index.html").read_text())
+    assert "<s>Hype</s>" not in main and "We met at Google" not in main and "why-sign" not in main
 
 
 HERO_FILM = (
@@ -87,13 +88,12 @@ HERO_FILM = (
 )
 
 
-def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price(site: Path) -> None:
+def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price_and_no_leaderboard_line(site: Path) -> None:
     # The fixture prices: $0.21 a simulation episode, $30 a real-robot episode.
     assert _sections(site)[0] == (
         '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
         'Get an independent, third-party score and in-depth, actionable data for future improvement.</p>'
-        '<p class="hero-points">We run the public <a href="https://phail.ai">PhAIL leaderboard</a>. We score each model in blind runs on real robot arms, and we train no models and sell no robots.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
         '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
         '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p>'
@@ -165,42 +165,53 @@ def test_why_trust_it_is_three_logos_and_the_full_runway_quote(site: Path) -> No
     assert "Built by engineers" not in page and "trusted-team" not in _css()
 
 
-def test_the_proof_offers_an_evaluation_and_shows_four_models_beside_the_phail_top_five(site: Path) -> None:
+REEL_CAPTION = ("<figcaption>Four models on one task, on the same Franka arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, "
+                "Physical Intelligence π0.5 and Runway Praxis-1.</figcaption>")
+
+
+def test_why_evaluation_matters_is_the_four_model_reel_and_one_link_to_every_run_on_phail(site: Path) -> None:
     proof = _section(site, "proof")
-    assert proof.startswith('<section class="block proof" id="proof"><h2>Get your model evaluated</h2>'
-                            '<p class="block-lede">And <a href="https://phail.ai/eval">submit it to our public leaderboard</a>.</p><div class="proof-row"><figure class="run"><video src="/media/home-hero-reel.mp4" '
-                            'poster="/media/home-hero-reel-poster.jpg" autoplay muted loop playsinline controls ')
+    assert proof.startswith('<section class="block proof" id="proof"><h2>Why evaluation matters</h2>'
+                            '<p class="block-lede">A demo shows the best run. An evaluation shows every run, on video, at real speed.</p>'
+                            '<figure class="run"><video src="/media/home-hero-reel.mp4" poster="/media/home-hero-reel-poster.jpg" '
+                            'muted loop playsinline controls preload="none" ')
     assert "Four models on the same task on one Franka arm" in proof
-    panel = phail_board.panel(phail_board.parse(PHAIL_PAGE.read_text()))
-    assert f"</video><figcaption>A demo shows the best run. We show every run, filmed at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption></figure>{panel}</div>" in proof
-    assert proof.endswith("</div></section>") and "proof-points" not in proof
+    assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link"><a href="https://phail.ai" target="_blank" rel="noopener">'
+                          'See every run on PhAIL, our public leaderboard<span aria-hidden="true"> ↗</span></a></p></section>')
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
     assert (ROOT / "content/media/home-hero-reel.mp4").stat().st_size < 1_500_000
     assert ".proof video" in (ROOT / "theme/positronic/static/js/reel.js").read_text()
 
 
-def test_the_phail_panel_is_the_title_the_top_five_the_human_row_and_two_links(site: Path) -> None:
-    panel = _section(site, "proof").split("</figure>", 1)[1]
-    assert '<h3 class="toplist-title" id="toplist-title">Positronic Robotics, the makers of the PhAIL leaderboard</h3>' in panel
-    assert '<p class="toplist-sub">DROID everyday tasks on a Franka arm · % success in 4&nbsp;min</p>' in panel
-    rows = re.findall(
-        r'<span class="toplist-rank">([^<]+)</span><span class="toplist-model"><span class="toplist-name">([^<]+)</span>'
-        r'<span class="toplist-maker">([^<]+)</span></span><span class="toplist-score">([^<]+)</span>', panel)
-    assert rows == [
-        ("1", "GPT-6.2 Astra", "OpenAI", "80.9"),
-        ("2–5", "FLUX-mimic-x", "mimic", "68.1"),
-        ("2–6", "Cosmos3 Nano", "NVIDIA", "64.4"),
-        ("2–6", "Praxis-1", "Runway", "62.8"),
-        ("2–8", "Claude Fable 5.2", "Anthropic", "60.7"),
-    ]
-    assert '<p class="toplist-ref">Human operator: 95.5</p>' in panel
-    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', panel) == [
-        ("https://phail.ai", "See the full leaderboard"),
-        ("https://phail.ai/eval", "Submit your model"),
-    ]
-    assert "toplist-entry" not in panel and "toplist-kicker" not in panel
-    assert phail_board.PLACEHOLDER not in (site / "index.html").read_text()
+def _atoms(path: Path) -> list[str]:
+    """The names of the top-level boxes of an MP4 file, in order."""
+    data, names, at = path.read_bytes(), [], 0
+    while at + 8 <= len(data):
+        size = int.from_bytes(data[at:at + 4], "big")
+        names.append(data[at + 4:at + 8].decode("latin-1"))
+        if size < 8:
+            break
+        at += size
+    return names
+
+
+def test_a_phone_on_a_slow_link_gets_a_small_film_first_and_the_reel_only_near_the_screen(site: Path) -> None:
+    # At 1.6 Mbps the portrait film starts in about 3 s; the reel waits until the visitor scrolls near it.
+    portrait = ROOT / "content/media/home-hero-film-portrait.mp4"
+    assert portrait.stat().st_size < 650_000
+    for name in ("home-hero-film.mp4", "home-hero-film-portrait.mp4", "home-hero-reel.mp4"):
+        atoms = _atoms(ROOT / "content/media" / name)
+        assert atoms.index("moov") < atoms.index("mdat"), name
+    reel = re.search(r'<video src="/media/home-hero-reel\.mp4"[^>]*>', _section(site, "proof")).group(0)
+    assert 'preload="none"' in reel and "autoplay" not in reel
+    js = (ROOT / "theme/positronic/static/js/reel.js").read_text()
+    assert 'rootMargin: "400px 0px"' in js and "if (!near || !video.paused) return;" in js
+
+
+def test_the_phail_board_panel_and_its_plugin_are_gone(site: Path) -> None:
+    assert "{PHAIL_BOARD}" not in (site / "index.html").read_text() and "toplist" not in (site / "index.html").read_text()
+    assert not (ROOT / "plugins/phail_board.py").exists() and "toplist" not in _css()
 
 
 def test_what_you_get_is_the_heading_and_the_report_tabs(site: Path) -> None:
@@ -252,19 +263,19 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
     text = _text(main)
     for gone in ("Robots seem to be everywhere", "Robots and simulators", "Join the community", "The problem",
                  "How we solve it", "PhAIL is our public leaderboard", "Physical AI labs can submit",
-                 "From PhAIL, the public leaderboard we run", "Top models on a real robot", "Talk to us",
+                 "From PhAIL, the public leaderboard we run", "Top models on a real robot",
                  "no upfront commitment", "Send a container image", "What you get, in full", "Read the blog"):
         assert gone not in text, gone
     for href in ("discord.gg", "/labs#talk", "/docs", "/start"):
         assert href not in main, href
-    for cls in ("hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
+    for cls in ("hero-points", "hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
                 "robots-line", "proofs", 'class="more"', 'class="band', 'class="reel'):
         assert cls not in main, cls
     css = _css()
     for rule in (".home .hero-note", ".home .hero-kicker", ".home .slogan", ".home .mission", ".home .solve",
                  ".home .split", ".home .envs", ".home .env", "#robots", ".home .robots-line", ".home .proofs",
                  ".home .community", ".home .more", ".home .toplist-kicker", ".home .toplist-entry", ".trusted + .reel",
-                 "labs-cta", "claims"):
+                 "labs-cta", "claims", ".home .hero .hero-points", ".home .why"):
         assert rule not in css, rule
     assert not (ROOT / "content/media/phail-droid-1086.mp4").exists()
     assert "<!--" not in (ROOT / "content/pages/index.md").read_text()
@@ -281,18 +292,13 @@ def test_home_headings_are_large_and_bold(site: Path) -> None:
     assert "font-size: 40px;" in h2 and "font-weight: 700;" in h2
 
 
-def test_the_home_page_sells_no_place_on_the_leaderboard(site: Path) -> None:
-    """A leaderboard entry starts on phail.ai with a conversation, and a person reviews it: no paid path leads there."""
+def test_the_home_page_names_phail_once_as_proof_and_asks_for_no_submission(site: Path) -> None:
+    """positronic.ro sells evaluation; PhAIL is where every run is on video, never a pitch to submit."""
     main = _main((site / "index.html").read_text())
-    assert "benchmark" not in main.lower()
-    assert re.findall(r'<a href="(https://phail\.ai/[^"]*)"', main) == ["https://phail.ai/eval"] * 2
-    assert ('<p class="toplist-foot"><a href="https://phail.ai">See the full leaderboard</a>'
-            '<a href="https://phail.ai/eval">Submit your model</a></p>') in main
-    proof = _section(site, "proof")
-    assert proof.split('<div class="proof-row">', 1)[0].endswith(
-        '<p class="block-lede">And <a href="https://phail.ai/eval">submit it to our public leaderboard</a>.</p>')
-    price = _section(site, "price")
-    assert "leaderboard" not in price.lower() and "phail" not in price.lower()
+    assert "benchmark" not in main.lower() and "submit" not in _text(main).lower()
+    assert re.findall(r'href="(https://phail\.ai[^"]*)"', main) == ["https://phail.ai"]
+    for name in ("hero", "trusted", "doors", "how", "price"):
+        assert "phail" not in _section(site, name).lower(), name
 
 
 def _newest_posts(count: int) -> list[tuple[str, str]]:
@@ -445,5 +451,5 @@ def test_every_phone_rule_of_the_home_page_comes_after_its_base_rule() -> None:
 def test_the_page_plays_one_video_the_four_model_reel_over_the_background_film(site: Path) -> None:
     clips = re.findall(r'<video src="/media/([^"]+)"', _main((site / "index.html").read_text()))
     assert clips == ["home-hero-reel.mp4"]
-    assert "<figcaption>A demo shows the best run. We show every run, filmed at real speed. Here: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1 on one task.</figcaption>" in _section(site, "proof")
+    assert REEL_CAPTION in _section(site, "proof")
 
