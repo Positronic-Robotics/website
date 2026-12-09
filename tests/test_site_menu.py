@@ -28,20 +28,23 @@ def _block(html: str, pattern: str) -> str:
 
 
 def _links(block: str) -> list[tuple[str, str]]:
+    block = re.sub(r'<span class="visually-hidden">.*?</span>|<svg.*?</svg>', "", block, flags=re.S)
     return [(text.strip(), href) for href, text in re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', block)]
 
 
 def test_every_page_has_the_same_menu(site: Path) -> None:
     for page in PAGES:
         html = (site / page).read_text()
-        site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
+        site_nav = _block(html, r'<nav aria-label="Site".*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
-            ("How it works", "https://positronic.ro/physical-ai-evaluation"),
+            ("For labs", "https://positronic.ro/physical-ai-evaluation"),
+            ("For industry", "https://positronic.ro/robot-deployment"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("Blog", "https://positronic.ro/blog"),
+            ("Leaderboard", "https://phail.ai"),
             ("Contact", "https://positronic.ro/contact"),
+            ("Log in / Sign up", f"{APP}/signin"),
         ], page
         # The button opens the evaluation page; on that page it opens the check-out.
         evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
@@ -50,17 +53,37 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
-def test_the_menu_has_no_for_labs_item(site: Path) -> None:
+def test_the_leaderboard_item_leaves_for_phail_ai_in_a_new_tab_with_an_arrow(site: Path) -> None:
     for page in PAGES:
-        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
-        assert "For labs" not in header and "positronic.ro/labs" not in header, page
+        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site".*?</nav>')
+        item = _block(site_nav, r'<a href="https://phail\.ai".*?</a>')
+        assert 'class="navbar-ext" target="_blank" rel="noopener"' in item, page
+        assert '<svg class="ext-icon"' in item and "opens in a new tab" in item, page
 
 
-def test_how_it_works_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
+def test_a_narrow_screen_folds_the_menu_into_one_button(site: Path) -> None:
+    html = (site / "index.html").read_text()
+    header = _block(html, r'<header class="navbar">.*?</header>')
+    assert '<button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">' in header
+    assert '<nav aria-label="Site" id="site-menu">' in header
+    assert '<html lang="en" class="no-js">' in html and 'classList.replace("no-js", "js")' in html
+    assert "/theme/positronic/static/js/menu.js" in html
+    css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
+    fold = _block(css, r"@media \(max-width: 1023px\) \{.*?\n\}\n")
+    # Without scripts the links stay reachable on their own row; with scripts they open from the button.
+    assert ".no-js .navbar nav[aria-label=\"Site\"]" in fold and ".js .menu-open nav[aria-label=\"Site\"]" in fold
+
+
+def test_the_menu_script_opens_closes_and_closes_on_escape() -> None:
+    js = (Path(__file__).parent.parent / "theme/positronic/static/js/menu.js").read_text()
+    assert 'toggle.setAttribute("aria-expanded"' in js and '"menu-open"' in js and 'event.key === "Escape"' in js
+
+
+def test_labs_industry_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
-        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
+        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site".*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("How it works" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("For labs" in current) == (page == "physical-ai-evaluation.html"), page
         assert ("Contact" in current) == (page == "contact.html"), page
 
 

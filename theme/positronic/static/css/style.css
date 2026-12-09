@@ -667,6 +667,33 @@ html {
   background-repeat: repeat-x;
 }
 
+/* The Leaderboard item leaves for phail.ai; the small arrow says so. */
+.navbar nav a.navbar-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ext-icon {
+  flex: none;
+  opacity: 0.75;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The menu button and the menu copy of the sign-in link show only when the menu folds. */
+.navbar-toggle,
+.navbar nav a.navbar-login-menu {
+  display: none;
+}
+
 /* With the platform links, the bar fits in one row at full size only from 1181 px. */
 @media (max-width: 1180px) {
   .navbar-inner {
@@ -687,60 +714,110 @@ html {
   }
 }
 
-/* On a phone the platform links stay next to the brand, and the site links take their own row. */
-@media (max-width: 480px) {
+/* Below 1024 px the site links fold into one menu button, as on phail.ai. The sign-in link moves
+   into the menu, and "Evaluate my model" stays in the bar. Without scripts the links stay open
+   on their own row. */
+@media (max-width: 1023px) {
   .navbar-inner {
     gap: 0.75rem;
     padding: 0 1rem;
   }
 
-  .navbar-app {
-    order: 1;
-  }
-
-  .navbar nav.navbar-app {
-    gap: 0.75rem;
-  }
-
   html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: 80px;
   }
 
   .navbar nav a.navbar-start {
-    padding: 5px 10px;
-    font-size: 0.85rem;
+    padding: 6px 12px;
+    font-size: 0.9rem;
   }
 
-  .navbar nav[aria-label="Site"] {
+  .no-js .navbar nav[aria-label="Site"] {
     order: 2;
     flex-basis: 100%;
     flex-wrap: wrap;
     gap: 0.25rem 0.85rem;
   }
-}
 
-/* Below 400 px the platform links take less room, so they stay next to the brand. */
-@media (max-width: 399px) {
-  .navbar nav.navbar-app {
-    gap: 0.6rem;
+  .js .navbar nav a.navbar-login {
+    display: none;
   }
 
-  .navbar nav a.navbar-start {
-    padding: 5px 8px;
-    font-size: 0.8rem;
+  .js .navbar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .navbar-toggle .toggle-close,
+  .menu-open .navbar-toggle .toggle-open {
+    display: none;
+  }
+
+  .menu-open .navbar-toggle .toggle-close {
+    display: block;
+  }
+
+  .js .navbar nav[aria-label="Site"] {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .js .menu-open nav[aria-label="Site"] {
+    display: flex;
+  }
+
+  .js .navbar nav[aria-label="Site"] a {
+    padding: 0.85rem 0.25rem;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .js .navbar nav[aria-label="Site"] a:last-child {
+    border-bottom: 0;
+  }
+
+  .js .navbar nav[aria-label="Site"] a.is-current::after {
+    display: none;
+  }
+
+  .js .navbar nav a.navbar-login-menu {
+    display: block;
   }
 }
 
-/* From 360 to 434 px the brand takes two lines, as before, so the site links stay in the first
-   row. From 435 px they fit next to the brand on one line. Below 360 px they do not fit next to
-   the brand, so the brand keeps one line. */
-@media (min-width: 360px) and (max-width: 434px) {
+/* On a narrow phone the brand takes two lines, so the button and the menu fit beside it. */
+@media (max-width: 434px) {
   .navbar-brand {
     white-space: normal;
+    font-size: 1rem;
+    gap: 8px;
   }
 
   .brand-text {
     width: min-content;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 6px 10px;
+    font-size: 0.85rem;
   }
 }
 
