@@ -668,7 +668,6 @@
 /* ---- How it works: three steps, a picture each ---------------------------- */
 
 /* Every block of the page shares the page head's outer edge. */
-.home .story,
 .home .flow,
 .home .trust,
 .home .pay { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 64px auto 0; padding: 0 32px; }
@@ -692,9 +691,6 @@
 .home .slides-dots { display: flex; gap: 8px; }
 
 .home .trust { margin-top: 92px; }
-.home .story { margin-top: 80px; }
-.home .story p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
-.home .story + .flow { margin-top: 36px; }
 .home .method-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 24px 0 0; padding: 0; }
 .home .method-points li { padding-top: 16px; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.55; color: #cdd2c4; }
 .home .method-points b { display: block; margin-bottom: 6px; font-size: 1.08rem; color: #f2f5ec; }
@@ -712,6 +708,9 @@
 .home .page-head-strong h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 22ch; }
 .home .page-head-strong .hero-lede { font-size: 1.2rem; max-width: 52ch; }
 .home .page-head-strong .actions { margin-top: 28px; }
+.home .page-head-strong .method-title { margin: 30px 0 0; font-family: var(--mono); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.005em; color: var(--accent, #b1e74f); }
+.home .page-head-strong .method-points { margin-top: 14px; }
+.home .page-head + .flow { margin-top: 72px; }
 .home .flow-steps.flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Step 3: the report itself, in real screens. */
@@ -735,8 +734,7 @@
 .home .report-samples figcaption { margin-top: 12px; font-size: 0.92rem; color: #aab2a0; }
 .home .report .report-custom { margin-top: 28px; }
 .home .flow-step p a, .home .report-custom a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.home .story .story-sign { font-family: var(--mono); font-size: 0.86rem; color: #aab2a0; }
-.home .story-sign a, .home .trust p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .trust p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .trust p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
 .home .trust .actions { justify-content: flex-start; margin-top: 22px; }
 
@@ -748,7 +746,6 @@
 
 @media (max-width: 640px) {
   .home .flow { margin-top: 48px; }
-  .home .story { margin-top: 56px; }
   .home .trust { margin-top: 64px; }
   .home .pay-line { font-size: 1.15rem; }
   .home .page-head-strong { padding-top: 64px; }
