@@ -712,10 +712,14 @@
 .home .page-head + .flow { margin-top: 72px; }
 .home .flow-steps.flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-/* The robots, simulators and tasks we run, two by two. */
-.home .support { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
-.home .support .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home .support .report-custom { margin-top: 24px; color: #cdd2c4; }
+/* The robots, simulators and tasks we run: an insert in a light frame, so the steps 1-2-3 still read as one sequence. */
+.home .support { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 64px auto 0; padding: 0 32px; }
+.home .support-panel { padding: 26px 30px 24px; border: 1px solid var(--hair); border-left: 3px solid var(--accent, #b1e74f); border-radius: 6px; background: rgba(177, 231, 79, 0.035); }
+.home .support h2 { font-size: 1.3rem; line-height: 1.25; }
+.home .support .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin-top: 16px; }
+.home .support .method-points li { padding-top: 12px; border-top-color: var(--hair); font-size: 0.95rem; }
+.home .support .method-points b { font-size: 1rem; }
+.home .support .report-custom { margin-top: 18px; font-size: 0.95rem; color: #cdd2c4; }
 
 /* Step 3: the report itself, in real screens. */
 .home .report { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
@@ -756,6 +760,7 @@
   .home .page-head-strong { padding-top: 64px; }
   .home .report { margin-top: 56px; padding: 0 20px; }
   .home .support { margin-top: 56px; padding: 0 20px; }
+  .home .support-panel { padding: 20px 18px; }
 }
 
 /* ---- Hero film ----------------------------------------------------------- */
