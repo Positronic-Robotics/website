@@ -11,7 +11,7 @@ from conftest import CONSOLE_SCRIPT, PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
-PAGES = ["index.html", "labs.html", "pricing.html", "docs.html", "about.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
+PAGES = ["index.html", "contact.html", "pricing.html", "docs.html", "physical-ai-evaluation.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
 
 
 @pytest.fixture(scope="module")
@@ -37,26 +37,94 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
         site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
+            ("How it works", "https://positronic.ro/physical-ai-evaluation"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("For labs", "https://positronic.ro/labs"),
-            ("About", "https://positronic.ro/about"),
             ("Blog", "https://positronic.ro/blog"),
+            ("Contact", "https://positronic.ro/contact"),
         ], page
-        assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin")], page
-        assert 'class="navbar-start"' in app_nav, page
+        # The button opens the evaluation page; on that page it opens the check-out.
+        evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
+        assert f'<a href="{APP}/signin" class="navbar-login">Log in / Sign up</a>' in app_nav, page
+        assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
-def test_for_labs_is_current_only_on_the_labs_page(site: Path) -> None:
+def test_the_menu_has_no_for_labs_item(site: Path) -> None:
+    for page in PAGES:
+        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
+        assert "For labs" not in header and "positronic.ro/labs" not in header, page
+
+
+def test_how_it_works_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
         site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("For labs" in current) == (page == "labs.html"), page
+        assert ("How it works" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("Contact" in current) == (page == "contact.html"), page
+
+
+def test_the_menu_stays_at_the_top_while_the_page_scrolls() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    navbar = _block(css, r"\n\.navbar \{.*?\}")
+    assert "position: sticky;" in navbar and "top: 0;" in navbar
+    # An anchor scrolls its section clear of the menu.
+    assert "scroll-padding-top:" in css
+
+
+def test_every_footer_links_the_toolkit_on_github_and_the_menu_does_not(site: Path) -> None:
+    for page in PAGES:
+        html = (site / page).read_text()
+        footer = _block(html, r'<footer class="site-footer">.*?</footer>')
+        assert '<a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-link">GitHub</a>' in footer, page
+        assert "github.com" not in _block(html, r'<header class="navbar">.*?</header>'), page
+
+
+def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        assert '<a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>' in footer, page
+        assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
+
+
+def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
+        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Privacy policy", "Cookie settings"], page
+        assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
+
+
+def test_every_footer_puts_the_subscribe_form_first_and_all_links_in_one_row_under_it(site: Path) -> None:
+    for page in PAGES:
+        footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
+        form, row = footer.index('<form class="updates-form"'), footer.index('<div class="site-footer-links">')
+        assert form < row, page
+        assert footer.count('class="site-footer-link"') == footer[row:].count('class="site-footer-link"') == 7, page
+    css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
+    rule = _block(css, r"\.site-footer \{[^}]*\}")
+    assert "flex-direction: column;" in rule
+    assert "flex-wrap: wrap;" in _block(css, r"\.site-footer-links \{[^}]*\}")
+
+
+def test_no_page_links_the_removed_about_page(site: Path) -> None:
+    """The founders, the backing and the lab are on Contact; /about answers with a 301 there."""
+    for page in PAGES:
+        assert "/about" not in (site / page).read_text().replace("phail.ai/about", ""), page
 
 
 def test_the_logo_goes_home(site: Path) -> None:
     header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
     assert '<a href="https://positronic.ro/" class="navbar-brand">' in header
+
+
+def test_every_page_says_under_the_logo_that_we_make_the_phail_leaderboard(site: Path) -> None:
+    for page in PAGES:
+        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
+        brand = _block(header, r'<div class="brand">.*?</div>')
+        assert brand.index('class="navbar-brand"') < brand.index(
+            '<a class="brand-tag" href="https://phail.ai">Makers of the PhAIL leaderboard</a>'
+        ), page
 
 
 def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: Path) -> None:
@@ -68,20 +136,24 @@ def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: P
         assert console <= {"/signin", "/start", "/account"}, (page, console)
 
 
-def test_pricing_centers_its_buttons_like_the_home_page(site: Path) -> None:
-    hero = _block((site / "pricing.html").read_text(), r'<section class="page-head">.*?</section>')
-    assert f'<div class="actions"><a class="act act-primary" href="{APP}/signin">Sign up</a>' in hero
-    assert '<a class="act act-ghost" href="/labs#talk">Talk to us</a>' in hero
+def test_pricing_offers_three_ways_to_start_side_by_side(site: Path) -> None:
+    plans = _block((site / "pricing.html").read_text(), r'<section class="plans" id="plans".*?</section>')
+    cards = re.findall(r'<div class="plan[^"]*"><h2>([^<]+)</h2><p>[^<]+</p><a class="act (act-\w+)" href="([^"]+)">([^<]+)</a></div>', plans)
+    assert cards == [
+        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for credits"),
+        ("Pay as you go", "act-primary", f"{APP}/signin", "Create an account"),
+        ("Large volumes", "act-ghost", "/contact", "Talk to us"),
+    ]
+    assert "A person reviews each request and replies from hi@positronic.ro." in plans
+    assert "Sign up" not in plans and "$" not in plans
     css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
-    assert "justify-content: flex-start" not in css
+    assert ".platform .plans {" in css and "grid-template-columns: repeat(3, minmax(0, 1fr))" in css
 
 
 GUIDE = "https://github.com/Positronic-Robotics/positronic/blob/main/client/README.md"
 
 
 DOCS_SECTIONS = [("quick-start", "Quick start"), ("what-the-agent-does", "What the agent does"), ("full-guide", "Full guide")]
-
-
 def test_docs_sections_take_the_label_rail_like_the_other_pages(site: Path) -> None:
     main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
     assert "docs-nav" not in main and "<h2" not in main
@@ -152,12 +224,12 @@ def test_pricing_rates_come_from_the_price_list(site: Path) -> None:
     ]
 
 
-def test_pricing_names_volume_discounts_once_above_a_plain_talk_to_us_button(site: Path) -> None:
+def test_pricing_offers_a_volume_discount_with_no_commitment_word_beside_it(site: Path) -> None:
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
-    assert "Volume discounts for committed spend.</p>" in head
-    assert '<a class="act act-ghost" href="/labs#talk">Talk to us</a>' in head
-    assert html.count("Volume discounts for committed spend.</p>") == 1
+    assert ("with no sales call and no upfront commitment. "
+            "For large volumes, talk to us about a discount.</p>") in head
+    assert "committed spend" not in html
 
 
 def test_pricing_does_not_name_the_credit_price(site: Path) -> None:
@@ -205,3 +277,28 @@ def test_a_simulator_with_no_display_name_fails_the_build(tmp_path: Path) -> Non
 
 def test_an_unreadable_price_list_fails_the_build(tmp_path: Path) -> None:
     assert build_site(tmp_path / "out", tmp_path / "missing.json").returncode != 0
+
+
+def test_pricing_works_out_a_real_robot_run_from_the_live_rates(site: Path) -> None:
+    # The fixture's real-robot rates: $10 a run and $10 a minute.
+    html = (site / "pricing.html").read_text()
+    rates = _block(html, r'<section class="band close" id="rates">.*?</section>')
+    assert rates.index("</table>") < rates.index('<p class="pf-example">')
+    assert (
+        '<p class="pf-example">On a real robot, each run costs a fixed $10, plus $10 for each minute the robot works. '
+        "A 2-minute run costs $30, a 3-minute run $40.</p>" in rates
+    )
+    assert "{PRICE_EXAMPLE}" not in html
+
+
+# A name keeps its capitals: the leaderboard, the competition, a partner's product.
+PHYSICAL_AI_NAMES = re.compile(r"Physical AI\s+(Leaderboard|Competition|Workbench)")
+
+
+def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
+    """The site's own pages; a blog post keeps the title case of its headline."""
+    for page in ["index.html", "contact.html", "pricing.html", "docs.html", "physical-ai-evaluation.html", "privacy.html", "terms.html"]:
+        # Inline tags join their words; a block tag ends a line, so a heading can start with a capital.
+        html = re.sub(r"</?(?:em|a|b|strong|span|s)\b[^>]*>", "", (site / page).read_text())
+        text = PHYSICAL_AI_NAMES.sub("", re.sub(r"<[^>]+>", "\n", html))
+        assert not re.search(r"[a-z,][ \t]+Physical AI", text), page

@@ -29,6 +29,15 @@
 .platform .pf-length { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; font-family: var(--mono); font-size: 0.85rem; color: var(--dim); }
 .platform .pf-length input { flex: 1 1 160px; max-width: 320px; accent-color: var(--accent); }
 .platform .pf-length output { color: var(--muted); min-width: 9ch; }
+/* The calculator: episodes × one episode of the chosen environment. */
+.platform .pf-calc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 18px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 6px; font-family: var(--mono); font-size: 0.85rem; color: var(--dim); }
+.platform .pf-calc[hidden] { display: none; }
+.platform .pf-calc-title { flex-basis: 100%; margin: 0; color: var(--text); font-weight: 600; }
+.platform .pf-calc input, .platform .pf-calc select { padding: 6px 8px; font: inherit; font-size: 1rem; color: var(--text); background: #1a1d17; border: 1px solid var(--rule); border-radius: 3px; }
+.platform .pf-calc input { width: 7rem; }
+.platform .pf-calc select { max-width: 100%; }
+.platform .pf-calc-total { flex-basis: 100%; margin: 0; color: var(--muted); }
+.platform .pf-calc-total b { color: var(--accent, #b1e74f); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 /* The volume-discount line and its contact button, under the table. */
 /* Phone: each environment on its own line, its sum on the next. */
 @media (max-width: 560px) {
@@ -40,6 +49,18 @@
   /* The length and the total keep one width while the slider moves: "10.0 min", "$13.50". */
   .platform .pf-rates td.pf-length-value { min-width: 8ch; }
   .platform .pf-rates td.pf-total { min-width: 7ch; }
+}
+
+/* Three ways to start on the pricing page: welcome credits, pay as you go, large volumes. */
+.platform .plans { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 40px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; box-sizing: border-box; }
+.platform .plan { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 24px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; }
+.platform .plan-main { border-top: 2px solid var(--accent, #b1e74f); }
+.platform .plan h2 { margin: 0; font-size: 1.3rem; }
+.platform .plan p { margin: 0; color: #cdd2c4; line-height: 1.55; }
+.platform .plan .act { margin-top: auto; align-self: flex-start; }
+@media (max-width: 760px) {
+  .platform .plans { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .platform .plan .act { align-self: stretch; }
 }
 
 /* The subtitle runs to the same right edge as the text below it. */

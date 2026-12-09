@@ -104,6 +104,54 @@ main {
   transform: translateY(-1px);
 }
 
+/* The share row at the end of a post: pills in the style of the back link. */
+.article-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.share-label {
+  margin-right: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.share-link[hidden] { display: none; }
+
+.share-link:hover,
+.share-link:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .share-label { flex: 1 1 100%; }
+}
+
 .article-image img {
   width: 100%;
   max-height: 400px;
@@ -229,6 +277,94 @@ main {
 @media (max-width: 640px) {
   .article-body p.table-note { padding: 0 0.5rem; }
 }
+
+/* A small picture or looping clip in a post, centered; its caption is part of the picture. */
+.article-body figure.post-meme { margin: 2rem auto; width: 100%; }
+.article-body figure.post-meme img,
+.article-body figure.post-meme video { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; }
+.article-body figure.post-meme video { cursor: pointer; }
+
+/* A teammate's name in running text, after a round photo one line high, linked to the profile. */
+.article-body a.person-chip { white-space: nowrap; }
+.article-body a.person-chip img {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 0.25em 0 0;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: -0.3em;
+}
+
+/* A note from the author at the top of a post. */
+.article-body p.post-disclaimer {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #d0d0d0;
+}
+
+/* An emoji in the italic disclaimer stays upright: a browser slants it otherwise. */
+.article-body p.post-disclaimer .emoji {
+  font-style: normal;
+}
+
+/* One line of a post set as a newspaper pull quote. */
+.article-body p.post-pullquote {
+  position: relative;
+  max-width: 34rem;
+  margin: 2.5rem auto;
+  padding: 1.6rem 3.5rem;
+  border-top: 1px solid #5a5a5a;
+  border-bottom: 1px solid #5a5a5a;
+  font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+  font-size: 1.75rem;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+  color: #f2f2f2;
+}
+.article-body p.post-pullquote::before,
+.article-body p.post-pullquote::after {
+  position: absolute;
+  font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+  font-size: 6.5rem;
+  font-style: normal;
+  line-height: 1;
+  color: var(--accent);
+}
+.article-body p.post-pullquote::before { content: "\201C"; top: 0.1rem; left: 0; }
+.article-body p.post-pullquote::after { content: "\201D"; right: 0; bottom: -3.4rem; }
+
+@media (max-width: 640px) {
+  .article-body p.post-pullquote { padding: 1.4rem 2.5rem; font-size: 1.35rem; }
+  .article-body p.post-pullquote::before,
+  .article-body p.post-pullquote::after { font-size: 4.5rem; }
+  .article-body p.post-pullquote::after { bottom: -2.3rem; }
+}
+
+/* One short line in a post that the reader must not miss. */
+.article-body p.post-shout { margin: 1.5rem 0; font-size: 2rem; line-height: 1.2; text-align: center; }
+
+/* A block of extra detail in a post, closed until the reader opens it. */
+.article-body details {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+}
+.article-body details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.article-body details[open] > summary { margin-bottom: 0.75rem; }
 
 h1 {
   margin: 0 0 0.5rem;
@@ -395,10 +531,19 @@ a:hover {
 }
 
 /* Navbar */
+/* The menu stays at the top of the window while the page scrolls. */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid var(--border-subtle);
   padding: 1rem 0;
+}
+
+/* An anchor link scrolls its section to just under the menu. */
+html {
+  scroll-padding-top: 104px;
 }
 
 .navbar-inner {
@@ -407,7 +552,7 @@ a:hover {
   align-items: center;
   padding: 0 2rem;
   margin: 0 auto;
-  gap: 6rem;
+  gap: 3rem;
   flex-wrap: wrap;
   row-gap: 0.75rem;
 }
@@ -428,6 +573,24 @@ a:hover {
   height: 32px;
   width: auto;
 }
+
+/* The brand, and under its name a small link to the leaderboard we make. */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand a.brand-tag {
+  margin-left: 44px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand a.brand-tag:hover { text-decoration: underline; }
 
 .navbar nav {
   display: flex;
@@ -471,17 +634,23 @@ a:hover {
   align-items: center;
 }
 
+.navbar nav.navbar-app {
+  gap: 1.25rem;
+}
+
 .navbar nav a.navbar-start {
-  padding: 3px 14px;
+  padding: 6px 16px;
   border: 1px solid var(--accent);
-  border-radius: 99px;
-  color: var(--accent);
-  transition: color 0.15s, background-color 0.15s;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #0d1005;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
 .navbar nav a.navbar-start:hover {
-  background: var(--accent);
-  color: var(--bg);
+  background: #c3f065;
+  border-color: #c3f065;
+  color: #0d1005;
 }
 
 /* The rule under the navbar. It carries no numbers, so nobody can read it as a chart. */
@@ -516,8 +685,8 @@ a:hover {
   background-repeat: repeat-x;
 }
 
-/* With the platform links, the bar fits in one row at full size only from 963 px. */
-@media (max-width: 962px) {
+/* With the platform links, the bar fits in one row at full size only from 1181 px. */
+@media (max-width: 1180px) {
   .navbar-inner {
     gap: 1.5rem;
     padding: 0 1.5rem;
@@ -536,15 +705,47 @@ a:hover {
   }
 }
 
-/* On a phone "Log in" stays next to the brand, and the site links take their own row. */
+/* On a phone the platform links stay next to the brand, and the site links take their own row. */
 @media (max-width: 480px) {
+  .navbar-inner {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
   .navbar-app {
     order: 1;
+  }
+
+  .navbar nav.navbar-app {
+    gap: 0.75rem;
+  }
+
+  html {
+    scroll-padding-top: 136px;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 5px 10px;
+    font-size: 0.85rem;
   }
 
   .navbar nav[aria-label="Site"] {
     order: 2;
     flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
+  }
+}
+
+/* Below 400 px the platform links take less room, so they stay next to the brand. */
+@media (max-width: 399px) {
+  .navbar nav.navbar-app {
+    gap: 0.6rem;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 5px 8px;
+    font-size: 0.8rem;
   }
 }
 
@@ -645,142 +846,70 @@ a:hover {
 
 
 
-/* The competition strip above the navbar, in the competition site's violet. */
-.announce {
-  --announce-ground: #5d52f6;
-  --announce-pill: #e0ff4f;
-  --announce-pill-text: #052b42;
-  position: relative;
+/* The close of every page: the self check-out, and the way to reach us for anything more. */
+.page-cta {
   display: flex;
-  align-items: center;
-  padding: 0.5rem 2.75rem 0.5rem 0;
-  background: var(--announce-ground);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-
-.announce[hidden] { display: none; }
-
-.announce-link {
-  flex: 1;
-  min-width: 0;
-  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 1rem;
-  color: #ffffff;
-  font-weight: 600;
-  text-decoration: none;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  max-width: 900px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
 }
 
-/* The line once, for screen readers; the moving copies are aria-hidden. */
-.announce-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.announce-ticker {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-}
-
-/* Two identical halves, so a shift of -50% loops without a jump. */
-.announce-track {
-  display: flex;
-  width: max-content;
-  animation: announce-scroll 60s linear infinite;
-}
-
-.announce-item { white-space: nowrap; }
-
-.announce-item::after {
-  content: "\2726";
-  margin: 0 1.25rem;
-  color: var(--announce-pill);
-}
-
-.announce-link:hover .announce-track,
-.announce-link:focus-visible .announce-track { animation-play-state: paused; }
-
-@keyframes announce-scroll {
-  to { transform: translateX(-50%); }
-}
-
-/* Without motion, one copy of the line stands still and wraps to fit. */
-@media (prefers-reduced-motion: reduce) {
-  .announce-ticker {
-    padding-left: 1rem;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .announce-track {
-    flex-wrap: wrap;
-    width: auto;
-    animation: none;
-  }
-
-  .announce-item { white-space: normal; }
-
-  .announce-item:nth-child(n + 3) { display: none; }
-
-  .announce-item:nth-child(2)::after { content: none; }
-}
-
-.announce-cta {
-  flex: none;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  background: var(--announce-pill);
-  color: var(--announce-pill-text);
+.page-cta-button {
+  padding: 14px 26px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: #0d1005;
   font-weight: 700;
-  white-space: nowrap;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
-.announce-link:hover .announce-cta { background: #ffffff; }
-
-.announce-close {
-  position: absolute;
-  top: 50%;
-  right: 0.6rem;
-  transform: translateY(-50%);
-  padding: 0.4rem;
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
+.page-cta-button:hover {
+  background: #c3f065;
+  border-color: #c3f065;
 }
 
-.announce-close:hover { color: #ffffff; }
-
-@media (max-width: 640px) {
-  .announce {
-    padding-right: 2.25rem;
-    font-size: 0.85rem;
-  }
-
-  .announce-link { gap: 0.6rem; }
-
-  .announce-cta { padding: 0.25rem 0.65rem; }
-
-  .announce-close { right: 0.3rem; }
+.page-cta-text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--text);
 }
 
+.page-cta-text a {
+  color: #dfe6d2;
+  text-decoration: underline;
+  text-decoration-color: rgba(177, 231, 79, 0.5);
+  text-underline-offset: 3px;
+}
+
+.page-cta-text a:hover {
+  color: var(--accent);
+}
+
+/* The subscribe form is one row; every footer link sits in one centred row under it. */
 .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.site-footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem 2rem;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  max-width: 64rem;
 }
 
 .site-footer-link {
@@ -797,35 +926,43 @@ a:hover {
 
 .site-footer-link:hover { color: var(--accent); }
 
-/* The company accounts: a quiet full row under the footer links. */
+/* The company accounts close the footer link row and look like the other links. */
 .site-footer-accounts {
-  flex: 1 1 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4rem 1.25rem;
-  font-size: 0.8rem;
+  gap: 0.6rem 1.5rem;
 }
 
 .site-footer-account {
   color: var(--text);
-  opacity: 0.75;
-  font-weight: 400;
-  text-decoration: none;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.site-footer-account:hover { color: var(--accent); opacity: 1; }
+.site-footer-account:hover { color: var(--accent); }
 
-/* The "Keep in touch" form: a full row above the footer links. */
+/* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
 .updates-form {
-  flex: 1 1 100%;
+  box-sizing: border-box;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.6rem 0.8rem;
-  font-size: 0.85rem;
+  max-width: 56rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(177, 231, 79, 0.45);
+  border-radius: 6px;
+  background: rgba(177, 231, 79, 0.08);
+  font-size: 0.95rem;
+  scroll-margin-top: 140px;
 }
+
+.updates-form .updates-text { color: #f2f2f2; font-weight: 600; }
 
 /* 16 px: a smaller input makes iOS Safari zoom in on focus. */
 .updates-form input[type="email"] {

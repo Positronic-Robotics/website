@@ -17,7 +17,7 @@ The robot models we test need between 0.2 and 1.5 seconds to plan their next mov
 
 ### Study 1: the same models, with and without the pause
 
-We ran seven models on the same 120 RoboLab tasks, 3 episodes per task, in two modes. In the first mode, the simulator waits for the model. In the second mode, the clock keeps running while the model thinks, as on a real arm. The second mode is how we score every eval: on [our real Franka](https://phail.ai/benchmark/droid), in [the sim evals we run for customers](https://positronic.ro/labs), and on the [PhAIL RoboLab board](https://phail.ai/benchmark/robolab).
+We ran seven models on the same 120 RoboLab tasks, 3 episodes per task, in two modes. In the first mode, the simulator waits for the model. In the second mode, the clock keeps running while the model thinks, as on a real arm. The second mode is how we score every eval: on [our real Franka](https://phail.ai/benchmark/droid), in [the sim evals we run for customers](/physical-ai-evaluation), and on the [PhAIL RoboLab board](https://phail.ai/benchmark/robolab).
 
 Every episode of both modes is on PhAIL, with its video. The switch at the top of the board changes the mode: [clock runs](https://phail.ai/benchmark/robolab) or [sim waits](https://phail.ai/benchmark/robolab?thinking=free).
 
