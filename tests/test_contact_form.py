@@ -180,7 +180,7 @@ def test_the_contact_page_shows_the_two_founders_their_backing_and_the_lab(site:
     assert '<p class="contact-direct-label">You talk to the founders</p>' in row.group(0)
     assert re.findall(r"<b>([^<]+)</b>", row.group(0)) == ["Sergey Arkhangelskiy", "Vladimir Yakunin"]
     assert ('<p class="contact-founders-note">Our pre-seed round is led by 33East, with RTP, Davidovs Venture Collective, '
-            "Orion VC and angels. Our lab is in Cyprus, in the EU. We train no models and sell no robots.</p>") in row.group(0)
+            "Orion VC and angels. Our lab is in the EU.</p>") in row.group(0)
     for face in ("founder-sergey.jpg", "founder-vladimir.jpg"):
         assert f'src="/theme/positronic/static/img/{face}"' in row.group(0)
         assert (Path(__file__).parents[1] / "theme/positronic/static/img" / face).is_file(), face
