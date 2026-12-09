@@ -359,7 +359,7 @@
 .home .contact-founders img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
 .home .contact-founders span { font-size: 0.92rem; line-height: 1.45; color: #cdd2c4; }
 .home .contact-founders b { display: block; font-family: var(--display); color: #f2f5ea; font-size: 1rem; }
-.home .contact-founders-more { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 0.85rem; color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .contact-founders-note { margin: 14px 0 0; max-width: 62ch; font-size: 0.92rem; line-height: 1.5; color: #aab2a0; }
 @media (max-width: 760px) { .home .contact-founders ul { grid-template-columns: 1fr; } }
 
 .home .footer-links {
