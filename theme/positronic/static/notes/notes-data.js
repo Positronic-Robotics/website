@@ -122,7 +122,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then one line, “We evaluate your model. You compare data, not claims.”, and “Our method” in three points, so it answers how and does not repeat the Home promise. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line, “Blind runs. Standardized tasks. Compare data, not demos.”, and “Our method” in three points, so it answers how and does not repeat the Home promise. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -132,7 +132,17 @@ window.LAUNCH_NOTES = [
   "target": "#method",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The first screen shows the method, said once, in three short points: standardized tasks (the same tasks, objects and robot for every model), blind, randomized runs (the operator does not know which model runs, and each episode goes to all models in random order), and scoring fixed in advance, with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+  "now": "Under the short line, “Our method” says how, in three points: the same tasks for every model (the same objects and the same robot every time), the operator does not know the model (each episode goes to all models one after another, in random order), and scoring fixed in advance, with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+ },
+ {
+  "id": "eval-support",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "#support",
+  "before": "The page named no robot, simulator or task. The robot cards were on Home, with prices only.",
+  "why": "A lab decides first whether we run its robot and its kind of task. A page that names them answers that at once, and the names are the words a lab searches for.",
+  "now": "A block “Robots, simulators and tasks” after the two steps names what a customer can pick, with the tasks of each: the Franka FR3 in the DROID setup (tabletop tasks with everyday objects, and pick-and-place), the two-arm YAM, RoboLab on NVIDIA Isaac Lab (120 tasks in three categories) and MolmoSpaces (pick, pick-and-place, open and close tasks in household scenes). The names come from the live price list and the platform’s catalogue of evaluations. A link goes to the prices on Pricing."
  },
  {
   "id": "eval-end",
@@ -142,7 +152,7 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends on the open PhAIL board: “Compare models on data, not on demos”. We launched the PhAIL leaderboard, with Nebius and Toloka as partners, as an open, independent source of truth that helps teams decide what to deploy and levels the playing field. It names the companies the board ranks, OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, each linked to its model on phail.ai, with the PhAIL paper and the code on GitHub. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on the open PhAIL board, under its own heading, “Open evaluation for the whole field”, so it does not repeat the first screen. We launched the PhAIL leaderboard, with Nebius and Toloka as partners, as an open, independent source of truth that helps teams decide what to deploy and levels the playing field. It names the companies the board ranks, OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, each linked to its model on phail.ai, with the PhAIL paper and the code on GitHub. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
  },
  {
   "id": "pricing-head",
