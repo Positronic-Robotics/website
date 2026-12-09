@@ -894,12 +894,22 @@ html {
   color: var(--accent);
 }
 
+/* The subscribe form is one row; every footer link sits in one centred row under it. */
 .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.site-footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem 2rem;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  max-width: 64rem;
 }
 
 .site-footer-link {
@@ -918,14 +928,15 @@ html {
 
 /* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
 .updates-form {
-  flex: 1 1 100%;
+  box-sizing: border-box;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.6rem 0.8rem;
   max-width: 56rem;
-  margin: 0 auto 0.5rem;
+  margin: 0;
   padding: 1.1rem 1.25rem;
   border: 1px solid rgba(177, 231, 79, 0.45);
   border-radius: 6px;
