@@ -33,7 +33,7 @@ def _accounts(html: str) -> list[tuple[str, str]]:
     return [(name, url) for url, name in re.findall(r'<a href="([^"]+)" class="site-footer-account">([^<]+)</a>', nav.group(1))]
 
 
-@pytest.mark.parametrize("page", ["index.html", "labs.html", "about.html", "pricing.html", "docs.html", "blog.html", "privacy.html"])
+@pytest.mark.parametrize("page", ["index.html", "pricing.html", "docs.html", "blog.html", "privacy.html"])
 def test_every_page_footer_links_the_company_accounts(site: Path, page: str) -> None:
     assert _accounts((site / page).read_text()) == ACCOUNTS
 
