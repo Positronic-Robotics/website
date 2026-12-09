@@ -33,7 +33,8 @@ def test_canonical_and_og_url_name_the_address_without_html(site: Path) -> None:
 
 def test_sitemap_names_the_address_without_html(site: Path) -> None:
     locs = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
-    assert "https://positronic.ro/about" in locs
+    assert "https://positronic.ro/contact" in locs
+    assert "https://positronic.ro/about" not in locs
     assert [loc for loc in locs if loc.endswith(".html")] == []
 
 
@@ -45,15 +46,16 @@ def test_internal_links_name_the_address_without_html(site: Path) -> None:
 
 
 def test_each_page_is_still_written_as_an_html_file(site: Path) -> None:
-    for name in ("index", "about", "blog", "physical-ai-evaluation", "404"):
+    for name in ("index", "contact", "blog", "physical-ai-evaluation", "404"):
         assert (site / f"{name}.html").is_file()
     assert (site / "press" / "phail-launch.html").is_file()
 
 
-def test_about_opens_on_the_lab_film(site: Path) -> None:
-    html = (site / "about.html").read_text()
-    assert 'class="ev-film-video"' in html
-    assert "film.js" in html
+def test_the_about_address_answers_with_a_301_to_contact(site: Path) -> None:
+    rules = [line.split() for line in (site / "_redirects").read_text().splitlines()]
+    assert ["/about", "/contact", "301"] in rules
+    assert ["/about.html", "/contact", "301"] in rules
+    assert not (site / "about.html").exists()
 
 
 def test_the_renamed_evaluation_post_redirects_to_its_new_address(site: Path) -> None:

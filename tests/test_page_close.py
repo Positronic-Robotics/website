@@ -50,12 +50,6 @@ def test_the_close_links_the_contact_page(site: Path) -> None:
         assert 'use the <a href="https://positronic.ro/contact">contact form</a>' in _close(page.read_text()), page.name
 
 
-def test_about_shows_the_founders_after_independence(site: Path) -> None:
-    labels = re.findall(r'<span class="label">([^<]+)</span>', (site / "about.html").read_text())
-    assert labels == ["Independence", "Founders", "Backing"]
-    assert 'src="theme/positronic/static/img/founder-sergey.jpg"' in (site / "about.html").read_text()
-
-
 def test_the_home_and_how_it_works_pages_have_no_second_evaluate_band(site: Path) -> None:
     for name in NO_CLOSE:
         html = (site / name).read_text()

@@ -11,7 +11,7 @@ from conftest import CONSOLE_SCRIPT, PRICE_LIST, build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
-PAGES = ["index.html", "contact.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
+PAGES = ["index.html", "contact.html", "pricing.html", "docs.html", "physical-ai-evaluation.html", "blog.html", "privacy.html", "terms.html", "introducing-phail.html"]
 
 
 @pytest.fixture(scope="module")
@@ -91,17 +91,14 @@ def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
         links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
-        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "About", "Privacy policy", "Cookie settings"], page
+        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Privacy policy", "Cookie settings"], page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
-def test_the_about_page_is_in_every_footer_and_not_in_the_menu(site: Path) -> None:
-    """The company page, with the team on it, stays out of the top menu, as on product sites; the footer links it."""
+def test_no_page_links_the_removed_about_page(site: Path) -> None:
+    """The founders, the backing and the lab are on Contact; /about answers with a 301 there."""
     for page in PAGES:
-        html = (site / page).read_text()
-        footer = _block(html, r'<footer class="site-footer">.*?</footer>')
-        assert '<a href="https://positronic.ro/about" class="site-footer-link">About</a>' in footer, page
-        assert "/about" not in _block(html, r'<header class="navbar">.*?</header>'), page
+        assert "/about" not in (site / page).read_text().replace("phail.ai/about", ""), page
 
 
 def test_the_logo_goes_home(site: Path) -> None:
@@ -288,7 +285,7 @@ PHYSICAL_AI_NAMES = re.compile(r"Physical AI\s+(Leaderboard|Competition|Workbenc
 
 def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
     """The site's own pages; a blog post keeps the title case of its headline."""
-    for page in ["index.html", "contact.html", "pricing.html", "docs.html", "about.html", "physical-ai-evaluation.html", "privacy.html", "terms.html"]:
+    for page in ["index.html", "contact.html", "pricing.html", "docs.html", "physical-ai-evaluation.html", "privacy.html", "terms.html"]:
         # Inline tags join their words; a block tag ends a line, so a heading can start with a capital.
         html = re.sub(r"</?(?:em|a|b|strong|span|s)\b[^>]*>", "", (site / page).read_text())
         text = PHYSICAL_AI_NAMES.sub("", re.sub(r"<[^>]+>", "\n", html))
