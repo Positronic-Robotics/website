@@ -8,7 +8,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
   "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. Under the logo, a small line “Makers of the PhAIL leaderboard” opens phail.ai on every page. The logo opens the home page, so the menu has no Home item. The site has no About page: the method is on How it works, the founders' story on Home, and the founders and the backing on Contact. The old /about address opens Contact. The menu stays at the top while the visitor scrolls.",
+  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. The site has no About page: the method is on How it works, the founders' story on Home, and the founders and the backing on Contact. The old /about address opens Contact. The menu stays at the top while the visitor scrolls.",
   "after": "header.navbar",
   "strip": true
  },
@@ -62,7 +62,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score and in-depth, actionable data for future improvement.” One line in lime says why to trust it: “We score each model in blind runs on real robot arms, and we train no models and sell no robots.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score and in-depth, actionable data for future improvement.” One line in lime says why to trust it: “We run the public PhAIL leaderboard. We score each model in blind runs on real robot arms, and we train no models and sell no robots.” “PhAIL leaderboard” opens phail.ai, so the two sites send visitors to each other. The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
  },
  {
   "id": "home-trust",
@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#why",
   "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
   "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
-  "now": "One short block, “Hype → Evidence” (“Hype” struck through). Every week brings a new model, a new demo, and a new claim. How well a model will actually perform in the real world is often a guess. This slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a full engineering discipline; physical AI doesn’t have one yet, so we’re building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
+  "now": "One short block, “Hype → Evidence” (“Hype” struck through), after what an evaluation includes and before the price line, so “Get your model evaluated” comes right after the customer logos. Every week brings a new model, a new demo, and a new claim. How well a model will actually perform in the real world is often a guess. This slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a full engineering discipline; physical AI doesn’t have one yet, so we’re building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
  },
  {
   "id": "home-proof",
@@ -132,7 +132,7 @@ window.LAUNCH_NOTES = [
   "target": "#method",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "Under the short line, “Our method” says how, in three points: the same tasks for every model (the same objects and the same robot every time), the operator does not know the model (each episode goes to all models one after another, in random order), and scoring fixed in advance, with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+  "now": "Under the short line, “Our method” says how, in three points: the same tasks for every model (the same objects and the same robot every time), the operator does not know the model (each episode goes to all models one after another, in random order), and scoring fixed in advance, with every run on video. The buttons under it are centred, as on the home page and on every button row of the page. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
  },
  {
   "id": "eval-support",
