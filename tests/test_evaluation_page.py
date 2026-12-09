@@ -273,3 +273,9 @@ def test_the_report_captions_do_not_repeat_the_home_captions(site: Path) -> None
     captions = set(re.findall(r"<figcaption>([^<]+)</figcaption>", _main(_page(site))))
     home = set(re.findall(r"<figcaption>([^<]+)</figcaption>", (site / "index.html").read_text()))
     assert captions and not captions & home
+
+
+def test_every_button_row_is_centred_as_on_the_home_page() -> None:
+    css = (Path(__file__).parent.parent / "theme/positronic/static/css/home.css").read_text()
+    assert "justify-content: center;" in re.search(r"\.home \.actions \{[^}]*\}", css).group(0)
+    assert not re.findall(r"\.actions \{[^}]*flex-start", css)
