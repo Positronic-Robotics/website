@@ -1,4 +1,4 @@
-"""The footer of every page links the company's own accounts, and the home page's Organization JSON-LD lists the same ones in sameAs."""
+"""The footer link row of every page ends with the company's accounts that it does not link already, and the home page's Organization JSON-LD lists every account in sameAs."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ ACCOUNTS = [
     ("GitHub", "https://github.com/Positronic-Robotics"),
     ("Discord", "https://discord.gg/PXvBy4NBgv"),
 ]
+# GitHub and Discord are footer links already, so the accounts nav does not repeat them.
+FOOTER_ACCOUNTS = ACCOUNTS[:3]
 
 
 @pytest.fixture(scope="module")
@@ -28,19 +30,21 @@ def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
 def _accounts(html: str) -> list[tuple[str, str]]:
     footer = re.search(r'<footer class="site-footer">.*?</footer>', html, re.DOTALL)
     assert footer, "no footer"
-    nav = re.search(r'<nav class="site-footer-accounts" aria-label="Positronic accounts">(.*?)</nav>', footer.group(0), re.DOTALL)
+    row = re.search(r'<div class="site-footer-links">.*?</div>', footer.group(0), re.DOTALL)
+    assert row, "no footer link row"
+    nav = re.search(r'<nav class="site-footer-accounts" aria-label="Positronic accounts">(.*?)</nav>', row.group(0), re.DOTALL)
     assert nav, "no accounts in the footer"
     return [(name, url) for url, name in re.findall(r'<a href="([^"]+)" class="site-footer-account">([^<]+)</a>', nav.group(1))]
 
 
 @pytest.mark.parametrize("page", ["index.html", "pricing.html", "docs.html", "blog.html", "privacy.html"])
 def test_every_page_footer_links_the_company_accounts(site: Path, page: str) -> None:
-    assert _accounts((site / page).read_text()) == ACCOUNTS
+    assert _accounts((site / page).read_text()) == FOOTER_ACCOUNTS
 
 
 def test_an_article_footer_links_the_company_accounts(site: Path) -> None:
     article = site / "introducing-phail.html"
-    assert _accounts(article.read_text()) == ACCOUNTS
+    assert _accounts(article.read_text()) == FOOTER_ACCOUNTS
 
 
 def test_home_organization_json_ld_lists_the_accounts_in_same_as(site: Path) -> None:
