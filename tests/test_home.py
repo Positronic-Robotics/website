@@ -307,7 +307,7 @@ def test_the_top_bar_announces_the_launch_and_links_to_pricing(site: Path) -> No
 
 
 def test_the_top_bar_shows_on_every_page_but_the_one_it_links_to(site: Path) -> None:
-    for page in ("docs.html", "blog.html", "about.html"):
+    for page in ("docs.html", "blog.html", "privacy.html"):
         assert _main((site / page).read_text()).count('<p class="newbar"><a href="/pricing">') == 1, page
     assert 'class="newbar"' not in _main((site / "pricing.html").read_text())
     css = (ROOT / "theme/positronic/static/css/style.css").read_text()
