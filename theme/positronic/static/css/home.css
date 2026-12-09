@@ -713,6 +713,11 @@
 .home .page-head + .flow { margin-top: 72px; }
 .home .flow-steps.flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* The robots, simulators and tasks we run, two by two. */
+.home .support { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
+.home .support .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .support .report-custom { margin-top: 24px; color: #cdd2c4; }
+
 /* Step 3: the report itself, in real screens. */
 .home .report { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
 .home .report h2 { margin-top: 6px; }
@@ -742,6 +747,7 @@
   .home .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .home .report-samples { grid-template-columns: minmax(0, 1fr); }
   .home .method-points { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .home .support .method-points { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -750,6 +756,7 @@
   .home .pay-line { font-size: 1.15rem; }
   .home .page-head-strong { padding-top: 64px; }
   .home .report { margin-top: 56px; padding: 0 20px; }
+  .home .support { margin-top: 56px; padding: 0 20px; }
 }
 
 /* ---- Hero film ----------------------------------------------------------- */
