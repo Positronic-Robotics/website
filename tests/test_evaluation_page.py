@@ -228,10 +228,8 @@ def test_headings_write_simulation_in_full(site: Path) -> None:
     assert [h for h in headings if re.search(r"\bsim\b", h, re.I)] == []
 
 
-def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> None:
-    about = (site / "about.html").read_text()
-    assert 'id="how-it-works"' not in about
-    assert "nobody picks" not in about.lower()
+def test_the_site_has_no_about_page_to_repeat_the_method(site: Path) -> None:
+    assert not (site / "about.html").exists()
 
 
 def test_the_method_opens_on_standardized_tasks_for_every_model(site: Path) -> None:
