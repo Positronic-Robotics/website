@@ -67,18 +67,18 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "report", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "trust", "pay"]
 
 
-def test_the_page_runs_method_steps_report_open_board_price(site: Path) -> None:
+def test_the_page_runs_method_steps_support_report_open_board_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
 def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    # The Home first screen sells the result; this one says what we do in one line, then how.
-    lede = '<p class="hero-lede">We evaluate your model. You compare data, not claims.</p>'
+    # The Home first screen sells the result; this one names the method in a short line, then says how.
+    lede = '<p class="hero-lede">Blind runs. Standardized tasks. Compare data, not demos.</p>'
     assert lede in head
     assert head.index("</h1>") < head.index(lede) < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
@@ -93,7 +93,7 @@ STEPS = [
      "/docs", "How to send it"),
     ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
      "Run your evals on real robot arms or in simulation. In simulation, a model runs many more episodes at a lower price. ",
-     "/pricing", "Our robots and simulators"),
+     "#support", "Our robots and simulators"),
 ]
 
 
@@ -105,6 +105,24 @@ def test_two_steps_each_with_a_picture_a_number_a_heading_and_one_line(site: Pat
     assert steps == [(image, str(n), heading, line, href, label) for n, (image, heading, line, href, label) in enumerate(STEPS, 1)]
     for image, *_ in STEPS:
         assert (site / "media" / image).is_file(), image
+
+
+SUPPORT = [
+    ("Franka FR3, DROID setup", "Real robot arm with a Robotiq 2F-85 gripper."),
+    ("Two-arm YAM", "Real robot with two arms, for tasks that need both hands."),
+    ("RoboLab, on NVIDIA Isaac Lab", "Simulator with 120 tasks in three categories,"),
+    ("MolmoSpaces", "Simulator with a Franka arm in household scenes: pick, pick-and-place, open and close tasks."),
+]
+
+
+def test_the_support_block_names_each_robot_and_simulator_a_customer_can_pick(site: Path) -> None:
+    support = _section(_main(_page(site)), "support")
+    assert support.startswith('<section class="support" id="support"><h2>Robots, simulators and tasks</h2>')
+    items = re.findall(r"<li><b>([^<]+)</b>([^<]+)</li>", support)
+    assert [name for name, _ in items] == [name for name, _ in SUPPORT]
+    for (_, line), (_, start) in zip(items, SUPPORT):
+        assert line.startswith(start), line
+    assert '<a href="/pricing">Pricing</a>' in support
 
 
 SAMPLES = ["report-sample-episode.webp", "report-sample-summary.webp", "report-sample-successes.webp", "report-sample-replay.webp"]
@@ -129,10 +147,10 @@ PHAIL_MODELS = {
 }
 
 
-def test_the_open_board_block_compares_on_data_and_links_each_ranked_company(site: Path) -> None:
+def test_the_open_board_block_links_each_ranked_company(site: Path) -> None:
     main = _main(_page(site))
     board = _section(main, "trust")
-    assert board.startswith('<section class="trust" id="open"><h2>Compare models on data, not on demos</h2>')
+    assert board.startswith('<section class="trust" id="open"><h2>Open evaluation for the whole field</h2>')
     assert "with Nebius and Toloka as partners" in board
     links = re.findall(r'<a href="https://phail\.ai/model/([^"]+)">([^<]+)</a>', board)
     assert [(name, slug) for slug, name in links] == list(PHAIL_MODELS.items())
@@ -236,12 +254,12 @@ def test_the_method_opens_on_standardized_tasks_for_every_model(site: Path) -> N
     main = _main(_page(site))
     method = _section(main, "page-head page-head-strong")
     assert '<section class="page-head page-head-strong" id="method">' in main
-    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["Standardized tasks.", "Blind, randomized runs.", "Scoring fixed in advance."]
+    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same tasks for every model.", "The operator does not know the model.", "Scoring fixed in advance."]
     text = _text(main)
-    # The method is said once: no other block repeats the blind runs or the standardized tasks.
+    # The subtext names the blind runs and the standardized tasks once; the method says how, in other words.
     assert text.lower().count("blind") == 1 and text.lower().count("standardized") == 1
-    # "Demos" belongs to the open-board close; the first screen says "claims".
-    assert text.count("not demos") == 0 and text.count("not claims") == 1
+    # The first screen says "data, not demos" once, and the close does not say it again.
+    assert text.count("not demos") == 1 and "claims" not in text
     assert "We met at Google" not in main
 
 
