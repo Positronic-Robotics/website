@@ -67,7 +67,7 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "story", "flow", "report", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "report", "trust", "pay"]
 
 
 def test_the_page_runs_method_steps_report_open_board_price(site: Path) -> None:
@@ -77,8 +77,9 @@ def test_the_page_runs_method_steps_report_open_board_price(site: Path) -> None:
 
 def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    assert ('<p class="hero-lede">Run your evals on real robots or in simulation, '
-            "and equip yourself with independent, actionable data on your model.</p>") in head
+    # The Home first screen sells the result; this one opens on how we get it.
+    assert "hero-lede" not in head
+    assert head.index("</h1>") < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -234,11 +235,16 @@ def test_the_method_lives_on_the_product_page_and_not_on_about(site: Path) -> No
 
 def test_the_method_opens_on_the_same_treatment_for_every_model(site: Path) -> None:
     main = _main(_page(site))
-    heads = re.findall(r'<section class="story" id="([a-z]+)"><h2>([^<]+)</h2>', main)
-    assert heads == [("method", "Our method")]
-    method = _section(main, "story")
+    method = _section(main, "page-head page-head-strong")
+    assert '<section class="page-head page-head-strong" id="method">' in main
     assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same treatment.", "Blind runs.", "Fixed scoring, on video."]
     text = _text(main)
     # The method is said once: no other block repeats the blind runs or the same treatment.
     assert text.lower().count("blind") == 1 and text.count("same treatment") == 1
     assert "We met at Google" not in main
+
+
+def test_the_report_captions_do_not_repeat_the_home_captions(site: Path) -> None:
+    captions = set(re.findall(r"<figcaption>([^<]+)</figcaption>", _main(_page(site))))
+    home = set(re.findall(r"<figcaption>([^<]+)</figcaption>", (site / "index.html").read_text()))
+    assert captions and not captions & home

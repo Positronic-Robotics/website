@@ -50,7 +50,7 @@ def test_home_opens_on_the_headline_a_sub_line_and_two_buttons(site: Path) -> No
 def test_home_and_evaluation_headlines_share_the_hero_accent(site: Path) -> None:
     for page in ("index.html", "physical-ai-evaluation.html"):
         head = _main((site / page).read_text()).split("</section>", 1)[0]
-        assert re.search(r'<section class="(?:hero|page-head[^"]*)"><h1>[^<]*<em>[^<]+</em>', head), page
+        assert re.search(r'<section class="(?:hero|page-head[^"]*)"[^>]*><h1>[^<]*<em>[^<]+</em>', head), page
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert css.count(".home h1 em {") == 1
 
