@@ -42,7 +42,7 @@ window.LAUNCH_NOTES = [
   "target": "footer.site-footer",
   "before": "The footer has only the PhAIL paper, the privacy policy and the cookie settings.",
   "why": "Discord, GitHub, the blog and our social accounts are hard to find. Google and AI assistants cannot connect the site to our accounts.",
-  "now": "The “Keep in touch” sign-up for our news sits in a lime-edged band, so a visitor sees it. The footer links Discord, the PhAIL paper, GitHub, the blog, Contact, and a row of our accounts on LinkedIn, X, YouTube, GitHub and Discord."
+  "now": "The “Keep in touch” sign-up for our news sits on top, in a lime-edged band, so a visitor sees it. Under it, one centred line holds every link: Discord, the PhAIL paper, GitHub, the blog, Contact, the privacy policy, the cookie settings, and our accounts on LinkedIn, X and YouTube."
  },
  {
   "id": "home-newbar",
