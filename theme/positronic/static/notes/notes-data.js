@@ -122,7 +122,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then one line: run evals on real robots or in simulation, and get independent, actionable data on the model. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then “Our method” in three points, so it answers how and does not repeat the Home promise. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -132,7 +132,7 @@ window.LAUNCH_NOTES = [
   "target": "#method",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The page opens on the method, said once, in three short points: the same treatment (the same robot, objects and tasks for every model), blind runs (the operator does not know which model runs, and each episode goes to all models in random order), and fixed scoring with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+  "now": "The first screen shows the method, said once, in three short points: the same treatment (the same robot, objects and tasks for every model), blind runs (the operator does not know which model runs, and each episode goes to all models in random order), and fixed scoring with every run on video. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
  },
  {
   "id": "eval-end",
