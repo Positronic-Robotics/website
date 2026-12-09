@@ -9,7 +9,7 @@
   var root = document.documentElement;
 
   var path = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
-  var PAGES = { '': 'home', '/index': 'home', '/physical-ai-evaluation': 'evaluation', '/pricing': 'pricing', '/contact': 'contact' };
+  var PAGES = { '': 'home', '/index': 'home', '/physical-ai-evaluation': 'evaluation', '/pricing': 'pricing', '/contact': 'contact', '/robot-deployment': 'industry' };
   var page = PAGES[path] || 'other';
 
   function el(tag, cls, text) {

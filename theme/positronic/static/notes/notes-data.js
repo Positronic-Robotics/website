@@ -7,8 +7,20 @@ window.LAUNCH_NOTES = [
   ],
   "target": "nav[aria-label=\"Site\"]",
   "before": "The menu reads Pricing, Docs, For labs, About, Blog, Log in / Sign up.",
-  "why": "“For labs” does not say what we sell, and it points buyers to a sales talk. No button starts an evaluation, and no page is for contact.",
-  "now": "The menu reads How it works, Pricing, Docs, Blog, Contact, Log in / Sign up, and a button “Evaluate my model”. The logo opens the home page, so the menu has no Home item. The site has no About page: the method is on How it works, the founders' story on Home, and the founders and the backing on Contact. The old /about address opens Contact. The menu stays at the top while the visitor scrolls.",
+  "why": "“For labs” led to a sales talk, and no button started an evaluation. A company that deploys robots had no page, and the public leaderboard, our strongest proof, was not in the menu.",
+  "now": "The menu reads For labs, For industry, Pricing, Docs, Leaderboard and Contact, with “Log in / Sign up” and the button “Evaluate my model” on the right. For labs explains how an evaluation works. For industry is a new page for companies that deploy robots. Leaderboard opens phail.ai in a new tab, so the visitor keeps positronic.ro open. The logo opens the home page, the blog is in the footer, and the old /about address opens Contact. The menu stays at the top while the visitor scrolls.",
+  "after": "header.navbar",
+  "strip": true
+ },
+ {
+  "id": "mobile-menu",
+  "pages": [
+   "*"
+  ],
+  "target": "nav[aria-label=\"Site\"]",
+  "before": "On a phone, every menu link sits in a second row under the logo, with no menu button.",
+  "why": "With more items, the row wraps over several lines and pushes the first screen down. A visitor on a phone sees links before the offer.",
+  "now": "On a phone and a small tablet, the bar shows the logo, “Evaluate my model” and a menu button. The button opens the full menu over the page, and a tap on a link, a second tap on the button or the Escape key closes it. Without JavaScript the menu stays open under the bar, so every link still works.",
   "after": "header.navbar",
   "strip": true
  },
@@ -62,7 +74,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score and in-depth, actionable data for future improvement.” One line in lime says why to trust it: “We run the public PhAIL leaderboard. We score each model in blind runs on real robot arms, and we train no models and sell no robots.” “PhAIL leaderboard” opens phail.ai, so the two sites send visitors to each other. The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.”"
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score and in-depth, actionable data for future improvement.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.” The first screen sells the evaluation only; the public leaderboard comes lower, as proof. On a phone the film is a lighter version, 0.6 MB in place of 1.0 MB, so it starts sooner on a slow mobile link."
  },
  {
   "id": "home-trust",
@@ -75,14 +87,14 @@ window.LAUNCH_NOTES = [
   "now": "One grey row of three logos of customers and partners: Runway, Nebius, mimic. Each logo opens the page where that company names us. Then the full Runway quote. The founders and their background are on the Contact page. The row sits close under the first screen."
  },
  {
-  "id": "home-why",
+  "id": "home-doors",
   "pages": [
    "home"
   ],
-  "target": "#why",
-  "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
-  "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
-  "now": "One short block, “Hype → Evidence” (“Hype” struck through), after what an evaluation includes and before the price line, so “Get your model evaluated” comes right after the customer logos. Every week brings a new model, a new demo, and a new claim. How well a model will actually perform in the real world is often a guess. This slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a full engineering discipline; physical AI doesn’t have one yet, so we’re building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
+  "target": "#doors",
+  "before": "Every button on the home page leads to the offer for teams that build models. A company that deploys robots finds nothing for its question.",
+  "why": "Two kinds of buyers visit: teams that build a model and want a score, and companies that must choose a model to deploy. One path for both loses the second group.",
+  "now": "Two doors under the logos. “Building a model?” leads to “Evaluate my model” and the For labs page. “Deploying robots?” leads to “Talk to us” and the new For industry page. Each visitor picks the path for their role in one click."
  },
  {
   "id": "home-proof",
@@ -92,7 +104,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A proof block: “Get your model evaluated”, then “And submit it to our public leaderboard”, which opens the PhAIL entry page. One short video shows four models at the same task on one robot arm, side by side: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Its caption: “A demo shows the best run. We show every run, filmed at real speed.” Next to it are the PhAIL top five, under the title “Positronic Robotics, the makers of the PhAIL leaderboard”, and two links side by side in one font: “See the full leaderboard” and “Submit your model”. The submit link opens the PhAIL entry page, where a person reviews each entry, so no payment buys a place on the board. The top five update at each build."
+  "now": "A block “Why evaluation matters”: “A demo shows the best run. An evaluation shows every run, on video, at real speed.” One short video shows four models at the same task on one robot arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. One link, “See every run on PhAIL, our public leaderboard”, opens phail.ai in a new tab. The leaderboard is proof of the method, not the offer, so the home page asks nobody to submit a model to it. The video loads only when the visitor scrolls near it, so it does not slow the first screen on a phone."
  },
  {
   "id": "home-how",
@@ -102,7 +114,7 @@ window.LAUNCH_NOTES = [
   "target": "#how",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“What does an evaluation include?” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show a real report: Robot data (granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success, the measure of the PhAIL paper), Score and Report. The video is in the proof block above, so the page plays one video. The headings on the home page are bigger."
+  "now": "“What does an evaluation include?” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show screens from one real run of ours on a Franka arm: Robot data (each episode step by step, with how far it got and its time to success, the measure of the PhAIL paper), Score and Report. The screens are dark, as in the console, with large type, so they read on a phone. The headings on the home page are bigger."
  },
  {
   "id": "home-price",
@@ -122,17 +134,17 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “How it works” at positronic.ro/physical-ai-evaluation, and the old address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line, “Blind runs. Standardized tasks. Compare data, not demos.”, and “Our method” in three points, so it answers how and does not repeat the Home promise. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line, “Blind runs. Standardized tasks. Compare data, not demos.” Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
   "pages": [
    "evaluation"
   ],
-  "target": "#method",
+  "target": "section.flow",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "Under the short line, “Our method” says how, in three points: the same tasks for every model (the same objects and the same robot every time), the operator does not know the model (each episode goes to all models one after another, in random order), and scoring fixed in advance, with every run on video. The buttons under it are centred, as on the home page and on every button row of the page. Then two steps with pictures. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3 is the in-depth data on each run, in four screens from a real run (two models, 20 tasks, 160 episodes), each in an app-window frame, with the episode replay first and full width; each screen opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume. The founders’ story moved to the home page."
+  "now": "The page follows the order of an evaluation. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3, the data, is the real report below."
  },
  {
   "id": "eval-support",
@@ -145,6 +157,26 @@ window.LAUNCH_NOTES = [
   "now": "A block “Robots, simulators and tasks” after the two steps, in a light frame so the steps 1-2-3 still read as one sequence, names what a customer can pick, with the tasks of each: the Franka FR3 in the DROID setup (tabletop tasks with everyday objects, and pick-and-place), the two-arm YAM, RoboLab on NVIDIA Isaac Lab (120 tasks in three categories) and MolmoSpaces (pick, pick-and-place, open and close tasks in household scenes). The names come from the live price list and the platform’s catalogue of evaluations. A link goes to the prices on Pricing."
  },
  {
+  "id": "eval-report",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "#results",
+  "before": "The page describes a report in words and shows none.",
+  "why": "A buyer has to trust our words to know what an evaluation returns.",
+  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. The screens are dark, as in the console, with large type, and each one opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume."
+ },
+ {
+  "id": "eval-method",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "#method",
+  "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
+  "why": "The method is the reason to trust the score, but three long parts delay the offer.",
+  "now": "“Our method” comes after the report, as three short points: the same tasks for every model, an operator who does not know the model, and scoring fixed in advance with every run on video. Under them, links to the PhAIL paper and to the runs on video on phail.ai."
+ },
+ {
   "id": "eval-end",
   "pages": [
    "evaluation"
@@ -152,7 +184,37 @@ window.LAUNCH_NOTES = [
   "target": "#start",
   "before": "The page ends with the contact form.",
   "why": "The only next step is a sales conversation.",
-  "now": "The page ends on the open PhAIL board, under its own heading, “Open evaluation for the whole field”, so it does not repeat the first screen. We launched the PhAIL leaderboard, with Nebius and Toloka as partners, as an open, independent source of truth that helps teams decide what to deploy and levels the playing field. It names the companies the board ranks, OpenAI, Anthropic, NVIDIA, Physical Intelligence, Runway and mimic, each linked to its model on phail.ai, with the PhAIL paper and the code on GitHub. Then “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+  "now": "The page ends on “Is your model a top model?”, the price line and two buttons: “Evaluate my model” and “Apply for welcome credits”."
+ },
+ {
+  "id": "industry-page",
+  "pages": [
+   "industry"
+  ],
+  "target": "#top h1",
+  "before": "The site has no page for a company that deploys robots. Every page speaks to teams that build models.",
+  "why": "A company that must choose a model to deploy is a buyer of evaluations too, often of large custom ones, and it finds no offer and no reason to write to us.",
+  "now": "A For industry page at positronic.ro/robot-deployment: “Deploying robots? Choose the model on evidence.”, the line “We evaluate physical AI models on real robots and advise companies on deployments.” and one button, “Talk to us”, which opens the contact form with the new topic “Robot deployment”. The page has its own Google title, description and link picture."
+ },
+ {
+  "id": "industry-do",
+  "pages": [
+   "industry"
+  ],
+  "target": "#what-we-do",
+  "before": "Our services for deployments are not described anywhere on the site.",
+  "why": "A buyer cannot see what we would do for them.",
+  "now": "“What we do”, in four points: custom evaluations on the company’s own tasks and objects; advice on which model to deploy, with the evidence; an independent third party that trains no models and sells no robots; evidence to show, with every run on video and the results private."
+ },
+ {
+  "id": "industry-why",
+  "pages": [
+   "industry"
+  ],
+  "target": "#why",
+  "before": "The founders’ “Hype → Evidence” text is on the home page, before the price.",
+  "why": "On the home page it slows the path from the logos to the offer. Its point, that the industry cannot plan deployments on demos, speaks most to companies that deploy robots.",
+  "now": "The block moves here unchanged, signed by both founders, with the PhAIL paper and the code on GitHub. The page ends on “Tell us about your robots, your tasks and the models you consider.” and “Talk to us”."
  },
  {
   "id": "pricing-head",
@@ -209,8 +271,8 @@ window.LAUNCH_SUMMARY = {
   {
    "head": "The buyer sees a real result before paying.",
    "why": "The old site described a report but showed none. A buyer had to trust our words to know what an evaluation returns.",
-   "expect": "How it works shows four screens of a real report, and the public PhAIL leaderboard shows where each ranked model stands.",
-   "measure": "The share of How it works visitors who go on to check-out (Plausible)."
+   "expect": "For labs shows four screens of a real report, and the home page links the public PhAIL leaderboard, where every run is on video.",
+   "measure": "The share of For labs visitors who go on to check-out (Plausible)."
   },
   {
    "head": "The site is found for the words buyers search.",
@@ -220,9 +282,15 @@ window.LAUNCH_SUMMARY = {
   },
   {
    "head": "One clear story in fewer pages.",
-   "why": "For labs, the evaluation page and About said the same things in our own words, so a visitor read the method three times and still had to look for the price.",
-   "expect": "Five menu items: How it works, Pricing, Docs, Blog, Contact. The method reads in industry terms: standardized tasks, blind and randomized runs, scoring fixed in advance. For labs and About are merged into other pages, and their old addresses redirect.",
+   "why": "For labs, the evaluation page and About said the same things in our own words, so a visitor read the method three times and still had to look for the price. The home page also asked visitors to submit models to our leaderboard, which read as the offer.",
+   "expect": "The menu names the two buyers and the proof: For labs, For industry, Pricing, Docs, Leaderboard, Contact. The home page sells evaluation and shows PhAIL once, as proof. The method reads in industry terms: standardized tasks, blind and randomized runs, scoring fixed in advance.",
    "measure": "Home page bounce rate, the share of visitors who leave after one page (Plausible). Baseline: 53%."
+  },
+  {
+   "head": "A company that deploys robots has its own path.",
+   "why": "The old site spoke only to teams that build models. A company that must choose a model to deploy found no offer and no contact topic.",
+   "expect": "A door on the home page and a For industry page: custom evaluations on the company’s own tasks, advice on which model to deploy, and a “Robot deployment” topic on the contact form.",
+   "measure": "Visits to the For industry page and contact forms with the topic “Robot deployment” (Plausible). Baseline: 0, the page is new."
   },
   {
    "head": "Every reason to talk to us has one Contact page.",
