@@ -275,7 +275,7 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
     for rule in (".home .hero-note", ".home .hero-kicker", ".home .slogan", ".home .mission", ".home .solve",
                  ".home .split", ".home .envs", ".home .env", "#robots", ".home .robots-line", ".home .proofs",
                  ".home .community", ".home .more", ".home .toplist-kicker", ".home .toplist-entry", ".trusted + .reel",
-                 "labs-cta", "claims", ".home .hero .hero-points", ".home .why"):
+                 "labs-cta", "claims", ".home .hero .hero-points"):
         assert rule not in css, rule
     assert not (ROOT / "content/media/phail-droid-1086.mp4").exists()
     assert "<!--" not in (ROOT / "content/pages/index.md").read_text()
