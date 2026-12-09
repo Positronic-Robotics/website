@@ -82,7 +82,7 @@ window.LAUNCH_NOTES = [
   "target": "#why",
   "before": "The problem and our answer sit in two long bands on the home page: “The problem” and “How we solve it”.",
   "why": "A visitor reads two blocks of text before learning why the service exists, and the bands repeat the method that the evaluation page explains.",
-  "now": "One short block, “Hype → Evidence” (“Hype” struck through). It opens on one big line: “There is no easy way to evaluate physical AI models in the real world.” Every week brings a new model, a new demo and a new claim. How well a model works on a real robot is often a guess, based on a polished video and not on an independent evaluation. That slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a whole engineering discipline; physical AI does not have one yet, so we are building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
+  "now": "One short block, “Hype → Evidence” (“Hype” struck through). Every week brings a new model, a new demo, and a new claim. How well a model will actually perform in the real world is often a guess. This slows down model improvement and makes it hard for the industry to plan deployments. Then the founders’ story, signed by both: we met at Google, where evaluation is a full engineering discipline; physical AI doesn’t have one yet, so we’re building it. The method is public in the PhAIL paper, and the code is open source on GitHub."
  },
  {
   "id": "home-proof",
@@ -192,7 +192,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
   "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
-  "now": "One Contact page. Its first line: “Say hi. Write to us about custom evaluations, also for large volumes, partnerships or research. We are happy to give data and analysis to press and media too.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing, the lab in Cyprus, and that we train no models and sell no robots. Every “Talk to us” button opens the page."
+  "now": "One Contact page. Its first line: “Say hi! Reach out for custom evaluations—including high-volume requests—as well as partnerships or research. We’re also happy to share data and analysis with the press and media.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing, the lab in Cyprus, and that we train no models and sell no robots. Every “Talk to us” button opens the page."
  }
 ];
 // The summary for the founders at the top of the home page of the notes copy.
