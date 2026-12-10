@@ -2,7 +2,7 @@ Title: Physical AI evaluation: how we test robot models
 Slug: physical-ai-evaluation
 Template: home
 Close: none
-Description: Evaluate your physical AI model on real robots or in simulation. Choose the robots, the tasks and the scenes, and get a score and the data of every episode.
+Description: Evaluate your physical AI model on real robots or in simulation. Choose the robots, tasks and scenes, and get a score and the data of every episode.
 
 <section class="page-head page-head-strong" id="top"><h1>Physical AI <em>evaluation</em>, done properly</h1><p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode.</p><div class="actions"><a class="act act-primary" href="{APP_URL}/start">Evaluate my model</a><a class="act act-ghost" href="#results">See a real report</a></div></section>
 
