@@ -71,3 +71,10 @@ def test_the_privacy_policy_names_the_sheet_copy_of_the_updates_list(site: Path)
     policy = (site / "privacy.html").read_text()
     assert "copy of the list in a Google Sheet" in policy
     assert "a copy of the updates list" in policy
+
+
+def test_the_privacy_policy_names_the_api_address_without_a_link(site: Path) -> None:
+    # The API answers 404 at its root, so the policy names it as code.
+    policy = (site / "privacy.html").read_text()
+    assert '<a href="https://platform.positronic.ro">' not in policy
+    assert "<code>https://platform.positronic.ro</code>" in policy
