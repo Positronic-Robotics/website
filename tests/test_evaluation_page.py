@@ -77,7 +77,7 @@ def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
 
 def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode.</p>'
+    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.</p>'
     assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
     assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
