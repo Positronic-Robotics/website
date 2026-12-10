@@ -1,4 +1,4 @@
-"""The home page sells evaluation: the question, the logos, two doors (labs and industry), what an evaluation includes, why it matters, the price."""
+"""The home page sells evaluation: the question, the logos, two doors (why evaluation matters to a lab and to industry), a fair comparison on video, why you need it, the price."""
 
 from __future__ import annotations
 
@@ -57,31 +57,45 @@ def _css() -> str:
 EVALUATE = f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
 
 
-def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_before_the_price(site: Path) -> None:
-    # What it is, who trusts it, which door is yours, why it matters, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "proof", "price"]
+def test_home_runs_hero_logos_doors_comparison_why_and_price_in_that_order(site: Path) -> None:
+    # What it is, who trusts it, which door is yours and why it matters to you, a fair comparison, why you need it, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "proof", "why", "price"]
 
 
-def test_each_door_has_its_button_and_a_link_to_its_page(site: Path) -> None:
+def test_each_door_says_why_evaluation_matters_then_what_we_give_with_its_button_and_page_link(site: Path) -> None:
     doors = _section(site, "doors")
-    assert doors.startswith('<section class="block doors" id="doors" aria-label="Who we work with"><div class="doors-row">')
+    assert doors.startswith('<section class="block doors" id="doors" aria-labelledby="doors-title">'
+                            '<h2 id="doors-title">Why evaluation matters</h2><div class="doors-row">')
     found = re.findall(
-        r'<div class="door"><h2>([^<]+)</h2><p>([^<]+)</p><div class="actions"><a class="act act-primary" href="([^"]+)">([^<]+)</a></div>'
+        r'<div class="door"><h3>([^<]+)</h3><p class="door-why">([^<]+)</p><p>([^<]+)</p><div class="actions">'
+        r'<a class="act act-primary" href="([^"]+)">([^<]+)</a></div>'
         r'<p class="door-link"><a class="act-link" href="([^"]+)">([^<]+)</a></p></div>', doors)
-    # The button leads where its label leads on every page; the link under it opens the page, as the menu item does.
-    assert found == [
-        ("Building a model?", "Send every checkpoint as you train. We run it on our robots and simulators and show you where it fails.",
-         f"{APP}/start", "Evaluate my model", "/physical-ai-evaluation", "For labs →"),
-        ("Deploying robots?", "We run custom evaluations on your own tasks and objects, and advise you on which model to deploy.",
-         "/contact?topic=deployment", "Talk to us", "/robot-deployment", "For industry →"),
+    assert [(h, button, page) for h, _why, _give, _href, button, page, _label in found] == [
+        ("Building a model?", "Evaluate my model", "/physical-ai-evaluation"),
+        ("Deploying robots?", "Talk to us", "/robot-deployment"),
     ]
-    # The lab door says what a lab gets; it does not repeat the hero line.
-    assert "real robots and in simulation" not in found[0][1]
+    lab, industry = found
+    # The button leads where its label leads on every page.
+    assert lab[3] == f"{APP}/start" and industry[3] == "/contact?topic=deployment"
+    # The lab door names the agent-native platform and where the model runs, and does not repeat the hero line.
+    assert "agent-native" in lab[2] and all(place in lab[2] for place in ("MolmoSpaces", "RoboLab", "real robots"))
+    assert "real robots and in simulation" not in lab[1] + lab[2]
+    # The industry door keeps the results promise of the For industry page.
+    assert "Your results go to you alone." in industry[2]
     # The door links share the style of the PhAIL link under the reel.
     assert ".home .proof-link a, .home .door-link a {" in _css()
-    # Both buttons are `.act` links and both page links `.act-link`, so Plausible counts each click as a CTA click.
     assert ".home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));" in _css()
     assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
+
+
+def test_why_do_i_need_this_is_text_first_and_names_each_part_of_the_data(site: Path) -> None:
+    why = _section(site, "why")
+    assert why.startswith('<section class="block why" id="why"><h2>Why do I need this?</h2><div class="why-text"><p>')
+    assert "<img" not in why and "<video" not in why
+    items = re.findall(r"<li><b>([^<]+)</b>", why)
+    assert items == ["A success rate, and successes per minute of robot time", "A video of every episode",
+                     "How far each episode got, stage by stage", "The robot data"]
+    assert "without owning one" in why and "pay as you go" in why
 
 
 def test_the_founders_evidence_block_left_the_home_page(site: Path) -> None:
@@ -101,7 +115,7 @@ def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price_and_n
     assert _sections(site)[0] == (
         '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
-        'Get an independent, third-party score—plus detailed, actionable data you need to build and deploy with confidence.</p>'
+        'Get an independent score and actionable data to iterate faster and deploy with confidence.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
         '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
         '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p>'
@@ -183,16 +197,17 @@ REEL_CAPTION = ("<figcaption>Four models on one task, on the same Franka arm: Ai
                 "Physical Intelligence π0.5 and Runway Praxis-1.</figcaption>")
 
 
-def test_why_evaluation_matters_is_the_four_model_reel_and_one_link_to_every_run_on_phail(site: Path) -> None:
+def test_the_fair_comparison_is_the_four_model_reel_and_the_phail_counts_with_one_link(site: Path) -> None:
     proof = _section(site, "proof")
-    assert proof.startswith('<section class="block proof" id="proof"><h2>Why evaluation matters</h2>'
-                            '<p class="block-lede">A demo shows the best run. An evaluation shows every run, on video, at real speed.</p>'
-                            '<figure class="run"><video src="/media/home-hero-reel.mp4" poster="/media/home-hero-reel-poster.jpg" '
-                            'muted loop playsinline controls preload="none" ')
+    assert proof.startswith('<section class="block proof" id="proof"><h2>A fair comparison, in the open</h2>'
+                            '<p class="block-lede">Every model runs the same task on the same robot, in random order. ')
+    assert "A demo shows the best run" not in proof
+    assert '<figure class="run"><video src="/media/home-hero-reel.mp4" poster="/media/home-hero-reel-poster.jpg" muted loop playsinline controls preload="none" ' in proof
     assert "Four models on the same task on one Franka arm" in proof
-    assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link"><a href="https://phail.ai" target="_blank" rel="noopener">'
-                          'See every run on PhAIL<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
-    # On a phone the link is one line: short text in body type, the arrow on the same line.
+    assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link">We have already run more than 10,000 episodes '
+                          'of 15 models and compared them with detailed data on PhAIL. <a href="https://phail.ai" target="_blank" rel="noopener">'
+                          'Take a look<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
+    # The link keeps its arrow on its line.
     assert ".home .proof-link a { white-space: nowrap; }" in _css()
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
@@ -313,7 +328,7 @@ def test_the_home_page_names_phail_once_as_proof_and_asks_for_no_submission(site
     main = _main((site / "index.html").read_text())
     assert "benchmark" not in main.lower() and "submit" not in _text(main).lower()
     assert re.findall(r'href="(https://phail\.ai[^"]*)"', main) == ["https://phail.ai"]
-    for name in ("hero", "trusted", "doors", "price"):
+    for name in ("hero", "trusted", "doors", "why", "price"):
         assert "phail" not in _section(site, name).lower(), name
 
 
