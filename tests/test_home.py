@@ -58,8 +58,8 @@ EVALUATE = f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>
 
 
 def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_before_the_price(site: Path) -> None:
-    # What it is, who trusts it, which door is yours, what you get, why it matters, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "how", "proof", "price"]
+    # What it is, who trusts it, which door is yours, why it matters, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "proof", "price"]
 
 
 def test_each_door_has_its_button_and_a_link_to_its_page(site: Path) -> None:
@@ -70,11 +70,13 @@ def test_each_door_has_its_button_and_a_link_to_its_page(site: Path) -> None:
         r'<p class="door-link"><a class="act-link" href="([^"]+)">([^<]+)</a></p></div>', doors)
     # The button leads where its label leads on every page; the link under it opens the page, as the menu item does.
     assert found == [
-        ("Building a model?", "Test it on real robots and in simulation. Get an independent score and the data of every episode.",
+        ("Building a model?", "Send every checkpoint as you train. We run it on our robots and simulators and show you where it fails.",
          f"{APP}/start", "Evaluate my model", "/physical-ai-evaluation", "For labs →"),
         ("Deploying robots?", "We run custom evaluations on your own tasks and objects, and advise you on which model to deploy.",
          "/contact?topic=deployment", "Talk to us", "/robot-deployment", "For industry →"),
     ]
+    # The lab door says what a lab gets; it does not repeat the hero line.
+    assert "real robots and in simulation" not in found[0][1]
     # The door links share the style of the PhAIL link under the reel.
     assert ".home .proof-link a, .home .door-link a {" in _css()
     # Both buttons are `.act` links and both page links `.act-link`, so Plausible counts each click as a CTA click.
@@ -116,21 +118,6 @@ def test_the_first_screen_runs_over_a_muted_film_of_the_lab_that_keeps_the_text_
     assert ".home .hero-film {\n  position: absolute;\n  inset: 0;" in css
     assert "rgba(17, 17, 17, 0.70) 0%" in css
     assert "@media (prefers-reduced-motion: reduce) {\n  .home .hero-film { display: none; }" in css
-
-
-def test_a_report_link_opens_the_report_tab(site: Path) -> None:
-    band = _section(site, "how")
-    assert '<div class="slides tabs" id="report" data-slides>' in band
-    assert '<button type="button" role="tab" data-hash="report">Report</button>' in band
-    js = (ROOT / "theme/positronic/static/js/slides.js").read_text()
-    assert 'location.hash' in js and 'addEventListener("hashchange", openHash)' in js
-
-
-def test_the_tabs_follow_the_tab_pattern_for_keys_and_screen_readers() -> None:
-    js = (ROOT / "theme/positronic/static/js/slides.js").read_text()
-    for part in ('setAttribute("aria-controls"', 'setAttribute("role", "tabpanel")', 'setAttribute("aria-labelledby"',
-                 "ArrowRight:", "ArrowLeft:", "Home:", "End:", "tabIndex", ".inert ="):
-        assert part in js, part
 
 
 def test_a_visitor_can_pause_the_film_behind_the_heading(site: Path) -> None:
@@ -204,7 +191,9 @@ def test_why_evaluation_matters_is_the_four_model_reel_and_one_link_to_every_run
                             'muted loop playsinline controls preload="none" ')
     assert "Four models on the same task on one Franka arm" in proof
     assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link"><a href="https://phail.ai" target="_blank" rel="noopener">'
-                          'See every run on PhAIL, our public leaderboard<span aria-hidden="true"> ↗</span></a></p></section>')
+                          'See every run on PhAIL<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
+    # On a phone the link is one line: short text in body type, the arrow on the same line.
+    assert ".home .proof-link a { white-space: nowrap; }" in _css()
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
         assert (site / "media" / media).is_file(), media
     assert (ROOT / "content/media/home-hero-reel.mp4").stat().st_size < 1_500_000
@@ -241,15 +230,13 @@ def test_the_phail_board_panel_and_its_plugin_are_gone(site: Path) -> None:
     assert not (ROOT / "plugins/phail_board.py").exists() and "toplist" not in _css()
 
 
-def test_what_you_get_is_the_heading_and_the_report_tabs(site: Path) -> None:
-    how = _section(site, "how")
-    assert how.startswith('<section class="block" id="how"><h2>What does an evaluation include?</h2>'
-                          '<p class="block-lede">Robot evaluation at scale becomes an API call.</p>'
-                          '<div class="slides tabs"')
-    assert re.findall(r'<button type="button" role="tab"[^>]*>([^<]+)</button>', how) == ["Robot data", "Score", "Report"]
-    assert how.endswith("</ol></div></section>") and "same day" not in how
-    assert "<figcaption>Granular data on commercially relevant manipulation tasks: how far each episode got, and its time to success.</figcaption>" in how
+def test_the_home_page_shows_no_report_screens_and_names_no_offer_in_a_heading(site: Path) -> None:
+    # The report screens are on For labs; on a phone their small text cannot be read.
     main = _main((site / "index.html").read_text())
+    assert "What does an evaluation include?" not in main and 'id="how"' not in main and "data-slides" not in main
+    assert "slides.js" not in (site / "index.html").read_text()
+    assert not (ROOT / "theme/positronic/static/js/slides.js").exists()
+    assert not list((ROOT / "content/media").glob("home-tab-*")) and ".home .slide" not in _css()
     assert "<pre" not in main and "<code" not in main and "positronic eval" not in main
     # The name of the offer is not a heading.
     assert re.search(r"<h[1-4][^>]*>[^<]*(pay-as-you-go|pay as you go|self-serve)", main, re.IGNORECASE) is None
@@ -326,7 +313,7 @@ def test_the_home_page_names_phail_once_as_proof_and_asks_for_no_submission(site
     main = _main((site / "index.html").read_text())
     assert "benchmark" not in main.lower() and "submit" not in _text(main).lower()
     assert re.findall(r'href="(https://phail\.ai[^"]*)"', main) == ["https://phail.ai"]
-    for name in ("hero", "trusted", "doors", "how", "price"):
+    for name in ("hero", "trusted", "doors", "price"):
         assert "phail" not in _section(site, name).lower(), name
 
 
@@ -412,29 +399,6 @@ def test_labs_is_in_the_sitemap(site: Path) -> None:
     locs = re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
     assert "https://positronic.ro/labs" in locs
     assert "https://positronic.ro/" in locs
-
-
-def test_what_you_get_is_three_report_screens_and_no_second_video(site: Path) -> None:
-    band = _section(site, "how")
-    # The proof reel is the one video on the page; each tab is one screen of the report.
-    assert "<video" not in band
-    images = re.findall(r'<img src="/media/([^"]+)" alt="[^"]+" width="\d+" height="\d+" loading="lazy">', band)
-    assert images == [
-        "home-tab-robot-data.webp",
-        "home-tab-score.webp",
-        "home-tab-report.webp",
-    ]
-    # Each screen is 16:9, so the tab frame keeps one height.
-    for width, height in re.findall(r'<img src="/media/home-tab-[^"]+" alt="[^"]+" width="(\d+)" height="(\d+)"', band):
-        assert int(width) * 9 == int(height) * 16
-    for image in images:
-        assert (ROOT / "content/media" / image).stat().st_size < 80_000
-        assert (site / "media" / image).is_file()
-    assert "slides-prev" not in band and "slides-next" not in band
-    assert "slides.js" in (site / "index.html").read_text()
-    assert (site / "theme/positronic/static/js/slides.js").is_file()
-    # A share link of a run expires after 7 days, so the sample is pictures only.
-    assert "app.positronic.ro" not in band
 
 
 def _css_rules(css: str) -> list[tuple[str, str, int]]:
