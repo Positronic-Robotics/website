@@ -1,4 +1,4 @@
-"""The footer link row of every page ends with the company's accounts that it does not link already, and the home page's Organization JSON-LD lists every account in sameAs."""
+"""The footer link row of every page holds the company's LinkedIn and X accounts, and the home page's Organization JSON-LD lists every account in sameAs."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ ACCOUNTS = [
     ("GitHub", "https://github.com/Positronic-Robotics"),
     ("Discord", "https://discord.gg/PXvBy4NBgv"),
 ]
-# GitHub and Discord are footer links already, so the accounts nav does not repeat them.
-FOOTER_ACCOUNTS = ACCOUNTS[:3]
+# GitHub and Discord are footer links already, and YouTube stays out of the footer: it lists LinkedIn and X only.
+FOOTER_ACCOUNTS = ACCOUNTS[:2]
 
 
 @pytest.fixture(scope="module")
@@ -58,9 +58,9 @@ def test_home_organization_json_ld_lists_the_accounts_in_same_as(site: Path) -> 
     assert organization["sameAs"] == [url for _, url in ACCOUNTS]
 
 
-def test_on_a_phone_the_footer_links_stand_in_two_columns() -> None:
+def test_on_a_phone_the_footer_links_stand_in_three_columns() -> None:
     css = (Path(__file__).resolve().parent.parent / "theme/positronic/static/css/style.css").read_text()
     phone = css[css.index("@media (max-width: 640px) {\n  .site-footer-links a"):]
     phone = phone[: phone.index("\n}\n")]
-    assert "grid-template-columns: repeat(2, minmax(0, max-content));" in phone
+    assert "grid-template-columns: repeat(3, minmax(0, max-content));" in phone
     assert ".site-footer-accounts { display: contents; }" in phone
