@@ -123,11 +123,12 @@ def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) ->
         assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
 
 
-def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site: Path) -> None:
+def test_every_footer_groups_its_links_reading_then_community_then_contact_and_legal(site: Path) -> None:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
-        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
-        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Privacy policy", "Cookie settings"], page
+        links = re.findall(r'class="site-footer-(?:link|account)"(?: [^>]*)?>([^<]+)<', footer)
+        # Three rows of three on a phone: what to read, where we are, how to reach us and the legal links.
+        assert links == ["Blog", "PhAIL paper", "GitHub", "LinkedIn", "X", "Discord", "Contact", "Privacy policy", "Cookie settings"], page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
@@ -260,8 +261,8 @@ def test_pricing_rates_come_from_the_price_list(site: Path) -> None:
 def test_pricing_offers_a_volume_discount_with_no_commitment_word_beside_it(site: Path) -> None:
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
-    assert ("with no sales call and no upfront commitment. "
-            "For large volumes, talk to us about a discount.</p>") in head
+    assert '<p class="hero-lede">Pay only for the episodes you run.</p>' in head
+    assert "A discount for large volumes" in html
     assert "committed spend" not in html
 
 
@@ -310,18 +311,6 @@ def test_a_simulator_with_no_display_name_fails_the_build(tmp_path: Path) -> Non
 
 def test_an_unreadable_price_list_fails_the_build(tmp_path: Path) -> None:
     assert build_site(tmp_path / "out", tmp_path / "missing.json").returncode != 0
-
-
-def test_pricing_works_out_a_real_robot_run_from_the_live_rates(site: Path) -> None:
-    # The fixture's real-robot rates: $10 a run and $10 a minute.
-    html = (site / "pricing.html").read_text()
-    rates = _block(html, r'<section class="band close" id="rates">.*?</section>')
-    assert rates.index("</table>") < rates.index('<p class="pf-example">')
-    assert (
-        '<p class="pf-example">On a real robot, each run costs a fixed $10, plus $10 for each minute the robot works. '
-        "A 2-minute run costs $30, a 3-minute run $40.</p>" in rates
-    )
-    assert "{PRICE_EXAMPLE}" not in html
 
 
 # A name keeps its capitals: the leaderboard, the competition, a partner's product.

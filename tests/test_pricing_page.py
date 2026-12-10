@@ -1,36 +1,25 @@
-"""The Pricing page: the cost of a whole evaluation under the rate table comes from the price list."""
+"""The Pricing page: the rate table comes from the price list, and the calculator works out a whole evaluation."""
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
-from conftest import PRICE_LIST, ROOT, build_site
+from conftest import ROOT, build_site
 
 
-def test_the_whole_evaluation_line_follows_the_price_list(tmp_path: Path) -> None:
+def test_under_the_rate_table_the_pricing_page_has_one_short_footnote(tmp_path: Path) -> None:
     build_site(tmp_path / "out").check_returncode()
     html = (tmp_path / "out" / "pricing.html").read_text()
-    # 100 × ($10 + 2 × $10) on the rig, 100 × ($0.02 + 2 × $0.50) in RoboLab; MolmoSpaces runs on the team's own server only.
-    assert ('<p class="pf-budget">A whole evaluation of 100 episodes of 2 minutes costs $3,000 on a real robot '
-            "and $102 in RoboLab, with the model on our servers.</p>") in html
-
-
-def test_the_whole_evaluation_line_names_only_the_hosted_simulators(tmp_path: Path) -> None:
-    price_list = json.loads(PRICE_LIST.read_text())
-    price_list["sim"].append(
-        {"simulator": "molmospaces", "hosting": "hosted", "price": {"episode_units": 2, "minute_units": 40, "duration_rounding_sec": 10}})
-    source = tmp_path / "pricing.json"
-    source.write_text(json.dumps(price_list))
-    build_site(tmp_path / "out", source).check_returncode()
-    html = (tmp_path / "out" / "pricing.html").read_text()
-    assert "costs $3,000 on a real robot, $102 in RoboLab and $41 in MolmoSpaces, with the model on our servers." in html
+    rates = re.search(r'<section class="band close" id="rates">.*?</section>', html, re.S).group(0)
+    tail = rates[rates.index('id="calculator"'):]
+    assert re.findall(r"<p class=\"pf-note\">([^<]*)</p>", tail) == ["In a simulator, a minute is simulated time."]
+    assert "pf-example" not in html and "pf-budget" not in html and "A whole evaluation of" not in html
 
 
 def test_the_pricing_source_carries_no_price() -> None:
     text = (ROOT / "content/pages/pricing.md").read_text()
-    assert "{PRICE_BUDGET}" in text
+    assert "{PRICE_RATES}" in text
     assert "$" not in text
 
 

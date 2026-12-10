@@ -1015,7 +1015,7 @@ html {
 
 .site-footer-link:hover { color: var(--accent); }
 
-/* The company accounts close the footer link row and look like the other links. */
+/* The company accounts sit in the footer link row and look like the other links. */
 .site-footer-accounts {
   display: flex;
   flex-wrap: wrap;
@@ -1041,10 +1041,17 @@ html {
     min-height: 40px;
   }
 
+  /* On a phone the links stand in three even columns: three short rows, not ragged wraps. */
   .site-footer-links {
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    justify-content: center;
+    justify-items: start;
+    column-gap: 1.25rem;
     row-gap: 0;
   }
+
+  .site-footer-accounts { display: contents; }
 }
 
 /* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */

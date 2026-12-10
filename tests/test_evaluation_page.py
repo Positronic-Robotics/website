@@ -77,7 +77,7 @@ def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
 
 def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode.</p>'
+    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.</p>'
     assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
     assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
@@ -91,7 +91,7 @@ STEPS = [
      "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
      "/docs", "How to send it"),
     ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "Run your evals on real robot arms or in simulation. In simulation, a model runs many more episodes at a lower price. ",
+     "In simulation, a model runs many more episodes at a lower price. ",
      "#support", "Our robots and simulators"),
 ]
 
@@ -156,9 +156,22 @@ def test_step_three_shows_the_stage_chart_of_the_robo_house_deck_with_its_own_nu
     for name in ("runway", "praxis", "mimic", "flux"):
         assert name not in chart.lower(), name
     assert '<div class="hover-tip" aria-live="polite"></div>' in chart
-    assert '<a href="/robo-house-0926/#reach">See the full talk</a></figcaption>' in chart
+    # One short visible line under the chart; the help for the readout is for screen readers only.
+    caption = re.search(r'<figcaption id="stage-chart-caption">(.*?)</figcaption>', chart).group(1)
+    assert caption.startswith('How far each episode got: five public models on a Franka arm, September 2026. '
+                              '<a href="/robo-house-0926/#reach">See the full talk</a><span class="visually-hidden">')
+    assert "Point at the chart" not in caption and "Each line is" not in caption
     assert (site / "theme/positronic/static/js/stage-chart.js").is_file()
     assert "stage-chart.js" in _page(site) and "stage-chart.js" not in (site / "index.html").read_text()
+
+
+def test_on_a_phone_the_open_readout_is_the_legend_of_the_stage_chart() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    phone = css[css.index("@media (max-width: 700px) {\n  .home .stage-chart"):]
+    phone = phone[:phone.index("\n}")]
+    assert ".home .stage-chart .legend { display: none; }" in phone and "display: none; margin-top" not in phone
+    js = (ROOT / "theme/positronic/static/js/stage-chart.js").read_text()
+    assert 'window.matchMedia("(max-width: 700px)")' in js and "if (narrow.matches) return;" in js and "pin();" in js
 
 
 def test_the_old_light_report_screens_are_gone(site: Path) -> None:
