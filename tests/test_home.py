@@ -99,7 +99,7 @@ def test_what_it_is_is_the_question_one_sentence_two_buttons_and_the_price_and_n
     assert _sections(site)[0] == (
         '<section class="hero"><h1>Is your model a <em>top model</em>?</h1>'
         '<p class="hero-lede">Evaluate your physical AI model on real robots and in simulation. '
-        'Get an independent, third-party score and in-depth, actionable data for future improvement.</p>'
+        'Get an independent, third-party score—plus detailed, actionable data you need to build and deploy with confidence.</p>'
         f'<div class="actions actions-even">{EVALUATE}'
         '<a class="act act-ghost" href="/pricing">See pricing</a></div>'
         '<p class="hero-price">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot.</p>'
