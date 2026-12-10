@@ -1040,10 +1040,17 @@ html {
     min-height: 40px;
   }
 
+  /* On a phone the links stand in two even columns, so they do not wrap into ragged rows. */
   .site-footer-links {
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: center;
+    justify-items: start;
+    column-gap: 3rem;
     row-gap: 0;
   }
+
+  .site-footer-accounts { display: contents; }
 }
 
 /* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
