@@ -28,39 +28,75 @@ def _block(html: str, pattern: str) -> str:
 
 
 def _links(block: str) -> list[tuple[str, str]]:
+    block = re.sub(r'<span class="visually-hidden">.*?</span>|<svg.*?</svg>', "", block, flags=re.S)
     return [(text.strip(), href) for href, text in re.findall(r'<a href="([^"]+)"[^>]*>([^<]*)</a>', block)]
 
 
 def test_every_page_has_the_same_menu(site: Path) -> None:
     for page in PAGES:
         html = (site / page).read_text()
-        site_nav = _block(html, r'<nav aria-label="Site">.*?</nav>')
+        site_nav = _block(html, r'<nav aria-label="Site".*?</nav>')
         app_nav = _block(html, r'<nav class="navbar-app".*?</nav>')
         assert _links(site_nav) == [
-            ("How it works", "https://positronic.ro/physical-ai-evaluation"),
+            ("For labs", "https://positronic.ro/physical-ai-evaluation"),
+            ("For industry", "https://positronic.ro/robot-deployment"),
             ("Pricing", "https://positronic.ro/pricing"),
             ("Docs", "https://positronic.ro/docs"),
-            ("Blog", "https://positronic.ro/blog"),
+            ("Leaderboard", "https://phail.ai"),
             ("Contact", "https://positronic.ro/contact"),
+            ("Log in / Sign up", f"{APP}/signin"),
         ], page
-        # The button opens the evaluation page; on that page it opens the check-out.
-        evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        evaluate = f"{APP}/start"
         assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
         assert f'<a href="{APP}/signin" class="navbar-login">Log in / Sign up</a>' in app_nav, page
         assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
 
 
-def test_the_menu_has_no_for_labs_item(site: Path) -> None:
+def test_the_leaderboard_item_leaves_for_phail_ai_in_a_new_tab_with_an_arrow(site: Path) -> None:
     for page in PAGES:
-        header = _block((site / page).read_text(), r'<header class="navbar">.*?</header>')
-        assert "For labs" not in header and "positronic.ro/labs" not in header, page
+        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site".*?</nav>')
+        item = _block(site_nav, r'<a href="https://phail\.ai".*?</a>')
+        assert 'class="navbar-ext" target="_blank" rel="noopener"' in item, page
+        assert '<svg class="ext-icon"' in item and "opens in a new tab" in item, page
 
 
-def test_how_it_works_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
+def test_a_narrow_screen_folds_the_menu_into_one_button(site: Path) -> None:
+    html = (site / "index.html").read_text()
+    header = _block(html, r'<header class="navbar">.*?</header>')
+    assert '<button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu">' in header
+    assert '<nav aria-label="Site" id="site-menu">' in header
+    assert '<html lang="en" class="no-js">' in html and 'classList.replace("no-js", "js")' in html
+    assert "/theme/positronic/static/js/menu.js" in html
+    css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
+    fold = _block(css, r"@media \(max-width: 1099px\) \{.*?\n\}\n")
+    # Without scripts the links stay reachable on their own row; with scripts they open from the button.
+    assert ".no-js .navbar nav[aria-label=\"Site\"]" in fold and ".js .menu-open nav[aria-label=\"Site\"]" in fold
+
+
+def test_the_menu_button_comes_right_before_the_links_it_opens_in_the_tab_order(site: Path) -> None:
+    header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
+    assert header.index('class="navbar-brand"') < header.index('class="navbar-toggle"') < header.index('id="site-menu"') < header.index('class="navbar-app"')
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    fold = _block(css, r"@media \(max-width: 1099px\) \{.*?\n\}\n")
+    # The button still sits at the right end of the bar.
+    assert re.search(r"\.js \.navbar-toggle \{[^}]*order: 1;", fold)
+
+
+def test_the_menu_closes_when_the_focus_leaves_the_bar() -> None:
+    js = (ROOT / "theme/positronic/static/js/menu.js").read_text()
+    assert 'header.addEventListener("focusout"' in js and "header.contains(event.relatedTarget)" in js
+
+
+def test_the_menu_script_opens_closes_and_closes_on_escape() -> None:
+    js = (Path(__file__).parent.parent / "theme/positronic/static/js/menu.js").read_text()
+    assert 'toggle.setAttribute("aria-expanded"' in js and '"menu-open"' in js and 'event.key === "Escape"' in js
+
+
+def test_labs_industry_and_contact_are_current_only_on_their_own_pages(site: Path) -> None:
     for page in PAGES:
-        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site">.*?</nav>')
+        site_nav = _block((site / page).read_text(), r'<nav aria-label="Site".*?</nav>')
         current = re.findall(r'<a href="[^"]+" class="is-current" aria-current="page">([^<]+)</a>', site_nav)
-        assert ("How it works" in current) == (page == "physical-ai-evaluation.html"), page
+        assert ("For labs" in current) == (page == "physical-ai-evaluation.html"), page
         assert ("Contact" in current) == (page == "contact.html"), page
 
 
@@ -152,25 +188,25 @@ GUIDE = "https://github.com/Positronic-Robotics/positronic/blob/main/client/READ
 
 DOCS_SECTIONS = [("quick-start", "Quick start"), ("what-the-agent-does", "What the agent does"), ("full-guide", "Full guide")]
 def test_docs_sections_take_the_label_rail_like_the_other_pages(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
-    assert "docs-nav" not in main and "<h2" not in main
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
+    assert "docs-nav" not in main
     sections = re.findall(
-        r'<section class="band(?: close)?" id="([^"]+)"><div class="rail"><span class="label">([^<]+)'
-        r'<a class="anchor" href="#([^"]+)" aria-label="Link to ([^"]+)">#</a></span></div><div class="col">', main)
+        r'<section class="band(?: close)?" id="([^"]+)"><div class="rail"><h2 class="label">([^<]+)'
+        r'<a class="anchor" href="#([^"]+)" aria-label="Link to ([^"]+)">#</a></h2></div><div class="col">', main)
     assert [(anchor, title) for anchor, title, _, _ in sections] == DOCS_SECTIONS
     assert all(anchor == target and title == label for anchor, title, target, label in sections)
     assert main.count('<section class="band') == len(DOCS_SECTIONS)
 
 
 def test_docs_open_on_the_agent_quick_start(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert main.index('id="quick-start"') < main.index('<div class="prompt">') < main.index('id="what-the-agent-does"')
     assert re.findall(r'<span class="step-verb">([^<]+)</span>', main) == ["1. Sign in", "2. Add credits", "3. Submit"]
     assert "Claude Code, Codex or another coding agent" in main
 
 
 def test_docs_put_get_started_where_the_console_steps_were(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert "Without an agent" not in main
     cta = f'<div class="actions docs-cta"><a class="act act-primary" href="{APP}/start">Get started</a></div>'
     assert main.index("</ol>") < main.index(cta) < main.index('id="full-guide"')
@@ -186,7 +222,7 @@ def test_docs_show_the_console_agent_prompt_with_a_copy_button(site: Path) -> No
 
 
 def test_docs_link_the_full_guide_on_github_and_embed_none_of_it(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert f'<a href="{GUIDE}">client/README.md</a>' in main
     assert "pf-guide" not in main and "Registering" not in main
 
@@ -299,3 +335,58 @@ def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
         html = re.sub(r"</?(?:em|a|b|strong|span|s)\b[^>]*>", "", (site / page).read_text())
         text = PHYSICAL_AI_NAMES.sub("", re.sub(r"<[^>]+>", "\n", html))
         assert not re.search(r"[a-z,][ \t]+Physical AI", text), page
+
+
+BUTTON = re.compile(r'<a\b[^>]*class="(?:act\b[^"]*|navbar-start|page-cta-button)"[^>]*>(.*?)</a>', re.S)
+
+
+def _button_target(tag: str) -> str:
+    href = re.search(r'href="([^"]+)"', tag).group(1)
+    return href.removeprefix("https://positronic.ro").split("?")[0].split("#")[0] or "/"
+
+
+def test_one_button_label_leads_to_one_place_on_every_page(site: Path) -> None:
+    targets: dict[str, set[tuple[str, str]]] = {}
+    for page in sorted(site.glob("*.html")):
+        for match in BUTTON.finditer(page.read_text()):
+            label = re.sub(r"<[^>]+>|\s+", " ", match.group(1)).strip()
+            targets.setdefault(label, set()).add((_button_target(match.group(0)), page.name))
+    assert targets["Evaluate my model"], "no Evaluate my model button"
+    for label, seen in targets.items():
+        assert len({target for target, _ in seen}) == 1, (label, sorted(seen))
+
+
+def test_a_keyboard_user_can_skip_the_menu_to_the_page(site: Path) -> None:
+    for page in PAGES:
+        html = (site / page).read_text()
+        body = html[html.index("<body>"):]
+        assert re.match(r'<body>\s*<a class="skip-link" href="#main">Skip to content</a>', body), page
+        assert '<main id="main">' in body, page
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    assert re.search(r"\.skip-link:focus \{[^}]*top: 0", css)
+
+
+def test_the_pricing_rates_name_their_section_and_keep_their_headers_on_a_phone(site: Path) -> None:
+    main = _block((site / "pricing.html").read_text(), r"<main[^>]*>.*?</main>")
+    assert '<div class="rail"><h2 class="label">Rates</h2></div>' in main
+    css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
+    phone = _block(css, r"@media \(max-width: 560px\) \{.*?\n\}")
+    assert "thead { display: none" not in phone
+    assert re.search(r"\.pf-rates thead \{[^}]*clip: rect\(0 0 0 0\)", phone)
+    assert re.search(r'\.pf-rates td:nth-child\(4\)::after \{ content: "/min"', phone)
+
+
+def test_the_topic_list_shows_an_arrow() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    rule = _block(css, r'\.home \.contact select\[name="topic"\] \{[^}]*\}')
+    assert "appearance: none" in rule and "background-image: url(" in rule and "padding-right:" in rule
+
+
+def test_a_footer_link_is_a_finger_wide_target_on_a_phone() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    assert re.search(r"@media \(max-width: 640px\) \{\s*\.site-footer-links a,\s*\.site-footer-links button \{[^}]*min-height: 40px", css)
+
+
+def test_the_copy_button_selects_the_prompt_when_the_clipboard_refuses() -> None:
+    js = (ROOT / "theme/positronic/static/js/copy.js").read_text()
+    assert "selectAllChildren(source)" in js and "navigator.clipboard ?" in js

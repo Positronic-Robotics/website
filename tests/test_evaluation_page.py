@@ -1,4 +1,4 @@
-"""The How it works page at /physical-ai-evaluation: the method in the first screen, two steps, a real report, public proof and the price line."""
+"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, the scene setup, a real report and the price line."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def _page(site: Path) -> str:
 
 
 def _main(html: str) -> str:
-    match = re.search(r"<main>(.*?)</main>", html, re.DOTALL)
+    match = re.search(r"<main[^>]*>(.*?)</main>", html, re.DOTALL)
     assert match, "no main"
     return match.group(1)
 
@@ -67,20 +67,19 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "trust", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "trust setup", "report", "pay"]
 
 
-def test_the_page_runs_method_steps_support_report_open_board_price(site: Path) -> None:
+def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
-def test_the_first_screen_states_the_method_and_goes_straight_to_the_buttons(site: Path) -> None:
+def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    # The Home first screen sells the result; this one names the method in a short line, then says how.
-    lede = '<p class="hero-lede">Blind runs. Standardized tasks. Compare data, not demos.</p>'
-    assert lede in head
-    assert head.index("</h1>") < head.index(lede) < head.index('<h2 class="method-title">Our method</h2>') < head.index('<ul class="method-points">') < head.index('<div class="actions">')
+    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode.</p>'
+    assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
+    assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
         ("#results", "See a real report"),
@@ -127,7 +126,7 @@ def test_the_support_block_names_each_robot_and_simulator_a_customer_can_pick(si
     assert '<a href="/pricing">Pricing</a>' in support
 
 
-SAMPLES = ["report-sample-episode.webp", "report-sample-summary.webp", "report-sample-successes.webp", "report-sample-replay.webp"]
+SAMPLES = ["report-episode.webp", "report-summary.webp", "report-score.webp", "report-replay.webp"]
 
 
 def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
@@ -136,10 +135,34 @@ def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
-    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["shot-wide", "shot-light", "shot-light", ""]
+    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["stage-chart", "shot-wide", "", "", ""]
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
+
+
+DECK = ROOT / "content/robo-house-0926/index.html"
+
+
+def test_step_three_shows_the_stage_chart_of_the_robo_house_deck_with_its_own_numbers(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    chart = re.search(r'<figure class="stage-chart">.*?</figure>', report, re.S).group(0)
+    assert report.index("report-metrics") < report.index(chart) < report.index('<p class="report-source">')
+    deck_svg = re.search(r'<section id="reach".*?(<svg.*?</svg>)', DECK.read_text(), re.S).group(1)
+    page_svg = re.search(r"<svg.*?</svg>", chart, re.S).group(0)
+    assert page_svg == deck_svg.replace('role="img"', 'tabindex="0" role="img" aria-describedby="stage-chart-caption"', 1)
+    for model in ("Cosmos3 nano", "GR00T N1.7", "MolmoAct2 (3 cam)", "Galaxea G0.5", "π0.5"):
+        assert f"{model} — " in chart, model
+    for name in ("runway", "praxis", "mimic", "flux"):
+        assert name not in chart.lower(), name
+    assert '<div class="hover-tip" aria-live="polite"></div>' in chart
+    assert '<a href="/robo-house-0926/#reach">See the full talk</a></figcaption>' in chart
+    assert (site / "theme/positronic/static/js/stage-chart.js").is_file()
+    assert "stage-chart.js" in _page(site) and "stage-chart.js" not in (site / "index.html").read_text()
+
+
+def test_the_old_light_report_screens_are_gone(site: Path) -> None:
+    assert not list((site / "media").glob("report-sample-*")), "the dark screens replace the light ones"
 
 
 PHAIL_MODELS = {
@@ -149,17 +172,10 @@ PHAIL_MODELS = {
 }
 
 
-def test_the_open_board_block_links_each_ranked_company(site: Path) -> None:
+def test_the_page_pitches_no_leaderboard_and_lists_no_other_models(site: Path) -> None:
     main = _main(_page(site))
-    board = _section(main, "trust")
-    assert board.startswith('<section class="trust" id="open"><h2>Open evaluation for the whole field</h2>')
-    assert "with Nebius and Toloka as partners" in board
-    links = re.findall(r'<a href="https://phail\.ai/model/([^"]+)">([^<]+)</a>', board)
-    assert [(name, slug) for slug, name in links] == list(PHAIL_MODELS.items())
-    assert f'<a href="{PAPER}">PhAIL paper</a>' in board and f'<a href="{GITHUB}">GitHub</a>' in board
-    assert '<a class="act act-ghost" href="https://phail.ai">See the PhAIL leaderboard</a>' in board
-    assert "See every run for yourself" not in main
-    assert main.index('class="trust"') < main.index('class="pay"')
+    assert "phail.ai/model/" not in main and "Open evaluation for the whole field" not in main
+    assert "See the PhAIL leaderboard" not in main and "submit" not in _text(main).lower()
 
 
 def test_the_method_links_are_the_footer_links(site: Path) -> None:
@@ -256,17 +272,38 @@ def test_the_site_has_no_about_page_to_repeat_the_method(site: Path) -> None:
     assert not (site / "about.html").exists()
 
 
-def test_the_method_opens_on_standardized_tasks_for_every_model(site: Path) -> None:
+def test_the_page_sells_no_method_and_no_blind_runs(site: Path) -> None:
     main = _main(_page(site))
-    method = _section(main, "page-head page-head-strong")
-    assert '<section class="page-head page-head-strong" id="method">' in main
-    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same tasks for every model.", "The operator does not know the model.", "Scoring fixed in advance."]
-    text = _text(main)
-    # The subtext names the blind runs and the standardized tasks once; the method says how, in other words.
-    assert text.lower().count("blind") == 1 and text.lower().count("standardized") == 1
-    # The first screen says "data, not demos" once, and the close does not say it again.
-    assert text.count("not demos") == 1 and "claims" not in text
-    assert "We met at Google" not in main
+    text = _text(main).lower()
+    assert 'id="method"' not in main and "our method" not in text and "phail paper" not in text
+    for claim in ("blind", "standardized", "does not know the model", "same robot", "same objects", "not demos"):
+        assert claim not in text, claim
+
+
+def test_the_scene_setup_sits_between_the_run_and_the_report(site: Path) -> None:
+    main = _main(_page(site))
+    setup = _section(main, "trust setup")
+    assert setup.startswith('<section class="trust setup" id="setup"><h2>You choose the scenes</h2>')
+    assert "randomized scenes" in setup and "camera positions and clutter" in setup and "set each parameter yourself" in setup
+    assert main.index('class="support"') < main.index('class="trust setup"') < main.index('class="report"')
+
+
+def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    metrics = re.search(r'<ul class="report-metrics">(.*?)</ul>', report, re.S)
+    assert metrics
+    assert re.findall(r"<li>([^<]+)</li>", metrics.group(1)) == [
+        "The success rate of each model",
+        "Successes per minute of robot time",
+        "How each episode ended: success, failure, timeout or safety stop",
+        "How far each episode got, and how long it took",
+        "A replay of each episode from every camera, with the robot data",
+    ]
+    assert report.index("report-metrics") < report.index("report-samples")
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    phone = ".home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }"
+    # The phone rule must come after the two-column base rule, or the base rule wins on a phone.
+    assert css.index(".home .report .report-metrics { list-style: none;") < css.index(phone)
 
 
 def test_the_report_captions_do_not_repeat_the_home_captions(site: Path) -> None:
