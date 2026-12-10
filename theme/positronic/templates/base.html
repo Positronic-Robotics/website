@@ -18,8 +18,8 @@
   {% set head_path = INDEX_URL %}
   {% set og_type = 'website' %}
 {% endif %}
-{# "Evaluate my model" opens the evaluation page; that page ends with the check-out. #}
-{% set evaluate_url = APP_URL ~ '/start' if section == 'physical-ai-evaluation' else SITEURL ~ '/physical-ai-evaluation' %}
+{# Every "Evaluate my model" button opens the check-out. #}
+{% set evaluate_url = APP_URL ~ '/start' %}
 {% set canonical = ABSOLUTE_BASE_URL ~ '/' ~ head_path %}
 {% set site_icon = ABSOLUTE_BASE_URL ~ '/icon-512.png' %}
 <html lang="{{ DEFAULT_LANG | default('en') }}" class="no-js">

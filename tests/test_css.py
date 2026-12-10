@@ -57,3 +57,17 @@ def test_every_block_keeps_the_logo_margin_on_a_phone() -> None:
     assert "padding-left: 16px; padding-right: 16px;" in last
     for block in (".home .page-head", ".home .band", ".home .flow", ".home .trust", ".home .report", ".home .support", ".home .pay", ".home .cards"):
         assert block in last, block
+
+
+def _rules(css: str) -> list[tuple[str, str]]:
+    return [(sel.strip(), body) for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", _strip_comments(css))]
+
+
+@pytest.mark.parametrize("path", CSS, ids=lambda p: p.name)
+def test_a_link_that_changes_its_fill_in_a_state_sets_its_text_colour_too(path: Path) -> None:
+    # The base a:hover turns link text lime, so a filled button that names no colour in its state rule goes lime on lime.
+    for selector, body in _rules(path.read_text()):
+        if not re.search(r":(hover|focus|focus-visible|active)\b", selector):
+            continue
+        if re.search(r"(^|;)\s*background(-color)?\s*:", body):
+            assert re.search(r"(^|;)\s*color\s*:", body), f"{path.name}: {selector}"

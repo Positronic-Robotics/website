@@ -930,9 +930,17 @@ html {
   transition: background-color 0.15s, border-color 0.15s;
 }
 
-.page-cta-button:hover {
+.page-cta-button:hover,
+.page-cta-button:active {
   background: #c3f065;
   border-color: #c3f065;
+  color: #0d1005;
+}
+
+.page-cta-button:focus-visible {
+  color: #0d1005;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .page-cta-text {
@@ -1092,14 +1100,14 @@ html {
   cursor: pointer;
 }
 
-.consent-button:hover { background: var(--accent-soft); }
+.consent-button:hover { background: var(--accent-soft); color: var(--accent); }
 
 .consent-accept {
   background: var(--accent);
   color: #111111;
 }
 
-.consent-accept:hover { background: #ffffff; border-color: #ffffff; }
+.consent-accept:hover { background: #ffffff; border-color: #ffffff; color: #111111; }
 
 @media (max-width: 640px) {
   .consent {

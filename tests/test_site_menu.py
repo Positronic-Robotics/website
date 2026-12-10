@@ -46,8 +46,7 @@ def test_every_page_has_the_same_menu(site: Path) -> None:
             ("Contact", "https://positronic.ro/contact"),
             ("Log in / Sign up", f"{APP}/signin"),
         ], page
-        # The button opens the evaluation page; on that page it opens the check-out.
-        evaluate = f"{APP}/start" if page == "physical-ai-evaluation.html" else "https://positronic.ro/physical-ai-evaluation"
+        evaluate = f"{APP}/start"
         assert _links(app_nav) == [("Log in / Sign up", f"{APP}/signin"), ("Evaluate my model", evaluate)], page
         assert f'<a href="{APP}/signin" class="navbar-login">Log in / Sign up</a>' in app_nav, page
         assert f'<a href="{evaluate}" class="navbar-start">Evaluate my model</a>' in app_nav, page
@@ -322,3 +321,22 @@ def test_physical_ai_is_lower_case_inside_a_sentence(site: Path) -> None:
         html = re.sub(r"</?(?:em|a|b|strong|span|s)\b[^>]*>", "", (site / page).read_text())
         text = PHYSICAL_AI_NAMES.sub("", re.sub(r"<[^>]+>", "\n", html))
         assert not re.search(r"[a-z,][ \t]+Physical AI", text), page
+
+
+BUTTON = re.compile(r'<a\b[^>]*class="(?:act\b[^"]*|navbar-start|page-cta-button)"[^>]*>(.*?)</a>', re.S)
+
+
+def _button_target(tag: str) -> str:
+    href = re.search(r'href="([^"]+)"', tag).group(1)
+    return href.removeprefix("https://positronic.ro").split("?")[0].split("#")[0] or "/"
+
+
+def test_one_button_label_leads_to_one_place_on_every_page(site: Path) -> None:
+    targets: dict[str, set[tuple[str, str]]] = {}
+    for page in sorted(site.glob("*.html")):
+        for match in BUTTON.finditer(page.read_text()):
+            label = re.sub(r"<[^>]+>|\s+", " ", match.group(1)).strip()
+            targets.setdefault(label, set()).add((_button_target(match.group(0)), page.name))
+    assert targets["Evaluate my model"], "no Evaluate my model button"
+    for label, seen in targets.items():
+        assert len({target for target, _ in seen}) == 1, (label, sorted(seen))
