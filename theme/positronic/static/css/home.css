@@ -17,6 +17,9 @@
   padding: 0 0 140px;
 }
 
+/* The closing "Evaluate my model" band has its own padding and rule, so the page above it ends with a short gap. */
+main:has(+ .page-cta) .home { padding-bottom: 40px; }
+
 /* One grid for the whole page: a label rail, then the reading column.
    Every band opts into it, so the labels line up down the page. */
 .home .band {
@@ -359,18 +362,6 @@
 .home .contact-founders-note { margin: 14px 0 0; max-width: 62ch; font-size: 0.92rem; line-height: 1.5; color: #aab2a0; }
 @media (max-width: 760px) { .home .contact-founders ul { grid-template-columns: 1fr; } }
 
-.home .footer-links {
-  font-family: var(--mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
-  color: #cdd2c4;
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-}
-.home .footer-links a { color: #dfe6d2; font-weight: 400; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.35); }
-.home .footer-links a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
 
 /* ---- A page that opens on a statement rather than the hero ---------------- */
 
@@ -726,15 +717,16 @@
 .home .stage-chart .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
 .home .stage-chart figcaption { margin-top: 14px; font-size: 0.92rem; line-height: 1.55; color: #aab2a0; }
 .home .stage-chart figcaption a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-/* On a phone the chart scrolls sideways in its box with larger labels, and the readout sits under it. */
+/* On a phone the chart scrolls sideways in its box with larger labels. The readout sits under it, stays open,
+   and names each model with its colour, so the legend is hidden. */
 @media (max-width: 700px) {
   .home .stage-chart { padding: 14px 10px; }
   .home .stage-chart .ramp-plot { padding-left: 10px; }
   .home .stage-chart svg { min-width: 640px; overflow: visible; }
   .home .stage-chart .ramp-rung { font-size: 18px; }
   .home .stage-chart .ramp-tick { font-size: 16px; }
-  .home .stage-chart .hover-tip { position: static; display: none; margin-top: 10px; padding: 6px 8px; font-size: 10.5px; }
-  .home .stage-chart .hover-tip.is-open { display: block; }
+  .home .stage-chart .hover-tip { position: static; margin-top: 10px; padding: 6px 8px; font-size: 10.5px; }
+  .home .stage-chart .legend { display: none; }
   .home .stage-chart .hover-tip span { flex-wrap: wrap; }
   .home .stage-chart .hover-tip span { gap: 5px; }
   .home .stage-chart .hover-tip strong { padding-left: 4px; }
