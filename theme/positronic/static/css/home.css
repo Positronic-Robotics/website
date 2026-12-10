@@ -47,6 +47,8 @@
   position: relative;
 }
 
+.home h2.label { line-height: normal; text-wrap: wrap; }
+
 .home .label::before {
   content: "";
   position: absolute;
@@ -280,7 +282,9 @@
 .home .contact textarea:focus { outline: none; border-color: var(--accent, #b1e74f); }
 .home .contact input[name="email"] { flex: 1 1 100%; }
 /* The topic list: a full row above the rest; "Welcome credits" opens two more fields under it. */
-.home .contact select[name="topic"] { flex: 1 1 100%; appearance: none; cursor: pointer; }
+.home .contact select[name="topic"] { flex: 1 1 100%; appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b1e74f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; }
 .home .contact select:focus { outline: none; border-color: var(--accent, #b1e74f); }
 .home .contact-credits { flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; }
 .home .contact-credits[hidden] { display: none; }
@@ -723,6 +727,52 @@
 .home .trust p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .trust p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
 .home .trust .actions { margin-top: 22px; }
+
+/* The stage chart of the Robo House deck (robo-house-0926/charts.css), in the deck's dark palette. */
+.home .stage-chart { max-width: 920px; margin: 32px 0 0; padding: 20px 22px 18px; border: 1px solid var(--hair); border-radius: 10px; background: #0f110d; }
+.home .stage-chart .ramp { position: relative; }
+.home .stage-chart .ramp-plot { overflow-x: auto; }
+.home .stage-chart svg { display: block; width: 100%; height: auto; }
+.home .stage-chart svg:focus { outline: none; }
+.home .stage-chart svg:focus-visible { outline: 2px solid var(--accent, #b1e74f); outline-offset: 4px; border-radius: 4px; }
+.home .stage-chart .ramp-grid { stroke: #2c2c2a; stroke-width: 1; }
+.home .stage-chart .ramp-tick { fill: #898781; font-size: 11px; font-variant-numeric: tabular-nums; }
+.home .stage-chart .ramp-rung { fill: #c3c2b7; font-size: 12px; }
+.home .stage-chart .ramp-band { fill: currentColor; stroke: none; opacity: 0.14; }
+.home .stage-chart .ramp-line { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.home .stage-chart .ramp-dot { fill: currentColor; }
+.home .stage-chart .reach-1 { color: #3987e5; }
+.home .stage-chart .reach-2 { color: #e8a34e; }
+.home .stage-chart .reach-3 { color: #a98ae8; }
+.home .stage-chart .reach-4 { color: #38b0aa; }
+.home .stage-chart .reach-5 { color: #e074ac; }
+.home .stage-chart .hover-rule { stroke: #ffffff; stroke-width: 1; opacity: 0; pointer-events: none; }
+.home .stage-chart .hover-tip { position: absolute; top: 8px; opacity: 0; pointer-events: none; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+  background: #1a1a19; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); font-size: 12px; line-height: 1.45; color: #ffffff; white-space: nowrap; }
+.home .stage-chart .hover-tip.is-open { opacity: 1; }
+.home .stage-chart .hover-tip b { display: block; margin-bottom: 2px; }
+.home .stage-chart .hover-tip span { display: flex; align-items: center; gap: 7px; }
+.home .stage-chart .hover-tip em { font-style: normal; }
+.home .stage-chart .hover-tip strong { margin-left: auto; padding-left: 10px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.home .stage-chart .hover-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.home .stage-chart .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 12px; color: #c3c2b7; }
+.home .stage-chart .legend span { display: flex; align-items: center; gap: 7px; }
+.home .stage-chart .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.home .stage-chart figcaption { margin-top: 14px; font-size: 0.92rem; line-height: 1.55; color: #aab2a0; }
+.home .stage-chart figcaption a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* On a phone the chart scrolls sideways in its box with larger labels, and the readout sits under it. */
+@media (max-width: 700px) {
+  .home .stage-chart { padding: 14px 10px; }
+  .home .stage-chart .ramp-plot { padding-left: 10px; }
+  .home .stage-chart svg { min-width: 640px; overflow: visible; }
+  .home .stage-chart .ramp-rung { font-size: 18px; }
+  .home .stage-chart .ramp-tick { font-size: 16px; }
+  .home .stage-chart .hover-tip { position: static; display: none; margin-top: 10px; padding: 6px 8px; font-size: 10.5px; }
+  .home .stage-chart .hover-tip.is-open { display: block; }
+  .home .stage-chart .hover-tip span { flex-wrap: wrap; }
+  .home .stage-chart .hover-tip span { gap: 5px; }
+  .home .stage-chart .hover-tip strong { padding-left: 4px; }
+}
 
 /* "You choose the scenes" sits between the run and the report on the labs page. */
 .home .setup { margin-top: 80px; }

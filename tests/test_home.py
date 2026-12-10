@@ -23,7 +23,7 @@ def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def _main(html: str) -> str:
-    match = re.search(r"<main>(.*?)</main>", html, re.DOTALL)
+    match = re.search(r"<main[^>]*>(.*?)</main>", html, re.DOTALL)
     assert match, "no main"
     return match.group(1)
 
