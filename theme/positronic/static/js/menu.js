@@ -16,6 +16,9 @@
       toggle.focus();
     }
   });
+  header.addEventListener("focusout", function (event) {
+    if (header.classList.contains("menu-open") && !header.contains(event.relatedTarget)) setOpen(false);
+  });
   header.querySelector("#site-menu").addEventListener("click", function (event) {
     if (event.target.closest("a")) setOpen(false);
   });

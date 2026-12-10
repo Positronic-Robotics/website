@@ -47,6 +47,8 @@
   position: relative;
 }
 
+.home h2.label { line-height: normal; text-wrap: wrap; }
+
 .home .label::before {
   content: "";
   position: absolute;
@@ -273,7 +275,9 @@
 .home .contact textarea:focus { outline: none; border-color: var(--accent, #b1e74f); }
 .home .contact input[name="email"] { flex: 1 1 100%; }
 /* The topic list: a full row above the rest; "Welcome credits" opens two more fields under it. */
-.home .contact select[name="topic"] { flex: 1 1 100%; appearance: none; cursor: pointer; }
+.home .contact select[name="topic"] { flex: 1 1 100%; appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b1e74f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; }
 .home .contact select:focus { outline: none; border-color: var(--accent, #b1e74f); }
 .home .contact-credits { flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; }
 .home .contact-credits[hidden] { display: none; }

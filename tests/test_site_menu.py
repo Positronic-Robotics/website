@@ -73,6 +73,20 @@ def test_a_narrow_screen_folds_the_menu_into_one_button(site: Path) -> None:
     assert ".no-js .navbar nav[aria-label=\"Site\"]" in fold and ".js .menu-open nav[aria-label=\"Site\"]" in fold
 
 
+def test_the_menu_button_comes_right_before_the_links_it_opens_in_the_tab_order(site: Path) -> None:
+    header = _block((site / "index.html").read_text(), r'<header class="navbar">.*?</header>')
+    assert header.index('class="navbar-brand"') < header.index('class="navbar-toggle"') < header.index('id="site-menu"') < header.index('class="navbar-app"')
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    fold = _block(css, r"@media \(max-width: 1099px\) \{.*?\n\}\n")
+    # The button still sits at the right end of the bar.
+    assert re.search(r"\.js \.navbar-toggle \{[^}]*order: 1;", fold)
+
+
+def test_the_menu_closes_when_the_focus_leaves_the_bar() -> None:
+    js = (ROOT / "theme/positronic/static/js/menu.js").read_text()
+    assert 'header.addEventListener("focusout"' in js and "header.contains(event.relatedTarget)" in js
+
+
 def test_the_menu_script_opens_closes_and_closes_on_escape() -> None:
     js = (Path(__file__).parent.parent / "theme/positronic/static/js/menu.js").read_text()
     assert 'toggle.setAttribute("aria-expanded"' in js and '"menu-open"' in js and 'event.key === "Escape"' in js
@@ -174,25 +188,25 @@ GUIDE = "https://github.com/Positronic-Robotics/positronic/blob/main/client/READ
 
 DOCS_SECTIONS = [("quick-start", "Quick start"), ("what-the-agent-does", "What the agent does"), ("full-guide", "Full guide")]
 def test_docs_sections_take_the_label_rail_like_the_other_pages(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
-    assert "docs-nav" not in main and "<h2" not in main
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
+    assert "docs-nav" not in main
     sections = re.findall(
-        r'<section class="band(?: close)?" id="([^"]+)"><div class="rail"><span class="label">([^<]+)'
-        r'<a class="anchor" href="#([^"]+)" aria-label="Link to ([^"]+)">#</a></span></div><div class="col">', main)
+        r'<section class="band(?: close)?" id="([^"]+)"><div class="rail"><h2 class="label">([^<]+)'
+        r'<a class="anchor" href="#([^"]+)" aria-label="Link to ([^"]+)">#</a></h2></div><div class="col">', main)
     assert [(anchor, title) for anchor, title, _, _ in sections] == DOCS_SECTIONS
     assert all(anchor == target and title == label for anchor, title, target, label in sections)
     assert main.count('<section class="band') == len(DOCS_SECTIONS)
 
 
 def test_docs_open_on_the_agent_quick_start(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert main.index('id="quick-start"') < main.index('<div class="prompt">') < main.index('id="what-the-agent-does"')
     assert re.findall(r'<span class="step-verb">([^<]+)</span>', main) == ["1. Sign in", "2. Add credits", "3. Submit"]
     assert "Claude Code, Codex or another coding agent" in main
 
 
 def test_docs_put_get_started_where_the_console_steps_were(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert "Without an agent" not in main
     cta = f'<div class="actions docs-cta"><a class="act act-primary" href="{APP}/start">Get started</a></div>'
     assert main.index("</ol>") < main.index(cta) < main.index('id="full-guide"')
@@ -208,7 +222,7 @@ def test_docs_show_the_console_agent_prompt_with_a_copy_button(site: Path) -> No
 
 
 def test_docs_link_the_full_guide_on_github_and_embed_none_of_it(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main>.*?</main>")
+    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
     assert f'<a href="{GUIDE}">client/README.md</a>' in main
     assert "pf-guide" not in main and "Registering" not in main
 
@@ -340,3 +354,39 @@ def test_one_button_label_leads_to_one_place_on_every_page(site: Path) -> None:
     assert targets["Evaluate my model"], "no Evaluate my model button"
     for label, seen in targets.items():
         assert len({target for target, _ in seen}) == 1, (label, sorted(seen))
+
+
+def test_a_keyboard_user_can_skip_the_menu_to_the_page(site: Path) -> None:
+    for page in PAGES:
+        html = (site / page).read_text()
+        body = html[html.index("<body>"):]
+        assert re.match(r'<body>\s*<a class="skip-link" href="#main">Skip to content</a>', body), page
+        assert '<main id="main">' in body, page
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    assert re.search(r"\.skip-link:focus \{[^}]*top: 0", css)
+
+
+def test_the_pricing_rates_name_their_section_and_keep_their_headers_on_a_phone(site: Path) -> None:
+    main = _block((site / "pricing.html").read_text(), r"<main[^>]*>.*?</main>")
+    assert '<div class="rail"><h2 class="label">Rates</h2></div>' in main
+    css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
+    phone = _block(css, r"@media \(max-width: 560px\) \{.*?\n\}")
+    assert "thead { display: none" not in phone
+    assert re.search(r"\.pf-rates thead \{[^}]*clip: rect\(0 0 0 0\)", phone)
+    assert re.search(r'\.pf-rates td:nth-child\(4\)::after \{ content: "/min"', phone)
+
+
+def test_the_topic_list_shows_an_arrow() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    rule = _block(css, r'\.home \.contact select\[name="topic"\] \{[^}]*\}')
+    assert "appearance: none" in rule and "background-image: url(" in rule and "padding-right:" in rule
+
+
+def test_a_footer_link_is_a_finger_wide_target_on_a_phone() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    assert re.search(r"@media \(max-width: 640px\) \{\s*\.site-footer-links a,\s*\.site-footer-links button \{[^}]*min-height: 40px", css)
+
+
+def test_the_copy_button_selects_the_prompt_when_the_clipboard_refuses() -> None:
+    js = (ROOT / "theme/positronic/static/js/copy.js").read_text()
+    assert "selectAllChildren(source)" in js and "navigator.clipboard ?" in js
