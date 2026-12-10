@@ -280,6 +280,10 @@ def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
         "A replay of each episode from every camera, with the robot data",
     ]
     assert report.index("report-metrics") < report.index("report-samples")
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    phone = ".home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }"
+    # The phone rule must come after the two-column base rule, or the base rule wins on a phone.
+    assert css.index(".home .report .report-metrics { list-style: none;") < css.index(phone)
 
 
 def test_the_report_captions_do_not_repeat_the_home_captions(site: Path) -> None:
