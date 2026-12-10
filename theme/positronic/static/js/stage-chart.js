@@ -10,7 +10,12 @@
     var colors = Array.prototype.map.call(svg.querySelectorAll('g[class^="reach-"]'), function (g) { return getComputedStyle(g).color; });
     var last = data.rungs.length - 1;
     var current = null;
-    var clear = function () { current = null; rule.style.opacity = 0; tip.classList.remove("is-open"); };
+    // On a phone the readout stays open under the chart and is its legend.
+    var narrow = window.matchMedia("(max-width: 700px)");
+    var clear = function () {
+      if (narrow.matches) return;
+      current = null; rule.style.opacity = 0; tip.classList.remove("is-open");
+    };
     var show = function (rung) {
       current = rung;
       var x = 52 + 922 * rung / last;
@@ -46,7 +51,9 @@
       event.preventDefault();
       show(Math.max(0, Math.min(last, (current === null ? 0 : current + step))));
     });
-    // A tap outside the chart closes the readout on a phone.
     document.addEventListener("pointerdown", function (event) { if (!figure.contains(event.target) && current !== null) clear(); });
+    var pin = function () { if (narrow.matches && current === null) show(last); };
+    narrow.addEventListener("change", function () { if (narrow.matches) pin(); else clear(); });
+    pin();
   });
 })();

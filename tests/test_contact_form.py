@@ -185,3 +185,11 @@ def test_the_contact_page_shows_the_two_founders_their_backing_and_the_lab(site:
         assert f'src="/theme/positronic/static/img/{face}"' in row.group(0)
         assert (Path(__file__).parents[1] / "theme/positronic/static/img" / face).is_file(), face
     assert html.index('id="contact-form"') < html.index('class="contact-founders"')
+
+
+def test_the_contact_page_ends_at_the_founders_and_the_closing_band_follows_with_a_short_gap(site: Path) -> None:
+    html = (site / "contact.html").read_text()
+    main = html[html.index('<main id="main">'):html.index("</main>")]
+    assert 'class="footer-links"' not in main
+    css = (ROOT / "theme" / "positronic" / "static" / "css" / "home.css").read_text()
+    assert "main:has(+ .page-cta) .home { padding-bottom: 40px; }" in css

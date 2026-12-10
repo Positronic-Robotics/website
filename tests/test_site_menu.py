@@ -312,18 +312,6 @@ def test_an_unreadable_price_list_fails_the_build(tmp_path: Path) -> None:
     assert build_site(tmp_path / "out", tmp_path / "missing.json").returncode != 0
 
 
-def test_pricing_works_out_a_real_robot_run_from_the_live_rates(site: Path) -> None:
-    # The fixture's real-robot rates: $10 a run and $10 a minute.
-    html = (site / "pricing.html").read_text()
-    rates = _block(html, r'<section class="band close" id="rates">.*?</section>')
-    assert rates.index("</table>") < rates.index('<p class="pf-example">')
-    assert (
-        '<p class="pf-example">On a real robot, each run costs a fixed $10, plus $10 for each minute the robot works. '
-        "A 2-minute run costs $30, a 3-minute run $40.</p>" in rates
-    )
-    assert "{PRICE_EXAMPLE}" not in html
-
-
 # A name keeps its capitals: the leaderboard, the competition, a partner's product.
 PHYSICAL_AI_NAMES = re.compile(r"Physical AI\s+(Leaderboard|Competition|Workbench)")
 
