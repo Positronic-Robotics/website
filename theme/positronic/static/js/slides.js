@@ -9,6 +9,27 @@
     var prev = box.querySelector(".slides-prev");
     var next = box.querySelector(".slides-next");
     var current = 0;
+    var tabs = dots.length && dots[0].getAttribute("role") === "tab";
+
+    // Tabs: each tab names its panel, and only the panel on show is in the reading and focus order.
+    if (tabs) {
+      var base = box.id || "slides";
+      dots.forEach(function (dot, i) {
+        var slide = slides[i];
+        dot.id = dot.id || base + "-tab-" + i;
+        slide.id = slide.id || base + "-panel-" + i;
+        dot.setAttribute("aria-controls", slide.id);
+        slide.setAttribute("role", "tabpanel");
+        slide.setAttribute("aria-labelledby", dot.id);
+        dot.addEventListener("keydown", function (event) {
+          var to = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: dots.length - 1}[event.key];
+          if (to === undefined) return;
+          event.preventDefault();
+          show(to);
+          dots[current].focus();
+        });
+      });
+    }
 
     function show(index, smooth) {
       current = (index + slides.length) % slides.length;
@@ -19,7 +40,11 @@
     function mark(index) {
       dots.forEach(function (dot, i) {
         dot.setAttribute("aria-current", i === index ? "true" : "false");
-        if (dot.getAttribute("role") === "tab") { dot.setAttribute("aria-selected", i === index ? "true" : "false"); }
+        if (tabs) {
+          dot.setAttribute("aria-selected", i === index ? "true" : "false");
+          dot.tabIndex = i === index ? 0 : -1;
+          slides[i].inert = i !== index;
+        }
       });
     }
 
