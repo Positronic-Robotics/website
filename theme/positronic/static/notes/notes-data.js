@@ -46,7 +46,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-cta",
   "before": "A page ends with the text and no next step.",
   "why": "A visitor who has read the page has to look for what to do next.",
-  "now": "Pricing, Contact, Docs and the blog end with an “Evaluate my model” button and “No sales call, no upfront commitment.” The contact form and hi@positronic.ro are one line below. On every page, “Evaluate my model” opens the check-out, and its text stays readable when a visitor points at it, taps it or reaches it with the Tab key."
+  "now": "Pricing, Contact, Docs and the blog end with an “Evaluate my model” button and “No sales call, no upfront commitment.” Except on Contact itself, the contact form and hi@positronic.ro are one line below. On every page, “Evaluate my model” opens the check-out, and its text stays readable when a visitor points at it, taps it or reaches it with the Tab key."
  },
  {
   "id": "footer",
@@ -56,7 +56,7 @@ window.LAUNCH_NOTES = [
   "target": "footer.site-footer",
   "before": "The footer has only the PhAIL paper, the privacy policy and the cookie settings.",
   "why": "Discord, GitHub, the blog and our social accounts are hard to find. Google and AI assistants cannot connect the site to our accounts.",
-  "now": "The “Keep in touch” sign-up for our news sits on top, in a lime-edged band, so a visitor sees it. Under it, one centred line holds every link: Discord, the PhAIL paper, GitHub, the blog, Contact, the privacy policy, the cookie settings, and our accounts on LinkedIn, X and YouTube."
+  "now": "The “Keep in touch” sign-up for our news sits on top, in a lime-edged band, so a visitor sees it. Under it, the links stand in three groups: the blog, the PhAIL paper and GitHub; our accounts on LinkedIn and X, and Discord; Contact, the privacy policy and the cookie settings. On a phone, the groups are three short rows, so the footer stays small."
  },
  {
   "id": "home-newbar",
@@ -76,7 +76,7 @@ window.LAUNCH_NOTES = [
   "target": "section.hero h1",
   "before": "The first screen says “Test your physical AI on real robots and in sim”, with the buttons “Get started” and “Talk to us”.",
   "why": "It does not show a real robot, does not say why to trust the result, and the price is far down the page. “Talk to us” beside the main button pulls buyers toward a sales talk.",
-  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent, third-party score—plus detailed, actionable data you need to build and deploy with confidence.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.” The first screen sells the evaluation only; the public leaderboard comes lower, as proof. On a phone the film is a lighter version, 0.6 MB in place of 1.0 MB, so it starts sooner on a slow mobile link."
+  "now": "The first screen runs over a muted film of our robot arms in the lab, so a visitor sees real robots at once. The heading asks “Is your model a top model?”. The line under it: “Evaluate your physical AI model on real robots and in simulation. Get an independent score and actionable data to iterate faster and deploy with confidence.” The buttons are “Evaluate my model” and “See pricing”. Under them, the price from the live price list: “Pay as you go: from $0.08 an episode in simulation, $12 on a real robot.” The first screen sells the evaluation only; the public leaderboard comes lower, as proof. On a phone the film is a lighter version, 0.6 MB in place of 1.0 MB, so it starts sooner on a slow mobile link."
  },
  {
   "id": "home-trust",
@@ -96,7 +96,7 @@ window.LAUNCH_NOTES = [
   "target": "#doors",
   "before": "Every button on the home page leads to the offer for teams that build models. A company that deploys robots finds nothing for its question.",
   "why": "Two kinds of buyers visit: teams that build a model and want a score, and companies that must choose a model to deploy. One path for both loses the second group.",
-  "now": "Two doors under the logos. “Building a model?” has “Evaluate my model”, which opens the check-out, as on every page. “Deploying robots?” has “Talk to us”, which opens the contact form on the Robot deployment topic, as on For industry. Under each button, a link opens the door’s page: “For labs →” and “For industry →”. Each visitor picks the path for their role in one click."
+  "now": "“Why evaluation matters” heads two doors under the logos. Each door says first why evaluation matters to that visitor, then what we give. “Building a model?”: a lab needs data on every checkpoint before release, and an in-house loop takes robots, operators and scene resets away from research. A coding agent sends each checkpoint to our platform, we run it in MolmoSpaces, RoboLab and on real robots, and the lab pays per episode. “Deploying robots?”: a company must know which model fits its tasks before it deploys, and testing models alone is slow and costly. We test the models it considers on its own tasks and objects and say which one to deploy, and its results go to it alone. Each door has one button (“Evaluate my model”, “Talk to us”) and a link to its page."
  },
  {
   "id": "home-proof",
@@ -105,18 +105,18 @@ window.LAUNCH_NOTES = [
   ],
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
-  "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs.",
-  "now": "A block “Why evaluation matters”: “A demo shows the best run. An evaluation shows every run, on video, at real speed.” One short video shows four models at the same task on one robot arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. One link, “See every run on PhAIL, our public leaderboard”, opens phail.ai in a new tab. The leaderboard is proof of the method, not the offer, so the home page asks nobody to submit a model to it. The video loads only when the visitor scrolls near it, so it does not slow the first screen on a phone."
+  "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs, and a bare leaderboard link does not say what it proves.",
+  "now": "Right after the doors, a block “A fair comparison, in the open”: every model runs the same task on the same robot, in random order, and the operator does not know which model runs. One short video shows four models at the same task on one robot arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Under it: “We have already run more than 10,000 episodes of 15 models and compared them with detailed data on PhAIL. Take a look ↗”. The count comes from the phail.ai data on 10 December 2026: 10,571 model episodes on its four boards (real robot 4,121 and pick-and-place 990, RoboLab 3,240 and MolmoSpaces 2,879 in simulation), not counting 659 human-operator episodes; 15 models in all. The video loads only when the visitor scrolls near it."
  },
  {
-  "id": "home-how",
+  "id": "home-why",
   "pages": [
    "home"
   ],
-  "target": "#how",
+  "target": "#why",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
-  "why": "The steps describe our process. A buyer wants to see what comes back.",
-  "now": "“What does an evaluation include?” Under it: “Robot evaluation at scale becomes an API call.” Three tabs show screens from one real run of ours on a Franka arm: Robot data (each episode step by step, with how far it got and its time to success, the measure of the PhAIL paper), Score and Report. The screens are dark, as in the console, with large type, so they read on a phone. The headings on the home page are bigger."
+  "why": "The steps describe our process. A buyer wants to know why to evaluate at all and what comes back, and report screenshots are too small to read on a phone.",
+  "now": "“Why do I need this?”, in text. Physical AI evaluation is slow, expensive and hard: each episode needs a robot, an operator, a scene reset and a fair judge. With us, a team tests on real robots without owning one, and pays as it goes. Four short cards name what it gets and what each lets it decide: the success rate and successes per minute of robot time (compare models and checkpoints by one number), a video of every episode (see where the model fails), how far each episode got by stage (find the step to fix first) and the robot data (what the robot saw and did at each moment). The real report screens stay on For labs."
  },
  {
   "id": "home-price",
@@ -136,7 +136,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line on what a lab gets: “Send your model, choose the robots and the scenes, and get a score and the data of every episode.” Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line on what a lab gets: “Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.” The second sentence is the main reason in Vladimir’s blog post for a lab to use an outside evaluator. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -176,7 +176,7 @@ window.LAUNCH_NOTES = [
   "target": "#results",
   "before": "The page describes a report in words and shows none.",
   "why": "A buyer has to trust our words to know what an evaluation returns.",
-  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. Above the screens, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. The screens are dark, as in the console, with large type, and each one opens in full size. Above the screens, a chart from our Robo House talk shows how far each episode got for five public models on a Franka arm (September 2026, about 38 episodes each); a pointer, a tap or the arrow keys show the counts at each stage, and “See the full talk” opens the deck. A line offers custom evaluations: own tasks, own objects or a larger volume."
+  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. Above the screens, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. The screens are dark, as in the console, with large type, and each one opens in full size. Above the screens, a chart from our Robo House talk shows how far each episode got for five public models on a Franka arm (September 2026, about 38 episodes each); on a computer a pointer or the arrow keys show the counts at each stage, and on a phone the chart shows the counts of the last stage, and “See the full talk” opens the deck. A line offers custom evaluations: own tasks, own objects or a larger volume."
  },
  {
   "id": "eval-end",
@@ -196,7 +196,7 @@ window.LAUNCH_NOTES = [
   "target": "#top h1",
   "before": "The site has no page for a company that deploys robots. Every page speaks to teams that build models.",
   "why": "A company that must choose a model to deploy is a buyer of evaluations too, often of large custom ones, and it finds no offer and no reason to write to us.",
-  "now": "A For industry page at positronic.ro/robot-deployment: “Deploying robots? Choose the model on evidence.”, the line “We evaluate physical AI models on real robots and advise companies on deployments.” and one button, “Talk to us”, which opens the contact form with the new topic “Robot deployment”. The page has its own Google title, description and link picture."
+  "now": "A For industry page at positronic.ro/robot-deployment: “Deploying robots? Choose the model on evidence.”, the line “Know which model works on your own tasks before you deploy it.”, which says what the company gets, and one button, “Talk to us”, which opens the contact form with the new topic “Robot deployment”. The page has its own Google title, description and link picture."
  },
  {
   "id": "industry-do",
@@ -226,17 +226,17 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head .hero-lede",
   "before": "“Pay as you go, per episode and per minute. Volume discounts for committed spend.”, with the buttons “Sign up” and “Talk to us”.",
   "why": "“Sign up” does not say what the account is for. “Committed spend” sounds like a contract, and a buyer can fear a sales process before the first run.",
-  "now": "The line reads “Pay as you go, per episode and per minute, with no sales call and no upfront commitment. For large volumes, talk to us about a discount.” Under it, three cards side by side: Welcome credits (apply), Pay as you go (create an account, add funds, submit the model) and Large volumes (talk to us)."
+  "now": "The line reads “Pay only for the episodes you run.” Under it, three cards side by side: Welcome credits (apply), Pay as you go (create an account, add funds, submit the model) and Large volumes (talk to us). No sales call and no upfront commitment are said once, at the end of the page."
  },
  {
   "id": "pricing-examples",
   "pages": [
    "pricing"
   ],
-  "target": "#rates .pf-example",
+  "target": "#rates .pf-note",
   "before": "The table gives a rate per episode and a rate per minute.",
   "why": "A buyer must do the arithmetic to plan a budget.",
-  "now": "A calculator under the table: the visitor enters the number of episodes and picks a robot or a simulator, and sees the total at the chosen episode length. Two lines give the cost of one run on a real robot and of a whole evaluation of 100 episodes. The figures come from the live price list."
+  "now": "A calculator under the table: the visitor enters the number of episodes and picks a robot or a simulator, and sees the total at the chosen episode length. The figures come from the live price list. Under it, one short footnote; the worked examples are gone, because the calculator shows the same totals."
  },
  {
   "id": "pricing-phone",
@@ -266,7 +266,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head",
   "before": "positronic.ro/contact shows “page not found”. The only form is at the bottom of For labs.",
   "why": "A visitor with a partnership, press or volume question has no clear place to write, and our Discord community is hard to find. Nothing shows who answers.",
-  "now": "One Contact page. Its first line: “Say hi! Reach out for custom evaluations—including high-volume requests—as well as partnerships or research. We’re also happy to share data and analysis with the press and media.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing and our lab in the EU. That we train no models and sell no robots is said once, on Home. Every “Talk to us” button opens the page."
+  "now": "One Contact page. Its first line: “Say hi! Ask about custom or high-volume evaluations, partnerships, research or press.” Beside the form: hi@positronic.ro and “Book a call”, then “Join Discord”, then a link to the news sign-up. On a phone, these come above the form. Under the form, a short row shows the two founders who answer, with a photo and one line each, and one line on the backing and our lab in the EU. That we train no models and sell no robots is said once, on For industry. Every “Talk to us” button opens the page."
  }
 ];
 // The summary for the founders at the top of the home page of the notes copy.
