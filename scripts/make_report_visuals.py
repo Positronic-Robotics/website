@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["playwright>=1.47", "pillow>=10"]
 # ///
-"""Draw the dark report pictures of the labs page and the home tabs, from one real run.
+"""Draw the dark report pictures of the labs page, from one real run.
 
 The numbers come from the report of a real run on the Franka FR3, 24 Nov 2026. The episode
 picture is a real capture of the episode viewer (scripts/report_visuals/rerun-episode-light*.webp),
@@ -10,7 +10,7 @@ turned dark with the camera views and the 3D view kept as they are.
 
     uv run --script scripts/make_report_visuals.py      # then: playwright install chromium, once
 
-It writes content/media/report-*.webp (labs page) and content/media/home-tab-*.webp (home tabs).
+It writes content/media/report-*.webp (labs page).
 """
 
 from __future__ import annotations
@@ -51,7 +51,6 @@ def percent(part: int, whole: int) -> int:
 # Where the camera views and the 3D view sit in each viewer capture: (left, top, right, bottom).
 KEEP_LIGHT = {
     "rerun-episode-light.webp": [(0, 98, 449, 352), (450, 98, 899, 352), (0, 482, 449, 736), (450, 427, 899, 792)],
-    "rerun-episode-light-16x9.webp": [(0, 106, 599, 445), (600, 106, 1199, 445), (0, 498, 599, 836), (600, 496, 1199, 838)],
 }
 
 STYLE = """
@@ -136,12 +135,8 @@ def main() -> None:
         page = browser.new_page()
         html, size = dark_viewer_html("rerun-episode-light.webp")
         save(page, html, size, "report-episode.webp")
-        html, size = dark_viewer_html("rerun-episode-light-16x9.webp")
-        save(page, html, size, "home-tab-robot-data.webp")
         save(page, summary_html(), (1200, 560), "report-summary.webp")
-        save(page, summary_html(), (1600, 900), "home-tab-report.webp")
         save(page, score_html(), (1200, 700), "report-score.webp")
-        save(page, score_html(), (1600, 900), "home-tab-score.webp")
         browser.close()
     # The replay list is already dark; seven rows say what it holds.
     Image.open(SOURCE / "replay-list.webp").convert("RGB").crop((0, 0, 1200, 560)).save(MEDIA / "report-replay.webp", "WEBP", quality=86, method=6)

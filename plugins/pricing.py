@@ -19,16 +19,9 @@ from pelican import signals
 RATES_PLACEHOLDER = "{PRICE_RATES}"
 SIM_EPISODE_PLACEHOLDER = "{PRICE_SIM_EPISODE}"
 ROBOT_EPISODE_PLACEHOLDER = "{PRICE_ROBOT_EPISODE}"
-EXAMPLE_PLACEHOLDER = "{PRICE_EXAMPLE}"
 LINE_PLACEHOLDER = "{PRICE_LINE}"
-BUDGET_PLACEHOLDER = "{PRICE_BUDGET}"
-PLACEHOLDERS = (RATES_PLACEHOLDER, SIM_EPISODE_PLACEHOLDER, ROBOT_EPISODE_PLACEHOLDER, EXAMPLE_PLACEHOLDER, LINE_PLACEHOLDER,
-                BUDGET_PLACEHOLDER)
-# The run lengths, in minutes, that the Pricing page works out under its table.
-EXAMPLE_MINUTES = (2, 3)
+PLACEHOLDERS = (RATES_PLACEHOLDER, SIM_EPISODE_PLACEHOLDER, ROBOT_EPISODE_PLACEHOLDER, LINE_PLACEHOLDER)
 DEFAULT_LENGTH_SEC = 120
-# The episode count of the whole-evaluation line under the Pricing table.
-BUDGET_EPISODES = 100
 
 SIMULATOR_NAMES = {"robolab": "RoboLab", "molmospaces": "MolmoSpaces"}
 HOSTING_SUFFIX = {"hosted": "", "own_server": ", model on your server"}
@@ -104,32 +97,6 @@ def rate_rows(price_list: dict) -> str:
     return "".join(rows)
 
 
-def example(price_list: dict) -> str:
-    """The real-robot rates in words, with the cost of a run of each length in `EXAMPLE_MINUTES`."""
-    episode, minute = _rig_rates(price_list)
-    first, second = (money(episode + minute * m) for m in EXAMPLE_MINUTES)
-    return (
-        f"On a real robot, each run costs a fixed {money(episode)}, plus {money(minute)} for each minute the robot works. "
-        f"A {EXAMPLE_MINUTES[0]}-minute run costs {first}, a {EXAMPLE_MINUTES[1]}-minute run {second}."
-    )
-
-
-def budget(price_list: dict) -> str:
-    """The cost of a whole evaluation of `BUDGET_EPISODES` default-length episodes: a real robot, then each simulator with the model on our servers."""
-    parts = [f"{whole_dollars(episode_total(*_rig_rates(price_list)) * BUDGET_EPISODES)} on a real robot"]
-    for line in price_list["sim"]:
-        if line["hosting"] == "hosted":
-            total = episode_total(*_sim_rates(line, price_list)) * BUDGET_EPISODES
-            parts.append(f"{whole_dollars(total)} in {SIMULATOR_NAMES[line['simulator']]}")
-    costs = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
-    tail = ", with the model on our servers" if len(parts) > 1 else ""
-    return f"A whole evaluation of {BUDGET_EPISODES} episodes of {DEFAULT_LENGTH_SEC // 60} minutes costs {costs}{tail}."
-
-
-def whole_dollars(amount: Decimal) -> str:
-    return f"${amount:,.0f}"
-
-
 def _read(pelican) -> None:
     global _price_list
     settings = pelican.settings
@@ -142,10 +109,9 @@ def _fill(content) -> None:
     if not text or not any(mark in text for mark in PLACEHOLDERS):
         return
     assert _price_list is not None
-    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list)).replace(EXAMPLE_PLACEHOLDER, example(_price_list))
+    text = text.replace(RATES_PLACEHOLDER, rate_rows(_price_list))
     text = text.replace(SIM_EPISODE_PLACEHOLDER, money(sim_episode(_price_list)))
     text = text.replace(ROBOT_EPISODE_PLACEHOLDER, money(robot_episode(_price_list)))
-    text = text.replace(BUDGET_PLACEHOLDER, budget(_price_list))
     content._content = text.replace(LINE_PLACEHOLDER, price_line(_price_list))
 
 
