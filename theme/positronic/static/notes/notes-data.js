@@ -39,12 +39,14 @@ window.LAUNCH_NOTES = [
  {
   "id": "close",
   "pages": [
-   "*"
+   "pricing",
+   "contact",
+   "other"
   ],
   "target": "section.page-cta",
   "before": "A page ends with the text and no next step.",
   "why": "A visitor who has read the page has to look for what to do next.",
-  "now": "Each page ends with an “Evaluate my model” button and “No sales call, no upfront commitment.” The contact form and hi@positronic.ro are one line below."
+  "now": "Pricing, Contact, Docs and the blog end with an “Evaluate my model” button and “No sales call, no upfront commitment.” The contact form and hi@positronic.ro are one line below."
  },
  {
   "id": "footer",
