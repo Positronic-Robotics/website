@@ -134,7 +134,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line, “Blind runs. Standardized tasks. Compare data, not demos.” Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line on what a lab gets: “Send your model, choose the robots and the scenes, and get a score and the data of every episode.” Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
  },
  {
   "id": "eval-steps",
@@ -157,6 +157,16 @@ window.LAUNCH_NOTES = [
   "now": "A block “Robots, simulators and tasks” after the two steps, in a light frame so the steps 1-2-3 still read as one sequence, names what a customer can pick, with the tasks of each: the Franka FR3 in the DROID setup (tabletop tasks with everyday objects, and pick-and-place), the two-arm YAM, RoboLab on NVIDIA Isaac Lab (120 tasks in three categories) and MolmoSpaces (pick, pick-and-place, open and close tasks in household scenes). The names come from the live price list and the platform’s catalogue of evaluations. A link goes to the prices on Pricing."
  },
  {
+  "id": "eval-setup",
+  "pages": [
+   "evaluation"
+  ],
+  "target": "#setup",
+  "before": "The page names no choice of scenes. Its Method part lists how we score: the same tasks for every model, an operator who does not know the model, and scoring fixed in advance.",
+  "why": "A lab that tests its own model wants to control the conditions of the test. How we hide a model from the operator matters on a public leaderboard, not in a private evaluation, so it did not help the sale.",
+  "now": "A short block “You choose the scenes” between the robots and the report: randomized scenes, with different camera positions and clutter, or each parameter set by the lab. The method block, its paper link and the blind-run claims are gone from the page."
+ },
+ {
   "id": "eval-report",
   "pages": [
    "evaluation"
@@ -164,17 +174,7 @@ window.LAUNCH_NOTES = [
   "target": "#results",
   "before": "The page describes a report in words and shows none.",
   "why": "A buyer has to trust our words to know what an evaluation returns.",
-  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. The screens are dark, as in the console, with large type, and each one opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume."
- },
- {
-  "id": "eval-method",
-  "pages": [
-   "evaluation"
-  ],
-  "target": "#method",
-  "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
-  "why": "The method is the reason to trust the score, but three long parts delay the offer.",
-  "now": "“Our method” comes after the report, as three short points: the same tasks for every model, an operator who does not know the model, and scoring fixed in advance with every run on video. Under them, links to the PhAIL paper and to the runs on video on phail.ai."
+  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. Above the screens, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. The screens are dark, as in the console, with large type, and each one opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume."
  },
  {
   "id": "eval-end",
@@ -237,6 +237,16 @@ window.LAUNCH_NOTES = [
   "now": "A calculator under the table: the visitor enters the number of episodes and picks a robot or a simulator, and sees the total at the chosen episode length. Two lines give the cost of one run on a real robot and of a whole evaluation of 100 episodes. The figures come from the live price list."
  },
  {
+  "id": "pricing-phone",
+  "pages": [
+   "pricing"
+  ],
+  "target": "#rates",
+  "before": "On a phone, the section label kept its own column, and the rates, the calculator and the cards got a strip about a third of the screen wide. Contact and Docs had the same squeeze.",
+  "why": "A buyer on a phone could not read the prices or use the calculator.",
+  "now": "On a phone, the label sits above its section, and the rates, the calculator and the cards use the full width of the screen. The same fix applies on Contact and Docs."
+ },
+ {
   "id": "pricing-credits",
   "pages": [
    "pricing"
@@ -260,7 +270,7 @@ window.LAUNCH_NOTES = [
 // The summary for the founders at the top of the home page of the notes copy.
 window.LAUNCH_SUMMARY = {
  "title": "The new positronic.ro",
- "lede": "The old site explained who we are. The new site sells evaluation: a visitor sees the method, a real report and the price, and starts an evaluation alone. Baselines are for the 30 days before the launch.",
+ "lede": "The old site explained who we are. The new site sells evaluation: a visitor sees what an evaluation measures, a real report and the price, and starts an evaluation alone. Baselines are for the 30 days before the launch.",
  "items": [
   {
    "head": "A visitor starts an evaluation alone, with no sales call.",
@@ -283,7 +293,7 @@ window.LAUNCH_SUMMARY = {
   {
    "head": "One clear story in fewer pages.",
    "why": "For labs, the evaluation page and About said the same things in our own words, so a visitor read the method three times and still had to look for the price. The home page also asked visitors to submit models to our leaderboard, which read as the offer.",
-   "expect": "The menu names the two buyers and the proof: For labs, For industry, Pricing, Docs, Leaderboard, Contact. The home page sells evaluation and shows PhAIL once, as proof. The method reads in industry terms: standardized tasks, blind and randomized runs, scoring fixed in advance.",
+   "expect": "The menu names the two buyers and the proof: For labs, For industry, Pricing, Docs, Leaderboard, Contact. The home page sells evaluation and shows PhAIL once, as proof. The labs page says what a lab sets and gets: the robots, the scenes and the measures of the report.",
    "measure": "Home page bounce rate, the share of visitors who leave after one page (Plausible). Baseline: 53%."
   },
   {
