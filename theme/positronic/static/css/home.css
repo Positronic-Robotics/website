@@ -690,6 +690,16 @@
 .home .trust p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
 .home .trust .actions { margin-top: 22px; }
 
+/* "You choose the scenes" sits between the run and the report on the labs page. */
+.home .setup { margin-top: 80px; }
+.home .setup h2 { margin: 0; }
+/* The metrics that the report screens show, as a two-column list. */
+.home .report .report-metrics { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px;
+  max-width: calc(var(--col) + 120px); margin: 18px 0 0; padding: 0; }
+.home .report-metrics li { position: relative; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--hair); font-size: 0.98rem; line-height: 1.5; color: #cdd2c4; }
+.home .report-metrics li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent, #b1e74f); }
+.home .report .report-source { font-size: 0.95rem; color: #aab2a0; }
+
 @media (max-width: 900px) {
   .home .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .home .flow-steps.flow-two { grid-template-columns: minmax(0, 1fr); }
@@ -708,16 +718,6 @@
   .home .support { margin-top: 56px; padding: 0 20px; }
   .home .support-panel { padding: 20px 18px; }
 }
-
-/* "You choose the scenes" sits between the run and the report on the labs page. */
-.home .setup { margin-top: 80px; }
-.home .setup h2 { margin: 0; }
-/* The metrics that the report screens show, as a two-column list. */
-.home .report .report-metrics { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px;
-  max-width: calc(var(--col) + 120px); margin: 18px 0 0; padding: 0; }
-.home .report-metrics li { position: relative; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--hair); font-size: 0.98rem; line-height: 1.5; color: #cdd2c4; }
-.home .report-metrics li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent, #b1e74f); }
-.home .report .report-source { font-size: 0.95rem; color: #aab2a0; }
 
 /* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
 .home .deploy-do .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
