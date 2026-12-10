@@ -6,7 +6,7 @@ Description: For companies that deploy robots: custom evaluations of physical AI
 Card_title: Choose your robot model on evidence
 Card_line: Custom evaluations on your own tasks, and advice on which model to deploy.
 
-<section class="page-head page-head-strong" id="top"><h1>Deploying robots? Choose the model on <em>evidence</em>.</h1><p class="hero-lede">We evaluate physical AI models on real robots and advise companies on deployments.</p><div class="actions"><a class="act act-primary" href="/contact?topic=deployment">Talk to us</a></div></section>
+<section class="page-head page-head-strong" id="top"><h1>Deploying robots? Choose the model on <em>evidence</em>.</h1><p class="hero-lede">Know which model works on your own tasks before you deploy it.</p><div class="actions"><a class="act act-primary" href="/contact?topic=deployment">Talk to us</a></div></section>
 
 <section class="trust deploy-do" id="what-we-do"><h2>What we do</h2><ul class="method-points"><li><b>Custom evaluations</b>We test models on your own tasks and objects, on real robots or in simulation, at the volume you need.</li><li><b>Advice on which model to deploy</b>We compare the models you consider on the same tasks, and tell you which one to deploy, with the evidence.</li><li><b>An independent third party</b>We score each model in blind runs. We train no models and sell no robots.</li><li><b>Evidence you can show</b>Every run is on video, with data on each episode. Your results go to you alone.</li></ul></section>
 

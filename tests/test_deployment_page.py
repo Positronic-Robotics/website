@@ -44,7 +44,7 @@ def test_the_page_runs_head_what_we_do_evidence_and_one_close(site: Path) -> Non
 def test_the_head_asks_the_deploying_company_and_offers_a_talk(site: Path) -> None:
     head = _sections(site)[0]
     assert "<h1>Deploying robots? Choose the model on <em>evidence</em>.</h1>" in head
-    assert '<p class="hero-lede">We evaluate physical AI models on real robots and advise companies on deployments.</p>' in head
+    assert '<p class="hero-lede">Know which model works on your own tasks before you deploy it.</p>' in head
     assert head.endswith(f'<div class="actions">{TALK}</div></section>')
 
 
