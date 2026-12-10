@@ -1,4 +1,4 @@
-"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, a real report, the method and the price line."""
+"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, the scene setup, a real report and the price line."""
 
 from __future__ import annotations
 
@@ -67,17 +67,17 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "trust method", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "trust setup", "report", "pay"]
 
 
-def test_the_page_runs_steps_support_report_method_price(site: Path) -> None:
+def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
 def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    lede = '<p class="hero-lede">Blind runs. Standardized tasks. Compare data, not demos.</p>'
+    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode.</p>'
     assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
     assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
@@ -252,18 +252,38 @@ def test_the_site_has_no_about_page_to_repeat_the_method(site: Path) -> None:
     assert not (site / "about.html").exists()
 
 
-def test_the_method_closes_the_page_just_before_the_price_line(site: Path) -> None:
+def test_the_page_sells_no_method_and_no_blind_runs(site: Path) -> None:
     main = _main(_page(site))
-    method = _section(main, "trust method")
-    assert method.startswith('<section class="trust method" id="method"><h2>Our method</h2>')
-    assert re.findall(r"<li><b>([^<]+)</b>", method) == ["The same tasks for every model.", "The operator does not know the model.", "Scoring fixed in advance."]
-    assert f'<a href="{PAPER}">PhAIL paper</a>' in method and '<a href="https://phail.ai">phail.ai</a>' in method
-    assert main.index('class="report"') < main.index('class="trust method"') < main.index('class="pay"')
-    text = _text(main)
-    # The subtext names the blind runs and the standardized tasks once; the method says how, in other words.
-    assert text.lower().count("blind") == 1 and text.lower().count("standardized") == 1
-    assert text.count("not demos") == 1 and "claims" not in text
-    assert "We met at Google" not in main
+    text = _text(main).lower()
+    assert 'id="method"' not in main and "our method" not in text and "phail paper" not in text
+    for claim in ("blind", "standardized", "does not know the model", "same robot", "same objects", "not demos"):
+        assert claim not in text, claim
+
+
+def test_the_scene_setup_sits_between_the_run_and_the_report(site: Path) -> None:
+    main = _main(_page(site))
+    setup = _section(main, "trust setup")
+    assert setup.startswith('<section class="trust setup" id="setup"><h2>You choose the scenes</h2>')
+    assert "randomized scenes" in setup and "camera positions and clutter" in setup and "set each parameter yourself" in setup
+    assert main.index('class="support"') < main.index('class="trust setup"') < main.index('class="report"')
+
+
+def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    metrics = re.search(r'<ul class="report-metrics">(.*?)</ul>', report, re.S)
+    assert metrics
+    assert re.findall(r"<li>([^<]+)</li>", metrics.group(1)) == [
+        "The success rate of each model",
+        "Successes per minute of robot time",
+        "How each episode ended: success, failure, timeout or safety stop",
+        "How far each episode got, and how long it took",
+        "A replay of each episode from every camera, with the robot data",
+    ]
+    assert report.index("report-metrics") < report.index("report-samples")
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    phone = ".home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }"
+    # The phone rule must come after the two-column base rule, or the base rule wins on a phone.
+    assert css.index(".home .report .report-metrics { list-style: none;") < css.index(phone)
 
 
 def test_the_report_captions_do_not_repeat_the_home_captions(site: Path) -> None:
