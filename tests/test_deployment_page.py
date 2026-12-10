@@ -26,7 +26,7 @@ def _page(site: Path) -> str:
 
 
 def _main(html: str) -> str:
-    match = re.search(r"<main>(.*?)</main>", html, re.DOTALL)
+    match = re.search(r"<main[^>]*>(.*?)</main>", html, re.DOTALL)
     assert match, "no main"
     return match.group(1)
 
