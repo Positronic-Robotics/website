@@ -93,7 +93,7 @@ def test_why_do_i_need_this_is_text_first_and_names_each_part_of_the_data(site: 
     assert why.startswith('<section class="block why" id="why"><h2>Why do I need this?</h2><div class="why-text"><p>')
     assert "<img" not in why and "<video" not in why
     items = re.findall(r"<li><b>([^<]+)</b>", why)
-    assert items == ["A success rate, and successes per minute of robot time", "A video of every episode",
+    assert items == ["A success rate, and successes per minute of robot time", "Watch where it fails",
                      "How far each episode got, stage by stage", "The robot data"]
     assert "without owning one" in why and "pay as you go" in why
 
