@@ -135,10 +135,30 @@ def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
-    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["shot-wide", "", "", ""]
+    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["stage-chart", "shot-wide", "", "", ""]
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
+
+
+DECK = ROOT / "content/robo-house-0926/index.html"
+
+
+def test_step_three_shows_the_stage_chart_of_the_robo_house_deck_with_its_own_numbers(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    chart = re.search(r'<figure class="stage-chart">.*?</figure>', report, re.S).group(0)
+    assert report.index("report-metrics") < report.index(chart) < report.index('<p class="report-source">')
+    deck_svg = re.search(r'<section id="reach".*?(<svg.*?</svg>)', DECK.read_text(), re.S).group(1)
+    page_svg = re.search(r"<svg.*?</svg>", chart, re.S).group(0)
+    assert page_svg == deck_svg.replace('role="img"', 'tabindex="0" role="img" aria-describedby="stage-chart-caption"', 1)
+    for model in ("Cosmos3 nano", "GR00T N1.7", "MolmoAct2 (3 cam)", "Galaxea G0.5", "π0.5"):
+        assert f"{model} — " in chart, model
+    for name in ("runway", "praxis", "mimic", "flux"):
+        assert name not in chart.lower(), name
+    assert '<div class="hover-tip" aria-live="polite"></div>' in chart
+    assert '<a href="/robo-house-0926/#reach">See the full talk</a></figcaption>' in chart
+    assert (site / "theme/positronic/static/js/stage-chart.js").is_file()
+    assert "stage-chart.js" in _page(site) and "stage-chart.js" not in (site / "index.html").read_text()
 
 
 def test_the_old_light_report_screens_are_gone(site: Path) -> None:
