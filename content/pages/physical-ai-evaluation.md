@@ -1,7 +1,7 @@
 Title: Physical AI evaluation: why and how to evaluate robot models
 Slug: physical-ai-evaluation
 Template: home
-Description: Why physical AI models need evaluation on real robots and in simulation, and how we evaluate robot policies: blind runs, fixed scoring and video.
+Description: Evaluate your physical AI model on real robots or in simulation. Choose the robots, tasks and scenes, and get a score and the data of every episode.
 Card_title: Physical AI evaluation
 Card_line: Why and how to evaluate robot models
 
