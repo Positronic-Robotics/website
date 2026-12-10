@@ -23,7 +23,7 @@ def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def _main(html: str) -> str:
-    match = re.search(r"<main>(.*?)</main>", html, re.DOTALL)
+    match = re.search(r"<main[^>]*>(.*?)</main>", html, re.DOTALL)
     assert match, "no main"
     return match.group(1)
 
@@ -53,7 +53,8 @@ def _css() -> str:
     return (ROOT / "theme/positronic/static/css/home.css").read_text()
 
 
-EVALUATE = '<a class="act act-primary" href="/physical-ai-evaluation">Evaluate my model</a>'
+# "Evaluate my model" opens the check-out on every page of the site.
+EVALUATE = f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
 
 
 def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_before_the_price(site: Path) -> None:
@@ -61,15 +62,15 @@ def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_b
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "how", "proof", "price"]
 
 
-def test_the_two_doors_lead_a_model_team_to_the_labs_page_and_a_deploying_company_to_the_industry_page(site: Path) -> None:
+def test_the_two_door_buttons_lead_where_the_same_labels_lead_on_the_other_pages(site: Path) -> None:
     doors = _section(site, "doors")
     assert doors.startswith('<section class="block doors" id="doors" aria-label="Who we work with"><div class="doors-row">')
     found = re.findall(r'<div class="door"><h2>([^<]+)</h2><p>([^<]+)</p><div class="actions"><a class="act act-primary" href="([^"]+)">([^<]+)</a></div></div>', doors)
     assert found == [
         ("Building a model?", "Test it on real robots and in simulation. Get an independent score and the data of every episode.",
-         "/physical-ai-evaluation", "Evaluate my model"),
+         f"{APP}/start", "Evaluate my model"),
         ("Deploying robots?", "We run custom evaluations on your own tasks and objects, and advise you on which model to deploy.",
-         "/robot-deployment", "Talk to us"),
+         "/contact?topic=deployment", "Talk to us"),
     ]
     # Both buttons are `.act` links, so Plausible counts each click as a CTA click.
     assert ".home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));" in _css()
@@ -118,6 +119,27 @@ def test_a_report_link_opens_the_report_tab(site: Path) -> None:
     assert '<button type="button" role="tab" data-hash="report">Report</button>' in band
     js = (ROOT / "theme/positronic/static/js/slides.js").read_text()
     assert 'location.hash' in js and 'addEventListener("hashchange", openHash)' in js
+
+
+def test_the_tabs_follow_the_tab_pattern_for_keys_and_screen_readers() -> None:
+    js = (ROOT / "theme/positronic/static/js/slides.js").read_text()
+    for part in ('setAttribute("aria-controls"', 'setAttribute("role", "tabpanel")', 'setAttribute("aria-labelledby"',
+                 "ArrowRight:", "ArrowLeft:", "Home:", "End:", "tabIndex", ".inert ="):
+        assert part in js, part
+
+
+def test_a_visitor_can_pause_the_film_behind_the_heading(site: Path) -> None:
+    assert "hero-film.js" in (site / "index.html").read_text()
+    js = (ROOT / "theme/positronic/static/js/hero-film.js").read_text()
+    assert 'document.querySelector(".hero-film")' in js and "prefers-reduced-motion: reduce" in js
+    assert '"aria-pressed"' in js and "Pause the background film" in js
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    assert ".home .hero > .hero-film-toggle {" in css
+
+
+def test_a_partner_logo_is_a_finger_wide_target_on_a_phone() -> None:
+    css = (ROOT / "theme/positronic/static/css/home.css").read_text()
+    assert ".home .trusted-logos a { padding: 12px 8px; }" in css
 
 
 def test_home_and_labs_headlines_share_the_hero_accent(site: Path) -> None:
@@ -266,8 +288,10 @@ def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
                  "From PhAIL, the public leaderboard we run", "Top models on a real robot",
                  "no upfront commitment", "Send a container image", "What you get, in full", "Read the blog"):
         assert gone not in text, gone
-    for href in ("discord.gg", "/labs#talk", "/docs", "/start"):
+    for href in ("discord.gg", "/labs#talk", "/docs"):
         assert href not in main, href
+    # The console start page opens only from "Evaluate my model".
+    assert set(re.findall(r'href="[^"]*/start">([^<]+)<', main)) == {"Evaluate my model"}
     for cls in ("hero-points", "hero-note", "hero-kicker", "slogan", "mission-line", "solve-lines", 'class="split"', "envs", "env-",
                 "robots-line", "proofs", 'class="more"', 'class="band', 'class="reel'):
         assert cls not in main, cls
