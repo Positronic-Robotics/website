@@ -315,7 +315,7 @@ def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
         "Successes per minute of robot time",
         "How each episode ended: success, failure, timeout or safety stop",
         "How far each episode got, and how long it took",
-        "A replay of each episode from every camera, with the robot data",
+        "Camera views and robot data, step by step",
     ]
     assert report.index("report-metrics") < report.index("report-samples")
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
