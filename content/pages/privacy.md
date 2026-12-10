@@ -9,7 +9,7 @@ Effective date: 11 November 2026
 
 This policy tells how Positronic uses personal data when a person visits the website
 <https://positronic.ro>, signs in to the Positronic platform, buys credits and runs evaluations. The
-platform is the API at <https://platform.positronic.ro>, the web console at
+platform is the API at `https://platform.positronic.ro`, the web console at
 <https://console.positronic.ro>, and the `positronic` command-line tool. The Physical AI
 Competition has its own privacy policy at <https://competition.phail.ai/privacy>. This policy also
 covers the updates list that a person joins with the "Keep in touch" form in the footer of

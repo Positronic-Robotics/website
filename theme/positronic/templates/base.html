@@ -21,8 +21,8 @@
   {% set og_type = 'website' %}
   {% set link_card = 'media/cards/blog.png' %}
 {% endif %}
-{# "Evaluate my model" opens the evaluation page; that page ends with the check-out. #}
-{% set evaluate_url = APP_URL ~ '/start' if section == 'physical-ai-evaluation' else SITEURL ~ '/physical-ai-evaluation' %}
+{# Every "Evaluate my model" button opens the check-out. #}
+{% set evaluate_url = APP_URL ~ '/start' %}
 {% set canonical = ABSOLUTE_BASE_URL ~ '/' ~ head_path %}
 {% set site_icon = ABSOLUTE_BASE_URL ~ '/icon-512.png' %}
 <html lang="{{ DEFAULT_LANG | default('en') }}" class="no-js">
@@ -107,12 +107,14 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="navbar">
     <div class="navbar-inner page-shell">
       <a href="{{ SITEURL }}/" class="navbar-brand">
         <img src="{{ SITEURL }}/theme/positronic/static/img/logo.png" alt="Positronic Logo" />
         <span class="brand-text">Positronic Robotics</span>
       </a>
+      <button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg class="toggle-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="toggle-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <nav aria-label="Site" id="site-menu">
         <a href="{{ SITEURL }}/physical-ai-evaluation"{% if section == 'physical-ai-evaluation' %} class="is-current" aria-current="page"{% endif %}>For labs</a>
         <a href="{{ SITEURL }}/robot-deployment"{% if section == 'robot-deployment' %} class="is-current" aria-current="page"{% endif %}>For industry</a>
@@ -126,11 +128,10 @@
         <a href="{{ APP_URL }}/signin" class="navbar-login">Log in / Sign up</a>
         <a href="{{ evaluate_url }}" class="navbar-start">Evaluate my model</a>
       </nav>
-      <button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg class="toggle-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="toggle-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </header>
   <div class="scale" aria-hidden="true"></div>
-  <main>
+  <main id="main">
     {# One line at the top of every page: the HOME_NEWS setting, else the newest blog post. A page it links to does not show it. #}
     {% if HOME_NEWS %}{% set newbar = HOME_NEWS %}{% elif articles %}{% set newbar = {"url": "/" ~ articles[0].url, "text": articles[0].title, "more": "Read more"} %}{% else %}{% set newbar = None %}{% endif %}
     {% set here = "/" ~ (page.url if page is defined else (article.url if article is defined else "")) %}
