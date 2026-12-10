@@ -116,7 +116,7 @@ window.LAUNCH_NOTES = [
   "target": "#why",
   "before": "“How it works” lists four steps: sign up, connect the model, choose where it runs, get the results.",
   "why": "The steps describe our process. A buyer wants to know why to evaluate at all and what comes back, and report screenshots are too small to read on a phone.",
-  "now": "“Why do I need this?”, in text. Physical AI evaluation is slow, expensive and hard: each episode needs a robot, an operator, a scene reset and a fair judge. With us, a team tests on real robots without owning one, and pays as it goes. Four short cards name what it gets and what each lets it decide: the success rate and successes per minute of robot time (compare models and checkpoints by one number), a video of every episode (see where the model fails), how far each episode got by stage (find the step to fix first) and the robot data (what the robot saw and did at each moment). For labs shows a drawn report of a real run and one real episode screen."
+  "now": "“Why do I need this?”, in text. Physical AI evaluation is slow, expensive and hard: each episode needs a robot, an operator, a scene reset and a fair judge. With us, a team tests on real robots without owning one, and pays as it goes. Four short cards name what it gets and what each lets it decide: the success rate and successes per minute of robot time (compare models and checkpoints by one number), a replay of any episode from all its cameras (see why the model fails), how far each episode got by stage (find the step to fix first) and the robot data (what the robot saw and did at each moment). For labs shows a drawn report of a real run and one real episode screen."
  },
  {
   "id": "home-price",
@@ -176,7 +176,7 @@ window.LAUNCH_NOTES = [
   "target": "#results",
   "before": "The page describes a report in words and shows none.",
   "why": "A buyer has to trust our words to know what an evaluation returns.",
-  "now": "Step 3 shows a report drawn from our own real run on a Franka arm: two models, 20 tasks, 160 episodes. The drawing gives the run at a glance (84 successes in 160 episodes, with a bar for 57 fails, 9 timeouts and 10 safety stops), the score of each model (60% and 45%, with successes per minute of robot time) and three rows of the episode list, each with how far the episode got and how long it took. It is crisp at every screen size, where screenshots of the console had small text on a phone. Under it, one real screen of an episode replay stays: every camera and the robot data step by step, because a lab buyer wants to see that the replay and the data are real. Above them, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. Above that, a chart from our Robo House talk shows how far each episode got for five public models on a Franka arm (September 2026, about 38 episodes each); on a computer a pointer or the arrow keys show the counts at each stage, and on a phone the chart shows the counts of the last stage, and “See the full talk” opens the deck. A line offers custom evaluations: own tasks, own objects or a larger volume."
+  "now": "Step 3 shows a report drawn from our own real run on a Franka arm: two models, 20 tasks, 160 episodes. The drawing gives the run at a glance (84 successes in 160 episodes, with a bar for 57 fails, 9 timeouts and 10 safety stops), the score of each model (60% and 45%, with successes per minute of robot time) and three rows of the episode list, each with how far the episode got and how long it took. It is crisp at every screen size, where screenshots of the console had small text on a phone. Under it, one real screen of an episode replay stays: every camera and the robot data step by step, because a lab buyer wants to see that the replay and the data are real. Above them, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and the camera views with the robot data, step by step. Above that, a chart from our Robo House talk shows how far each episode got for five public models on a Franka arm (September 2026, about 38 episodes each); on a computer a pointer or the arrow keys show the counts at each stage, and on a phone the chart shows the counts of the last stage, and “See the full talk” opens the deck. A line offers custom evaluations: own tasks, own objects or a larger volume."
  },
  {
   "id": "eval-end",
@@ -206,7 +206,7 @@ window.LAUNCH_NOTES = [
   "target": "#what-we-do",
   "before": "Our services for deployments are not described anywhere on the site.",
   "why": "A buyer cannot see what we would do for them.",
-  "now": "“What we do”, in four points: custom evaluations on the company’s own tasks and objects; advice on which model to deploy, with the evidence; an independent third party that trains no models and sells no robots; evidence to show, with every run on video and the results private."
+  "now": "“What we do”, in four points: custom evaluations on the company’s own tasks and objects; advice on which model to deploy, with the evidence; an independent third party that trains no models and sells no robots; evidence to show: camera replays and robot data for the team, with the results private."
  },
  {
   "id": "industry-why",
@@ -283,7 +283,7 @@ window.LAUNCH_SUMMARY = {
   {
    "head": "The buyer sees a real result before paying.",
    "why": "The old site described a report but showed none. A buyer had to trust our words to know what an evaluation returns.",
-   "expect": "For labs shows a report drawn from a real run and one real episode screen, and the home page links the public PhAIL leaderboard, where every run is on video.",
+   "expect": "For labs shows a report drawn from a real run and one real episode screen, and the home page links the public PhAIL leaderboard, with the replays and data of its runs.",
    "measure": "The share of For labs visitors who go on to check-out (Plausible)."
   },
   {
