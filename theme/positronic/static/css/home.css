@@ -639,8 +639,9 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .proof video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
 .home .proof figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
 .home .proof-link { margin: 18px 0 0; font-size: 1rem; }
-.home .proof-link a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
-.home .proof-link a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+.home .proof-link a, .home .door-link a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
+.home .proof-link a:hover, .home .door-link a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+.home .door .door-link { margin: 16px auto 0; font-size: 1rem; }
 
 /* What it costs: one line and one button. */
 .home .price-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }

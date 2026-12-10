@@ -62,17 +62,22 @@ def test_home_opens_two_doors_after_the_logos_and_shows_why_evaluation_matters_b
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "how", "proof", "price"]
 
 
-def test_the_two_door_buttons_lead_where_the_same_labels_lead_on_the_other_pages(site: Path) -> None:
+def test_each_door_has_its_button_and_a_link_to_its_page(site: Path) -> None:
     doors = _section(site, "doors")
     assert doors.startswith('<section class="block doors" id="doors" aria-label="Who we work with"><div class="doors-row">')
-    found = re.findall(r'<div class="door"><h2>([^<]+)</h2><p>([^<]+)</p><div class="actions"><a class="act act-primary" href="([^"]+)">([^<]+)</a></div></div>', doors)
+    found = re.findall(
+        r'<div class="door"><h2>([^<]+)</h2><p>([^<]+)</p><div class="actions"><a class="act act-primary" href="([^"]+)">([^<]+)</a></div>'
+        r'<p class="door-link"><a class="act-link" href="([^"]+)">([^<]+)</a></p></div>', doors)
+    # The button leads where its label leads on every page; the link under it opens the page, as the menu item does.
     assert found == [
         ("Building a model?", "Test it on real robots and in simulation. Get an independent score and the data of every episode.",
-         f"{APP}/start", "Evaluate my model"),
+         f"{APP}/start", "Evaluate my model", "/physical-ai-evaluation", "For labs →"),
         ("Deploying robots?", "We run custom evaluations on your own tasks and objects, and advise you on which model to deploy.",
-         "/contact?topic=deployment", "Talk to us"),
+         "/contact?topic=deployment", "Talk to us", "/robot-deployment", "For industry →"),
     ]
-    # Both buttons are `.act` links, so Plausible counts each click as a CTA click.
+    # The door links share the style of the PhAIL link under the reel.
+    assert ".home .proof-link a, .home .door-link a {" in _css()
+    # Both buttons are `.act` links and both page links `.act-link`, so Plausible counts each click as a CTA click.
     assert ".home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));" in _css()
     assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
 
