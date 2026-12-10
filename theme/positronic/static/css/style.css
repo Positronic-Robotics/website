@@ -800,6 +800,11 @@ html {
     background: var(--bg);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    /* On a landscape phone the links are taller than the screen under the header. */
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .js .menu-open nav[aria-label="Site"] {
@@ -840,6 +845,28 @@ html {
   .navbar nav a.navbar-start {
     padding: 6px 10px;
     font-size: 0.85rem;
+  }
+}
+
+/* Below 360 px the brand, the button and the menu toggle fit on one row only with less space between them. */
+@media (max-width: 359px) {
+  .navbar-inner {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .navbar-brand {
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+
+  .navbar-brand img {
+    height: 26px;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 6px 7px;
+    font-size: 0.75rem;
   }
 }
 
