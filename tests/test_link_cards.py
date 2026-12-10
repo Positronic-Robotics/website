@@ -43,6 +43,8 @@ def _posts() -> dict[str, str | None]:
 
 
 def _head(page: str) -> dict[str, list[str]]:
+    # Only the head counts: an inline SVG chart in the body has <title> elements of its own.
+    page = page.split("</head>", 1)[0]
     tags = {
         "title": re.findall(r"<title>([^<]*)</title>", page),
         "description": re.findall(r'<meta name="description" content="([^"]*)"', page),
