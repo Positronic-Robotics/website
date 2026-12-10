@@ -126,16 +126,23 @@ def test_the_support_block_names_each_robot_and_simulator_a_customer_can_pick(si
     assert '<a href="/pricing">Pricing</a>' in support
 
 
-SAMPLES = ["report-episode.webp", "report-summary.webp", "report-score.webp", "report-replay.webp"]
+SAMPLES = ["report-episode.webp"]
 
 
-def test_step_three_is_the_report_itself_in_real_screens(site: Path) -> None:
+def test_step_three_draws_the_report_of_a_real_run_and_shows_one_real_episode_screen(site: Path) -> None:
     report = _section(_main(_page(site)), "report")
     assert report.startswith('<section class="report" id="results"><span class="flow-num">3</span><h2>You get in-depth data on each run</h2>')
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
-    assert re.findall(r'<figure(?: class="([a-z-]+)")?>', report) == ["stage-chart", "shot-wide", "", "", ""]
+    assert re.findall(r'<figure class="([a-z-]+)"', report) == ["stage-chart", "report-card", "shot-wide"]
+    card = re.search(r'<figure class="report-card".*?</figure>', report, re.S).group(0)
+    # The drawn report keeps the numbers of the real run: 160 episodes, two models, three rows of its list.
+    assert "<b>84 successes</b> in 160 episodes" in card and "<img" not in card
+    assert re.findall(r'<p class="rc-rate">([^<]+)</p>', card) == ["60%", "45%"]
+    assert [int(n) for n in re.findall(r'flex-grow:(\d+)', card)] == [84, 57, 9, 10]
+    assert len(re.findall(r'<li><span class="rc-task">', card)) == 3
+    assert "drawn from a real run" in card
     for image in SAMPLES:
         assert (site / "media" / image).is_file(), image
     assert "You get the results" not in _main(_page(site))
@@ -147,7 +154,7 @@ DECK = ROOT / "content/robo-house-0926/index.html"
 def test_step_three_shows_the_stage_chart_of_the_robo_house_deck_with_its_own_numbers(site: Path) -> None:
     report = _section(_main(_page(site)), "report")
     chart = re.search(r'<figure class="stage-chart">.*?</figure>', report, re.S).group(0)
-    assert report.index("report-metrics") < report.index(chart) < report.index('<p class="report-source">')
+    assert report.index("report-metrics") < report.index(chart) < report.index('<figure class="report-card"')
     deck_svg = re.search(r'<section id="reach".*?(<svg.*?</svg>)', DECK.read_text(), re.S).group(1)
     page_svg = re.search(r"<svg.*?</svg>", chart, re.S).group(0)
     assert page_svg == deck_svg.replace('role="img"', 'tabindex="0" role="img" aria-describedby="stage-chart-caption"', 1)
@@ -241,7 +248,7 @@ def test_the_long_blocks_are_gone(site: Path) -> None:
         assert gone not in main, gone
 
 
-def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_phone() -> None:
+def test_the_steps_sit_side_by_side_and_the_report_is_one_column_everywhere() -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     assert re.search(r"\.home \.flow-steps \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);", css)
     narrow = css[css.rindex("@media (max-width: 900px)"):]
@@ -251,9 +258,7 @@ def test_the_steps_and_the_report_screens_are_side_by_side_and_one_column_on_a_p
     # without it the two steps stay side by side on a phone and their links run off the screen.
     assert ".home .flow-steps.flow-two { grid-template-columns: minmax(0, 1fr); }" in narrow
     assert ".home .support .method-points { grid-template-columns: minmax(0, 1fr); }" in narrow
-    assert ".home .report-samples { grid-template-columns: minmax(0, 1fr); }" in narrow
-    assert ".home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
-    assert ".home .report-samples .shot-wide { grid-column: 1 / -1; }" in css
+    assert ".home .report-samples { display: grid; grid-template-columns: minmax(0, 1fr);" in css
     assert ".home .method-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in css
     assert ".home .method-points { grid-template-columns: minmax(0, 1fr);" in narrow
 
