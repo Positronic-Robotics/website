@@ -49,3 +49,11 @@ def test_a_band_with_a_side_label_is_one_column_on_a_phone() -> None:
     narrow = re.search(r"@media \(max-width: 900px\) \{(.*?)\n\}", css, re.S)
     assert narrow, "no narrow block"
     assert ".home .band { grid-template-columns: minmax(0, 1fr);" in narrow.group(1)
+
+
+def test_every_block_keeps_the_logo_margin_on_a_phone() -> None:
+    css = _strip_comments((Path(__file__).resolve().parent.parent / "theme/positronic/static/css/home.css").read_text())
+    last = css[css.rindex("@media (max-width: 640px)"):]
+    assert "padding-left: 16px; padding-right: 16px;" in last
+    for block in (".home .page-head", ".home .band", ".home .report", ".home .support", ".home .pay", ".home .cards"):
+        assert block in last, block
