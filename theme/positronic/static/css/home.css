@@ -662,13 +662,36 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .support .method-points b { font-size: 1rem; }
 .home .support .report-custom { margin-top: 18px; font-size: 0.95rem; color: #cdd2c4; }
 
-/* Step 3: the report itself, in real screens. */
+/* Step 3: the report, drawn from a real run, then one real screen of an episode. */
 .home .report { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 80px auto 0; padding: 0 32px; }
 .home .report h2 { margin-top: 6px; }
 .home .report p { max-width: var(--col); margin: 14px 0 0; font-size: 1.02rem; line-height: 1.6; color: #cdd2c4; }
-.home .report-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.home .report-samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; margin-top: 36px; }
 .home .report-samples figure { margin: 0; }
-.home .report-samples .shot-wide { grid-column: 1 / -1; }
+/* The drawn report: the run in one bar, the score of each model, three rows of the episode list. */
+.home .report-card { padding: 26px 26px 20px; border: 1px solid var(--hair); border-radius: 10px; background: #0f110d; }
+.home .report-card p { max-width: none; margin: 0; }
+.home .report-card .rc-title { font-size: 1.15rem; color: #cdd2c4; }
+.home .report-card .rc-title b { font-family: var(--display); font-size: 1.6rem; font-weight: 700; color: #f4f7ee; }
+.home .rc-bar { display: flex; gap: 3px; height: 14px; margin-top: 14px; border-radius: 3px; overflow: hidden; }
+.home .rc-ok { background: #b1e74f; }
+.home .rc-fail { background: #e26d5a; }
+.home .rc-time { background: #8a8f80; }
+.home .rc-stop { background: #e8b94a; }
+.home .rc-outcomes { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; padding: 0; font-size: 0.92rem; color: #aab2a0; }
+.home .rc-outcomes li { display: flex; align-items: center; gap: 7px; }
+.home .rc-outcomes i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.home .rc-outcomes b { color: #f4f7ee; font-weight: 600; }
+.home .rc-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hair); }
+.home .report-card .rc-name { font-size: 0.95rem; font-weight: 600; color: #f4f7ee; }
+.home .report-card .rc-rate { font-family: var(--display); font-size: 2.4rem; font-weight: 700; line-height: 1.1; color: var(--accent, #b1e74f); }
+.home .report-card .rc-sub { font-size: 0.9rem; line-height: 1.5; color: #aab2a0; }
+.home .rc-episodes { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--hair); }
+.home .rc-episodes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.home .rc-task { font-size: 0.95rem; color: #e8f0d5; }
+.home .rc-meta { grid-column: 1; font-size: 0.85rem; color: #8a8f80; }
+.home .rc-tag { grid-column: 2; grid-row: 1 / span 2; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #111111; }
+.home .report-card figcaption { margin-top: 16px; font-size: 0.92rem; line-height: 1.55; color: #aab2a0; }
 /* Each screen sits in an app window: a title bar with three dots, a soft shadow, the same frame size. */
 .home .report-zoom { display: block; cursor: zoom-in; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.09);
   background: #0f110d; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); transition: transform 0.2s ease, border-color 0.2s ease; }
@@ -740,12 +763,10 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
   max-width: calc(var(--col) + 120px); margin: 18px 0 0; padding: 0; }
 .home .report-metrics li { position: relative; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--hair); font-size: 0.98rem; line-height: 1.5; color: #cdd2c4; }
 .home .report-metrics li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent, #b1e74f); }
-.home .report .report-source { font-size: 0.95rem; color: #aab2a0; }
 
 @media (max-width: 900px) {
   .home .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .home .flow-steps.flow-two { grid-template-columns: minmax(0, 1fr); }
-  .home .report-samples { grid-template-columns: minmax(0, 1fr); }
   .home .method-points { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .home .support .method-points { grid-template-columns: minmax(0, 1fr); }
   .home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }
