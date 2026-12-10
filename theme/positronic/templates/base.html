@@ -141,7 +141,7 @@
   {% if not (page and page.close == "none") %}
   <section class="page-cta" aria-label="Evaluate your model">
     <a class="page-cta-button" href="{{ evaluate_url }}">Evaluate my model</a>
-    <p class="page-cta-text">No sales call, no upfront commitment. To talk to us, use the <a href="{{ SITEURL }}/contact">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
+    <p class="page-cta-text">No sales call, no upfront commitment.{% if not (page and page.slug == "contact") %} To talk to us, use the <a href="{{ SITEURL }}/contact">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.{% endif %}</p>
   </section>
   {% endif %}
   <footer class="site-footer">

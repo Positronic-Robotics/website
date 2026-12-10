@@ -5,7 +5,7 @@ Description: See the rates for robot evaluation per episode and per minute, on r
 Card_title: Pricing
 Card_line: Pay as you go: no sales call, no upfront commitment
 
-<section class="page-head"><h1>Pricing</h1><p class="hero-lede">Pay as you go, per episode and per minute, with no sales call and no upfront commitment. For large volumes, talk to us about a discount.</p></section>
+<section class="page-head"><h1>Pricing</h1><p class="hero-lede">Pay only for the episodes you run.</p></section>
 
 <section class="plans" id="plans" aria-label="Ways to start"><div class="plan"><h2>Welcome credits</h2><p>For new teams, to run the first evaluations. A person reviews each request and replies from {CONTACT_EMAIL}.</p><a class="act act-ghost" href="/contact?topic=welcome-credits">Apply for credits</a></div><div class="plan plan-main"><h2>Pay as you go</h2><p>Per episode and per minute, at the rates below. Create a free account, add funds, then submit your model.</p><a class="act act-primary" href="{APP_URL}/signin">Create an account</a></div><div class="plan"><h2>Large volumes</h2><p>A discount for large volumes, and custom evaluations on your own tasks.</p><a class="act act-ghost" href="/contact">Talk to us</a></div></section>
 
