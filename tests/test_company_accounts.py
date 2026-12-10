@@ -56,3 +56,11 @@ def test_home_organization_json_ld_lists_the_accounts_in_same_as(site: Path) -> 
     assert organization["url"] == "https://positronic.ro/"
     assert organization["logo"] == "https://positronic.ro/icon-512.png"
     assert organization["sameAs"] == [url for _, url in ACCOUNTS]
+
+
+def test_on_a_phone_the_footer_links_stand_in_two_columns() -> None:
+    css = (Path(__file__).resolve().parent.parent / "theme/positronic/static/css/style.css").read_text()
+    phone = css[css.index("@media (max-width: 640px) {\n  .site-footer-links a"):]
+    phone = phone[: phone.index("\n}\n")]
+    assert "grid-template-columns: repeat(2, minmax(0, max-content));" in phone
+    assert ".site-footer-accounts { display: contents; }" in phone
