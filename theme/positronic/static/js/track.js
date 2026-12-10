@@ -24,7 +24,8 @@
     if (url.protocol.indexOf("http") === 0 && host !== window.location.host.replace(/^www\./, "")) {
       return { name: "Outbound click", target: url.host + url.pathname };
     }
-    if (link.classList.contains("act")) return { name: "CTA click", target: url.pathname + url.hash };
+    // A button (act) or a text link that is a call to action (act-link).
+    if (link.classList.contains("act") || link.classList.contains("act-link")) return { name: "CTA click", target: url.pathname + url.hash };
     return null;
   }
 

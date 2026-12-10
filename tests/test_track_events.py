@@ -80,3 +80,8 @@ def test_every_page_loads_the_tracking_script_and_the_subscribe_form_reports_a_s
     assert '<script src="{{ SITEURL }}/theme/positronic/static/js/track.js"></script>' in base
     subscribe = (ROOT / "theme/positronic/static/js/subscribe.js").read_text()
     assert subscribe.index('say("Thanks, you are on the list.");') < subscribe.index('window.plausible("Subscribe"')
+
+
+def test_a_text_link_marked_as_a_call_to_action_sends_a_cta_click(tmp_path: Path) -> None:
+    sent = _clicks(tmp_path, [("https://positronic.ro/robot-deployment", "For industry →", ["act-link"])])
+    assert sent == [["CTA click", {"label": "For industry →", "target": "/robot-deployment", "page": "/pricing"}]]
