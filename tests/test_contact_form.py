@@ -168,6 +168,14 @@ def test_the_browser_sends_the_form_with_no_channel_ticked() -> None:
     assert "body.heard_from = heard;" in script
 
 
+def test_a_sent_lead_reports_the_topic_it_was_sent_with_though_the_form_resets() -> None:
+    script = SCRIPT.read_text()
+    sent = script.index("var sentTopic = topic.value;")
+    assert sent < script.index("fetch(LEADS_URL,") < script.index("form.reset();") < script.index('lead("contact_form", sentTopic, heard);')
+    body = script[script.index("function lead("):script.index("var booking")]
+    assert "topic.value" not in body
+
+
 def test_no_function_stands_between_the_form_and_phail() -> None:
     assert not (ROOT / "functions" / "api" / "contact.js").exists()
 

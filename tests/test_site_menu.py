@@ -378,3 +378,18 @@ def test_a_footer_link_is_a_finger_wide_target_on_a_phone() -> None:
 def test_the_copy_button_selects_the_prompt_when_the_clipboard_refuses() -> None:
     js = (ROOT / "theme/positronic/static/js/copy.js").read_text()
     assert "selectAllChildren(source)" in js and "navigator.clipboard ?" in js
+
+
+def test_the_open_menu_scrolls_when_the_screen_is_shorter_than_its_links() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    panel = re.search(r'\.js \.navbar nav\[aria-label="Site"\] \{[^}]*\}', css).group(0)
+    assert "max-height: calc(100dvh - 5rem);" in panel
+    assert "overflow-y: auto;" in panel
+
+
+def test_the_brand_button_and_toggle_share_one_row_below_360_px() -> None:
+    css = (ROOT / "theme/positronic/static/css/style.css").read_text()
+    narrow = css[css.index("@media (max-width: 359px)"):]
+    narrow = narrow[:narrow.index("\n}\n")]
+    assert ".navbar-inner {\n    gap: 0.5rem;\n    padding: 0 0.75rem;" in narrow
+    assert "font-size: 0.75rem;" in narrow and "height: 26px;" in narrow
