@@ -96,7 +96,7 @@ window.LAUNCH_NOTES = [
   "target": "#doors",
   "before": "Every button on the home page leads to the offer for teams that build models. A company that deploys robots finds nothing for its question.",
   "why": "Two kinds of buyers visit: teams that build a model and want a score, and companies that must choose a model to deploy. One path for both loses the second group.",
-  "now": "Two doors under the logos. “Building a model?” has “Evaluate my model”, which opens the check-out, as on every page. “Deploying robots?” has “Talk to us”, which opens the contact form on the Robot deployment topic, as on For industry. Each visitor picks the path for their role in one click."
+  "now": "Two doors under the logos. “Building a model?” has “Evaluate my model”, which opens the check-out, as on every page. “Deploying robots?” has “Talk to us”, which opens the contact form on the Robot deployment topic, as on For industry. Under each button, a link opens the door’s page: “For labs →” and “For industry →”. Each visitor picks the path for their role in one click."
  },
  {
   "id": "home-proof",
