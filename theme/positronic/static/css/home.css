@@ -719,3 +719,9 @@
   .home .support-panel { padding: 20px 18px; }
 }
 
+
+/* On a phone every block keeps the logo's 16 px margin, so a band's content gets the full width. */
+@media (max-width: 640px) {
+  .home .hero, .home .page-head, .home .band, .home .page-quote, .home .cards, .home .reel, .home .trusted,
+  .home .testimonial, .home .pay, .home .support, .home .report { padding-left: 16px; padding-right: 16px; }
+}
