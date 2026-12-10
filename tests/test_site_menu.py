@@ -260,8 +260,8 @@ def test_pricing_rates_come_from_the_price_list(site: Path) -> None:
 def test_pricing_offers_a_volume_discount_with_no_commitment_word_beside_it(site: Path) -> None:
     html = (site / "pricing.html").read_text()
     head = _block(html, r'<section class="page-head">.*?</section>')
-    assert ("with no sales call and no upfront commitment. "
-            "For large volumes, talk to us about a discount.</p>") in head
+    assert '<p class="hero-lede">Pay only for the episodes you run.</p>' in head
+    assert "A discount for large volumes" in html
     assert "committed spend" not in html
 
 
