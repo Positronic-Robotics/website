@@ -39,13 +39,18 @@ def test_every_page_closes_with_evaluate_my_model_above_the_footer(site: Path) -
         evaluate = f"{APP}/start"
         assert f'<a class="page-cta-button" href="{evaluate}">Evaluate my model</a>' in close, page.name
         assert html.index("</main>") < html.index(close) < html.index('<footer class="site-footer">'), page.name
-        assert "No sales call, no upfront commitment. To talk to us, use the" in close, page.name
+        assert "No sales call, no upfront commitment." in close, page.name
         assert "custom requests" not in close, page.name
-        assert '<a href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in close, page.name
+        if page.name == "contact.html":
+            # The contact page itself holds the form and the address, so its close does not point to them again.
+            assert "To talk to us" not in close and "mailto:" not in close
+        else:
+            assert "To talk to us, use the" in close, page.name
+            assert '<a href="mailto:hi@positronic.ro">hi@positronic.ro</a>' in close, page.name
 
 
 def test_the_close_links_the_contact_page(site: Path) -> None:
-    for page in sorted(set(site.glob("*.html")) - {site / name for name in NO_CLOSE}):
+    for page in sorted(set(site.glob("*.html")) - {site / name for name in NO_CLOSE} - {site / "contact.html"}):
         assert 'use the <a href="https://positronic.ro/contact">contact form</a>' in _close(page.read_text()), page.name
 
 
