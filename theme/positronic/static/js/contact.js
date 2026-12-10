@@ -67,10 +67,10 @@
 
   // Both trackers autocapture the submit EVENT, which counts an attempt that the
   // API can still refuse. Name the ones that reached us.
-  function lead(method, heard) {
+  function lead(method, chosenTopic, heard) {
     var props = arrival.sources();
     props.method = method;
-    if (topic.value) props.topic = topic.value;
+    if (chosenTopic) props.topic = chosenTopic;
     if (heard && heard.length) props.heard_from = heard.join(",");
     if (window.plausible) window.plausible("Lead", { props: props });
     if (window.gtag) window.gtag("event", "generate_lead", props);
@@ -79,7 +79,7 @@
   var booking = document.querySelector(".contact-direct a[href*='calendar.notion.so']");
   if (booking) {
     booking.addEventListener("click", function () {
-      lead("book_a_call");
+      lead("book_a_call", topic.value);
     });
   }
 
@@ -103,6 +103,8 @@
     body.heard_from_detail = detail;
     body.source = "positronic-home";
     body.page = window.location.pathname;
+    // form.reset() clears the topic, so keep the one this lead was sent with.
+    var sentTopic = topic.value;
     fetch(LEADS_URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -114,7 +116,7 @@
         heardDetail.hidden = true;
         showCredits();
         say("Got it. We answer within a day.");
-        lead("contact_form", heard);
+        lead("contact_form", sentTopic, heard);
       })
       .catch(function () {
         say("That did not go through. Write to hi@positronic.ro.", false);
