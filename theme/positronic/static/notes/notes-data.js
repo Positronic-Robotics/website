@@ -20,7 +20,7 @@ window.LAUNCH_NOTES = [
   "target": "nav[aria-label=\"Site\"]",
   "before": "On a phone, every menu link sits in a second row under the logo, with no menu button.",
   "why": "With more items, the row wraps over several lines and pushes the first screen down. A visitor on a phone sees links before the offer.",
-  "now": "On a phone and a small tablet, the bar shows the logo, “Evaluate my model” and a menu button. The button opens the full menu over the page, and a tap on a link, a second tap on the button or the Escape key closes it. Without JavaScript the menu stays open under the bar, so every link still works.",
+  "now": "On a phone and a small tablet, the bar shows the logo, “Evaluate my model” and a menu button. The button opens the full menu over the page, and a tap on a link, a second tap on the button or the Escape key closes it. With a keyboard, Tab goes from the button into the menu. Without JavaScript the menu stays open under the bar, so every link still works.",
   "after": "header.navbar",
   "strip": true
  },
@@ -46,7 +46,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-cta",
   "before": "A page ends with the text and no next step.",
   "why": "A visitor who has read the page has to look for what to do next.",
-  "now": "Pricing, Contact, Docs and the blog end with an “Evaluate my model” button and “No sales call, no upfront commitment.” The contact form and hi@positronic.ro are one line below."
+  "now": "Pricing, Contact, Docs and the blog end with an “Evaluate my model” button and “No sales call, no upfront commitment.” The contact form and hi@positronic.ro are one line below. On every page, “Evaluate my model” opens the check-out, and its text stays readable when a visitor points at it, taps it or reaches it with the Tab key."
  },
  {
   "id": "footer",
@@ -96,7 +96,7 @@ window.LAUNCH_NOTES = [
   "target": "#doors",
   "before": "Every button on the home page leads to the offer for teams that build models. A company that deploys robots finds nothing for its question.",
   "why": "Two kinds of buyers visit: teams that build a model and want a score, and companies that must choose a model to deploy. One path for both loses the second group.",
-  "now": "Two doors under the logos. “Building a model?” leads to “Evaluate my model” and the For labs page. “Deploying robots?” leads to “Talk to us” and the new For industry page. Each visitor picks the path for their role in one click."
+  "now": "Two doors under the logos. “Building a model?” has “Evaluate my model”, which opens the check-out, as on every page. “Deploying robots?” has “Talk to us”, which opens the contact form on the Robot deployment topic, as on For industry. Each visitor picks the path for their role in one click."
  },
  {
   "id": "home-proof",
@@ -176,7 +176,7 @@ window.LAUNCH_NOTES = [
   "target": "#results",
   "before": "The page describes a report in words and shows none.",
   "why": "A buyer has to trust our words to know what an evaluation returns.",
-  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. Above the screens, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. The screens are dark, as in the console, with large type, and each one opens in full size. A line offers custom evaluations: own tasks, own objects or a larger volume."
+  "now": "Step 3 shows four screens of a real report from our own run on a Franka arm: two models, 20 tasks, 160 episodes. The episode replay comes first and full width, with every camera and the robot data step by step. Then the run at a glance (84 successes, 57 fails, 9 timeouts, 10 safety stops), the score of each model next to an earlier run, and the list of every episode. Above the screens, a short list names what the report measures: the success rate of each model, successes per minute of robot time, how each episode ended, how far it got and how long it took, and a replay from every camera with the robot data. The screens are dark, as in the console, with large type, and each one opens in full size. Above the screens, a chart from our Robo House talk shows how far each episode got for five public models on a Franka arm (September 2026, about 38 episodes each); a pointer, a tap or the arrow keys show the counts at each stage, and “See the full talk” opens the deck. A line offers custom evaluations: own tasks, own objects or a larger volume."
  },
  {
   "id": "eval-end",
