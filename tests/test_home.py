@@ -62,12 +62,13 @@ def test_home_runs_hero_logos_doors_comparison_why_and_price_in_that_order(site:
     assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "proof", "why", "price"]
 
 
-def test_each_door_says_why_evaluation_matters_then_what_we_give_with_its_button_and_page_link(site: Path) -> None:
+def test_each_door_states_the_problem_then_our_solution_with_its_button_and_page_link(site: Path) -> None:
     doors = _section(site, "doors")
     assert doors.startswith('<section class="block doors" id="doors" aria-labelledby="doors-title">'
                             '<h2 id="doors-title">Why evaluation matters</h2><div class="doors-row">')
     found = re.findall(
-        r'<div class="door"><h3>([^<]+)</h3><p class="door-why">([^<]+)</p><p>([^<]+)</p><div class="actions">'
+        r'<div class="door"><h3>([^<]+)</h3><p class="door-label">The problem</p><p class="door-why">([^<]+)</p>'
+        r'<p class="door-label">Our solution</p><p>([^<]+)</p><div class="actions">'
         r'<a class="act act-primary" href="([^"]+)">([^<]+)</a></div>'
         r'<p class="door-link"><a class="act-link" href="([^"]+)">([^<]+)</a></p></div>', doors)
     assert [(h, button, page) for h, _why, _give, _href, button, page, _label in found] == [
@@ -80,10 +81,15 @@ def test_each_door_says_why_evaluation_matters_then_what_we_give_with_its_button
     # The lab door names the agent-native platform and where the model runs, and does not repeat the hero line.
     assert "agent-native" in lab[2] and all(place in lab[2] for place in ("MolmoSpaces", "RoboLab", "real robots"))
     assert "real robots and in simulation" not in lab[1] + lab[2]
-    # The industry door keeps the results promise of the For industry page.
-    assert "Your results go to you alone." in industry[2]
+    # The lab door names the cost of an in-house loop and the pay-as-you-go answer to it.
+    assert "expensive" in lab[1] and "pay as you go, only for the episodes you run" in lab[2]
+    # The industry door leads with independent evaluation and recommends a model from the data.
+    assert industry[2].startswith("An independent evaluation is the first step") and "based on the data" in industry[2]
     # The door links share the style of the PhAIL link under the reel.
     assert ".home .proof-link a, .home .door-link a {" in _css()
+    # Each button sits at the foot of its card at one width, so the two buttons share a line on desktop.
+    assert ".home .door { display: flex; flex-direction: column;" in _css()
+    assert ".home .door .actions { margin-top: auto;" in _css() and ".home .door .actions .act { min-width: 200px; }" in _css()
     assert ".home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));" in _css()
     assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
 
@@ -200,13 +206,14 @@ REEL_CAPTION = ("<figcaption>Four models on one task, on the same Franka arm: Ai
 def test_the_fair_comparison_is_the_four_model_reel_and_the_phail_counts_with_one_link(site: Path) -> None:
     proof = _section(site, "proof")
     assert proof.startswith('<section class="block proof" id="proof"><h2>A fair comparison, in the open</h2>'
-                            '<p class="block-lede">Every model runs the same task on the same robot, in random order. ')
+                            '<p class="block-lede">We launched PhAIL, an open leaderboard for physical AI, ')
+    assert "blind and standardized" in proof and "the operator does not know which model runs" in proof
     assert "A demo shows the best run" not in proof
     assert '<figure class="run"><video src="/media/home-hero-reel.mp4" poster="/media/home-hero-reel-poster.jpg" muted loop playsinline controls preload="none" ' in proof
     assert "Four models on the same task on one Franka arm" in proof
     assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link">We have already run more than 10,000 episodes '
-                          'of 15 models and compared them with detailed data on PhAIL. <a href="https://phail.ai" target="_blank" rel="noopener">'
-                          'Take a look<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
+                          'of 15 models, with detailed data on each. <a href="https://phail.ai" target="_blank" rel="noopener">'
+                          'Compare the models on PhAIL<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
     # The link keeps its arrow on its line.
     assert ".home .proof-link a { white-space: nowrap; }" in _css()
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
@@ -290,8 +297,8 @@ def test_the_price_line_takes_the_cheapest_sim_and_the_rig_total_from_pricing(tm
 def test_the_removed_blocks_stay_off_the_home_page(site: Path) -> None:
     main = _main((site / "index.html").read_text())
     text = _text(main)
-    for gone in ("Robots seem to be everywhere", "Robots and simulators", "Join the community", "The problem",
-                 "How we solve it", "PhAIL is our public leaderboard", "Physical AI labs can submit",
+    for gone in ("Robots seem to be everywhere", "Robots and simulators", "Join the community",
+                 "How we solve it", "Your results go to you alone", "PhAIL is our public leaderboard", "Physical AI labs can submit",
                  "From PhAIL, the public leaderboard we run", "Top models on a real robot",
                  "no upfront commitment", "Send a container image", "What you get, in full", "Read the blog"):
         assert gone not in text, gone
