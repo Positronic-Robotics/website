@@ -531,19 +531,28 @@ a:hover {
 }
 
 /* Navbar */
+/* The menu stays at the top of the window while the page scrolls. */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid var(--border-subtle);
   padding: 1rem 0;
+}
+
+/* An anchor link scrolls its section to just under the menu. */
+html {
+  scroll-padding-top: 88px;
 }
 
 .navbar-inner {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   margin: 0 auto;
-  gap: 6rem;
+  gap: 1.75rem;
   flex-wrap: wrap;
   row-gap: 0.75rem;
 }
@@ -567,7 +576,7 @@ a:hover {
 
 .navbar nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
 .navbar nav a {
@@ -607,17 +616,23 @@ a:hover {
   align-items: center;
 }
 
+.navbar nav.navbar-app {
+  gap: 1.25rem;
+}
+
 .navbar nav a.navbar-start {
-  padding: 3px 14px;
+  padding: 6px 16px;
   border: 1px solid var(--accent);
-  border-radius: 99px;
-  color: var(--accent);
-  transition: color 0.15s, background-color 0.15s;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #0d1005;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
 .navbar nav a.navbar-start:hover {
-  background: var(--accent);
-  color: var(--bg);
+  background: #c3f065;
+  border-color: #c3f065;
+  color: #0d1005;
 }
 
 /* The rule under the navbar. It carries no numbers, so nobody can read it as a chart. */
@@ -652,8 +667,55 @@ a:hover {
   background-repeat: repeat-x;
 }
 
-/* With the platform links, the bar fits in one row at full size only from 963 px. */
-@media (max-width: 962px) {
+/* The Leaderboard item leaves for phail.ai; the small arrow says so. */
+.navbar nav a.navbar-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ext-icon {
+  flex: none;
+  opacity: 0.75;
+}
+
+/* The first stop of the Tab key: hidden until it takes the focus. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 0 0 4px 4px;
+  background: var(--accent);
+  color: #0d1005;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+  color: #0d1005;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The menu button and the menu copy of the sign-in link show only when the menu folds. */
+.navbar-toggle,
+.navbar nav a.navbar-login-menu {
+  display: none;
+}
+
+/* With the platform links, the bar fits in one row at full size only from 1181 px. */
+@media (max-width: 1180px) {
   .navbar-inner {
     gap: 1.5rem;
     padding: 0 1.5rem;
@@ -672,28 +734,138 @@ a:hover {
   }
 }
 
-/* On a phone "Log in" stays next to the brand, and the site links take their own row. */
-@media (max-width: 480px) {
-  .navbar-app {
-    order: 1;
+/* Below 1100 px the site links fold into one menu button, as on phail.ai: the six links and the
+   platform links need about 1,070 px in one row. The sign-in link moves into the menu, and
+   "Evaluate my model" stays in the bar. Without scripts the links stay open on their own row. */
+@media (max-width: 1099px) {
+  .navbar-inner {
+    gap: 0.75rem;
+    padding: 0 1rem;
   }
 
-  .navbar nav[aria-label="Site"] {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .no-js .navbar nav[aria-label="Site"] {
     order: 2;
     flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
+  }
+
+  .js .navbar nav a.navbar-login {
+    display: none;
+  }
+
+  .js .navbar-toggle {
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .navbar-toggle .toggle-close,
+  .menu-open .navbar-toggle .toggle-open {
+    display: none;
+  }
+
+  .menu-open .navbar-toggle .toggle-close {
+    display: block;
+  }
+
+  .js .navbar nav[aria-label="Site"] {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    /* On a landscape phone the links are taller than the screen under the header. */
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .js .menu-open nav[aria-label="Site"] {
+    display: flex;
+  }
+
+  .js .navbar nav[aria-label="Site"] a {
+    padding: 0.85rem 0.25rem;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .js .navbar nav[aria-label="Site"] a:last-child {
+    border-bottom: 0;
+  }
+
+  .js .navbar nav[aria-label="Site"] a.is-current::after {
+    display: none;
+  }
+
+  .js .navbar nav a.navbar-login-menu {
+    display: block;
   }
 }
 
-/* From 360 to 434 px the brand takes two lines, as before, so the site links stay in the first
-   row. From 435 px they fit next to the brand on one line. Below 360 px they do not fit next to
-   the brand, so the brand keeps one line. */
-@media (min-width: 360px) and (max-width: 434px) {
+/* On a narrow phone the brand takes two lines, so the button and the menu fit beside it. */
+@media (max-width: 434px) {
   .navbar-brand {
     white-space: normal;
+    font-size: 1rem;
+    gap: 8px;
   }
 
   .brand-text {
     width: min-content;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Below 360 px the brand, the button and the menu toggle fit on one row only with less space between them. */
+@media (max-width: 359px) {
+  .navbar-inner {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .navbar-brand {
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+
+  .navbar-brand img {
+    height: 26px;
+  }
+
+  .navbar nav a.navbar-start {
+    padding: 6px 7px;
+    font-size: 0.75rem;
   }
 }
 
@@ -781,12 +953,78 @@ a:hover {
 
 
 
+/* The close of every page: the self check-out, and the way to reach us for anything more. */
+.page-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  max-width: 900px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.page-cta-button {
+  padding: 14px 26px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: #0d1005;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.page-cta-button:hover,
+.page-cta-button:active {
+  background: #c3f065;
+  border-color: #c3f065;
+  color: #0d1005;
+}
+
+.page-cta-button:focus-visible {
+  color: #0d1005;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page-cta-text {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.page-cta-text a {
+  color: #dfe6d2;
+  text-decoration: underline;
+  text-decoration-color: rgba(177, 231, 79, 0.5);
+  text-underline-offset: 3px;
+}
+
+.page-cta-text a:hover {
+  color: var(--accent);
+}
+
+/* The subscribe form is one row; every footer link sits in one centred row under it. */
 .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.site-footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem 2rem;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  max-width: 64rem;
 }
 
 .site-footer-link {
@@ -803,16 +1041,40 @@ a:hover {
 
 .site-footer-link:hover { color: var(--accent); }
 
-/* The "Keep in touch" form: a full row above the footer links. */
+@media (max-width: 640px) {
+  .site-footer-links a,
+  .site-footer-links button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .site-footer-links {
+    align-items: center;
+    row-gap: 0;
+  }
+}
+
+/* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
 .updates-form {
-  flex: 1 1 100%;
+  box-sizing: border-box;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.6rem 0.8rem;
-  font-size: 0.85rem;
+  max-width: 64rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(177, 231, 79, 0.45);
+  border-radius: 6px;
+  background: rgba(177, 231, 79, 0.08);
+  font-size: 0.95rem;
+  scroll-margin-top: 140px;
 }
+
+.updates-form .updates-text { color: #f2f2f2; font-weight: 600; }
 
 /* 16 px: a smaller input makes iOS Safari zoom in on focus. */
 .updates-form input[type="email"] {
@@ -900,14 +1162,14 @@ a:hover {
   cursor: pointer;
 }
 
-.consent-button:hover { background: var(--accent-soft); }
+.consent-button:hover { background: var(--accent-soft); color: var(--accent); }
 
 .consent-accept {
   background: var(--accent);
   color: #111111;
 }
 
-.consent-accept:hover { background: #ffffff; border-color: #ffffff; }
+.consent-accept:hover { background: #ffffff; border-color: #ffffff; color: #111111; }
 
 @media (max-width: 640px) {
   .consent {

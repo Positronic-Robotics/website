@@ -26,7 +26,7 @@ def _footer(html: str) -> str:
 
 
 def test_every_page_footer_carries_the_same_form(site: Path) -> None:
-    pages = [site / "index.html", site / "about.html", site / "privacy.html", site / "blog.html"]
+    pages = [site / "index.html", site / "contact.html", site / "privacy.html", site / "blog.html"]
     footers = {_footer(page.read_text()) for page in pages if page.exists()}
     assert len(footers) == 1
     [footer] = footers

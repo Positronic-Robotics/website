@@ -18,11 +18,14 @@
   {% set head_path = INDEX_URL %}
   {% set og_type = 'website' %}
 {% endif %}
+{# Every "Evaluate my model" button opens the check-out. #}
+{% set evaluate_url = APP_URL ~ '/start' %}
 {% set canonical = ABSOLUTE_BASE_URL ~ '/' ~ head_path %}
 {% set site_icon = ABSOLUTE_BASE_URL ~ '/icon-512.png' %}
-<html lang="{{ DEFAULT_LANG | default('en') }}">
+<html lang="{{ DEFAULT_LANG | default('en') }}" class="no-js">
 <head>
   <meta charset="utf-8" />
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 {% block head_meta %}{% endblock %}
 {% if article and article.robots %}
@@ -81,28 +84,39 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="navbar">
     <div class="navbar-inner page-shell">
       <a href="{{ SITEURL }}/" class="navbar-brand">
         <img src="{{ SITEURL }}/theme/positronic/static/img/logo.png" alt="Positronic Logo" />
         <span class="brand-text">Positronic Robotics</span>
       </a>
-      <nav aria-label="Site">
+      <button type="button" class="navbar-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg class="toggle-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="toggle-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <nav aria-label="Site" id="site-menu">
+        <a href="{{ SITEURL }}/physical-ai-evaluation"{% if section == 'physical-ai-evaluation' %} class="is-current" aria-current="page"{% endif %}>For labs</a>
+        <a href="{{ SITEURL }}/robot-deployment"{% if section == 'robot-deployment' %} class="is-current" aria-current="page"{% endif %}>For industry</a>
         <a href="{{ SITEURL }}/pricing"{% if section == 'pricing' %} class="is-current" aria-current="page"{% endif %}>Pricing</a>
         <a href="{{ SITEURL }}/docs"{% if section == 'docs' %} class="is-current" aria-current="page"{% endif %}>Docs</a>
-        <a href="{{ SITEURL }}/labs"{% if section == 'labs' %} class="is-current" aria-current="page"{% endif %}>For labs</a>
-        <a href="{{ SITEURL }}/about"{% if section == 'about' %} class="is-current" aria-current="page"{% endif %}>About</a>
-        <a href="{{ SITEURL }}/{{ INDEX_URL }}"{% if section == 'blog' %} class="is-current" aria-current="page"{% endif %}>Blog</a>
+        <a href="https://phail.ai" class="navbar-ext" target="_blank" rel="noopener">Leaderboard<svg class="ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M4.5 2.5H2.5v7h7v-2M7 1.5h3.5V5M10.5 1.5 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (phail.ai, opens in a new tab)</span></a>
+        <a href="{{ SITEURL }}/contact"{% if section == 'contact' %} class="is-current" aria-current="page"{% endif %}>Contact</a>
+        <a href="{{ APP_URL }}/signin" class="navbar-login-menu">Log in / Sign up</a>
       </nav>
       <nav class="navbar-app" aria-label="Platform">
-        <a href="{{ APP_URL }}/signin" class="navbar-start">Log in / Sign up</a>
+        <a href="{{ APP_URL }}/signin" class="navbar-login">Log in / Sign up</a>
+        <a href="{{ evaluate_url }}" class="navbar-start">Evaluate my model</a>
       </nav>
     </div>
   </header>
   <div class="scale" aria-hidden="true"></div>
-  <main>
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
+  {% if not (page and page.close == "none") %}
+  <section class="page-cta" aria-label="Evaluate your model">
+    <a class="page-cta-button" href="{{ evaluate_url }}">Evaluate my model</a>
+    <p class="page-cta-text">No sales call, no upfront commitment.{% if not (page and page.slug == "contact") %} To talk to us, use the <a href="{{ SITEURL }}/contact">contact form</a> or write to <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.{% endif %}</p>
+  </section>
+  {% endif %}
   <footer class="site-footer">
     <form class="updates-form" id="updates-form" method="post" action="https://phail.ai/api/subscribe">
       <label class="updates-text" for="updates-email">Keep in touch. Get news and updates from Positronic. Unsubscribe anytime.</label>
@@ -111,9 +125,15 @@
       <button type="submit" class="updates-button">Subscribe</button>
       <span class="updates-status" role="status"></span>
     </form>
-    <a href="https://arxiv.org/abs/2605.29710" class="site-footer-link">PhAIL paper</a>
-    <a href="{{ SITEURL }}/privacy" class="site-footer-link">Privacy policy</a>
-    <button type="button" class="site-footer-link" data-consent-open>Cookie settings</button>
+    <div class="site-footer-links">
+      <a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>
+      <a href="https://arxiv.org/abs/2605.29710" class="site-footer-link">PhAIL paper</a>
+      <a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-link">GitHub</a>
+      <a href="{{ SITEURL }}/{{ INDEX_URL }}" class="site-footer-link">Blog</a>
+      <a href="{{ SITEURL }}/contact" class="site-footer-link">Contact</a>
+      <a href="{{ SITEURL }}/privacy" class="site-footer-link">Privacy policy</a>
+      <button type="button" class="site-footer-link" data-consent-open>Cookie settings</button>
+    </div>
   </footer>
   <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
     <p class="consent-text">This site uses Google Analytics cookies to count visits and to see how people find us. The cookies are set only if you accept. To change your choice later, use &ldquo;Cookie settings&rdquo; at the bottom of any page.</p>
@@ -122,6 +142,7 @@
       <button type="button" class="consent-button consent-accept" data-consent="granted">Accept</button>
     </div>
   </div>
+  <script src="{{ SITEURL }}/theme/positronic/static/js/menu.js"></script>
   <script src="{{ SITEURL }}/theme/positronic/static/js/consent.js"></script>
   <script src="{{ SITEURL }}/theme/positronic/static/js/subscribe.js"></script>
 </body>
