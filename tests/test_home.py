@@ -1,4 +1,4 @@
-"""The home page sells evaluation: the question, the logos, two doors (why evaluation matters to a lab and to industry), a fair comparison on video, why you need it, the price."""
+"""The home page sells evaluation: the question, the logos, two doors (why evaluation matters to a lab and to industry), what each evaluation gives, a fair comparison on video, the price."""
 
 from __future__ import annotations
 
@@ -57,9 +57,9 @@ def _css() -> str:
 EVALUATE = f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
 
 
-def test_home_runs_hero_logos_doors_comparison_why_and_price_in_that_order(site: Path) -> None:
-    # What it is, who trusts it, which door is yours and why it matters to you, a fair comparison, why you need it, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "proof", "why", "price"]
+def test_home_runs_hero_logos_doors_what_you_get_comparison_and_price_in_that_order(site: Path) -> None:
+    # What it is, who trusts it, which door is yours, what you get, the proof just before the close, what it costs.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "why", "proof", "price"]
 
 
 def test_each_door_states_the_problem_then_our_solution_with_its_button_and_page_link(site: Path) -> None:
@@ -94,14 +94,17 @@ def test_each_door_states_the_problem_then_our_solution_with_its_button_and_page
     assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
 
 
-def test_why_do_i_need_this_is_text_first_and_names_each_part_of_the_data(site: Path) -> None:
+def test_what_you_get_speaks_to_both_doors_and_names_each_part_of_the_report(site: Path) -> None:
     why = _section(site, "why")
-    assert why.startswith('<section class="block why" id="why"><h2>Why do I need this?</h2><div class="why-text"><p>')
+    assert why.startswith('<section class="block why" id="why"><h2>What you get from each evaluation</h2><div class="why-text">'
+                          '<p>Whether you build a model or choose one,')
     assert "<img" not in why and "<video" not in why
     items = re.findall(r"<li><b>([^<]+)</b>", why)
-    assert items == ["A success rate, and successes per minute of robot time", "Watch where it fails",
-                     "How far each episode got, stage by stage", "The robot data"]
-    assert "without owning one" in why and "pay as you go" in why
+    # How far an episode got is part of watching where it fails, so the two are one card.
+    assert items == ["A success rate, and successes per minute of robot time", "Watch where it fails, stage by stage",
+                     "The robot data"]
+    # The doors already say why evaluation is slow and costly and how the price works.
+    assert "slow, expensive and hard" not in why and "pay as you go" not in why
 
 
 def test_the_founders_evidence_block_left_the_home_page(site: Path) -> None:
@@ -206,8 +209,8 @@ REEL_CAPTION = ("<figcaption>Four models on one task, on the same Franka arm: Ai
 def test_the_fair_comparison_is_the_four_model_reel_and_the_phail_counts_with_one_link(site: Path) -> None:
     proof = _section(site, "proof")
     assert proof.startswith('<section class="block proof" id="proof"><h2>A fair comparison, in the open</h2>'
-                            '<p class="block-lede">We launched PhAIL, an open leaderboard for physical AI, ')
-    assert "blind and standardized" in proof and "the operator does not know which model runs" in proof
+                            '<p class="block-lede">On PhAIL, our open leaderboard, models are tested blind ')
+    assert "does not know which model runs" in proof and "Every result is published." in proof
     assert "A demo shows the best run" not in proof
     assert '<figure class="run"><video src="/media/home-hero-reel.mp4" poster="/media/home-hero-reel-poster.jpg" muted loop playsinline controls preload="none" ' in proof
     assert "Four models on the same task on one Franka arm" in proof
