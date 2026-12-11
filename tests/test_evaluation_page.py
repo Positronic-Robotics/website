@@ -1,4 +1,4 @@
-"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, the scene setup, a real report and the price line."""
+"""The labs page at /physical-ai-evaluation: a short first screen, two steps (send the model; choose the robots and the scenes), the robots, a real report and the price line."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def test_the_page_has_its_own_title_heading_and_address(site: Path) -> None:
     assert "<title>Physical AI evaluation: how we test robot models</title>" in html
     assert f'<link rel="canonical" href="{ADDRESS}" />' in html
     headings = re.findall(r"<h1>(.*?)</h1>", _main(html))
-    assert [_text(h) for h in headings] == ["Physical AI evaluation, done properly"]
+    assert [_text(h) for h in headings] == ["Physical AI evaluation is now an API call"]
 
 
 def test_the_page_is_in_the_sitemap(site: Path) -> None:
@@ -67,31 +67,31 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "support", "trust setup", "report", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "pay"]
 
 
-def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
+def test_the_page_runs_steps_support_report_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
 
 def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.</p>'
+    lede = '<p class="hero-lede">The evaluation API for labs: send your model, choose the robots and the scenes, and get a score plus the camera views and robot data of each episode. Self-service and agent-native, so your coding agent can run it too.</p>'
     assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
     assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
-        ("#results", "See a real report"),
+        ("#results", "See report data"),
     ]
 
 
 STEPS = [
     ("droid-praxis-1-banana-plate-poster.jpg", "Send your model",
-     "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
+     "An endpoint you serve or a container image, sent with one command. ",
      "/docs", "How to send it"),
-    ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "In simulation, a model runs many more episodes at a lower price. ",
+    ("hero-droid-grid-poster.jpg", "Choose the robots and the scenes",
+     "Real robots or simulation. Use randomized scenes, with different camera positions and clutter, or set each parameter yourself. We run the robots and reset the scenes, so your team stays on research. ",
      "#support", "Our robots and simulators"),
 ]
 
@@ -140,6 +140,9 @@ def test_step_three_draws_the_report_of_a_real_run_and_shows_one_real_episode_sc
     # The drawn report keeps the numbers of the real run: 160 episodes, two models, three rows of its list.
     assert "<b>84 successes</b> in 160 episodes" in card and "<img" not in card
     assert re.findall(r'<p class="rc-rate">([^<]+)</p>', card) == ["60%", "45%"]
+    # A reader sees model names, as in the stage chart above it, not the checkpoint ids of the run.
+    assert re.findall(r'<p class="rc-name">([^<]+)</p>', card) == ["GR00T N1.7", "GR00T N1.7 RTC"]
+    assert "gr00t" not in card
     assert [int(n) for n in re.findall(r'flex-grow:(\d+)', card)] == [84, 57, 9, 10]
     assert len(re.findall(r'<li><span class="rc-task">', card)) == 3
     assert "drawn from a real run" in card
@@ -298,12 +301,19 @@ def test_the_page_sells_no_method_and_no_blind_runs(site: Path) -> None:
         assert claim not in text, claim
 
 
-def test_the_scene_setup_sits_between_the_run_and_the_report(site: Path) -> None:
+def test_the_scene_choice_is_a_numbered_step_and_the_agent_line_is_said_once(site: Path) -> None:
     main = _main(_page(site))
-    setup = _section(main, "trust setup")
-    assert setup.startswith('<section class="trust setup" id="setup"><h2>You choose the scenes</h2>')
-    assert "randomized scenes" in setup and "camera positions and clutter" in setup and "set each parameter yourself" in setup
-    assert main.index('class="support"') < main.index('class="trust setup"') < main.index('class="report"')
+    assert 'class="trust setup"' not in main and "You choose the scenes" not in main
+    assert _text(main).lower().count("agent") == 2  # "agent-native, so your coding agent" in the lede only
+    head = _section(main, "page-head page-head-strong")
+    assert "agent-native" in head
+
+
+def test_the_report_says_plainly_that_results_stay_private(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    assert "Your results stay private to your team." in report and "alone" not in report
+    support = _section(_main(_page(site)), "support")
+    assert "In simulation, a model runs many more episodes at a lower price." in support
 
 
 def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
