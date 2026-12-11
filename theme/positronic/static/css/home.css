@@ -783,10 +783,11 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 }
 
 /* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
-.home .deploy-do .method-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .deploy-do .method-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home .deploy-block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
 .home .deploy-block h2 { max-width: 22em; margin: 0 auto; }
 /* The problem: hype struck through, evidence instead. */
+.home .page-head h1 s { color: var(--dim); text-decoration-thickness: 4px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.2em; }
 .home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
 .home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
 .home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
