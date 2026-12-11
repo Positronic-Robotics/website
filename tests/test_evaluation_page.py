@@ -1,4 +1,4 @@
-"""The labs page at /physical-ai-evaluation: a short first screen, two steps, the robots, the scene setup, a real report and the price line."""
+"""The labs page at /physical-ai-evaluation: a short first screen, two steps (send the model; choose the robots and the scenes), the robots, a real report and the price line."""
 
 from __future__ import annotations
 
@@ -67,10 +67,10 @@ def test_labs_answers_with_a_301_to_the_page(site: Path) -> None:
     assert ["/labs.html", "/physical-ai-evaluation", "301"] in rules
 
 
-SECTIONS = ["page-head page-head-strong", "flow", "support", "trust setup", "report", "pay"]
+SECTIONS = ["page-head page-head-strong", "flow", "support", "report", "pay"]
 
 
-def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
+def test_the_page_runs_steps_support_report_price(site: Path) -> None:
     main = _main(_page(site))
     assert re.findall(r'<section class="([^"]+)"', main) == SECTIONS
 
@@ -90,8 +90,8 @@ STEPS = [
     ("droid-praxis-1-banana-plate-poster.jpg", "Send your model",
      "An endpoint you serve or a container image, sent with one command. ",
      "/docs", "How to send it"),
-    ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "We handle the robots, the camera mounts and the scene resets, so your team stays on research. In simulation, a model runs many more episodes at a lower price. ",
+    ("hero-droid-grid-poster.jpg", "Choose the robots and the scenes",
+     "Real robots or simulation. Use randomized scenes, with different camera positions and clutter, or set each parameter yourself. We run the robots and reset the scenes, so your team stays on research. ",
      "#support", "Our robots and simulators"),
 ]
 
@@ -301,12 +301,19 @@ def test_the_page_sells_no_method_and_no_blind_runs(site: Path) -> None:
         assert claim not in text, claim
 
 
-def test_the_scene_setup_sits_between_the_run_and_the_report(site: Path) -> None:
+def test_the_scene_choice_is_a_numbered_step_and_the_agent_line_is_said_once(site: Path) -> None:
     main = _main(_page(site))
-    setup = _section(main, "trust setup")
-    assert setup.startswith('<section class="trust setup" id="setup"><h2>You choose the scenes</h2>')
-    assert "randomized scenes" in setup and "camera positions and clutter" in setup and "set each parameter yourself" in setup
-    assert main.index('class="support"') < main.index('class="trust setup"') < main.index('class="report"')
+    assert 'class="trust setup"' not in main and "You choose the scenes" not in main
+    assert _text(main).lower().count("agent") == 2  # "agent-native, so your coding agent" in the lede only
+    head = _section(main, "page-head page-head-strong")
+    assert "agent-native" in head
+
+
+def test_the_report_says_plainly_that_results_stay_private(site: Path) -> None:
+    report = _section(_main(_page(site)), "report")
+    assert "Your results stay private to your team." in report and "alone" not in report
+    support = _section(_main(_page(site)), "support")
+    assert "In simulation, a model runs many more episodes at a lower price." in support
 
 
 def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
