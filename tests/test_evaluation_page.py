@@ -48,7 +48,7 @@ def test_the_page_has_its_own_title_heading_and_address(site: Path) -> None:
     assert "<title>Physical AI evaluation: how we test robot models</title>" in html
     assert f'<link rel="canonical" href="{ADDRESS}" />' in html
     headings = re.findall(r"<h1>(.*?)</h1>", _main(html))
-    assert [_text(h) for h in headings] == ["Physical AI evaluation, done properly"]
+    assert [_text(h) for h in headings] == ["Physical AI evaluation is now an API call"]
 
 
 def test_the_page_is_in_the_sitemap(site: Path) -> None:
@@ -77,21 +77,21 @@ def test_the_page_runs_steps_support_setup_report_price(site: Path) -> None:
 
 def test_the_first_screen_goes_from_the_short_line_straight_to_the_buttons(site: Path) -> None:
     head = _section(_main(_page(site)), "page-head page-head-strong")
-    lede = '<p class="hero-lede">Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.</p>'
+    lede = '<p class="hero-lede">The evaluation API for labs: send your model, choose the robots and the scenes, and get a score plus the camera views and robot data of each episode. Self-service and agent-native, so your coding agent can run it too.</p>'
     assert head.index("</h1>") < head.index(lede) < head.index('<div class="actions">')
     assert "method-points" not in head
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', head) == [
         (f"{APP}/start", "Evaluate my model"),
-        ("#results", "See a real report"),
+        ("#results", "See report data"),
     ]
 
 
 STEPS = [
     ("droid-praxis-1-banana-plate-poster.jpg", "Send your model",
-     "An endpoint you serve or a container image. The API is made for agents too, so your coding agent can send the model and read the results. ",
+     "An endpoint you serve or a container image, sent with one command. ",
      "/docs", "How to send it"),
     ("hero-droid-grid-poster.jpg", "We run it on real robots or in simulation",
-     "In simulation, a model runs many more episodes at a lower price. ",
+     "We handle the robots, the camera mounts and the scene resets, so your team stays on research. In simulation, a model runs many more episodes at a lower price. ",
      "#support", "Our robots and simulators"),
 ]
 
