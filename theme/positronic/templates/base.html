@@ -66,7 +66,7 @@
     "url": "{{ ABSOLUTE_BASE_URL }}/",
     "logo": "{{ site_icon }}",
     "description": "{{ SITEDESCRIPTION | escape }}",
-    "sameAs": ["https://github.com/Positronic-Robotics"]
+    "sameAs": {{ COMPANY_ACCOUNTS | map('last') | list | tojson }}
   }
   </script>
 {% endif %}
@@ -126,10 +126,15 @@
       <span class="updates-status" role="status"></span>
     </form>
     <div class="site-footer-links">
-      <a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>
+      <a href="{{ SITEURL }}/{{ INDEX_URL }}" class="site-footer-link">Blog</a>
       <a href="https://arxiv.org/abs/2605.29710" class="site-footer-link">PhAIL paper</a>
       <a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-link">GitHub</a>
-      <a href="{{ SITEURL }}/{{ INDEX_URL }}" class="site-footer-link">Blog</a>
+      <nav class="site-footer-accounts" aria-label="Positronic accounts">
+{% for name, url in FOOTER_ACCOUNTS %}
+        <a href="{{ url }}" class="site-footer-account">{{ name }}</a>
+{% endfor %}
+      </nav>
+      <a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>
       <a href="{{ SITEURL }}/contact" class="site-footer-link">Contact</a>
       <a href="{{ SITEURL }}/privacy" class="site-footer-link">Privacy policy</a>
       <button type="button" class="site-footer-link" data-consent-open>Cookie settings</button>

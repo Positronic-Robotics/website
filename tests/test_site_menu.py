@@ -123,11 +123,12 @@ def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) ->
         assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
 
 
-def test_every_footer_lists_its_links_in_order_with_contact_after_the_blog(site: Path) -> None:
+def test_every_footer_groups_its_links_reading_then_community_then_contact_and_legal(site: Path) -> None:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
-        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
-        assert links == ["Discord", "PhAIL paper", "GitHub", "Blog", "Contact", "Privacy policy", "Cookie settings"], page
+        links = re.findall(r'class="site-footer-(?:link|account)"(?: [^>]*)?>([^<]+)<', footer)
+        # Three rows of three on a phone: what to read, where we are, how to reach us and the legal links.
+        assert links == ["Blog", "PhAIL paper", "GitHub", "LinkedIn", "X", "Discord", "Contact", "Privacy policy", "Cookie settings"], page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 

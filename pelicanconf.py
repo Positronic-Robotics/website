@@ -30,6 +30,18 @@ CONTACT_EMAIL = "hi@positronic.ro"
 # The platform web app, where a customer reads the prices, signs in and buys credits.
 APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.positronic.ro"
 
+# The company's own accounts: the Organization JSON-LD lists them all in sameAs.
+COMPANY_ACCOUNTS = (
+    ("LinkedIn", "https://www.linkedin.com/company/positronic-robotics"),
+    ("X", "https://x.com/positronic_ro"),
+    ("YouTube", "https://www.youtube.com/@positronic-robotics"),
+    ("GitHub", "https://github.com/Positronic-Robotics"),
+    ("Discord", "https://discord.gg/PXvBy4NBgv"),
+)
+
+# The footer row already links Discord and the toolkit on GitHub, so it adds only LinkedIn and X.
+FOOTER_ACCOUNTS = tuple(account for account in COMPANY_ACCOUNTS if account[0] in ("LinkedIn", "X"))
+
 # The Pricing page reads the console's public price list at build time (plugins/pricing.py).
 # The Docs page reads the console's coding-agent prompt at build time (plugins/agent_prompt.py).
 PLUGIN_PATHS = ["plugins"]
