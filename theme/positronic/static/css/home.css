@@ -227,6 +227,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .quote-lead blockquote { font-size: 1.6rem; line-height: 1.38; }
 .home .quote-lead figcaption { margin-top: 18px; font-size: 0.85rem; }
 @media (max-width: 640px) {
+  .home { padding-bottom: 56px; }
   .home .page-quote { margin-top: 64px; padding: 0 20px; }
   .home .quote-lead { padding: 20px 22px; }
   .home .quote-lead blockquote { font-size: 1.2rem; }
