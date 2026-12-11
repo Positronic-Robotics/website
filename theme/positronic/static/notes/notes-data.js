@@ -106,7 +106,7 @@ window.LAUNCH_NOTES = [
   "target": "#proof",
   "before": "The home page shows no real run and no results.",
   "why": "Every robot company shows a demo of its best run. Without proof, our claims read like theirs, and a bare leaderboard link does not say what it proves.",
-  "now": "After “What you get” and just before the close, a block “A fair comparison, in the open”: on PhAIL, our open leaderboard, models are tested blind under the same conditions (the same task, the same robot, a random order, and an operator who does not know which model runs), and every result is published. The proof comes last before the ask, as on most product pages. One short video shows four models at the same task on one robot arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Under it: “We have already run more than 10,000 episodes of 15 models, with detailed data on each. Compare the models on PhAIL ↗”. The count comes from the phail.ai data, checked again on 11 December 2026: 10,571 model episodes on its four boards (real robot 4,121 and pick-and-place 990, RoboLab 3,240 and MolmoSpaces 2,879 in simulation), not counting 659 human-operator episodes; 15 models in all. The video loads only when the visitor scrolls near it."
+  "now": "After “What you get” and just before the close, a block “A fair comparison, in the open”: on PhAIL, our open leaderboard, models are tested blind under the same conditions (the same task, the same robot, a random order, and an operator who does not know which model runs), and every result is published. The proof comes last before the ask, as on most product pages. One short video shows four models at the same task on one robot arm: Ai2 MolmoAct2, mimic FLUX-mimic-x, Physical Intelligence π0.5 and Runway Praxis-1. Under it: “We have already run more than 10,000 episodes of 15 models, with detailed data on each. Compare the models on PhAIL ↗”. The count comes from the phail.ai data, checked again on 11 December 2026: 10,571 model episodes on its four boards (real robot 4,121 and pick-and-place 990, RoboLab 3,240 and MolmoSpaces 2,879 in simulation), not counting 659 human-operator episodes; 15 models in all. The video loads only when the visitor scrolls near it. The block closes with a short note signed by both founders: they met at Google, where evaluation is a full engineering discipline, and they are building it for physical AI."
  },
  {
   "id": "home-why",
@@ -146,7 +146,7 @@ window.LAUNCH_NOTES = [
   "target": "section.flow",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The page follows the order of an evaluation. Step 1, send your model: an endpoint or a container image, sent with one command, with a link to the docs. Step 2, we run it on real robot arms or in simulation. Here the page gives the main reason in Vladimir’s blog post for a lab to use an outside evaluator: we handle the robots, the camera mounts and the scene resets, so the lab’s team stays on research. A link leads to the list of robots and simulators just below. Step 3, the data, is the real report below."
+  "now": "The page follows the order of an evaluation, the same order as its first line. Step 1, send your model: an endpoint or a container image, sent with one command, with a link to the docs. Step 2, choose the robots and the scenes: real robots or simulation, randomized scenes or each parameter set by the lab. Here the page gives the main reason in Vladimir’s blog post for a lab to use an outside evaluator: we run the robots and reset the scenes, so the lab’s team stays on research. A link leads to the list of robots and simulators just below, which also says that simulation runs many more episodes at a lower price. Step 3, the data, is the real report below."
  },
  {
   "id": "eval-support",
@@ -163,10 +163,10 @@ window.LAUNCH_NOTES = [
   "pages": [
    "evaluation"
   ],
-  "target": "#setup",
+  "target": "section.flow li.flow-step:nth-child(2) h2",
   "before": "The page names no choice of scenes. Its Method part lists how we score: the same tasks for every model, an operator who does not know the model, and scoring fixed in advance.",
   "why": "A lab that tests its own model wants to control the conditions of the test. How we hide a model from the operator matters on a public leaderboard, not in a private evaluation, so it did not help the sale.",
-  "now": "A short block “You choose the scenes” between the robots and the report: randomized scenes, with different camera positions and clutter, or each parameter set by the lab. The method block, its paper link and the blind-run claims are gone from the page."
+  "now": "The choice of scenes is step 2 of the numbered steps, “Choose the robots and the scenes”: randomized scenes, with different camera positions and clutter, or each parameter set by the lab. The method block, its paper link and the blind-run claims are gone from the page. The agent-native line is said once, in the first lines of the page, and the report says “Your results stay private to your team”."
  },
  {
   "id": "eval-report",
@@ -196,7 +196,7 @@ window.LAUNCH_NOTES = [
   "target": "#top h1",
   "before": "The site has no page for a company that deploys robots. Every page speaks to teams that build models.",
   "why": "A company that must choose a model to deploy is a buyer of evaluations too, often of large custom ones, and it finds no offer and no reason to write to us.",
-  "now": "A For industry page at positronic.ro/robot-deployment: “Deploying robots? Choose the model on evidence.”, the line “Know which model works on your own tasks before you deploy it.”, which says what the company gets, and one button, “Talk to us”, which opens the contact form with the new topic “Robot deployment”. The page has its own Google title, description and link picture."
+  "now": "A For industry page at positronic.ro/robot-deployment. It opens on the founders’ “Hype → Evidence” line as its heading, and the line under it says why a company that deploys robots needs evidence: “Physical AI moves fast: every week brings a new model, a new demo and a new claim. How well a model will work on your robots is often a guess. Don’t deploy on a guess: know which model works on your own tasks first.” One button, “Talk to us”, opens the contact form with the new topic “Robot deployment”. The page has its own Google title, description and link picture, which keep the search words “robot deployment” and “physical AI model”."
  },
  {
   "id": "industry-do",
@@ -206,7 +206,7 @@ window.LAUNCH_NOTES = [
   "target": "#what-we-do",
   "before": "Our services for deployments are not described anywhere on the site.",
   "why": "A buyer cannot see what we would do for them.",
-  "now": "“What we do”, in four points: custom evaluations on the company’s own tasks and objects; advice on which model to deploy, with the evidence; an independent third party that trains no models and sells no robots; evidence to show: camera replays and robot data for the team, with the results private."
+  "now": "“What we do”, in three points in one row: custom evaluations with a recommendation (we test and compare the models the company considers on its own tasks and objects, and recommend the one to deploy, with the evidence); independent results (blind runs; we train no models and sell no robots); evidence to show the team: camera replays and robot data, with the tasks and results confidential."
  },
  {
   "id": "industry-why",
@@ -215,8 +215,8 @@ window.LAUNCH_NOTES = [
   ],
   "target": "#why",
   "before": "The founders’ “Hype → Evidence” text is on the home page, before the price.",
-  "why": "On the home page it slows the path from the logos to the offer. Its point, that the industry cannot plan deployments on demos, speaks most to companies that deploy robots.",
-  "now": "The block moves here unchanged, signed by both founders, with the PhAIL paper and the code on GitHub. The page ends on “Tell us about your robots, your tasks and the models you consider.” and “Talk to us”."
+  "why": "Its point, that a deployment cannot be planned on demos, speaks most to companies that deploy robots, so it opens their page. The founders’ story tells a buyer who stands behind the results, which matters on Home too.",
+  "now": "The “Hype → Evidence” line now opens the page. The founders’ own story follows “What we do”, under “Why we built Positronic”: they met at Google, where evaluation is a full engineering discipline, and they are building it for physical AI, with the PhAIL paper and the code on GitHub, signed by both founders. A short version of it also closes the proof block on the home page. The page ends on “Tell us about your robots, your tasks and the models you consider.” and “Talk to us”."
  },
  {
   "id": "pricing-head",
