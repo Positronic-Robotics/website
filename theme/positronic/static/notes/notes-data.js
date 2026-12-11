@@ -136,7 +136,7 @@ window.LAUNCH_NOTES = [
   "target": "section.page-head h1",
   "before": "The page is “For labs” at positronic.ro/labs. Its heading is “The new standard of Physical AI evaluation”, with “Talk to us” as the main button.",
   "why": "In 90 days Google showed /labs 89 times, with no click. The page reads like a sales pitch for large labs.",
-  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation, done properly”, then one short line on what a lab gets: “Send your model, choose the robots and the scenes, and get a score and the data of every episode. Your team stays on research, not on robot operations, camera mounts and scene resets.” The second sentence is the main reason in Vladimir’s blog post for a lab to use an outside evaluator. Two buttons: “Evaluate my model” and “See a real report”. The search words “physical AI evaluation” stay in the heading and the Google title."
+  "now": "The page is “For labs” in the menu, at positronic.ro/physical-ai-evaluation, and the old /labs address forwards here. The first screen says “Physical AI evaluation is now an API call”: a lab runs an evaluation the way it calls any other API. One short line says what the lab gets: “The evaluation API for labs: send your model, choose the robots and the scenes, and get a score plus the camera views and robot data of each episode. Self-service and agent-native, so your coding agent can run it too.” Two buttons: “Evaluate my model” and “See report data”. The search words “physical AI evaluation” stay in the heading and the Google title, and the Google description now names the API."
  },
  {
   "id": "eval-steps",
@@ -146,7 +146,7 @@ window.LAUNCH_NOTES = [
   "target": "section.flow",
   "before": "Three long parts, Problem, Method and Protocol, each with a “Learn more” link.",
   "why": "A visitor reads a lot before learning what to send and what comes back. The problem read like a research paper, and the same method appeared in three places.",
-  "now": "The page follows the order of an evaluation. Step 1, send your model: an endpoint or a container image, and the API is made for coding agents too, with a link to the docs. Step 2, we run it on real robot arms or in simulation, with a link to the list of robots and simulators just below. Step 3, the data, is the real report below."
+  "now": "The page follows the order of an evaluation. Step 1, send your model: an endpoint or a container image, sent with one command, with a link to the docs. Step 2, we run it on real robot arms or in simulation. Here the page gives the main reason in Vladimir’s blog post for a lab to use an outside evaluator: we handle the robots, the camera mounts and the scene resets, so the lab’s team stays on research. A link leads to the list of robots and simulators just below. Step 3, the data, is the real report below."
  },
  {
   "id": "eval-support",
