@@ -576,11 +576,15 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 
 /* Two doors under "Why evaluation matters": each says why evaluation matters to its visitor, then what we give. */
 .home .doors-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
-.home .door { padding: 32px 28px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; }
+.home .door { display: flex; flex-direction: column; padding: 32px 28px; background: var(--panel); border: 1px solid var(--hair); border-top: 2px solid var(--accent, #b1e74f); border-radius: 4px; }
 .home .door h3 { margin: 0; font-family: var(--display); font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; color: #f4f7ee; }
 .home .door p { max-width: 26em; margin: 12px auto 0; font-size: 1.05rem; line-height: 1.55; color: #cdd2c4; }
 .home .door .door-why { color: #e8f0d5; font-weight: 500; }
-.home .door .actions { margin-top: 22px; justify-content: center; }
+.home .door .door-label { margin: 18px auto 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent, #b1e74f); }
+.home .door .door-label + p { margin-top: 6px; }
+/* The button sits at the foot of each card, so the two doors keep their buttons on one line. */
+.home .door .actions { margin-top: auto; padding-top: 22px; justify-content: center; }
+.home .door .actions .act { min-width: 200px; }
 
 /* A fair comparison: the four-model reel, then how many episodes PhAIL holds, with one link to it. */
 .home .proof .run { max-width: 960px; margin: 32px auto 0; }
