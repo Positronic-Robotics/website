@@ -140,6 +140,9 @@ def test_step_three_draws_the_report_of_a_real_run_and_shows_one_real_episode_sc
     # The drawn report keeps the numbers of the real run: 160 episodes, two models, three rows of its list.
     assert "<b>84 successes</b> in 160 episodes" in card and "<img" not in card
     assert re.findall(r'<p class="rc-rate">([^<]+)</p>', card) == ["60%", "45%"]
+    # A reader sees model names, as in the stage chart above it, not the checkpoint ids of the run.
+    assert re.findall(r'<p class="rc-name">([^<]+)</p>', card) == ["GR00T N1.7", "GR00T N1.7 RTC"]
+    assert "gr00t" not in card
     assert [int(n) for n in re.findall(r'flex-grow:(\d+)', card)] == [84, 57, 9, 10]
     assert len(re.findall(r'<li><span class="rc-task">', card)) == 3
     assert "drawn from a real run" in card
