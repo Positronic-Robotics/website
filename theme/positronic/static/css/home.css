@@ -783,7 +783,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 }
 
 /* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
-.home .deploy-do .method-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .deploy-do .method-points { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .home .deploy-block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
 .home .deploy-block h2 { max-width: 22em; margin: 0 auto; }
 /* The problem: hype struck through, evidence instead. */
