@@ -34,6 +34,9 @@ PLUGINS = ["pricing", "agent_prompt"]
 PRICING_SOURCE = os.getenv("PRICING_SOURCE", "").strip()
 AGENT_PROMPT_SOURCE = os.getenv("AGENT_PROMPT_SOURCE", "").strip()
 
+# The bar at the top of the home page. None shows the newest blog post there.
+HOME_NEWS: dict[str, str] | None = {"text": "pay-as-you-go evaluation is live", "url": "/pricing", "more": "See pricing"}
+
 # Content paths
 PATH = "content"
 PAGE_PATHS = ["pages"]
