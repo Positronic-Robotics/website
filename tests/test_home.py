@@ -107,9 +107,16 @@ def test_what_you_get_speaks_to_both_doors_and_names_each_part_of_the_report(sit
     assert "slow, expensive and hard" not in why and "pay as you go" not in why
 
 
-def test_the_founders_evidence_block_left_the_home_page(site: Path) -> None:
+FOUNDERS_NOTE = ('<figure class="quote quote-home quote-founders"><blockquote>We met at Google, where we both worked on Search. '
+                 "There, evaluation is a full engineering discipline—something we took for granted for years. "
+                 "Physical AI doesn’t have one yet, so we’re building it.</blockquote>"
+                 '<figcaption>Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></figcaption></figure>')
+
+
+def test_the_founders_note_closes_the_fair_comparison(site: Path) -> None:
     main = _main((site / "index.html").read_text())
-    assert "<s>Hype</s>" not in main and "We met at Google" not in main and "why-sign" not in main
+    assert "<s>Hype</s>" not in main and "why-sign" not in main
+    assert _section(site, "proof").endswith(FOUNDERS_NOTE + "</section>")
 
 
 HERO_FILM = (
@@ -196,9 +203,9 @@ def test_why_trust_it_is_three_logos_and_the_full_runway_quote(site: Path) -> No
     page = (site / "index.html").read_text()
     assert "Trusted by" not in page and "Referenced by" not in page
     main = _main(page)
-    assert main.count("<blockquote") == 1 and "placeholder" not in main.lower()
+    assert main.count("<blockquote") == 2 and "placeholder" not in main.lower()  # Runway, and the founders' note
     assert ".home .trusted-logos a { display: block; color: #8a8a8a;" in _css()
-    # The founders' background is on Contact, not on the home page.
+    # The founders' background line stays on Contact; Home carries only their short note.
     assert "Built by engineers" not in page and "trusted-team" not in _css()
 
 
@@ -216,7 +223,7 @@ def test_the_fair_comparison_is_the_four_model_reel_and_the_phail_counts_with_on
     assert "Four models on the same task on one Franka arm" in proof
     assert proof.endswith(f'</video>{REEL_CAPTION}</figure><p class="proof-link">We have already run more than 10,000 episodes '
                           'of 15 models, with detailed data on each. <a href="https://phail.ai" target="_blank" rel="noopener">'
-                          'Compare the models on PhAIL<span aria-hidden="true">&nbsp;↗</span></a></p></section>')
+                          'Compare the models on PhAIL<span aria-hidden="true">&nbsp;↗</span></a></p>' + FOUNDERS_NOTE + '</section>')
     # The link keeps its arrow on its line.
     assert ".home .proof-link a { white-space: nowrap; }" in _css()
     for media in ("home-hero-reel.mp4", "home-hero-reel-poster.jpg"):
