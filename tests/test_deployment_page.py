@@ -1,4 +1,4 @@
-"""The For industry page at /robot-deployment: for a company that deploys robots, what we do, the founders' Evidence block and one way to talk to us."""
+"""The For industry page at /robot-deployment: the Hype → Evidence head, what we do, the founders' note and one way to talk to us."""
 
 from __future__ import annotations
 
@@ -41,22 +41,26 @@ def test_the_page_runs_head_what_we_do_evidence_and_one_close(site: Path) -> Non
     assert 'class="page-cta"' not in _page(site)
 
 
-def test_the_head_asks_the_deploying_company_and_offers_a_talk(site: Path) -> None:
+def test_the_head_opens_on_hype_to_evidence_and_offers_a_talk(site: Path) -> None:
     head = _sections(site)[0]
-    assert "<h1>Deploying robots? Choose the model on <em>evidence</em>.</h1>" in head
-    assert '<p class="hero-lede">Know which model works on your own tasks before you deploy it.</p>' in head
+    assert '<h1 aria-label="From hype to evidence"><s>Hype</s> <em>Evidence</em></h1>' in head
+    assert ('<p class="hero-lede">Physical AI moves fast: every week brings a new model, a new demo and a new claim. '
+            "How well a model will work on your robots is often a guess. "
+            "Don’t deploy on a guess: know which model works on your own tasks first.</p>") in head
     assert head.endswith(f'<div class="actions">{TALK}</div></section>')
 
 
 def test_what_we_do_lists_only_the_offers_we_make(site: Path) -> None:
     items = re.findall(r"<li><b>([^<]+)</b>", _sections(site)[1])
-    assert items == ["Custom evaluations", "Advice on which model to deploy", "An independent third party", "Evidence you can show"]
+    assert items == ["Custom evaluations, with a recommendation", "Independent results", "Evidence you can show"]
+    assert "Your tasks and results stay confidential." in _sections(site)[1] and "alone" not in _sections(site)[1]
 
 
-def test_the_founders_evidence_block_moved_here_unchanged(site: Path) -> None:
+def test_the_founders_note_follows_what_we_do(site: Path) -> None:
     why = _sections(site)[2]
-    assert '<h2 aria-label="From hype to evidence"><s>Hype</s> Evidence</h2>' in why
-    assert "This slows down model improvement and makes it hard for the industry to plan deployments.</p>" in why
+    assert "<h2>Why we built Positronic</h2>" in why
+    assert "<p>We met at Google, where we both worked on Search." in why
+    assert "Hype" not in why
     assert re.findall(r'<a href="([^"]+)">', why) == [
         "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
     assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></p>' in why
