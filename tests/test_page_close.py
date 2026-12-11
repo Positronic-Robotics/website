@@ -12,7 +12,7 @@ import pytest
 from conftest import build_site
 
 APP = "https://console.positronic.ro"
-NO_CLOSE = {"index.html", "physical-ai-evaluation.html"}
+NO_CLOSE = {"index.html", "physical-ai-evaluation.html", "robot-deployment.html"}
 
 
 @pytest.fixture(scope="module")

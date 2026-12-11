@@ -70,6 +70,19 @@
   }
   </script>
 {% endif %}
+{% if section == 'robot-deployment' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Physical AI model evaluation for robot deployments",
+    "serviceType": "Robot model evaluation and deployment advice",
+    "url": "{{ ABSOLUTE_BASE_URL }}/robot-deployment",
+    "description": "{{ page.description | escape }}",
+    "provider": {"@type": "Organization", "name": "{{ SITENAME }}", "url": "{{ ABSOLUTE_BASE_URL }}/"}
+  }
+  </script>
+{% endif %}
   <!-- Privacy-friendly analytics by Plausible - only load on production -->
   <script>
     if (window.location.hostname === 'positronic.ro' || window.location.hostname === 'www.positronic.ro') {
