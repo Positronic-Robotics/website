@@ -206,7 +206,7 @@ window.LAUNCH_NOTES = [
   "target": "#what-we-do",
   "before": "Our services for deployments are not described anywhere on the site.",
   "why": "A buyer cannot see what we would do for them.",
-  "now": "“What we do”, in three points in one row: custom evaluations with a recommendation (we test and compare the models the company considers on its own tasks and objects, and recommend the one to deploy, with the evidence); independent results (blind runs; we train no models and sell no robots); evidence to show the team: camera replays and robot data, with the tasks and results confidential."
+  "now": "“What we do”, in three points: custom evaluations with a recommendation (we test and compare the models the company considers on its own tasks and objects, and recommend the one to deploy, with the evidence); independent results (blind runs; we train no models and sell no robots); evidence to show the team: camera replays and robot data, with the tasks and results confidential."
  },
  {
   "id": "industry-why",
