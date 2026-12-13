@@ -67,6 +67,8 @@ PAGE_URL = "{slug}"
 PAGE_SAVE_AS = "{slug}.html"
 ARTICLE_URL = "{slug}"
 ARTICLE_SAVE_AS = "{slug}.html"
+DRAFT_URL = "drafts/{slug}"
+DRAFT_SAVE_AS = "drafts/{slug}.html"
 INDEX_SAVE_AS = "blog.html"
 INDEX_URL = "blog"
 
