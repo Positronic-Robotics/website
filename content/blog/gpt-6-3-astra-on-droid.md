@@ -39,11 +39,15 @@ This is the first success of a model on this task. The board has 17 episodes of 
 
 ### Technical differences from GPT-6.2 Astra
 
-GPT-6.3 Astra first, GPT-6.2 Astra second. The call data covers the first 125 tasks.
+| Measure | GPT-6.3 Astra | GPT-6.2 Astra |
+|---|---|---|
+| Call time, median | 5.7 s | 8.0 s |
+| Call time, p90 | 7.8 s | 13.8 s |
+| First call, median | 4.8 s | 9.8 s |
+| Calls per episode | 14.8 | 11.3 |
+| Hand path per move | 0.14 m | 0.20 m |
+| Reasoning tokens per call | 27 | 65 |
+| Arm still while thinking | 73 % | 70 % |
 
-- Call time: median 5.7 s against 8.0 s; 90 % of calls within 7.8 s against 13.8 s.
-- First call of an episode: median 4.8 s against 9.8 s.
-- Calls per episode: 14.8 against 11.3 on average.
-- Hand path per move: median 0.14 m against 0.20 m.
-- Reasoning tokens per call: 27 against 65 on average.
-- Arm still while the model thinks: 73 % against 70 % of a typical episode, over both runs.
+Call data from the first 125 tasks. Calls per episode and reasoning tokens are means; the hand path is a median. The arm-still share is the median share of an episode, over both runs.
+{: .table-note }
