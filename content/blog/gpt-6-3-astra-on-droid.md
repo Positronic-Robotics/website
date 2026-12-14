@@ -11,8 +11,8 @@ Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Re
 ### TL;DR
 
 - **Reliability:** ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) has 83.9 % on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board and shares rank 1–2 with ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) at 81.5 %. Chance can explain the gap of 2.4 points.
-- **Speed:** 0.61 successful tasks per minute, against 0.73 for GPT-6.2 Astra, 1.83 for our human operator and 2.91 for ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid). The arm stands still for 73 % of a typical GPT-6.3 Astra episode while the model thinks.
-- **Calls:** each call is faster (median 5.7 s against 8.0 s), but GPT-6.3 Astra makes more calls (14.8 against 11.3 per episode).
+- **Speed:** 0.61 successful tasks per minute, against 0.73 for GPT-6.2 Astra, 1.83 for our human operator and 2.91 for ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid). The arm waits for the model for 72 % of the episode time.
+- **Calls:** each call is faster (median 5.6 s against 7.8 s), but GPT-6.3 Astra makes more calls (14.3 against 10.9 per episode).
 - **Cost:** about $0.50 per success at list prices, against about $0.37 for GPT-6.2 Astra. The price per token is the same; GPT-6.3 Astra makes more calls and sends more input.
 - **Tasks:** GPT-6.3 Astra is better at putting things in or on (95 % against 90 %) and taking things out (64 % against 55 %), and worse at pushing or sliding (70 % against 95 %).
 
@@ -42,14 +42,14 @@ This is the first success of a model on this task. The board has 17 episodes of 
 
 | Measure | GPT-6.3 Astra | GPT-6.2 Astra |
 |---|---|---|
-| Call time, median | 5.7 s | 8.0 s |
-| Call time, p90 | 7.8 s | 13.8 s |
-| First call, median | 4.8 s | 9.8 s |
-| Calls per episode | 14.8 | 11.3 |
+| Call time, median | 5.6 s | 7.8 s |
+| Call time, p90 | 7.8 s | 13.5 s |
+| First call, median | 4.7 s | 9.8 s |
+| Calls per episode | 14.3 | 10.9 |
 | Hand path per move | 0.14 m | 0.20 m |
-| Reasoning tokens per call | 27 | 65 |
-| Arm still while thinking | 73 % | 70 % |
+| Reasoning tokens per call | 27 | 64 |
+| Arm waits for the model | 72 % | 75 % |
 | Cost per success (list price) | about $0.50 | about $0.37 |
 
-Call data from the first 125 tasks. Calls per episode and reasoning tokens are means; the hand path is a median. The arm-still share is a median over both runs. Cost per success is a rough estimate at list prices, over successful episodes only: API tokens, both runs.
+Call data from both runs, 150 episodes per model. Calls per episode and reasoning tokens are means; the hand path is a median. The wait is the share of episode time from each observation to the model's answer. Cost per success is a rough estimate at list prices, over successful episodes only: API tokens, both runs.
 {: .table-note }
