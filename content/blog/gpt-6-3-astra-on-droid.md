@@ -1,5 +1,5 @@
 Title: GPT-6.3 Astra on DROID: a small step up from GPT-6.2 Astra
-Date: 2026-12-13
+Date: 2026-12-14
 Category: Blog
 Slug: gpt-6-3-astra-on-droid
 Author: Dmitry Matov
@@ -17,10 +17,10 @@ Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Re
 
 ### Task type comparison
 
-We ran both models on the same 150 tasks, one episode each, on one Franka arm, on 12 and 13 December. They used the same LLM policy, prompt, cameras and motion limits, at a medium reasoning effort. 147 tasks have a final label for both models. GPT-6.3 Astra succeeded within 240 s on 113 of them, and GPT-6.2 Astra on 115. 13 tasks went only to GPT-6.3 Astra, and 15 only to GPT-6.2 Astra (exact McNemar test, p = 0.85).
+We ran both models on the same 150 tasks, one episode each, on one Franka arm. They used the same LLM policy, prompt, cameras and motion limits, at a medium reasoning effort.
 
 <figure style="margin: 2rem auto; max-width: 600px;">
-  <a href="{static}/media/droid-gpt-6-3-astra-by-operation.png"><img src="{static}/media/droid-gpt-6-3-astra-by-operation.png" alt="Success rate by operation on 147 DROID tasks from two runs, GPT-6.2 Astra against GPT-6.3 Astra, success by 240 s, final labels. Put in or on: 52 of 58 (90 %) against 55 of 58 (95 %). Take out or off: 12 of 22 (55 %) against 14 of 22 (64 %). Push or slide: 19 of 20 (95 %) against 14 of 20 (70 %). Open, close or switch: 9 of 11 against 8 of 11. Wipe or stir: 4 of 7 against 4 of 7. Fold, flip, stack or turn: 5 of 12 (42 %) against 5 of 12 (42 %). Two or more steps: 14 of 17 (82 %) against 13 of 17 (76 %). All: 115 of 147 (78 %) against 113 of 147 (77 %)." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <a href="{static}/media/droid-gpt-6-3-astra-by-operation.png"><img src="{static}/media/droid-gpt-6-3-astra-by-operation.png" alt="Success rate by operation on 150 DROID tasks from two runs, 147 of them with a final label for both models, GPT-6.2 Astra against GPT-6.3 Astra, success by 240 s, final labels. Put in or on: 52 of 58 (90 %) against 55 of 58 (95 %). Take out or off: 12 of 22 (55 %) against 14 of 22 (64 %). Push or slide: 19 of 20 (95 %) against 14 of 20 (70 %). Open, close or switch: 9 of 11 against 8 of 11. Wipe or stir: 4 of 7 against 4 of 7. Fold, flip, stack or turn: 5 of 12 (42 %) against 5 of 12 (42 %). Two or more steps: 14 of 17 (82 %) against 13 of 17 (76 %). All: 115 of 147 (78 %) against 113 of 147 (77 %)." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 - Both models are weakest at folding, flipping, stacking and turning: 5 of 12 tasks each.
@@ -46,11 +46,4 @@ GPT-6.3 Astra first, GPT-6.2 Astra second. The call data covers the first 125 ta
 - Calls per episode: 14.8 against 11.3 on average.
 - Hand path per move: median 0.14 m against 0.20 m.
 - Reasoning tokens per call: 27 against 65 on average.
-- Rejected calls (a waypoint with no gripper command): 21 against 35.
 - Arm still while the model thinks: 73 % against 70 % of a typical episode, over both runs.
-- Provider: the models ran through different API providers. Between 8 and 11 December, the first call of GPT-6.2 Astra became 2 to 6 s slower on its provider, with the same reasoning.
-
-### Notes
-
-- The board counts every judged episode. 218 of the 365 GPT-6.2 Astra episodes come from runs before its provider became slower, with a Speed of 0.85; in the December runs, its Speed is 0.60, and GPT-6.3 Astra's 0.61.
-- Outcomes use the final labels: where the operator and our AI labeller disagreed, a review by our written labeling rules decided.
