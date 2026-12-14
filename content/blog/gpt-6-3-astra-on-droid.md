@@ -6,11 +6,11 @@ Author: Dmitry Matov
 Status: draft
 Image: media/droid-gpt-6-3-astra-card.jpg
 Header_image: no
-Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 84.1 % Reliability, level with GPT-6.2 Astra. We ran the two models on the same 125 tasks. GPT-6.3 Astra answers each call faster, but it makes more calls.
+Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Reliability. It shares rank 1–2 with GPT-6.2 Astra, at 81.5 %. We ran the two models on the same 125 tasks. GPT-6.3 Astra answers each call faster, but it makes more calls.
 
 ### TL;DR
 
-- ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) shares first place on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board with ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid). Both models have 84.1 % Reliability. GPT-6.3 Astra answers each call faster, but it makes more calls. Its Speed on the board is 0.61 tasks per minute, and the Speed of GPT-6.2 Astra is 0.72.
+- ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) has 83.9 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. It shares rank 1–2 with ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid), at 81.5 %. Chance can explain the gap of 2.4 points. GPT-6.3 Astra answers each call faster, but it makes more calls. Its Speed on the board is 0.61 tasks per minute, and the Speed of GPT-6.2 Astra is 0.73.
 - We ran the two models on the same 125 tasks, one episode each, on one arm. GPT-6.3 Astra succeeded within 240 s on 97 tasks, GPT-6.2 Astra on 95. On 13 tasks, only the new model succeeded. On 11 tasks, only the old model succeeded.
 - On the 84 tasks that both models finished, GPT-6.3 Astra took a median of 81 s, and GPT-6.2 Astra 99 s. Our human operator is still much faster: on the 91 tasks that both GPT-6.3 Astra and the human finished, a median of 31 s against 83 s.
 
@@ -18,12 +18,12 @@ Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 84.1 % Re
 
 | Model | Reliability | Speed |
 |---|---|---|
-| <img src="{static}/media/logo-teleop.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[Human operator](https://phail.ai/model/Human%20operator?benchmark=droid) | 95.5 | 1.83 |
-| <img src="{static}/media/logo-openai.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) | **84.1** | 0.61 |
-| <img src="{static}/media/logo-openai.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) | **84.1** | 0.72 |
-| <img src="{static}/media/logo-mimic.png" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[mimic FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid) | 69.6 | **2.90** |
+| <img src="{static}/media/logo-teleop.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[Human operator](https://phail.ai/model/Human%20operator?benchmark=droid) | 95.4 | 1.83 |
+| <img src="{static}/media/logo-openai.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) | **83.9** | 0.61 |
+| <img src="{static}/media/logo-openai.svg" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[OpenAI GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) | 81.5 | 0.73 |
+| <img src="{static}/media/logo-mimic.png" alt="" style="height: 1.2em; width: 1.2em; object-fit: contain; vertical-align: middle; margin-right: 0.5em;">[mimic FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid) | 70.2 | **2.91** |
 
-Reliability is the success rate within 240 s, the board limit. Speed is successful tasks per minute. FLUX-mimic-x is the highest robot model on the board. The two Astras differ by 0.02 points, and the standard error of this gap is 3.0 points, so both rank 1–2. See every model and episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
+Reliability is the success rate within 240 s, the board limit. Speed is successful tasks per minute. FLUX-mimic-x is the highest robot model on the board. GPT-6.3 Astra is 2.4 points above GPT-6.2 Astra. The standard error of this gap is 2.8 points, so both rank 1–2. See every model and episode on the [DROID: Everyday tasks page](https://phail.ai/benchmark/droid).
 {: .table-note }
 
 ### The same tasks, side by side
@@ -52,7 +52,7 @@ On the 84 tasks that both models finished, GPT-6.3 Astra was faster on 60. Its m
 
 The new model makes more moves, and each move is shorter. GPT-6.3 Astra calls the model 14.8 times in a mean episode, and GPT-6.2 Astra 11.3 times. The median hand path of one call is 0.14 m for GPT-6.3 Astra and 0.20 m for GPT-6.2 Astra. Each call is faster: the median call takes 5.7 s against 8.0 s, and 90 % of calls finish within 7.8 s against 13.8 s. In both models, the call time follows the number of reasoning tokens, not the size of the input. GPT-6.3 Astra writes 27 reasoning tokens per call on average, and GPT-6.2 Astra 65. The two models ran through different API providers, and the call time includes the provider. Between 8 and 11 December, the first call of GPT-6.2 Astra on its provider became 2 to 6 s slower in one step, with the same reasoning per call, so part of the gap in call time comes from the provider and not from the model.
 
-On the board, the Speed of GPT-6.2 Astra is higher: 0.72 tasks per minute against 0.61. 104 of its 251 tasks on the board come from runs between 26 November and 5 December, before its provider became slower. On the 148 tasks that both models have on the board, the Speed is 0.61 for GPT-6.3 Astra and 0.60 for GPT-6.2 Astra.
+On the board, the Speed of GPT-6.2 Astra is higher: 0.73 tasks per minute against 0.61. 218 of its 365 episodes on the board come from runs between 25 November and 5 December, before its provider became slower, and their Speed is 0.85. Its 147 episodes from the December runs have a Speed of 0.60, and GPT-6.3 Astra has 0.61.
 
 The arm still stands still while the model thinks: for 73 % of a typical GPT-6.3 Astra episode. The longest wait in an episode is 9 s for GPT-6.3 Astra and 14 s for GPT-6.2 Astra, as a median over episodes. The single longest call of the run took 24.6 s for GPT-6.3 Astra and 31.9 s for GPT-6.2 Astra.
 
@@ -68,7 +68,7 @@ GPT-6.3 Astra had one safety stop: the arm pushed into the drawer unit. GPT-6.2 
 
 ### GPT-6.2 Astra ran again
 
-One episode per task is a noisy measure. GPT-6.2 Astra shares 47 tasks with one of its November runs, with the same code and prompt. On 16 of them, its outcome changed: 8 tasks went from failure to success, and 8 from success to failure. The board keeps the newest episode for each task and model. This run repeated 35 of the 45 tasks that GPT-6.2 Astra had failed on the board, it succeeded on 25 of them, and its board score went from 78.0 % to 84.1 %. The two models in this post ran in the same run, so a change from one month to the next does not enter their comparison.
+One episode per task is a noisy measure. GPT-6.2 Astra shares 47 tasks with one of its November runs, with the same code and prompt. On 16 of them, its outcome changed: 8 tasks went from failure to success, and 8 from success to failure. This run repeated 35 of the 45 tasks that GPT-6.2 Astra had failed on the board, and it succeeded on 25 of them. The board counts every judged episode, so a repeat adds to the earlier result, and the board score of GPT-6.2 Astra went from 78.0 % to 81.5 %. The two models in this post ran in the same run, so a change from one month to the next does not enter their comparison.
 
 ### How we checked the labels
 
