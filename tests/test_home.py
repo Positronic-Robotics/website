@@ -213,7 +213,7 @@ def test_labs_carries_the_old_home_page(site: Path) -> None:
     assert '<a class="act act-primary" href="#talk">Talk to us</a>' in main
     assert '<a class="act act-ghost" href="https://phail.ai">See the leaderboard' in main
     assert re.findall(r'<span class="card-label">([^<]+)</span>', main) == ["Problem", "Method", "Protocol"]
-    assert 'read the <a href="https://arxiv.org/abs/2605.29710">PhAIL paper</a> on arXiv.' in main
+    assert 'How we score every run is public: read the <a href="https://phail-ai.github.io/principles/">PhAIL paper</a>.</p>' in main
     assert '<section class="band close" id="talk">' in main
     assert '<form class="contact" id="contact-form">' in main
     assert "contact.js" in (site / "labs.html").read_text()
