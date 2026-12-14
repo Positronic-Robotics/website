@@ -48,6 +48,9 @@ This is the first success of a model on this task. The board has 17 episodes of 
 | Hand path per move | 0.14 m | 0.20 m |
 | Reasoning tokens per call | 27 | 65 |
 | Arm still while thinking | 73 % | 70 % |
+| Cost per episode (public price) | $0.58 | $0.44 |
 
-Call data from the first 125 tasks. Calls per episode and reasoning tokens are means; the hand path is a median. The arm-still share is the median share of an episode, over both runs.
+Call data from the first 125 tasks. Calls per episode and reasoning tokens are means; the hand path is a median. The arm-still share is a median and the cost a mean per episode, both over both runs.
 {: .table-note }
+
+The two models have the same price per token. GPT-6.3 Astra costs more per episode because it makes more calls and sends more input.
