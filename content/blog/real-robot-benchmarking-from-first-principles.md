@@ -33,7 +33,7 @@ All models in a batch share the same conditions, so PhAIL can tell a weak model 
 
 **One success rate per model, with a range.** From the three numbers, PhAIL calculates a success rate for each model on all tasks that have runs on the board. This includes the tasks that the model itself never ran. Each rate comes with a 95 % confidence interval: the range that contains the true rate with 95 % confidence.
 
-**Ties are not wasted.** When all models in a batch pass, or all fail, the result still shows how hard the task is. PhAIL keeps these runs. In a simulation test with known true rates, an arena needed twice as many runs per model (153 against 75) to rank the models as well as PhAIL.
+**Ties are not wasted.** When all models in a batch pass, or all fail, the result still shows how hard the task is. PhAIL keeps these runs. In a simulation test, an arena needed twice as many runs per model to rank the models as well as PhAIL: 153 against 75.
 
 **Anchors.** A new model first runs alone on a few known tasks. Then the scheduler runs it in batches with one or two anchors. An anchor is a fast model that is already on the board. The anchor sees the same conditions as the new model, so its result shows how hard today's setup is. The old models do not run again. When we added the 300 newest runs to the board, the rates of the ten earlier models moved by 0.11 points or less.
 
@@ -44,7 +44,7 @@ All models in a batch share the same conditions, so PhAIL can tell a weak model 
 
 **A scheduler for lab time.** Before each setup, the scheduler picks the task and the group of models that give the most information per minute of lab time. It knows how long each model takes. A large language model (LLM) stops to think before it moves, so it is slow. The LLMs on the board need 154 to 206 seconds per episode, resets included. The fast robot models need 35 to 81 seconds. So for a slow LLM, the scheduler adds two fast anchors and never a second slow LLM.
 
-We tested each part of the method first in simulation, where the true success rates are known: about 10,000 runs of nine models on the 120 tasks of RoboLab, a simulated benchmark. When four new models joined a board in simulation, the scheduler reached in 120 minutes of lab time the accuracy that random batches reached in 240 minutes. On our recorded robot batches, 800 runs in the order of the scheduler gave a smaller error than 1,200 runs in random order.
+We tested each part of the method first in simulation, where the true success rates are known: about 10,000 runs of nine models on the 120 tasks of RoboLab, a simulated benchmark. In one simulation test, four new models joined a board. The scheduler reached in 120 minutes of lab time the accuracy that random batches reached in 240 minutes. On our recorded robot batches, 800 runs in the order of the scheduler gave a smaller error than 1,200 runs in random order.
 
 ### What 3,800 real runs show
 
