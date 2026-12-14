@@ -49,7 +49,6 @@ GPT-6.3 Astra first, GPT-6.2 Astra second. The call data covers the first 125 ta
 - Rejected calls (a waypoint with no gripper command): 21 against 35.
 - Arm still while the model thinks: 73 % against 70 % of a typical episode, over both runs.
 - Provider: the models ran through different API providers. Between 8 and 11 December, the first call of GPT-6.2 Astra became 2 to 6 s slower on its provider, with the same reasoning.
-- Cost per episode at the same OpenAI list price: $0.61 against about $0.46. GPT-6.3 Astra sends 55 % more input tokens.
 
 ### Notes
 
