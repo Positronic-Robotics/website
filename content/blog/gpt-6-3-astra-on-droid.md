@@ -3,7 +3,6 @@ Date: 2026-12-14
 Category: Blog
 Slug: gpt-6-3-astra-on-droid
 Author: Dmitry Matov
-Status: draft
 Image: media/droid-gpt-6-3-astra-card.jpg
 Header_image: no
 Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Reliability, 2.4 points above GPT-6.2 Astra, and both share rank 1–2. Its calls are faster, but it makes more of them.

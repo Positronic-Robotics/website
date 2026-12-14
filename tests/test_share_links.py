@@ -69,8 +69,7 @@ def _post_urls() -> set[str]:
     for path in (ROOT / "content/blog").glob("*.md"):
         front = path.read_text().split("\n\n", 1)[0]
         url = re.search(r"^URL: (\S+)$", front, re.M) or re.search(r"^Slug: (\S+)$", front, re.M)
-        draft = re.search(r"^Status: draft$", front, re.M)
-        urls.add(f"drafts/{url.group(1)}" if draft else url.group(1))
+        urls.add(url.group(1))
     return urls
 
 
