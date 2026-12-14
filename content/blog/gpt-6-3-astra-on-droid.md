@@ -13,6 +13,7 @@ Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Re
 - **Reliability:** ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) has 83.9 % on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board and shares rank 1–2 with ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) at 81.5 %. Chance can explain the gap of 2.4 points.
 - **Speed:** 0.61 successful tasks per minute, against 0.73 for GPT-6.2 Astra, 1.83 for our human operator and 2.91 for ![]({static}/media/logo-mimic.png){: .inline-logo }[FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?benchmark=droid). The arm stands still for 73 % of a typical GPT-6.3 Astra episode while the model thinks.
 - **Calls:** each call is faster (median 5.7 s against 8.0 s), but GPT-6.3 Astra makes more calls (14.8 against 11.3 per episode).
+- **Cost:** about $0.50 per success at list prices, against about $0.37 for GPT-6.2 Astra. The price per token is the same; GPT-6.3 Astra makes more calls and sends more input.
 - **Tasks:** GPT-6.3 Astra is better at putting things in or on (95 % against 90 %) and taking things out (64 % against 55 %), and worse at pushing or sliding (70 % against 95 %).
 
 ### Task type comparison
@@ -52,5 +53,3 @@ This is the first success of a model on this task. The board has 17 episodes of 
 
 Call data from the first 125 tasks. Calls per episode and reasoning tokens are means; the hand path is a median. The arm-still share is a median over both runs. Cost per success is a rough estimate at list prices, over successful episodes only: API tokens, both runs.
 {: .table-note }
-
-The two models have the same price per token. GPT-6.3 Astra costs more because it makes more calls and sends more input.
