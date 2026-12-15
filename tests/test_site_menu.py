@@ -212,6 +212,11 @@ def test_docs_put_get_started_where_the_console_steps_were(site: Path) -> None:
     assert main.index("</ol>") < main.index(cta) < main.index('id="full-guide"')
 
 
+def test_docs_get_started_lines_up_with_the_steps_above_it() -> None:
+    css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
+    assert ".platform .docs-cta { justify-content: flex-start; }" in css
+
+
 def test_docs_show_the_console_agent_prompt_with_a_copy_button(site: Path) -> None:
     html = (site / "docs.html").read_text()
     prompt = _block(html, r'<div class="prompt">.*?</div>')
