@@ -37,6 +37,7 @@ Contact for every privacy request: hi@positronic.ro.
 | **Evaluations**: the tasks, the episode counts and time limits, the container image reference and its digest, the address of a remote endpoint, the status and the scores | To run and score the evaluation that the customer asks for | Performance of the contract |
 | **Secrets of an evaluation**: a registry login for a private image, and a credential for a remote endpoint | To pull the image, or to call the endpoint | Performance of the contract |
 | **Policy log**: for a container image, the last 4 MiB of the log of the policy container | To let the customer find faults in its policy | Performance of the contract |
+| **Policy files**: for a container image, the newest files that the policy container writes under `/policy_files`, up to 64 MiB and 1,000 files of each container for each evaluation | To give them to the customer, to let it find faults in its policy | Performance of the contract |
 | **Recordings**: for each episode, the robot state, the camera video of the robot and its work area, the commands, the times, the scores, and the notes and labels of operators and reviewers. Each recording is linked to the organization | To score the evaluation, to show it and the other results of the evaluation to the customer, and to check each charge; and, with no customer name, to improve Positronic's labeling techniques | Performance of the contract; legitimate interest in better labeling (Art. 6(1)(f)) for the last purpose |
 | **Security and operation logs**: the requests to the servers, with the user id, the time and the result | To find faults and abuse, and to keep the platform safe | Legitimate interest in a safe and working platform |
 | **Messages to Positronic**: emails to the support address and their answers | To answer the person | Performance of the contract; legitimate interest |
@@ -108,6 +109,9 @@ contract, and only to give their service.
 Positronic's own staff, and the operators who run the robots in Positronic's lab in Cyprus, see
 evaluation data and recordings when their work needs it.
 
+The platform gives the policy log and the policy files only to the members of the organization
+that ran the evaluation.
+
 Positronic can disclose data where the law requires it, or to protect its rights and the safety of
 people.
 
@@ -133,7 +137,7 @@ her contract. A person can ask for a copy of these safeguards at the privacy con
 | Web sessions | Their expiry. The platform deletes expired sessions |
 | Registry logins for private images | The end of the evaluation. The secret store keeps a deleted secret until its purge date |
 | Purchases, credit records, acceptance of the terms and payment messages | 7 years after the end of the tax year of the purchase, as accounting and tax law require |
-| Evaluations, scores, recordings and policy logs | While the account is open. Positronic deletes them within 90 days after the customer asks, or after the account closes |
+| Evaluations, scores, recordings, policy logs and policy files | While the account is open. Positronic deletes them within 90 days after the customer asks, or after the account closes |
 | Security and operation logs | 365 days. Positronic deletes them after that |
 | Updates list | The person unsubscribes, or asks Positronic to delete the address |
 | Contact-form leads and booked calls | Until Positronic no longer needs them to answer the visitor, or until the visitor asks Positronic to delete them |
