@@ -714,6 +714,22 @@ html {
   display: none;
 }
 
+/* On a wide screen the bar takes more width than the page text, and the brand, the site links and
+   the platform links get room between them. */
+@media (min-width: 1400px) {
+  .navbar-inner.page-shell {
+    max-width: 1360px;
+  }
+
+  .navbar-inner {
+    gap: 3rem;
+  }
+
+  .navbar nav[aria-label="Site"] {
+    gap: 1.75rem;
+  }
+}
+
 /* With the platform links, the bar fits in one row at full size only from 1181 px. */
 @media (max-width: 1180px) {
   .navbar-inner {
