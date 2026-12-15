@@ -234,6 +234,15 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
   .home .quote-lead blockquote { font-size: 1.2rem; }
 }
 
+/* Under the logo row the quote is one line, centred as a card with its text on the left. */
+.home .quote-home { max-width: 760px; margin: 30px auto 0; padding: 18px 26px; text-align: left; }
+.home .quote-home blockquote { font-size: 1.18rem; line-height: 1.42; }
+.home .quote-home figcaption { margin-top: 10px; }
+@media (max-width: 640px) {
+  .home .quote-home { margin-top: 22px; padding: 14px 18px; }
+  .home .quote-home blockquote { font-size: 1.02rem; }
+}
+
 /* A slot with no approved line in it yet. Visibly unfinished on purpose. */
 .home .quote-empty {
   border-left: 2px dashed var(--dim);
@@ -797,8 +806,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .page-head h1 s { color: var(--dim); text-decoration-thickness: 4px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.2em; }
 .home .why h2 s { color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--accent, #b1e74f); margin-right: 0.25em; }
 .home .why p { max-width: var(--col); margin: 14px auto 0; font-size: 1.05rem; line-height: 1.6; color: #cdd2c4; }
-.home .why p a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
-.home .why .why-sign { margin-top: 12px; font-family: var(--mono); font-size: 0.88rem; color: var(--dim); }
+.home .why p a, .home .why blockquote a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .deploy-close-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }
 .home .deploy-close .actions { margin-top: 22px; }
 @media (max-width: 760px) {
