@@ -14,7 +14,7 @@
   --col: 660px;
 
   width: 100%;
-  padding: 0 0 140px;
+  padding: 0 0 72px;
 }
 
 /* The closing "Evaluate my model" band has its own padding and rule, so the page above it ends with a short gap. */
@@ -613,6 +613,12 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .price-line { max-width: 40em; margin: 0 auto; font-family: var(--display); font-size: 1.35rem; line-height: 1.45; font-weight: 500; color: #e8f0d5; text-wrap: balance; }
 .home .price-line a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.55); }
 .home .price-line a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
+
+/* Side by side, the two doors share their rows, so "The problem", "Our solution" and the buttons line up across both. */
+@media (min-width: 761px) {
+  .home .doors-row { grid-template-rows: repeat(7, auto); row-gap: 0; }
+  .home .door { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+}
 
 @media (max-width: 760px) {
   .home .doors-row { grid-template-columns: minmax(0, 1fr); }

@@ -47,13 +47,12 @@ class Tile:
 
 
 # Four runs of TASK on one table, one for each model; the order is the grid order, row by row.
-TILES = [Tile(4158, (40, 20, 520)), Tile(4157, (40, 20, 520)), Tile(3599, (40, 55, 600)), Tile(3596, (40, 55, 600))]
+TILES = [Tile(4528, (40, 20, 520)), Tile(4527, (40, 20, 520)), Tile(3840, (40, 55, 600)), Tile(3836, (40, 55, 600))]
 
 # The site's colours (theme/positronic/static/css/style.css and home.css).
 GROUND = (15, 17, 13)
 PANEL = (22, 24, 20)
 BRIGHT = (232, 240, 213)
-BODY = (205, 210, 196)
 DIM = (153, 161, 137)
 ACCENT = (177, 231, 79)
 
@@ -88,7 +87,8 @@ def _get(url: str) -> bytes:
 def _runs() -> list[Run]:
     page = _get(BENCHMARK).decode()
     table = json.loads(re.search(r'<script type="application/json">(.*?)</script>', page, re.S).group(1))
-    rows = {int(row["details"].split("/")[3]): row for row in table["rows"]}
+    # A row with no episode data (an unserved run) carries no "details" link.
+    rows = {int(row["details"].split("/")[3]): row for row in table["rows"] if "details" in row}
     runs = []
     for tile in TILES:
         row = rows[tile.episode]
@@ -178,8 +178,6 @@ def _chrome(fonts: Fonts, runs: list[Run]) -> Image.Image:
     draw.text((78, middle), TASK, font=fonts.archivo(27, 600), fill=BRIGHT, anchor="lm")
     draw.text((WIDTH - 20, middle), "Franka arm · DROID", font=fonts.mono(20), fill=DIM, anchor="rm")
     bottom = HEIGHT - FOOTER // 2
-    draw.rectangle((20, bottom - 5, 29, bottom + 4), fill=ACCENT)
-    draw.text((42, bottom), "Real robot · Real speed (1x) · No remote control", font=fonts.mono(21), fill=BODY, anchor="lm")
     draw.text((WIDTH - 20, bottom), "phail.ai", font=fonts.mono(21), fill=ACCENT, anchor="rm")
     vendor_font, model_font = fonts.archivo(23, 500), fonts.archivo(24, 700)
     for index, run in enumerate(runs):
