@@ -14,7 +14,7 @@
   --col: 660px;
 
   width: 100%;
-  padding: 0 0 140px;
+  padding: 0 0 40px;
 }
 
 /* The closing "Evaluate my model" band has its own padding and rule, so the page above it ends with a short gap. */
@@ -649,6 +649,9 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .page-head-strong h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 22ch; }
 .home .page-head-strong .hero-lede { font-size: 1.2rem; max-width: 52ch; }
 .home .page-head-strong .actions { margin-top: 28px; }
+/* The buttons of a page are centred, as on Home, so the heading and the text above them are centred too. */
+.home .page-head-strong, .home .pay { text-align: center; }
+.home .page-head-strong h1, .home .page-head-strong .hero-lede, .home .pay .pay-line { margin-left: auto; margin-right: auto; text-align: center; }
 .home .page-head-strong .method-title { margin: 30px 0 0; font-family: var(--mono); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.005em; color: var(--accent, #b1e74f); }
 .home .page-head-strong .method-points { margin-top: 14px; }
 .home .page-head + .flow { margin-top: 72px; }
@@ -742,7 +745,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .stage-chart figcaption { margin-top: 14px; font-size: 0.92rem; line-height: 1.55; color: #aab2a0; }
 .home .stage-chart figcaption a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 /* On a phone the chart scrolls sideways in its box with larger labels. The readout sits under it, stays open,
-   and names each model with its colour, so the legend is hidden. */
+   and names each model with its colour, so the legend is hidden once the script runs. */
 @media (max-width: 700px) {
   .home .stage-chart { padding: 14px 10px; }
   .home .stage-chart .ramp-plot { padding-left: 10px; }
@@ -750,7 +753,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
   .home .stage-chart .ramp-rung { font-size: 18px; }
   .home .stage-chart .ramp-tick { font-size: 16px; }
   .home .stage-chart .hover-tip { position: static; margin-top: 10px; padding: 6px 8px; font-size: 10.5px; }
-  .home .stage-chart .legend { display: none; }
+  .home .stage-chart .ramp-hover.is-live .legend { display: none; }
   .home .stage-chart .hover-tip span { flex-wrap: wrap; }
   .home .stage-chart .hover-tip span { gap: 5px; }
   .home .stage-chart .hover-tip strong { padding-left: 4px; }

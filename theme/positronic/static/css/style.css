@@ -48,6 +48,9 @@ main {
   padding: 80px 96px 247px;
 }
 
+/* A post or a blog list ends at the closing "Evaluate my model" band, so it needs no long tail of its own. */
+main:has(+ .page-cta) .page-inner { padding-bottom: 48px; }
+
 .page-header {
   margin-bottom: 2rem;
 }
@@ -712,6 +715,22 @@ html {
 .navbar-toggle,
 .navbar nav a.navbar-login-menu {
   display: none;
+}
+
+/* On a wide screen the bar takes more width than the page text, and the brand, the site links and
+   the platform links get room between them. */
+@media (min-width: 1400px) {
+  .navbar-inner.page-shell {
+    max-width: 1360px;
+  }
+
+  .navbar-inner {
+    gap: 3rem;
+  }
+
+  .navbar nav[aria-label="Site"] {
+    gap: 1.75rem;
+  }
 }
 
 /* With the platform links, the bar fits in one row at full size only from 1181 px. */
