@@ -64,6 +64,7 @@ def test_the_home_and_how_it_works_pages_have_no_second_evaluate_band(site: Path
 def test_on_a_phone_the_last_button_sits_a_short_gap_above_the_footer() -> None:
     # 140 px under the last button left an empty band of a fifth of a phone screen above the footer.
     css = (Path(__file__).parent.parent / "theme/positronic/static/css/home.css").read_text()
-    assert "  padding: 0 0 140px;\n" in css
+    desktop = re.search(r"^\.home \{.*?\n  padding: 0 0 (\d+)px;\n", css, re.S | re.M)
+    assert desktop and int(desktop.group(1)) <= 140
     phone = re.search(r"@media \(max-width: 640px\) \{\n  \.home \{ padding-bottom: (\d+)px; \}", css)
     assert phone and int(phone.group(1)) <= 64
