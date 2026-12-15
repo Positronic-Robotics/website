@@ -33,3 +33,10 @@ def test_the_pricing_page_has_a_calculator_that_the_script_fills_from_the_rate_t
     script = (ROOT / "theme/positronic/static/js/pricing.js").read_text()
     for needle in ('getElementById("calculator")', 'getElementById("pf-episodes")', "calc.hidden = false", "row.dataset.minute"):
         assert needle in script, needle
+
+
+def test_the_calculator_opens_on_a_small_first_evaluation() -> None:
+    # At 100 episodes the real-robot total opened at $1,200, which reads as the price of a first try.
+    text = (ROOT / "content/pages/pricing.md").read_text()
+    default = re.search(r'id="pf-episodes"[^>]*value="(\d+)"', text)
+    assert default and int(default.group(1)) == 10
