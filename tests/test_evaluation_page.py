@@ -107,7 +107,7 @@ def test_two_steps_each_with_a_picture_a_number_a_heading_and_one_line(site: Pat
 
 
 SUPPORT = [
-    ("Franka FR3, DROID setup", "Real robot arm with a Robotiq 2F-85 gripper."),
+    ("Franka FR3, DROID setup", "A professional robot arm with a professional gripper: Franka FR3 and Robotiq 2F-85."),
     ("Two-arm YAM", "Real robot with two arms, for tasks that need both hands."),
     ("RoboLab, on NVIDIA Isaac Lab", "Simulator with 120 tasks in three categories,"),
     ("MolmoSpaces", "Simulator with a Franka arm in household scenes: pick, pick-and-place, open and close tasks."),
@@ -327,7 +327,7 @@ def test_the_report_answers_the_three_questions_a_visitor_asks(site: Path) -> No
         "Where does it fail?",
         "What did the robot do?",
     ]
-    assert "successes per minute of robot time" in metrics.group(1)
+    assert "annotated stage by stage" in metrics.group(1)
     assert report.index("report-metrics") < report.index("report-samples")
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     phone = ".home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }"
