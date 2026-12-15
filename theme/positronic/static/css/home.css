@@ -14,7 +14,7 @@
   --col: 660px;
 
   width: 100%;
-  padding: 0 0 72px;
+  padding: 0 0 40px;
 }
 
 /* The closing "Evaluate my model" band has its own padding and rule, so the page above it ends with a short gap. */
