@@ -52,7 +52,7 @@ def test_the_head_opens_on_hype_to_evidence_and_offers_a_talk(site: Path) -> Non
 
 def test_what_we_do_answers_the_three_questions_a_buyer_asks(site: Path) -> None:
     items = re.findall(r"<li><b>([^<]+)</b>", _sections(site)[1])
-    assert items == ["Which model should we deploy?", "Can we trust the result?", "What can we show our team?"]
+    assert items == ["Which model should you deploy?", "Can you trust the result?", "What can you show your team?"]
     assert "Your tasks and results stay confidential." in _sections(site)[1] and "alone" not in _sections(site)[1]
 
 
