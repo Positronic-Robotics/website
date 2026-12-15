@@ -128,8 +128,8 @@ def robot_episode(price_list: dict) -> Decimal:
 def price_line(price_list: dict) -> str:
     """The pay-as-you-go line: the cheapest simulator episode and a real-robot episode, both of the default length."""
     return (
-        f"Pay as you go: from {money(sim_episode(price_list))} an episode in simulation, "
-        f"{money(robot_episode(price_list))} on a real robot. "
+        f"Pay as you go: a {DEFAULT_LENGTH_SEC // 60}-minute episode costs from {money(sim_episode(price_list))} in simulation "
+        f"and {money(robot_episode(price_list))} on a real robot. "
         "Welcome credits for new teams."
     )
 

@@ -55,5 +55,7 @@
     var pin = function () { if (narrow.matches && current === null) show(last); };
     narrow.addEventListener("change", function () { if (narrow.matches) pin(); else clear(); });
     pin();
+    // The readout names each model now, so the phone layout may hide the static legend.
+    figure.classList.add("is-live");
   });
 })();

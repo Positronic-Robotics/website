@@ -781,7 +781,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .stage-chart figcaption { margin-top: 14px; font-size: 0.92rem; line-height: 1.55; color: #aab2a0; }
 .home .stage-chart figcaption a { color: #e8f0d5; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 /* On a phone the chart scrolls sideways in its box with larger labels. The readout sits under it, stays open,
-   and names each model with its colour, so the legend is hidden. */
+   and names each model with its colour, so the legend is hidden once the script runs. */
 @media (max-width: 700px) {
   .home .stage-chart { padding: 14px 10px; }
   .home .stage-chart .ramp-plot { padding-left: 10px; }
@@ -789,7 +789,7 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
   .home .stage-chart .ramp-rung { font-size: 18px; }
   .home .stage-chart .ramp-tick { font-size: 16px; }
   .home .stage-chart .hover-tip { position: static; margin-top: 10px; padding: 6px 8px; font-size: 10.5px; }
-  .home .stage-chart .legend { display: none; }
+  .home .stage-chart .ramp-hover.is-live .legend { display: none; }
   .home .stage-chart .hover-tip span { flex-wrap: wrap; }
   .home .stage-chart .hover-tip span { gap: 5px; }
   .home .stage-chart .hover-tip strong { padding-left: 4px; }
