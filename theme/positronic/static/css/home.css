@@ -679,6 +679,9 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 .home .page-head-strong h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 22ch; }
 .home .page-head-strong .hero-lede { font-size: 1.2rem; max-width: 52ch; }
 .home .page-head-strong .actions { margin-top: 28px; }
+/* The buttons of a page are centred, as on Home, so the heading and the text above them are centred too. */
+.home .page-head-strong, .home .pay { text-align: center; }
+.home .page-head-strong h1, .home .page-head-strong .hero-lede, .home .pay .pay-line { margin-left: auto; margin-right: auto; text-align: center; }
 .home .page-head-strong .method-title { margin: 30px 0 0; font-family: var(--mono); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.005em; color: var(--accent, #b1e74f); }
 .home .page-head-strong .method-points { margin-top: 14px; }
 .home .page-head + .flow { margin-top: 72px; }
@@ -869,6 +872,9 @@ main:has(+ .page-cta) .home { padding-bottom: 40px; }
 /* For industry (/robot-deployment): what we do as a two-by-two list, the founders' Evidence block, and one close. */
 .home .deploy-do .method-points { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .home .deploy-do .method-points li { border-top: 0; }
+/* The list sits in the page's centre column, under a centred heading, as the blocks below it do. */
+.home .deploy-do h2 { text-align: center; }
+.home .deploy-do .method-points { max-width: var(--col); margin-left: auto; margin-right: auto; }
 .home .deploy-block { max-width: 1180px; margin: 96px auto 0; padding: 0 32px; text-align: center; }
 .home .deploy-block h2 { max-width: 22em; margin: 0 auto; }
 /* The problem: hype struck through, evidence instead. */
