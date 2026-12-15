@@ -173,18 +173,25 @@ def test_only_sign_in_start_account_and_docs_links_leave_for_the_console(site: P
         assert console <= {"/signin", "/start", "/account"}, (page, console)
 
 
-def test_pricing_offers_three_ways_to_start_side_by_side(site: Path) -> None:
+def test_pricing_offers_two_ways_to_start_side_by_side(site: Path) -> None:
     plans = _block((site / "pricing.html").read_text(), r'<section class="plans" id="plans".*?</section>')
     cards = re.findall(r'<div class="plan[^"]*"><h2>([^<]+)</h2><p>[^<]+</p><a class="act (act-\w+)" href="([^"]+)">([^<]+)</a></div>', plans)
     assert cards == [
         ("Pay as you go", "act-primary", f"{APP}/signin", "Create an account"),
         ("Large volumes", "act-ghost", "/contact", "Talk to us"),
-        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for credits"),
     ]
-    assert "A person reviews each request and replies from hi@positronic.ro." in plans
+    assert "Welcome credits" not in plans
     assert "Sign up" not in plans and "$" not in plans
     css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
-    assert ".platform .plans {" in css and "grid-template-columns: repeat(3, minmax(0, 1fr))" in css
+    assert ".platform .plans {" in css and "grid-template-columns: repeat(2, minmax(0, 1fr))" in css
+
+
+def test_pricing_puts_welcome_credits_after_the_rates_and_the_calculator(site: Path) -> None:
+    main = _block((site / "pricing.html").read_text(), r"<main[^>]*>.*?</main>")
+    credits = _block(main, r'<section class="band" id="welcome-credits">.*?</section>')
+    assert main.index('id="calculator"') < main.index('id="welcome-credits"')
+    assert "A person reviews each request and replies from hi@positronic.ro." in credits
+    assert '<a href="/contact?topic=welcome-credits">Apply for credits</a>' in credits
 
 
 GUIDE = "https://github.com/Positronic-Robotics/positronic/blob/main/client/README.md"

@@ -134,9 +134,9 @@ def test_a_topic_link_opens_the_form_on_that_topic() -> None:
 
 
 @pytest.mark.parametrize("page", ["pricing.html", "physical-ai-evaluation.html"])
-def test_welcome_credit_buttons_open_the_form_on_that_topic(site: Path, page: str) -> None:
+def test_welcome_credit_links_open_the_form_on_that_topic(site: Path, page: str) -> None:
     html = (site / page).read_text()
-    assert re.search(r'<a class="act act-(?:ghost|primary)" href="/contact\?topic=welcome-credits">Apply for (?:welcome )?credits</a>', html)
+    assert re.search(r'<a (?:class="act act-(?:ghost|primary)" )?href="/contact\?topic=welcome-credits">Apply for (?:welcome )?credits</a>', html)
     assert "welcome-credits" in dict(TOPICS)
 
 
