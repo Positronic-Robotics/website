@@ -94,15 +94,14 @@ def test_each_door_states_the_problem_then_our_solution_with_its_button_and_page
     assert "@media (max-width: 760px) {\n  .home .doors-row { grid-template-columns: minmax(0, 1fr); }" in _css()
 
 
-def test_what_you_get_speaks_to_both_doors_and_names_each_part_of_the_report(site: Path) -> None:
+def test_what_you_get_answers_the_three_questions_a_visitor_asks(site: Path) -> None:
     why = _section(site, "why")
     assert why.startswith('<section class="block why" id="why"><h2>What you get from each evaluation</h2><div class="why-text">'
-                          '<p>Whether you build a model or choose one,')
+                          '<p>For each model you test:</p>')
     assert "<img" not in why and "<video" not in why
     items = re.findall(r"<li><b>([^<]+)</b>", why)
-    # How far an episode got is part of watching where it fails, so the two are one card.
-    assert items == ["A success rate, and successes per minute of robot time", "Watch where it fails, stage by stage",
-                     "The robot data"]
+    # Each card heading is the question a visitor brings: does it work, where does it fail, what did the robot do.
+    assert items == ["Does it work?", "Where does it fail?", "What did the robot do?"]
     # The doors already say why evaluation is slow and costly and how the price works.
     assert "slow, expensive and hard" not in why and "pay as you go" not in why
 
