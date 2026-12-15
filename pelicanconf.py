@@ -39,8 +39,12 @@ COMPANY_ACCOUNTS = (
     ("Discord", "https://discord.gg/PXvBy4NBgv"),
 )
 
-# The footer row already links Discord and the toolkit on GitHub, so it adds only LinkedIn and X.
-FOOTER_ACCOUNTS = tuple(account for account in COMPANY_ACCOUNTS if account[0] in ("LinkedIn", "X"))
+# The footer shows these as icons (theme/positronic/templates/icons/<icon>.svg). GitHub opens the toolkit, not the
+# organization page, and YouTube stays out of the footer.
+FOOTER_ACCOUNTS = (
+    ("GitHub", "https://github.com/Positronic-Robotics/positronic", "github"),
+    *((name, url, name.lower()) for name, url in COMPANY_ACCOUNTS if name in ("LinkedIn", "X", "Discord")),
+)
 
 # The Pricing page reads the console's public price list at build time (plugins/pricing.py).
 # The Docs page reads the console's coding-agent prompt at build time (plugins/agent_prompt.py).

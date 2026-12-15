@@ -1060,21 +1060,20 @@ html {
 
 .site-footer-link:hover { color: var(--accent); }
 
-/* The company accounts sit in the footer link row and look like the other links. */
+/* The company accounts close the footer link row as icons. */
 .site-footer-accounts {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem 1.5rem;
+  align-items: center;
+  gap: 1rem;
+  align-self: center;
 }
 
 .site-footer-account {
+  display: inline-flex;
   color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
+
+.site-footer-icon { display: block; }
 
 .site-footer-account:hover { color: var(--accent); }
 
@@ -1096,7 +1095,12 @@ html {
     row-gap: 0;
   }
 
-  .site-footer-accounts { display: contents; }
+  /* The icons take a row of their own under the text links. */
+  .site-footer-accounts {
+    grid-column: 1 / -1;
+    justify-self: center;
+    gap: 1.5rem;
+  }
 }
 
 /* The "Keep in touch" form: a full row above the footer links, in a lime-edged band so it stands out. */
