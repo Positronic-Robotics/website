@@ -45,14 +45,14 @@ def test_the_head_opens_on_hype_to_evidence_and_offers_a_talk(site: Path) -> Non
     head = _sections(site)[0]
     assert '<h1 aria-label="From hype to evidence"><s>Hype</s> <em>Evidence</em></h1>' in head
     assert ('<p class="hero-lede">Physical AI moves fast: every week brings a new model, a new demo and a new claim. '
-            "How well a solution will work on your robots is often a guess. "
-            "Don’t deploy on a guess: know which solution works on your own tasks first.</p>") in head
+            "How well any of them will work on your robots is often a guess. "
+            "Don’t deploy on a guess: test it on your own tasks first.</p>") in head
     assert head.endswith(f'<div class="actions">{TALK}</div></section>')
 
 
 def test_what_we_do_answers_the_three_questions_a_buyer_asks(site: Path) -> None:
     items = re.findall(r"<li><b>([^<]+)</b>", _sections(site)[1])
-    assert items == ["Which solution should you deploy?", "Can you trust the result?", "What can you show your team?"]
+    assert items == ["Which one should you deploy?", "Can you trust the result?", "What can you show your team?"]
     assert "Your tasks and results stay confidential." in _sections(site)[1] and "alone" not in _sections(site)[1]
 
 
@@ -74,9 +74,9 @@ def test_the_close_opens_the_contact_form_on_the_deployment_topic(site: Path) ->
 
 def test_the_page_has_its_own_title_description_canonical_sitemap_entry_and_service_data(site: Path) -> None:
     html = _page(site)
-    assert "<title>Robot deployment: choose your robot solution on evidence — Positronic Robotics</title>" in html \
-        or "<title>Robot deployment: choose your robot solution on evidence</title>" in html
-    assert re.search(r'<meta name="description" content="For companies that deploy robots: custom evaluations', html)
+    assert "<title>Robot deployment: choose what to deploy on evidence — Positronic Robotics</title>" in html \
+        or "<title>Robot deployment: choose what to deploy on evidence</title>" in html
+    assert re.search(r'<meta name="description" content="For companies that deploy robots: we test the robot systems and AI models', html)
     assert f'<link rel="canonical" href="{ADDRESS}"' in html
     assert ADDRESS in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text())
     data = [json.loads(block) for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
