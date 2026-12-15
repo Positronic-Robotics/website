@@ -128,7 +128,7 @@ def test_every_footer_groups_its_links_reading_then_community_then_contact_and_l
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
         links = re.findall(r'class="site-footer-(?:link|account)"(?: [^>]*)?>([^<]+)<', footer)
         # Three rows of three on a phone: what to read, where we are, how to reach us and the legal links.
-        assert links == ["Blog", "PhAIL paper", "GitHub", "LinkedIn", "X", "Discord", "Contact", "Privacy policy", "Cookie settings"], page
+        assert links == ["Blog", "Methodology paper", "GitHub", "LinkedIn", "X", "Discord", "Contact", "Privacy policy", "Cookie settings"], page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
@@ -174,9 +174,9 @@ def test_pricing_offers_three_ways_to_start_side_by_side(site: Path) -> None:
     plans = _block((site / "pricing.html").read_text(), r'<section class="plans" id="plans".*?</section>')
     cards = re.findall(r'<div class="plan[^"]*"><h2>([^<]+)</h2><p>[^<]+</p><a class="act (act-\w+)" href="([^"]+)">([^<]+)</a></div>', plans)
     assert cards == [
-        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for credits"),
         ("Pay as you go", "act-primary", f"{APP}/signin", "Create an account"),
         ("Large volumes", "act-ghost", "/contact", "Talk to us"),
+        ("Welcome credits", "act-ghost", "/contact?topic=welcome-credits", "Apply for credits"),
     ]
     assert "A person reviews each request and replies from hi@positronic.ro." in plans
     assert "Sign up" not in plans and "$" not in plans
