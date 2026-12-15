@@ -136,7 +136,7 @@ def price_line(price_list: dict) -> str:
     sim_total = min(episode_total(*_sim_rates(line, price_list)) for line in price_list["sim"])
     rig_total = episode_total(*_rig_rates(price_list))
     return (
-        f"Pay as you go: from {money(sim_total)} an episode in simulation, {money(rig_total)} on a real robot. "
+        f"Pay as you go: a {DEFAULT_LENGTH_SEC // 60}-minute episode costs from {money(sim_total)} in simulation and {money(rig_total)} on a real robot. "
         "Welcome credits for new teams."
     )
 

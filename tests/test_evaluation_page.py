@@ -179,9 +179,11 @@ def test_on_a_phone_the_open_readout_is_the_legend_of_the_stage_chart() -> None:
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     phone = css[css.index("@media (max-width: 700px) {\n  .home .stage-chart"):]
     phone = phone[:phone.index("\n}")]
-    assert ".home .stage-chart .legend { display: none; }" in phone and "display: none; margin-top" not in phone
+    assert ".home .stage-chart .ramp-hover.is-live .legend { display: none; }" in phone and "display: none; margin-top" not in phone
     js = (ROOT / "theme/positronic/static/js/stage-chart.js").read_text()
     assert 'window.matchMedia("(max-width: 700px)")' in js and "if (narrow.matches) return;" in js and "pin();" in js
+    # Without the script the readout stays empty, so the legend stays visible.
+    assert ".home .stage-chart .legend { display: none; }" not in phone and 'figure.classList.add("is-live")' in js
 
 
 def test_the_old_light_report_screens_are_gone(site: Path) -> None:
@@ -216,7 +218,7 @@ def test_the_page_closes_with_the_price_line_and_two_buttons(site: Path) -> None
     price = _section(_main(_page(site)), "pay")
     assert "<h2>Is your model a top model?</h2>" in price
     # The fixture: $0.21 for the cheapest simulator episode, $30 for a real-robot episode, both of 2 minutes.
-    assert ('<p class="pay-line">Pay as you go: from $0.21 an episode in simulation, $30 on a real robot. '
+    assert ('<p class="pay-line">Pay as you go: a 2-minute episode costs from $0.21 in simulation and $30 on a real robot. '
             "Welcome credits for new teams.</p>") in price
     assert re.findall(r'<a class="act act-[a-z]+" href="([^"]+)">([^<]+)</a>', price) == [
         (f"{APP}/start", "Evaluate my model"),
@@ -234,7 +236,7 @@ def test_the_price_line_follows_the_price_list(tmp_path: Path) -> None:
     build_site(tmp_path / "out", source).check_returncode()
     html = (tmp_path / "out" / "physical-ai-evaluation.html").read_text()
     # $0.005 + 2 × $0.005, and $5 + 2 × $10.
-    assert "Pay as you go: from $0.015 an episode in simulation, $25 on a real robot." in html
+    assert "Pay as you go: a 2-minute episode costs from $0.015 in simulation and $25 on a real robot." in html
 
 
 def test_the_page_source_carries_no_price() -> None:
