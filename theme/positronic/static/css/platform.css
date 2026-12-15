@@ -71,8 +71,6 @@
 /* ---- The Docs page: a link on each section label, the prompt with a Copy button. */
 
 .platform .band[id] { scroll-margin-top: 90px; }
-/* Get started sits on the left edge of the steps it follows, like the rest of the Docs text. */
-.platform .docs-cta { justify-content: flex-start; }
 /* The label's own link shows on hover or focus, so a reader can copy the section's address. */
 .platform .label .anchor { margin-left: 0.5em; color: var(--dim); text-decoration: none; border: 0; opacity: 0; transition: opacity 0.15s ease; }
 .platform .band:hover .label .anchor, .platform .label .anchor:focus-visible { opacity: 1; }
