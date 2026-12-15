@@ -200,3 +200,11 @@ def test_the_contact_page_ends_at_the_founders_and_the_closing_band_follows_with
     assert 'class="footer-links"' not in main
     css = (ROOT / "theme" / "positronic" / "static" / "css" / "home.css").read_text()
     assert "main:has(+ .page-cta) .home { padding-bottom: 40px; }" in css
+
+
+def test_every_page_ends_a_short_gap_above_the_footer() -> None:
+    # Up to 250 px of empty space sat under the last line of a post, and 140 px under the last button on Home.
+    css_dir = ROOT / "theme" / "positronic" / "static" / "css"
+    home = (css_dir / "home.css").read_text()
+    assert "  width: 100%;\n  padding: 0 0 40px;\n}" in home
+    assert "main:has(+ .page-cta) .page-inner { padding-bottom: 48px; }" in (css_dir / "style.css").read_text()

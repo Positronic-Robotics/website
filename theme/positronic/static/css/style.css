@@ -48,6 +48,9 @@ main {
   padding: 80px 96px 247px;
 }
 
+/* A post or a blog list ends at the closing "Evaluate my model" band, so it needs no long tail of its own. */
+main:has(+ .page-cta) .page-inner { padding-bottom: 48px; }
+
 .page-header {
   margin-bottom: 2rem;
 }
