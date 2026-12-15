@@ -12,7 +12,7 @@ from conftest import PRICE_LIST, build_site
 ROOT = Path(__file__).resolve().parent.parent
 APP = "https://console.positronic.ro"
 ADDRESS = "https://positronic.ro/physical-ai-evaluation"
-PAPER = "https://arxiv.org/abs/2605.29710"
+PAPER = "https://arxiv.org/abs/2612.16633"
 GITHUB = "https://github.com/Positronic-Robotics/positronic"
 
 
@@ -206,7 +206,7 @@ def test_the_page_pitches_no_leaderboard_and_lists_no_other_models(site: Path) -
 def test_the_method_links_are_the_footer_links(site: Path) -> None:
     footer = re.search(r'<footer class="site-footer">.*?</footer>', _page(site), re.S)
     assert footer
-    assert f'<a href="{PAPER}" class="site-footer-link">PhAIL paper</a>' in footer.group(0)
+    assert f'<a href="{PAPER}" class="site-footer-link">Methodology paper</a>' in footer.group(0)
     assert f'<a href="{GITHUB}" class="site-footer-link">GitHub</a>' in footer.group(0)
 
 
