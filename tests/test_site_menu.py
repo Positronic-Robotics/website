@@ -209,16 +209,12 @@ def test_docs_open_on_the_agent_quick_start(site: Path) -> None:
     assert "Claude Code, Codex or another coding agent" in main
 
 
-def test_docs_put_get_started_where_the_console_steps_were(site: Path) -> None:
-    main = _block((site / "docs.html").read_text(), r"<main[^>]*>.*?</main>")
+def test_docs_leave_the_one_start_button_to_the_closing_band(site: Path) -> None:
+    html = (site / "docs.html").read_text()
+    main = _block(html, r"<main[^>]*>.*?</main>")
     assert "Without an agent" not in main
-    cta = f'<div class="actions docs-cta"><a class="act act-primary" href="{APP}/start">Get started</a></div>'
-    assert main.index("</ol>") < main.index(cta) < main.index('id="full-guide"')
-
-
-def test_docs_get_started_lines_up_with_the_steps_above_it() -> None:
-    css = (ROOT / "theme/positronic/static/css/platform.css").read_text()
-    assert ".platform .docs-cta { justify-content: flex-start; }" in css
+    assert f'href="{APP}/start"' not in main
+    assert html.count(f'<a class="page-cta-button" href="{APP}/start">Evaluate my model</a>') == 1
 
 
 def test_docs_show_the_console_agent_prompt_with_a_copy_button(site: Path) -> None:
