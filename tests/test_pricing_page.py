@@ -40,3 +40,12 @@ def test_the_calculator_opens_on_a_small_first_evaluation() -> None:
     text = (ROOT / "content/pages/pricing.md").read_text()
     default = re.search(r'id="pf-episodes"[^>]*value="(\d+)"', text)
     assert default and int(default.group(1)) == 10
+
+
+def test_the_calculator_names_the_episode_length_it_uses() -> None:
+    text = (ROOT / "content/pages/pricing.md").read_text()
+    total = re.search(r'<p class="pf-calc-total"[^>]*>(.*?)</p>', text).group(1)
+    assert '<span>at <span class="pf-length-value">2.0 min</span> per episode</span>' in total
+    assert 'id="pf-length" min="30" max="600" step="30" value="120"' in text
+    script = (ROOT / "theme/positronic/static/js/pricing.js").read_text()
+    assert 'querySelectorAll(".pf-length-value")' in script

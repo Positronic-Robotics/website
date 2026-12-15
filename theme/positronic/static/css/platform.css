@@ -54,7 +54,7 @@
 }
 
 /* Three ways to start on the pricing page: welcome credits, pay as you go, large volumes. */
-.platform .plans { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 40px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; box-sizing: border-box; }
+.platform .plans { max-width: calc(var(--rail) + var(--gutter) + var(--col) + 64px); margin: 40px auto 0; padding: 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; box-sizing: border-box; }
 .platform .plan { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 24px; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; }
 .platform .plan-main { border-top: 2px solid var(--accent, #b1e74f); }
 .platform .plan h2 { margin: 0; font-size: 1.3rem; }
