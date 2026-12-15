@@ -59,11 +59,11 @@ def test_what_we_do_lists_only_the_offers_we_make(site: Path) -> None:
 def test_the_founders_note_follows_what_we_do(site: Path) -> None:
     why = _sections(site)[2]
     assert "<h2>Why we built Positronic</h2>" in why
-    assert "<p>We met at Google, where we both worked on Search." in why
+    assert '<figure class="quote quote-home quote-founders"><blockquote>We met at Google, where we both worked on Search.' in why
     assert "Hype" not in why
     assert re.findall(r'<a href="([^"]+)">', why) == [
         "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
-    assert '<p class="why-sign">Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></p>' in why
+    assert '<figcaption>Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></figcaption></figure>' in why
 
 
 def test_the_close_opens_the_contact_form_on_the_deployment_topic(site: Path) -> None:
