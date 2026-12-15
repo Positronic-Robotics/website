@@ -12,9 +12,10 @@ SITEURL = os.getenv("SITEURL", PRODUCTION_ORIGIN).rstrip("/")
 
 # A search result shows about 155 characters of the description and cuts the rest.
 SITEDESCRIPTION = (
-    "Positronic Robotics runs independent evaluation for physical AI. Send a checkpoint, "
-    "get video and a score for every run on real robots, back the same day."
+    "Evaluate your robot model on real robots and in simulation: a video and a score "
+    "for every episode. Pay as you go: no sales call, no upfront commitment."
 )
+BLOG_TITLE = "Robot benchmark results and evaluation notes — Positronic blog"
 BLOG_DESCRIPTION = (
     "Notes from Positronic Robotics on evaluating physical AI: how we measure robot "
     "policies, what the numbers mean, and what the leaderboard shows."
@@ -24,8 +25,27 @@ BLOG_DESCRIPTION = (
 # canonical, the og:url, the sitemap, robots.txt — needs its own base.
 ABSOLUTE_BASE_URL = os.getenv("ABSOLUTE_BASE_URL", PRODUCTION_ORIGIN).rstrip("/")
 
+# The address that every page names for custom requests.
+CONTACT_EMAIL = "hi@positronic.ro"
+
 # The platform web app, where a customer reads the prices, signs in and buys credits.
 APP_URL = os.getenv("APP_URL", "").strip().rstrip("/") or "https://console.positronic.ro"
+
+# The company's own accounts: the Organization JSON-LD lists them all in sameAs.
+COMPANY_ACCOUNTS = (
+    ("LinkedIn", "https://www.linkedin.com/company/positronic-robotics"),
+    ("X", "https://x.com/positronic_ro"),
+    ("YouTube", "https://www.youtube.com/@positronic-robotics"),
+    ("GitHub", "https://github.com/Positronic-Robotics"),
+    ("Discord", "https://discord.gg/PXvBy4NBgv"),
+)
+
+# The footer shows these as icons (theme/positronic/templates/icons/<icon>.svg). GitHub opens the toolkit, not the
+# organization page, and YouTube stays out of the footer.
+FOOTER_ACCOUNTS = (
+    ("GitHub", "https://github.com/Positronic-Robotics/positronic", "github"),
+    *((name, url, name.lower()) for name, url in COMPANY_ACCOUNTS if name in ("LinkedIn", "X", "Discord")),
+)
 
 # The Pricing page reads the console's public price list at build time (plugins/pricing.py).
 # The Docs page reads the console's coding-agent prompt at build time (plugins/agent_prompt.py).
@@ -33,6 +53,9 @@ PLUGIN_PATHS = ["plugins"]
 PLUGINS = ["pricing", "agent_prompt"]
 PRICING_SOURCE = os.getenv("PRICING_SOURCE", "").strip()
 AGENT_PROMPT_SOURCE = os.getenv("AGENT_PROMPT_SOURCE", "").strip()
+
+# The bar at the top of the home page. None shows the newest blog post there.
+HOME_NEWS: dict[str, str] | None = {"text": "pay-as-you-go evaluation is live", "url": "/pricing", "more": "See pricing"}
 
 # Content paths
 PATH = "content"
