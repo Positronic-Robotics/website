@@ -62,7 +62,7 @@ def test_the_founders_note_follows_what_we_do(site: Path) -> None:
     assert '<figure class="quote quote-home quote-founders"><blockquote>We met at Google, where we both worked on Search.' in why
     assert "Hype" not in why
     assert re.findall(r'<a href="([^"]+)">', why) == [
-        "https://arxiv.org/abs/2605.29710", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
+        "https://arxiv.org/abs/2612.16633", "https://github.com/Positronic-Robotics/positronic", "/contact#founders"]
     assert '<figcaption>Sergey Arkhangelskiy and Vladimir Yakunin, <a href="/contact#founders">founders</a></figcaption></figure>' in why
 
 
