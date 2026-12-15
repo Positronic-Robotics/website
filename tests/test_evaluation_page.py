@@ -131,7 +131,7 @@ SAMPLES = ["report-episode.webp"]
 
 def test_step_three_draws_the_report_of_a_real_run_and_shows_one_real_episode_screen(site: Path) -> None:
     report = _section(_main(_page(site)), "report")
-    assert report.startswith('<section class="report" id="results"><span class="flow-num">3</span><h2>You get in-depth data on each run</h2>')
+    assert report.startswith('<section class="report" id="results"><span class="flow-num">3</span><h2>What you get from each evaluation</h2>')
     assert re.findall(r'<img src="/media/([^"]+)"', report) == SAMPLES
     assert re.findall(r'<a class="report-zoom" href="/media/([^"]+)" target="_blank" rel="noopener">', report) == SAMPLES
     assert '<a href="/contact?topic=evaluations">Talk to us</a>' in report
@@ -249,7 +249,7 @@ def test_the_long_blocks_are_gone(site: Path) -> None:
     main = _main(_page(site))
     for gone in ("section-links", 'class="standing"', 'class="reel"', 'class="band', "<video", 'class="shots"', 'class="split"',
                  "Physical AI needs an independent test", "How teams solve it", "PhAIL is our public leaderboard",
-                 "The problem: no independent test", "Why you can trust it", "What you get"):
+                 "The problem: no independent test", "Why you can trust it", "<h2>What you get</h2>"):
         assert gone not in main, gone
 
 
@@ -318,21 +318,20 @@ def test_the_report_says_plainly_that_results_stay_private(site: Path) -> None:
     assert "In simulation, a model runs many more episodes at a lower price." in support
 
 
-def test_the_report_names_the_metrics_its_screens_show(site: Path) -> None:
+def test_the_report_answers_the_three_questions_a_visitor_asks(site: Path) -> None:
     report = _section(_main(_page(site)), "report")
     metrics = re.search(r'<ul class="report-metrics">(.*?)</ul>', report, re.S)
     assert metrics
-    assert re.findall(r"<li>([^<]+)</li>", metrics.group(1)) == [
-        "The success rate of each model",
-        "Successes per minute of robot time",
-        "How each episode ended: success, failure, timeout or safety stop",
-        "How far each episode got, and how long it took",
-        "Camera views and robot data, step by step",
+    assert re.findall(r"<li><b>([^<]+)</b>", metrics.group(1)) == [
+        "Does it work?",
+        "Where does it fail?",
+        "What did the robot do?",
     ]
+    assert "successes per minute of robot time" in metrics.group(1)
     assert report.index("report-metrics") < report.index("report-samples")
     css = (ROOT / "theme/positronic/static/css/home.css").read_text()
     phone = ".home .report .report-metrics { grid-template-columns: minmax(0, 1fr); }"
-    # The phone rule must come after the two-column base rule, or the base rule wins on a phone.
+    # The phone rule must come after the three-column base rule, or the base rule wins on a phone.
     assert css.index(".home .report .report-metrics { list-style: none;") < css.index(phone)
 
 
