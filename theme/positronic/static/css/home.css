@@ -128,6 +128,8 @@
   border-radius: 3px;
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
+  text-align: center;
   gap: 10px;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -643,8 +645,9 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .proof .run { max-width: 960px; margin: 32px auto 0; }
 .home .proof video { display: block; width: 100%; height: auto; background: #0f110d; border-radius: 4px; }
 .home .proof figcaption { margin-top: 10px; font-size: 0.9rem; color: #cdd2c4; }
+.home .proof .run figcaption { text-align: center; }
 /* The link keeps its arrow on its line. */
-.home .proof-link { margin: 18px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.home .proof-link { margin: 18px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.5; text-align: center; }
 .home .proof-link a { white-space: nowrap; }
 .home .proof-link a, .home .door-link a { color: #dfe6d2; text-decoration: none; border-bottom: 1px solid rgba(177, 231, 79, 0.5); }
 .home .proof-link a:hover, .home .door-link a:hover { color: var(--accent, #b1e74f); border-color: var(--accent, #b1e74f); }
@@ -652,6 +655,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 /* Why do I need this: two short paragraphs, then what each part of the data lets you decide. */
 .home .why-text { max-width: 40em; margin: 20px auto 0; text-align: left; }
+.home .why-text > p { text-align: center; }
 .home .why-text p { margin: 0 0 14px; font-size: 1.1rem; color: #cdd2c4; }
 .home .why-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
 .home .why-list li { padding: 16px 18px; background: var(--panel); border: 1px solid var(--hair); border-left: 2px solid var(--accent, #b1e74f); border-radius: 4px; font-size: 1rem; line-height: 1.55; color: #cdd2c4; }
@@ -668,7 +672,7 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 
 /* Customers and partners: one muted row of logos, each a link to a page of that company. */
 .home .trusted { margin: 72px auto 0; padding: 0 32px; text-align: center; }
-.home .trusted-logos { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px 56px; }
+.home .trusted-logos { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px; }
 .home .trusted-logos li { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 52px; justify-content: center; }
 .home .trusted-logos a { display: block; color: #8a8a8a; transition: color 0.15s ease; }
 .home .trusted-logos a:hover { color: #e6e6e6; }
@@ -676,6 +680,10 @@ a.standing-mark:hover { color: var(--accent, #b1e74f); }
 .home .trusted-runway svg { width: 104px; }
 .home .trusted-nebius svg { width: 116px; }
 .home .trusted-mimic svg { width: 96px; }
+/* The row centres each logo's letters: the descender of the runway "y" and the dots of the mimic "i"
+   would otherwise lift runway and drop mimic against NEBIUS. */
+.home .trusted-runway svg { transform: translateY(12%); }
+.home .trusted-mimic svg { transform: translateY(-14%); }
 /* The team line under the logos: who builds the service, linked to the About page. */
 
 
