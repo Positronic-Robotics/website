@@ -112,23 +112,26 @@ def test_every_footer_links_the_toolkit_on_github_and_the_menu_does_not(site: Pa
     for page in PAGES:
         html = (site / page).read_text()
         footer = _block(html, r'<footer class="site-footer">.*?</footer>')
-        assert '<a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-link">GitHub</a>' in footer, page
+        assert '<a href="https://github.com/Positronic-Robotics/positronic" class="site-footer-account" aria-label="GitHub"' in footer, page
         assert "github.com" not in _block(html, r'<header class="navbar">.*?</header>'), page
 
 
 def test_every_footer_links_the_community_on_discord_and_the_blog(site: Path) -> None:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
-        assert '<a href="https://discord.gg/PXvBy4NBgv" class="site-footer-link">Discord</a>' in footer, page
+        assert '<a href="https://discord.gg/PXvBy4NBgv" class="site-footer-account" aria-label="Discord"' in footer, page
         assert '<a href="https://positronic.ro/blog" class="site-footer-link">Blog</a>' in footer, page
 
 
-def test_every_footer_groups_its_links_reading_then_community_then_contact_and_legal(site: Path) -> None:
+def test_every_footer_lists_its_text_links_then_the_account_icons(site: Path) -> None:
     for page in PAGES:
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
-        links = re.findall(r'class="site-footer-(?:link|account)"(?: [^>]*)?>([^<]+)<', footer)
-        # Three rows of three on a phone: what to read, where we are, how to reach us and the legal links.
-        assert links == ["Blog", "Methodology paper", "GitHub", "LinkedIn", "X", "Discord", "Contact", "Privacy policy", "Cookie settings"], page
+        links = re.findall(r'class="site-footer-link"(?: [^>]*)?>([^<]+)<', footer)
+        icons = re.findall(r'class="site-footer-account" aria-label="([^"]+)"', footer)
+        # The text links first, then the accounts as icons at the end of the row.
+        assert links == ["Blog", "Methodology paper", "Contact", "Privacy policy", "Cookie settings"], page
+        assert icons == ["GitHub", "LinkedIn", "X", "Discord"], page
+        assert footer.index("Cookie settings") < footer.index('class="site-footer-account"'), page
         assert '<a href="https://positronic.ro/contact" class="site-footer-link">Contact</a>' in footer, page
 
 
@@ -137,7 +140,7 @@ def test_every_footer_puts_the_subscribe_form_first_and_all_links_in_one_row_und
         footer = _block((site / page).read_text(), r'<footer class="site-footer">.*?</footer>')
         form, row = footer.index('<form class="updates-form"'), footer.index('<div class="site-footer-links">')
         assert form < row, page
-        assert footer.count('class="site-footer-link"') == footer[row:].count('class="site-footer-link"') == 7, page
+        assert footer.count('class="site-footer-link"') == footer[row:].count('class="site-footer-link"') == 5, page
     css = (Path(__file__).parent.parent / "theme/positronic/static/css/style.css").read_text()
     rule = _block(css, r"\.site-footer \{[^}]*\}")
     assert "flex-direction: column;" in rule

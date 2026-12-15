@@ -16,8 +16,8 @@ ACCOUNTS = [
     ("GitHub", "https://github.com/Positronic-Robotics"),
     ("Discord", "https://discord.gg/PXvBy4NBgv"),
 ]
-# GitHub and Discord are footer links already, and YouTube stays out of the footer: it lists LinkedIn and X only.
-FOOTER_ACCOUNTS = ACCOUNTS[:2]
+# The footer shows icons for the toolkit on GitHub, LinkedIn, X and Discord. YouTube stays out of the footer.
+FOOTER_ACCOUNTS = [("GitHub", "https://github.com/Positronic-Robotics/positronic"), ACCOUNTS[0], ACCOUNTS[1], ACCOUNTS[4]]
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +34,9 @@ def _accounts(html: str) -> list[tuple[str, str]]:
     assert row, "no footer link row"
     nav = re.search(r'<nav class="site-footer-accounts" aria-label="Positronic accounts">(.*?)</nav>', row.group(0), re.DOTALL)
     assert nav, "no accounts in the footer"
-    return [(name, url) for url, name in re.findall(r'<a href="([^"]+)" class="site-footer-account">([^<]+)</a>', nav.group(1))]
+    links = re.findall(r'<a href="([^"]+)" class="site-footer-account" aria-label="([^"]+)" title="\2"><svg class="site-footer-icon" [^>]*aria-hidden="true"[^>]*><path d="[^"]+"/></svg></a>', nav.group(1))
+    assert len(links) == nav.group(1).count("<a "), "an account link without its icon"
+    return [(name, url) for url, name in links]
 
 
 @pytest.mark.parametrize("page", ["index.html", "pricing.html", "docs.html", "blog.html", "privacy.html"])
@@ -63,4 +65,4 @@ def test_on_a_phone_the_footer_links_stand_in_three_columns() -> None:
     phone = css[css.index("@media (max-width: 640px) {\n  .site-footer-links a"):]
     phone = phone[: phone.index("\n}\n")]
     assert "grid-template-columns: repeat(3, minmax(0, max-content));" in phone
-    assert ".site-footer-accounts { display: contents; }" in phone
+    assert ".site-footer-accounts {\n    grid-column: 1 / -1;" in phone

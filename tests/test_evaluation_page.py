@@ -207,7 +207,7 @@ def test_the_method_links_are_the_footer_links(site: Path) -> None:
     footer = re.search(r'<footer class="site-footer">.*?</footer>', _page(site), re.S)
     assert footer
     assert f'<a href="{PAPER}" class="site-footer-link">Methodology paper</a>' in footer.group(0)
-    assert f'<a href="{GITHUB}" class="site-footer-link">GitHub</a>' in footer.group(0)
+    assert f'<a href="{GITHUB}" class="site-footer-account" aria-label="GitHub"' in footer.group(0)
 
 
 def test_the_runway_quote_stays_on_the_home_page_only(site: Path) -> None:
