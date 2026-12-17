@@ -1,0 +1,79 @@
+Title: 142 teams, one real robot: [TEAM 1] wins the Physical AI Competition
+Date: 2026-12-18 17:30
+Category: Blog
+Slug: physical-ai-competition-winners
+Author: Positronic Team
+Summary: [TEAM 1] has won the Nebius × Positronic Physical AI Competition. Out of 142 teams that entered, 14 reached the finale, and a Franka robot arm in our lab had the final say on who took the podium.
+Image: media/competition-results-numbers.png
+Header_image: no
+
+[TEAM 1] has won the Nebius × Positronic Physical AI Competition, with [TEAM 2] taking second and [TEAM 3] third. Out of 142 teams that entered, 14 reached the finale—and a Franka robot arm in our lab had the final say on who took the podium.
+
+- **1st — [TEAM 1]:** [RESULT] *(Prize: $10,000 in Nebius GPU credits and $2,000 in Positronic evaluation credits)*
+- **2nd — [TEAM 2]:** [RESULT] *(Prize: $5,000 in Nebius GPU credits and $1,000 in Positronic evaluation credits)*
+- **3rd — [TEAM 3]:** [RESULT] *(Prize: $2,500 in Nebius GPU credits and $500 in Positronic evaluation credits)*
+
+<figure style="margin: 2rem 0;">
+  <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; background: #f4f4f2; border: 1px dashed #b9b9b4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; box-sizing: border-box; color: #555;">[CLIP: about 10 seconds of [TEAM 1]’s winning run on the real robot]</div>
+  <figcaption>[TEAM 1]’s model on the real robot, in real time.</figcaption>
+</figure>
+
+**All 14 finalists—ranked by real-robot performance:** [ALL 14 FINALISTS, in final order, each with its robot result, each name linked to the team’s own page or account, if it has one].
+
+Here is how they got there.
+
+## Why we ran this competition
+
+Physical AI is moving fast, yet testing a policy on a real robot is still slow and expensive—so there is little public evidence on how models currently in development will behave in the physical world. Together with Nebius, we launched this competition to see how community models stacked up against the ones we had benchmarked ourselves, and to give teams direct access to real hardware. 142 teams signed up to try.
+
+The same goal drives [PhAIL](https://phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company), our Physical AI Leaderboard: an independent, standardized benchmark for robot policies across both simulation and real hardware, with results and run videos open to everyone. Over the past few months, we’ve added leading models to PhAIL—including GPT-6.3 Astra from OpenAI, FLUX-mimic-x from mimic, and π0.5 from Physical Intelligence—and studied how they perform on a real arm.
+
+<figure style="margin: 2rem 0;">
+  <a href="{static}/media/competition-results-numbers.png"><img src="{static}/media/competition-results-numbers.png" alt="From 142 teams to one real robot. 142 teams signed up. 70 teams sent us their models. More than 1,700 models submitted. 2 simulators: MolmoSpaces and RoboLab. 28 teams beat the best public model, π0.5. 14 finalists ran on a real robot arm. [N] tries on the real robot. 7 weeks of competition. 3 winners. $25,000 in prizes. 6 open-source write-ups so far. Numbers at the close of entries, 13 Dec 2026. Robot numbers: the finale, from 14 Dec." style="width: 100%; height: auto; border-radius: 8px;"></a>
+</figure>
+
+## From simulation to a real robot
+
+<figure style="margin: 2rem 0;">
+  <a href="{static}/media/competition-results-four-steps.png"><img src="{static}/media/competition-results-four-steps.png" alt="The competition in four steps. 1: Seven weeks in simulation. The leading teams beat every public model we ran for comparison. 2: First test on the real robot. Success rate on the real robot: teams’ models 2.6%, public models 42%. 3: A simulation closer to our lab. Tasks in a simulated copy of our lab, and a stricter success check. 4: The finale on the real robot. Unpublished tasks picked 14 finalists. Did the top teams in simulation also win?" style="width: 100%; height: auto; border-radius: 8px;"></a>
+</figure>
+
+For seven weeks, teams submitted policies to two simulators—Ai2’s MolmoSpaces and NVIDIA’s RoboLab—with every score posted on a public leaderboard alongside public baselines. By early November, 18 teams had surpassed every baseline on our board.
+
+Then, we ran a test—we put the top 10 teams’ models onto our robot arm for tabletop manipulation tasks. The physical world told a very different story: together, those models succeeded only on 7 of 270 episodes, while public models completed 21 of 50 on the same tasks.
+
+Because high simulation scores didn’t reliably predict how a model would handle real hardware, we updated the evaluation in late November: we added tasks in simulated environments modeled on our lab, and in MolmoSpaces we tightened the success criteria—requiring the check to hold for a full second rather than counting it the instant it passed.
+
+Teams kept iterating right up until submissions closed on December 13, with the lead at the top of the simulation board changing along the way.
+
+## The finale: did simulation leaders win on the real robot?
+
+Before moving to hardware, we added a check for overfitting: a policy can ace familiar tasks and still fail on new ones. Once submissions closed, we ran the top entries on unpublished, held-out tasks to pick the 14 finalists for the real robot.
+
+The finale ran from December 14 to 18 in rounds. Each finalist’s model went onto the robot in its exact submitted form. Every remaining team tackled the full task set each round, and teams were eliminated once they could no longer finish in the top three. Scores were based on task success rate, with a two-minute time limit per episode.
+
+[In total, the robot ran [N] episodes.]
+
+[ROOM FOR THE INSIGHTS FROM THE FINALE RESULTS: what the robot runs showed, to write on Friday once the results are final.]
+
+We’re now digging into the full competition dataset and plan to publish our findings in January.
+
+## Built on Nebius
+
+Every simulation run in the competition—more than 1,700 submissions across the 70 teams that submitted—ran on Nebius AI Cloud GPUs. That made it possible for any team, from a solo student to a research lab, to test at zero cost.
+
+> “[Quote from Nebius: one or two sentences, with the speaker’s name and role.]”
+
+## What comes next: prizes, certificates, and open-source write-ups
+
+We’ll email each prize winner with next steps. All prizes—$25,000 in total across the competition, including mid-season and write-up awards—are paid in credits.
+
+Every member of the 14 finalist teams will get a certificate.
+
+Teams are already sharing how they built their policies—you can read [the entries so far](https://competition.phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company#writeups). Submissions for the Best Open-Source Write-Up prize remain open until December 20 at 23:59 UTC for any team with a scored entry, with the winner announced during the week of January 11.
+
+Congratulations to [TEAM 1], [TEAM 2], and [TEAM 3], to all 14 finalists, and to every team that pushed its model forward until the final bell. And thank you to our partners at Nebius for powering every run.
+
+Curious how today’s top robot models perform on real hardware? Check out the PhAIL leaderboard at [phail.ai](https://phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company).
+
+Building or evaluating your own robot policy? Run it on a real robot with us at [positronic.ro/physical-ai-evaluation](/physical-ai-evaluation).
