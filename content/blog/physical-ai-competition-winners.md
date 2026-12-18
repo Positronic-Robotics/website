@@ -20,7 +20,7 @@ JL_W has won the [Nebius × Positronic Physical AI Competition](https://competit
   <figcaption>JL_W’s model on the real robot, in real time.</figcaption>
 </figure>
 
-**[All 14 finalists and their real-robot results](https://competition.phail.ai/results?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company)**, in final order, as successful episodes out of all episodes on the robot. The last eight teams went out in earlier rounds, so they ran fewer episodes.
+**[All 14 finalists and their real-robot results](https://competition.phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company)**, in final order, as successful episodes out of all episodes on the robot. The last eight teams went out in earlier rounds, so they ran fewer episodes.
 
 1. JL_W: 127 of 180 (70.6%)
 2. LSD: 125 of 180 (69.4%)
