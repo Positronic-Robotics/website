@@ -46,7 +46,7 @@ Physical AI is moving fast, yet testing a policy on a real robot is still slow a
 The same goal drives [PhAIL](https://phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company), our Physical AI Leaderboard: an independent, standardized benchmark for robot policies across both simulation and real hardware, with results and run videos open to everyone. Over the past few months, we’ve added leading models to PhAIL—including [GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from OpenAI, [FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from mimic, and [π0.5](https://phail.ai/model/Physical%20Intelligence%20%CF%80%E2%82%80.%E2%82%85?benchmark=pick-and-place-droid-v1.0&utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from Physical Intelligence—and studied how they perform on a real arm.
 
 <figure style="margin: 2rem 0;">
-  <a href="{static}/media/competition-results-numbers.png"><img src="{static}/media/competition-results-numbers.png" alt="The competition in numbers. 142 teams signed up. 70 teams sent us their models. More than 1,700 models submitted. 2 simulators: MolmoSpaces and RoboLab. 28 teams beat the best public model, π0.5. 14 finalists ran on a real robot arm. 1,462 episodes on the real robot. 7 weeks of competition. 3 winners. $25,000 in prizes. 6 open-source write-ups so far. Numbers at the close of entries, 13 Dec 2026. Robot numbers: the finale, from 14 Dec." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <a href="{static}/media/competition-results-numbers.png"><img src="{static}/media/competition-results-numbers.png" alt="The competition in numbers. 142 teams signed up. 70 teams sent us their models. More than 1,700 models submitted. More than 450,000 simulated episodes. 2 simulators: MolmoSpaces and RoboLab. 28 teams beat the best public model, π0.5. 14 finalists ran on a real robot arm. 1,462 episodes on the real robot. 7 weeks of competition. 3 winners. $25,000 in prizes. 6 open-source write-ups so far. Numbers at the close of entries, 13 Dec 2026. Robot numbers: the finale, from 14 Dec." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 ## From simulation to a real robot
@@ -75,7 +75,7 @@ We’re now digging into the full competition dataset and plan to publish our fi
 
 ## Built on Nebius
 
-Every simulation run in the competition—more than 1,700 submissions across the 70 teams that submitted—ran on [Nebius AI Cloud](https://nebius.com/ai-cloud) GPUs. That made it possible for any team, from a solo student to a research lab, to test at zero cost.
+Every simulation run in the competition—more than 1,700 submissions from 70 teams, and more than 450,000 episodes, or about 7,000 hours of simulated robot time—ran on [Nebius AI Cloud](https://nebius.com/ai-cloud) GPUs. That made it possible for any team, from a solo student to a research lab, to test at zero cost.
 
 ## What comes next: prizes, certificates, and open-source write-ups
 
