@@ -1,24 +1,24 @@
-Title: 142 teams, one real robot: [TEAM 1] wins the Physical AI Competition
+Title: 142 teams, one real robot: JL_W wins the Physical AI Competition
 Date: 2026-12-18 17:30
 Category: Blog
 Slug: physical-ai-competition-winners
 Author: Positronic Team
-Summary: [TEAM 1] has won the Nebius × Positronic Physical AI Competition. Out of 142 teams that entered, 14 reached the finale, and a Franka robot arm in our lab had the final say on who took the podium.
+Summary: JL_W has won the Nebius × Positronic Physical AI Competition. Of 142 teams, 14 reached the real-robot finale. Five finished too close to separate.
 Image: media/competition-results-numbers.png
 Header_image: no
 
-[TEAM 1] has won the [Nebius × Positronic Physical AI Competition](https://competition.phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company), with [TEAM 2] taking second and [TEAM 3] third. Out of 142 teams that entered, 14 reached the finale—and a [Franka](https://franka.de) robot arm in our lab had the final say on who took the podium.
+JL_W has won the [Nebius × Positronic Physical AI Competition](https://competition.phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company), with LSD taking second and Mario Gemoll third. Out of 142 teams that entered, 14 reached the finale on a [Franka](https://franka.de) robot arm in our lab. There, five teams finished too close to separate, so the tie-break in our rules decided the top three: the Total in a final simulation run on tasks we never published.
 
-- **1st — [TEAM 1]:** [RESULT] *(Prize: $10,000 in Nebius GPU credits and $2,000 in Positronic evaluation credits)*
-- **2nd — [TEAM 2]:** [RESULT] *(Prize: $5,000 in Nebius GPU credits and $1,000 in Positronic evaluation credits)*
-- **3rd — [TEAM 3]:** [RESULT] *(Prize: $2,500 in Nebius GPU credits and $500 in Positronic evaluation credits)*
+- **1st — JL_W:** 127 of 180 episodes on the robot (70.6%), final simulation Total 0.551 *(Prize: $10,000 in Nebius GPU credits and $2,000 in Positronic evaluation credits)*
+- **2nd — LSD:** 125 of 180 episodes on the robot (69.4%), final simulation Total 0.527 *(Prize: $5,000 in Nebius GPU credits and $1,000 in Positronic evaluation credits)*
+- **3rd — Mario Gemoll:** 123 of 178 episodes on the robot (69.1%), final simulation Total 0.505 *(Prize: $2,500 in Nebius GPU credits and $500 in Positronic evaluation credits)*
 
 <figure style="margin: 2rem 0;">
-  <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; background: #f4f4f2; border: 1px dashed #b9b9b4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; box-sizing: border-box; color: #555;">[CLIP: about 10 seconds of [TEAM 1]’s winning run on the real robot]</div>
-  <figcaption>[TEAM 1]’s model on the real robot, in real time.</figcaption>
+  <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; background: #f4f4f2; border: 1px dashed #b9b9b4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; box-sizing: border-box; color: #555;">[CLIP: about 10 seconds of JL_W’s winning run on the real robot]</div>
+  <figcaption>JL_W’s model on the real robot, in real time.</figcaption>
 </figure>
 
-**[All 14 finalists—ranked by real-robot performance](https://competition.phail.ai/results?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company):** [ALL 14 FINALISTS, in final order, each with its robot result, each name linked to the team’s own page or account, if it has one].
+**[All 14 finalists and their real-robot results](https://competition.phail.ai/results?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company):** [ALL 14 FINALISTS, in final order, each with its robot result, each name linked to the team’s own page or account, if it has one].
 
 Here is how they got there.
 
@@ -50,11 +50,11 @@ Teams kept iterating right up until submissions closed on December 13, with the 
 
 Before moving to hardware, we added a check for overfitting: a policy can ace familiar tasks and still fail on new ones. Once submissions closed, we ran the top entries on unpublished, held-out tasks to pick the 14 finalists for the real robot.
 
-The finale ran from December 14 to 18 in rounds. Each finalist’s model went onto the robot in its exact submitted form. Every remaining team tackled the full task set each round, and teams were eliminated once they could no longer finish in the top three. Scores were based on task success rate, with a two-minute time limit per episode.
+The finale ran from December 14 to 18 in rounds. Each finalist’s model went onto the robot in its exact submitted form. Every remaining team tackled the full task set each round, and teams were eliminated once they could no longer finish in the top three. Scores were based on task success rate, with a two-minute time limit per episode. Our rules, published in September, break a tie on the robot by the better Total in the final simulation run.
 
 [In total, the robot ran [N] episodes.]
 
-[ROOM FOR THE INSIGHTS FROM THE FINALE RESULTS: what the robot runs showed, to write on Friday once the results are final.]
+Yes and no. Round by round, the robot narrowed 14 finalists down to six. Of those six, ratec had the best final simulation score, but the robot ruled it out of the top three. The other five—JL_W, LSD, Mario Gemoll, RoboPerst and t—finished between 69.1% and 73.4% success over more than 170 episodes each, too close for the robot to rank. So our tie-break applied. We ran the final simulation tasks again several times for each of the five and took the average Total: JL_W (0.551), LSD (0.527) and Mario Gemoll (0.505). The robot picked the five; simulation set their order.
 
 We’re now digging into the full competition dataset and plan to publish our findings in January.
 
@@ -72,7 +72,7 @@ Every member of the 14 finalist teams will get a certificate.
 
 Teams are already sharing how they built their policies—you can read [the entries so far](https://competition.phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company#writeups). Submissions for the Best Open-Source Write-Up prize remain open until December 20 at 23:59 UTC for any team with a scored entry, with the winner announced during the week of January 11.
 
-Congratulations to [TEAM 1], [TEAM 2], and [TEAM 3], to all 14 finalists, and to every team that pushed its model forward until the final bell. And thank you to our partners at Nebius for powering every run.
+Congratulations to JL_W, LSD, and Mario Gemoll, to all 14 finalists, and to every team that pushed its model forward until the final bell. And thank you to our partners at Nebius for powering every run.
 
 Curious how today’s top robot models perform on real hardware? Check out the PhAIL leaderboard at [phail.ai](https://phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company).
 
