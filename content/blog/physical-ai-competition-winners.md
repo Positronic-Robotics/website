@@ -14,11 +14,28 @@ JL_W has won the [Nebius × Positronic Physical AI Competition](https://competit
 - **3rd — Mario Gemoll:** 123 of 178 episodes on the robot (69.1%), final simulation Total 0.505 *(Prize: $2,500 in Nebius GPU credits and $500 in Positronic evaluation credits)*
 
 <figure style="margin: 2rem 0;">
-  <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; background: #f4f4f2; border: 1px dashed #b9b9b4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; box-sizing: border-box; color: #555;">[CLIP: about 10 seconds of JL_W’s winning run on the real robot]</div>
+  <video controls playsinline muted preload="metadata" poster="{static}/media/competition-results-jl-w-run.png" style="width: 100%; height: auto; border-radius: 8px;">
+    <source src="{static}/media/competition-results-jl-w-run.mp4" type="video/mp4">
+  </video>
   <figcaption>JL_W’s model on the real robot, in real time.</figcaption>
 </figure>
 
-**[All 14 finalists and their real-robot results](https://competition.phail.ai/results?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company):** [ALL 14 FINALISTS, in final order, each with its robot result, each name linked to the team’s own page or account, if it has one].
+**[All 14 finalists and their real-robot results](https://competition.phail.ai/results?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company)**, in final order, as successful episodes out of all episodes on the robot. The last eight teams went out in earlier rounds, so they ran fewer episodes.
+
+1. JL_W: 127 of 180 (70.6%)
+2. LSD: 125 of 180 (69.4%)
+3. Mario Gemoll: 123 of 178 (69.1%)
+4. RoboPerst: 130 of 177 (73.4%)
+5. t: 124 of 177 (70.1%)
+6. ratec: 111 of 177 (62.7%)
+7. Sim XR: 45 of 76 (59.2%)
+8. IComeForFood: 31 of 53 (58.5%)
+9. Lev Kozlov: 30 of 52 (57.7%)
+10. Chans: 29 of 53 (54.7%)
+11. NovaFox: 28 of 53 (52.8%)
+12. Natural Intelligence: 23 of 53 (43.4%)
+13. syouya_tobita: 14 of 41 (34.1%)
+14. jlamperez: 0 of 12 (0%)
 
 Here is how they got there.
 
@@ -29,7 +46,7 @@ Physical AI is moving fast, yet testing a policy on a real robot is still slow a
 The same goal drives [PhAIL](https://phail.ai/?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company), our Physical AI Leaderboard: an independent, standardized benchmark for robot policies across both simulation and real hardware, with results and run videos open to everyone. Over the past few months, we’ve added leading models to PhAIL—including [GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from OpenAI, [FLUX-mimic-x](https://phail.ai/model/mimic%20FLUX-mimic-x?utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from mimic, and [π0.5](https://phail.ai/model/Physical%20Intelligence%20%CF%80%E2%82%80.%E2%82%85?benchmark=pick-and-place-droid-v1.0&utm_source=positronic-blog&utm_medium=referral&utm_campaign=competition-results-2026-12&utm_content=company) from Physical Intelligence—and studied how they perform on a real arm.
 
 <figure style="margin: 2rem 0;">
-  <a href="{static}/media/competition-results-numbers.png"><img src="{static}/media/competition-results-numbers.png" alt="From 142 teams to one real robot. 142 teams signed up. 70 teams sent us their models. More than 1,700 models submitted. 2 simulators: MolmoSpaces and RoboLab. 28 teams beat the best public model, π0.5. 14 finalists ran on a real robot arm. [N] tries on the real robot. 7 weeks of competition. 3 winners. $25,000 in prizes. 6 open-source write-ups so far. Numbers at the close of entries, 13 Dec 2026. Robot numbers: the finale, from 14 Dec." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <a href="{static}/media/competition-results-numbers.png"><img src="{static}/media/competition-results-numbers.png" alt="From 142 teams to one real robot. 142 teams signed up. 70 teams sent us their models. More than 1,700 models submitted. 2 simulators: MolmoSpaces and RoboLab. 28 teams beat the best public model, π0.5. 14 finalists ran on a real robot arm. 1,462 episodes on the real robot. 7 weeks of competition. 3 winners. $25,000 in prizes. 6 open-source write-ups so far. Numbers at the close of entries, 13 Dec 2026. Robot numbers: the finale, from 14 Dec." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 ## From simulation to a real robot
@@ -50,9 +67,7 @@ Teams kept iterating right up until submissions closed on December 13, with the 
 
 Before moving to hardware, we added a check for overfitting: a policy can ace familiar tasks and still fail on new ones. Once submissions closed, we ran the top entries on previously unpublished, held-out tasks to pick the 14 finalists for the real robot.
 
-The finale ran from December 14 to 18 in rounds. Each finalist’s model went onto the robot in its exact submitted form. Every remaining team tackled the full task set each round, and teams were eliminated once they could no longer finish in the top three. Scores were based on task success rate, with a two-minute time limit per episode. Our rules, published in September, break a tie on the robot by the better Total in the final simulation run.
-
-[In total, the robot ran [N] episodes.]
+The finale ran from December 14 to 18 in rounds. Each finalist’s model went onto the robot in its exact submitted form. Every remaining team tackled the full task set each round, and teams were eliminated once they could no longer finish in the top three. Scores were based on task success rate, with a two-minute time limit per episode. Our rules, published in September, break a tie on the robot by the better Total in the final simulation run. In total, 1,462 episodes on the robot counted toward the results.
 
 Yes and no. Round by round, the robot narrowed 14 finalists down to six. Of those six, ratec had the best final simulation score, but the robot ruled it out of the top three. The other five—JL_W, LSD, Mario Gemoll, RoboPerst and t—finished between 69.1% and 73.4% success over more than 170 episodes each, too close for the robot to rank. So our tie-break applied. We ran the final simulation tasks again several times for each of the five and combined the results across all runs into one Total: JL_W (0.551), LSD (0.527) and Mario Gemoll (0.505). The robot picked the five; simulation set their order.
 
@@ -61,8 +76,6 @@ We’re now digging into the full competition dataset and plan to publish our fi
 ## Built on Nebius
 
 Every simulation run in the competition—more than 1,700 submissions across the 70 teams that submitted—ran on [Nebius AI Cloud](https://nebius.com/ai-cloud) GPUs. That made it possible for any team, from a solo student to a research lab, to test at zero cost.
-
-> “[Quote from Nebius: one or two sentences, with the speaker’s name and role.]”
 
 ## What comes next: prizes, certificates, and open-source write-ups
 
