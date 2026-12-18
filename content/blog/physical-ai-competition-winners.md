@@ -37,8 +37,6 @@ JL_W has won the [Nebius × Positronic Physical AI Competition](https://competit
 13. syouya_tobita: 14 of 41 (34.1%)
 14. jlamperez: 0 of 12 (0%)
 
-Here is how they got there.
-
 ## Why we ran this competition
 
 Physical AI is moving fast, yet testing a policy on a real robot is still slow and expensive—so there is little public evidence on how models currently in development will behave in the physical world. Together with [Nebius](https://nebius.com), we launched this competition to see how community models stacked up against the ones we had benchmarked ourselves, and to give teams direct access to real hardware. 142 teams signed up to try.
