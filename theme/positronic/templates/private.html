@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{# A private page: its content is sealed with a key that only its link carries, after the #, so the key never reaches the server or the repository. #}
+{% block head_meta %}
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ SITEURL }}/theme/positronic/static/css/private-page.css" />
+<script src="{{ SITEURL }}/theme/positronic/static/js/private-page.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="private-page">
+  <p class="private-note" id="private-note">This page opens only from the full link that we sent you. If you have the link, open it again in full, with the part after the # sign.</p>
+  <div id="private-content" hidden></div>
+  <script type="application/json" id="private-sealed">{{ page.sealed | safe }}</script>
+</div>
+{% endblock %}
