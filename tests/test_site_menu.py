@@ -253,6 +253,15 @@ def test_a_prompt_that_names_an_unknown_string_fails_the_build(tmp_path: Path) -
     assert build_site(tmp_path / "out", console_script=script).returncode != 0
 
 
+def test_a_name_the_minifier_also_gives_a_string_inside_an_expression_keeps_its_plain_string(tmp_path: Path) -> None:
+    script = tmp_path / "console.js"
+    script.write_text(CONSOLE_SCRIPT.read_text().replace(
+        "function x(){}", "function x(){hr=`value`in t?t.value:t.textContent,y=!0}"))
+    result = build_site(tmp_path / "out", console_script=script)
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert "2. Ask help@example.com for credits.</code>" in (tmp_path / "out/docs.html").read_text()
+
+
 def test_an_unreadable_console_script_fails_the_build(tmp_path: Path) -> None:
     assert build_site(tmp_path / "out", console_script=tmp_path / "missing.js").returncode != 0
 

@@ -54,7 +54,9 @@ def agent_prompt(script: str) -> str:
     prompt = _unescape(lines.group(lines.lastindex)).join(parts)
 
     def value(reference: re.Match[str]) -> str:
-        found = set(re.findall(rf"(?<![\w$]){re.escape(reference.group(1))}=`([^`$\\]*)`", script))
+        # The assignment ends after the string: `On=`value`in Dn` is part of an expression.
+        plain = rf"(?<![\w$]){re.escape(reference.group(1))}=`([^`$\\]*)`(?=[,;)\]}}\n]|$)"
+        found = set(re.findall(plain, script))
         if len(found) != 1:
             raise ValueError(f"the agent prompt names {reference.group(1)}, which is not one plain string")
         return found.pop()
