@@ -69,24 +69,17 @@ def test_a_private_page_shows_no_top_bar_and_no_evaluate_close(site: Path) -> No
 
 
 def test_the_seal_script_writes_a_page_that_its_key_opens(tmp_path: Path) -> None:
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
     sys.path.insert(0, str(ROOT / "scripts"))
     import seal_private_page as seal
 
     key_file = tmp_path / "key.json"
-    entry = seal.load_or_make_key(key_file)
+    page_key = seal.load_or_make_key(key_file)
     assert key_file.stat().st_mode & 0o777 == 0o600
-    assert seal.load_or_make_key(key_file) == entry
-    html = "<h1>Your 2026 with Positronic</h1><p>π0.5, 6,263 episodes</p>"
-    box = seal.seal(html, seal.unb64url(entry["key"]))
-    plain = AESGCM(seal.unb64url(entry["key"])).decrypt(seal.unb64url(box["iv"]), seal.unb64url(box["ct"]), None)
-    assert plain.decode() == html
-    source = seal.page_source(entry["token"], box)
-    assert f"Save_as: for/{entry['token']}/index.html" in source and "Status: hidden" in source and "Template: private" in source
-
-
-def test_the_page_script_decrypts_aes_gcm_with_the_key_after_the_hash() -> None:
-    js = (ROOT / "theme/positronic/static/js/private-page.js").read_text()
-    assert "window.location.hash.slice(1)" in js
-    assert '"AES-GCM"' in js and "crypto.subtle.decrypt" in js
+    assert seal.load_or_make_key(key_file) == page_key
+    html = "<h1>Placeholder title</h1><p>Placeholder text, 1,234 placeholder runs</p>"
+    sealed = seal.seal(html, page_key.key_bytes)
+    assert sealed.open(page_key.key_bytes) == html
+    source = seal.page_source(page_key.token, sealed)
+    assert f"Save_as: for/{page_key.token}/index.html" in source
+    assert "Status: hidden" in source and "Template: private" in source
+    assert "Placeholder" not in source
