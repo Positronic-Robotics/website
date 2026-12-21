@@ -3,8 +3,7 @@
 The console's Get started page shows the prompt in the element with id `agent-prompt`. The console is
 a single-page app, so the build reads its script: the page names it, the element's `text` names the
 variable that holds the prompt, and the variable is a list of lines joined by newlines. A
-`${name}` in a line takes the text of the plain string `name`: an assignment of one string, not a
-string inside a longer expression. `AGENT_PROMPT_SOURCE` names a local
+`${name}` in a line takes the text of the plain string `name`. `AGENT_PROMPT_SOURCE` names a local
 script instead (the tests pass a fixture). A failed read, or a script in another shape, fails the
 build, so the page never shows a stale prompt.
 """
