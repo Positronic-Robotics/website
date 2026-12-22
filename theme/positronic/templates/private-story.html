@@ -1,0 +1,17 @@
+<!doctype html>
+{# A private story page: private-story.js opens the sealed document with the key after the # and puts it in place of this one. #}
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>{{ page.title }}</title>
+  <style>html { background: #111; color: #b9b9b6; font: 17px/1.5 Inter, system-ui, sans-serif; } #private-note { max-width: 34em; margin: 30vh auto; padding: 0 24px; }</style>
+</head>
+<body>
+  <p class="private-note" id="private-note" hidden>This page opens only from the full link that we sent you. If you have the link, open it again in full, with the part after the # sign.</p>
+  <script type="application/json" id="private-sealed">{{ page.sealed | safe }}</script>
+  <script src="{{ SITEURL }}/theme/positronic/static/js/private-story.js"></script>
+</body>
+</html>

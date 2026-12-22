@@ -1,0 +1,4 @@
+# A private page under /for/ stays out of every search index.
+/for/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
