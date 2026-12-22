@@ -83,3 +83,30 @@ def test_the_seal_script_writes_a_page_that_its_key_opens(tmp_path: Path) -> Non
     assert f"Save_as: for/{page_key.token}/index.html" in source
     assert "Status: hidden" in source and "Template: private" in source
     assert "Placeholder" not in source
+
+
+def test_the_seal_script_seals_the_clips_of_a_page_with_its_key(tmp_path: Path) -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import seal_private_page as seal
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    page_key = seal.load_or_make_key(tmp_path / "key.json")
+    clips, out = tmp_path / "clips", tmp_path / "sealed"
+    clips.mkdir()
+    out.mkdir()
+    (clips / "first.mp4").write_bytes(b"placeholder clip")
+    (out / "old.bin").write_bytes(b"a clip of an earlier version")
+    assert seal.seal_clips(clips, out, page_key.key_bytes) == [out / "first.bin"]
+    assert [p.name for p in out.iterdir()] == ["first.bin"]
+    data = (out / "first.bin").read_bytes()
+    assert b"placeholder" not in data
+    assert AESGCM(page_key.key_bytes).decrypt(data[: seal.IV_BYTES], data[seal.IV_BYTES :], None) == b"placeholder clip"
+
+
+def test_every_clip_of_a_private_page_is_sealed() -> None:
+    clips = [p for p in (ROOT / "content/media/for").rglob("*") if p.is_file()]
+    assert clips
+    for clip in clips:
+        assert clip.suffix == ".bin", clip.name
+        assert clip.parent.name in _private_sources().values()
+        assert b"ftyp" not in clip.read_bytes()[:64], clip.name
