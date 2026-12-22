@@ -67,6 +67,7 @@ STATIC_PATHS: list[str] = ["neapolis_deck", "nebius-berlin-0426", "robo-house-09
 # Files a browser, a phone or the host looks for at the site root, by name.
 ROOT_FILES = [
     "_redirects",
+    "_headers",
     "favicon.ico",
     "icon-192.png",
     "icon-512.png",
