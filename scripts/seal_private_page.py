@@ -8,6 +8,9 @@ The page holds only the ciphertext; the HTML and the key file stay outside this 
 is /for/<token>/#<key>, and a browser never sends the part after the # to a server.
 
     uv run scripts/seal_private_page.py --html <page.html> --key-file <key.json>
+
+A story page (`--story --clips <dir>`) is a whole HTML document that fills the window without the site around it. The
+clips in the directory are sealed with the same key, as /media/for/<token>/<name>.bin.
 """
 
 from __future__ import annotations
@@ -23,7 +26,10 @@ from pathlib import Path
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-PAGES = Path(__file__).resolve().parent.parent / "content" / "pages"
+CONTENT = Path(__file__).resolve().parent.parent / "content"
+PAGES = CONTENT / "pages"
+CLIPS = CONTENT / "media" / "for"
+IV_BYTES = 12
 
 
 @dataclass(frozen=True)
@@ -67,18 +73,32 @@ def load_or_make_key(path: Path) -> PageKey:
 
 
 def seal(html: str, key: bytes) -> SealedBox:
-    iv = secrets.token_bytes(12)
+    iv = secrets.token_bytes(IV_BYTES)
     return SealedBox(iv=b64url(iv), ct=b64url(AESGCM(key).encrypt(iv, html.encode(), None)))
 
 
-def page_source(token: str, sealed: SealedBox) -> str:
+def seal_clips(source: Path, target: Path, key: bytes) -> list[Path]:
+    """Each .mp4 becomes <name>.bin: the IV, then the ciphertext. The target keeps no clip of an earlier version."""
+    target.mkdir(parents=True, exist_ok=True)
+    for old in target.glob("*.bin"):
+        old.unlink()
+    sealed = []
+    for clip in sorted(source.glob("*.mp4")):
+        iv = secrets.token_bytes(IV_BYTES)
+        out = target / f"{clip.stem}.bin"
+        out.write_bytes(iv + AESGCM(key).encrypt(iv, clip.read_bytes(), None))
+        sealed.append(out)
+    return sealed
+
+
+def page_source(token: str, sealed: SealedBox, template: str = "private") -> str:
     return "\n".join([
         "Title: Your 2026 with Positronic",
         f"Slug: for-{token}",
         f"Save_as: for/{token}/index.html",
         f"URL: for/{token}/",
         "Status: hidden",
-        "Template: private",
+        f"Template: {template}",
         "Close: none",
         "Newbar: none",
         "Description: A private page from Positronic Robotics.",
@@ -92,13 +112,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--html", type=Path, required=True, help="the page content, an HTML fragment")
     parser.add_argument("--key-file", type=Path, required=True, help="the token and the key of the page")
+    parser.add_argument("--story", action="store_true", help="the HTML is a whole document; __TOKEN__ in it is the token")
+    parser.add_argument("--clips", type=Path, help="a directory of .mp4 clips to seal with the page")
     args = parser.parse_args()
     page_key = load_or_make_key(args.key_file)
-    html = args.html.read_text()
+    html = args.html.read_text().replace("__TOKEN__", page_key.token)
     sealed = seal(html, page_key.key_bytes)
     assert sealed.open(page_key.key_bytes) == html
     out = PAGES / f"for-{page_key.token}.md"
-    out.write_text(page_source(page_key.token, sealed))
+    out.write_text(page_source(page_key.token, sealed, "private-story" if args.story else "private"))
+    if args.clips:
+        print(f"{len(seal_clips(args.clips, CLIPS / page_key.token, page_key.key_bytes))} clips sealed")
     print(f"{out.relative_to(PAGES.parent.parent)}  opens at /for/{page_key.token}/#<key in {args.key_file}>")
 
 if __name__ == "__main__":

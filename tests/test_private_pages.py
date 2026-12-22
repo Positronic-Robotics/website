@@ -19,7 +19,7 @@ def _private_sources() -> dict[str, str]:
     for path in sorted(PAGES.glob("*.md")):
         head = path.read_text().split("\n\n", 1)[0]
         meta = {k.strip().lower(): v.strip() for k, _, v in (line.partition(":") for line in head.splitlines())}
-        if meta.get("template") == "private":
+        if meta.get("template") in ("private", "private-story"):
             out[path.name] = meta["save_as"].split("/")[1]
     return out
 
@@ -39,7 +39,8 @@ def test_each_private_page_is_built_at_its_token_and_holds_only_ciphertext(site:
         html = (site / "for" / token / "index.html").read_text()
         sealed = json.loads(re.search(r'<script type="application/json" id="private-sealed">(.*?)</script>', html, re.S).group(1))
         assert sealed["v"] == 1 and len(sealed["iv"]) == 16 and len(sealed["ct"]) > 100
-        main = html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        body = html.split("<body", 1)[1].split(">", 1)[1]
+        main = body.split('<main id="main">', 1)[1].split("</main>", 1)[0] if '<main id="main">' in body else body
         text = re.sub(r"<script.*?</script>|<[^>]+>", " ", main, flags=re.S)
         assert " ".join(text.split()).startswith("This page opens only from the full link that we sent you.")
         assert "<title>Your 2026 with Positronic</title>" in html
@@ -83,3 +84,30 @@ def test_the_seal_script_writes_a_page_that_its_key_opens(tmp_path: Path) -> Non
     assert f"Save_as: for/{page_key.token}/index.html" in source
     assert "Status: hidden" in source and "Template: private" in source
     assert "Placeholder" not in source
+
+
+def test_a_story_page_seals_its_clips_with_the_page_key(tmp_path: Path) -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import seal_private_page as seal
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    page_key = seal.load_or_make_key(tmp_path / "key.json")
+    clips, out = tmp_path / "clips", tmp_path / "sealed"
+    clips.mkdir()
+    out.mkdir()
+    (clips / "first.mp4").write_bytes(b"placeholder clip")
+    (out / "old.bin").write_bytes(b"a clip of an earlier version")
+    assert seal.seal_clips(clips, out, page_key.key_bytes) == [out / "first.bin"]
+    assert [p.name for p in out.iterdir()] == ["first.bin"]
+    data = (out / "first.bin").read_bytes()
+    assert b"placeholder" not in data
+    assert AESGCM(page_key.key_bytes).decrypt(data[: seal.IV_BYTES], data[seal.IV_BYTES :], None) == b"placeholder clip"
+    story = seal.page_source(page_key.token, seal.seal("<h1>x</h1>", page_key.key_bytes), "private-story")
+    assert "Template: private-story" in story
+
+
+def test_every_clip_of_a_private_page_is_sealed() -> None:
+    clips = [p for p in (ROOT / "content/media/for").rglob("*") if p.is_file()]
+    for clip in clips:
+        assert clip.suffix == ".bin", clip.name
+        assert b"ftyp" not in clip.read_bytes()[:64], clip.name
