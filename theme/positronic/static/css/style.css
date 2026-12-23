@@ -534,6 +534,19 @@ a:hover {
   color: var(--text);
 }
 
+.page-content .article-body strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.page-content .article-body strong a {
+  color: inherit;
+}
+
+.page-content .article-body strong a:hover {
+  color: var(--accent);
+}
+
 /* Navbar */
 /* The menu stays at the top of the window while the page scrolls. */
 .navbar {
