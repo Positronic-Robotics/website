@@ -19,6 +19,7 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 
 <figure style="margin: 2rem auto;">
   <a href="{static}/media/droid-claude-opus-5-6-by-time.png"><img src="{static}/media/droid-claude-opus-5-6-by-time.png" alt="Reliability on DROID: Everyday tasks by the time allowed per task, from 0 to 8 minutes. At 2 minutes: GPT-6.3 Astra 69.4 %, Claude Fable 5.2 35.4 %, Claude Opus 5.6 22.3 %. At the board limit of 4 minutes: 83.9 %, 61.7 % and 63.5 %. At 8 minutes: 84.5 %, 73.3 % and 81.7 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <figcaption>The curves are smoothed. The values at 2, 4 and 8 minutes are exact.</figcaption>
 </figure>
 
 The board counts a success within 240 s. We let the LLMs run for up to 480 s, to see what more time gives them.
