@@ -44,17 +44,19 @@ A task with several steps is harder for most models: one bad grasp in the middle
 
 | Success within 8 minutes | Two or more steps | All other tasks |
 |---|---|---|
-| Claude Opus 5.6 | **85 %** (11 of 13) | 75 % |
-| GPT-6.3 Astra | 76 % (13 of 17) | 78 % |
-| GPT-6.2 Astra | 58 % (19 of 33) | 82 % |
-| GPT-6 Astra | 39 % (12 of 31) | 68 % |
-| Gemini 4 Neon | 38 % (3 of 8) | 69 % |
-| Claude Fable 5.2 | 12 % (1 of 8) | 78 % |
+| Claude Opus 5.6 | **85 %** | 75 % |
+| GPT-6.3 Astra | 76 % | 78 % |
+| GPT-6.2 Astra | 58 % | 82 % |
+| GPT-6 Astra | 39 % | 68 % |
+| Gemini 4 Neon | 38 % | 69 % |
+| Claude Fable 5.2 | 12 % | 78 % |
 
-Each model on its own episodes, so the tasks differ in part. On the 13 tasks that both ran, Opus 5.6 finished 11 and GPT-6.3 Astra 10.
+Each model on its own episodes, 8 to 33 of them with two or more steps, so the tasks differ in part. On the 13 tasks that both ran, Opus 5.6 finished 11 and GPT-6.3 Astra 10.
 {: .table-note }
 
-It needs the time: only 2 of its 11 successes came within 4 minutes. The episode below is one of the hardest of these tasks: other models finished it in 2 of 17 episodes.
+It needs the time: only 2 of its 11 successes came within 4 minutes.
+
+The episode below shows what the time buys: Opus 5.6 checks the result of each step before it starts the next one. That matters here, because a small error in one step blocks the next: a cup that stands too high keeps the drawer from closing. Other models finished this task in only 2 of 17 episodes.
 
 <figure style="margin: 2rem 0;">
   <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-cup-in-drawer-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
@@ -63,9 +65,9 @@ It needs the time: only 2 of its 11 successes came within 4 minutes. The episode
   <figcaption>Claude Opus 5.6 on "Pick up the cup and put in the drawer, then close the drawer": a success in 4:18, just over the board's 4 minutes. The video plays the model's thinking 10 times faster; the clock shows real time.</figcaption>
 </figure>
 
-- **Pick up the cup:** Opus 5.6 saw that the cup is wider than its gripper, and pinched the wall of the cup.
-- **Put it in the drawer:** it lowered the cup until the rim was level with the top of the drawer. A cup that stands higher would block the drawer.
-- **Close the drawer:** it closed the gripper and pushed the front until the hand stalled. Then it backed away to check that the drawer stayed shut.
+- **Pick up the cup:** Opus 5.6 saw that the cup is wider than its gripper, and pinched the wall of the cup. It lifted the cup and checked the grasp before it moved on.
+- **Put it in the drawer:** it lowered the cup, saw that the rim still stood above the drawer, and lowered it further before it let go.
+- **Close the drawer:** it pushed the front with a closed gripper, saw a gap of a few centimetres, and pushed again. Then it backed away to check that the drawer stayed shut.
 
 GPT-6.3 Astra did not get past the first step: the cup slipped out of its gripper several times, and the operator stopped the episode. Fable 5.2 has not run this task.
 
