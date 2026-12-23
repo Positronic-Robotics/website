@@ -12,20 +12,19 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 - **At the 240 s board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 63.5 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.7 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
 - **With 480 s:** Opus 5.6 rises to 81.7 %. Fable 5.2 reaches 73.3 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
 - **Task types:** Astra's lead comes from putting things in or on. On all other tasks together, Opus 5.6 succeeded on 43 of 59 and Astra on 36.
-- **A first for an LLM:** Opus 5.6 is the first LLM on the board to succeed on "Move the can backwards".
 - **Speed:** 0.39 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 188 s, against 126 s for Fable 5.2 and 85 s for Astra.
-- **Cost:** about $0.87 per success at list prices, against about $0.94 for Fable 5.2 and $0.51 for Astra.
+- **Cost:** $0.87 per success at list prices, against $0.94 for Fable 5.2 and $0.51 for Astra.
 
 ### Four minutes or eight
 
-The board counts a success within 240 s. We let the LLMs run for up to 480 s, so we can also see what each one does with more time.
+<figure style="margin: 2rem auto;">
+  <a href="{static}/media/droid-claude-opus-5-6-by-time.png"><img src="{static}/media/droid-claude-opus-5-6-by-time.png" alt="Reliability on DROID: Everyday tasks by the time allowed per task, from 0 to 8 minutes. At 2 minutes: GPT-6.3 Astra 69.4 %, Claude Fable 5.2 35.4 %, Claude Opus 5.6 22.3 %. At the board limit of 4 minutes: 83.9 %, 61.7 % and 63.5 %. At 8 minutes: 84.5 %, 73.3 % and 81.7 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
+</figure>
 
-| Same tasks, successes | Within 240 s | Within 480 s |
-|---|---|---|
-| Opus 5.6 / GPT-6.3 Astra (101 tasks) | 47 / 76 | 74 / 77 |
-| Opus 5.6 / Fable 5.2 (41 tasks) | 18 / 21 | 32 / 25 |
+The board counts a success within 240 s. We let the LLMs run for up to 480 s, to see what more time gives them.
 
-Astra gains one task from the extra time. Opus 5.6 gains 27. Half of the tasks that it misses at the board limit, it finishes later.
+- **Astra** is almost done at 3 minutes. The last 4 minutes add less than one point.
+- **Opus 5.6** starts slowest. It passes Fable 5.2 at about 3:30 and gains 18 points between 4 and 8 minutes.
 
 ### Which tasks make the difference
 
@@ -33,26 +32,25 @@ Astra gains one task from the extra time. Opus 5.6 gains 27. Half of the tasks t
   <a href="{static}/media/droid-claude-opus-5-6-by-task-type.png"><img src="{static}/media/droid-claude-opus-5-6-by-task-type.png" alt="Success within 480 s by task type on 101 DROID tasks, one episode per model and task, Claude Opus 5.6 against GPT-6.3 Astra. Put in or on: 31 of 42 (74 %) against 41 of 42 (98 %). Take out or off: 8 of 11 against 5 of 11. Push or slide: 10 of 13 against 8 of 13. Open, close or switch: 6 of 8 against 6 of 8. Wipe or stir: 5 of 6 against 3 of 6. Fold, flip, stack or turn: 3 of 8 against 4 of 8. Two or more steps: 11 of 13 against 10 of 13. All: 74 of 101 (73 %) against 77 of 101 (76 %)." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-**Astra leads at putting things in or on.** It succeeded on 41 of these 42 tasks and Opus 5.6 on 31. The other groups are small, and none of them separates the two models on its own.
+- **Putting things in or on:** Astra leads, with 41 of 42 tasks against 31.
+- **Pens into cups:** the weak spot of Opus 5.6. It put a pen, a marker or a spoon into a cup, a glass or a mug in 3 of 9 tasks, Astra in 8. All six failures ran out of time.
+- **Several steps:** Opus 5.6 finished 11 of 13 tasks, Astra 10. Only 2 of the 11 came within 240 s.
+- **Against Fable 5.2:** no task type stands out on the 41 tasks they share. The first grasp of Opus 5.6 holds more often: 58 of 65 against 35 of 57.
 
-**Opus 5.6 struggles to put pens into cups.** Nine of the 42 tasks put a pen, a marker or a spoon into a cup, a glass or a mug. Opus 5.6 succeeded on 3 of the 9, Astra on 8. All six Opus failures ran out of time. The model has to pick up a pen that lies flat, turn it upright and lower it into a narrow opening. On "marker in the glass", Opus 5.6 held the marker after 2 minutes and spent the next 6 lining it up above the glass. On "marker in cup", it dropped the marker twice on the way.
-
-**Tasks with several steps go well.** Opus 5.6 succeeded on 11 of 13 tasks such as "open the drawer, put the cup in and close it", against 10 for Astra. Only 2 of its 11 successes came within 240 s.
-
-**Against Fable 5.2, no task type stands out.** The two models share only 41 tasks. Opus 5.6 is ahead on putting things in or on (15 against 11 of 19) and on wiping and stirring (4 against 2 of 4). The first grasp explains part of it: when Opus 5.6 picks something up, its first grasp holds in 58 of 65 episodes, against 35 of 57 for Fable 5.2.
-
-### A task that Opus 5.6 unlocked for LLMs
+### A long task that the other two did not finish
 
 <figure style="margin: 2rem 0;">
-  <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-can-backwards-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
-    <source src="{static}/media/droid-claude-opus-5-6-can-backwards.mp4" type="video/mp4">
+  <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-marker-in-shirt-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
+    <source src="{static}/media/droid-claude-opus-5-6-marker-in-shirt.mp4" type="video/mp4">
   </video>
-  <figcaption>Claude Opus 5.6 on "Move the can backwards": a success in 3:02. The video plays the model's thinking 5 times faster; the clock shows real time.</figcaption>
+  <figcaption>Claude Opus 5.6 on "Put the marker in the shirt, fold the shirt then put it in the box": a success in 7:27. The video plays the model's thinking 10 times faster; the clock shows real time.</figcaption>
 </figure>
 
-The can stands close to the wall and is about as wide as the open gripper. Opus 5.6 decided not to grasp it. It closed the fingers, lowered them into the gap between the can and the wall, and pulled the can more than 20 cm towards the robot. In its own words: "The can looks about as wide as the gripper opening, so I plan to hook behind it and drag it."
+- **Opus 5.6** lost the marker on its first grasp, saw that the gripper was empty, and picked it up again. It folded the shirt over the marker twice and gripped through all the layers. After the lift, it checked that no marker was left on the table.
+- **Astra** folded the shirt too, but the marker slipped out on the way to the box.
+- **Fable 5.2** dropped the marker several times and ran out of time before the first fold.
 
-Three GPT models had failed this task in four episodes, GPT-6.3 Astra among them. Fable 5.2 has not tried it. It is not new for robot models: FLUX-mimic-x, FLUX3-action and Praxis had each succeeded once, and so had our human operator. We found no task that Opus 5.6 is the first of all models to solve.
+Each of the three models tried this task once. All other models together finished it in 4 of 18 episodes, GPT-6.2 Astra among them.
 
 ### One step, then a look
 
@@ -75,10 +73,10 @@ The gripper closes on nothing in 56 % of the grasps of Fable 5.2, against 16 % f
 | Calls per episode | 18.7 | 12.0 | 14.8 |
 | Hand path per move | 0.10 m | 0.23 m | 0.14 m |
 | Output tokens per call | 1,157 | 1,146 | 140 |
-| Reasoning tokens per call | about 910 | about 900 | 27 |
+| Reasoning tokens per call | 910 | 900 | 27 |
 | Arm waits for the model | 90 % | 86 % | 72 % |
-| Said "done" without a success | 6 of 69 | 4 of 58 | 18 of 64 |
-| Cost per success (list price) | about $0.87 | about $0.94 | about $0.51 |
+| Said "done" without a success | 9 % | 7 % | 28 % |
+| Cost per success (list price) | $0.87 | $0.94 | $0.51 |
 
 Calls per episode and tokens are means; the hand path is a median. The wait is the share of episode time from each observation to the model's answer. The shares of notes in the section above come from word searches and are approximate. Reasoning tokens of the two Claude models are estimates: total output minus the visible part. Cost per success is a rough estimate at list prices, over successful episodes only.
 {: .table-note }
@@ -87,11 +85,10 @@ Calls per episode and tokens are means; the hand path is a median. The wait is t
 - **A few long calls take most of the time.** Calls over 15 s are 29 % of its calls and 58 % of its waiting time.
 - **It rarely stops too early.** When Opus 5.6 says that the task is done, it is right 63 times out of 69. Astra is right 46 times out of 64.
 
-If no Opus call took longer than Astra's median call, we estimate that the same moves would finish about 85 of 114 tasks within 240 s, not 58.
+### The setup
 
-### How we ran it
+Our LLM policy drives the arm from camera images. At each step, the model gets the newest images from three cameras (one on the wrist and two that look at the table) and the measured hand pose. It also keeps the images of its last three steps. It answers with one tool call: a path of up to five hand waypoints, each with a gripper command, and a short note that says what it sees and why it moves. A separate call ends the episode when the model believes the task is done.
 
-All three models used the same LLM policy, cameras and motion limits on Franka arms, with one episode per task. The runs differ in arm control and in tasks:
+All three models get the same prompt, except for the limit on calls: 60 for the two Claude models and 40 for Astra. The prompt gives the coordinate frame, the position of the wrist camera on the hand, and the motion limits: the arm moves at most 0.4 m and 90° per waypoint, at 0.15 m/s. The arm plays the whole path before the next images arrive. Opus 5.6 ran with impedance control of the arm, the other two without it.
 
-- **Arm control:** Opus 5.6 ran with a softer arm control (impedance) than the other two. All three hands stop about 2 cm from the target, but with Opus 5.6 the hand stays about 1 cm too high, and with the other two it does not. So some of its notes on contact, and some of its extra calls, may come from our setup.
-- **Tasks:** the models ran on different days and on partly different tasks. The comparisons above use shared tasks where we say so. The table of measures uses all episodes of each model.
+All three models think at a medium setting: adaptive thinking at medium effort for the two Claude models, and reasoning effort medium for Astra.
