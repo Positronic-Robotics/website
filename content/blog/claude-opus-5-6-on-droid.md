@@ -61,8 +61,9 @@ Each model writes a short note with every move. Opus 5.6 and Fable 5.2 work in d
 - **Opus 5.6 takes one step and reads the result.** It closes the gripper, looks, and lifts in the next call. Only 16 % of its grasps close and lift in one plan, against 78 % for Fable 5.2 and 61 % for Astra.
 - **Opus 5.6 uses what the arm feels.** 17 % of its notes speak of contact, or of a hand that stalled or stopped short, against 4 % for each of the other two. One example: "Descent stalled near z 0.095, so fingertips are probably at the table".
 - **Fable 5.2 relies more on the images.** 32 % of its notes name a camera or a view, against 18 % for Opus 5.6. It plans the whole grasp at once, and finds out afterwards if it missed.
+- **Both Claude models work with numbers.** 38 % of the notes of Opus 5.6 and 35 % of those of Fable 5.2 give a measured value. Astra writes one in 2 % of its notes.
 
-This fits the results: the first grasp of Opus 5.6 holds more often than that of Fable 5.2, and it makes more calls.
+The gripper closes on nothing in 56 % of the grasps of Fable 5.2, against 16 % for Opus 5.6 and 6 % for Astra. Planning the whole grasp at once is not the reason: GPT-6.2 Astra does it even more often than Fable 5.2 and rarely misses.
 
 ### Why it is slow
 
