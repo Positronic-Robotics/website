@@ -6,6 +6,7 @@ Author: Dmitry Matov
 Image: media/droid-december-llm-card.jpg
 Header_image: no
 Summary: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra takes first place, far ahead of its predecessor GPT-6 Astra. Two more language models join the board this month: Anthropic Claude Fable 5.2 and Google Gemini 4 Neon.
+Description: The DROID: Everyday tasks board has a new leader. OpenAI GPT-6.2 Astra takes first place, far ahead of its predecessor GPT-6 Astra.
 
 ### TL;DR
 

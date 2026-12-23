@@ -6,6 +6,7 @@ URL: press/phail-launch
 Save_as: press/phail-launch.html
 Author: Positronic Team
 Summary: Positronic Robotics launches PhAIL (Physical AI Leaderboard) – an ongoing, real-world benchmark evaluating robotics foundation models on commercial tasks using throughput and reliability metrics.
+Description: Positronic Robotics launches PhAIL (Physical AI Leaderboard) – an ongoing, real-world benchmark evaluating robotics foundation models.
 Image: theme/positronic/static/img/phail-press-card.png
 
 *San Francisco, CA - March 31, 2026* - Positronic Robotics, a company helping developers make robots work with AI, launches PhAIL (Physical AI Leaderboard) - an ongoing, real-world benchmark evaluating robotics foundation models on commercial tasks using throughput and reliability metrics.

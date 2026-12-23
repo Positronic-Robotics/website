@@ -4,6 +4,7 @@ Category: Blog
 Slug: measuring-robot-progress
 Author: Positronic Team
 Summary: Robotics measures progress with one number, the success rate. Our new PhAIL paper argues for working with distributions instead, and shows why that's the only honest way to tell if robots are improving.
+Description: Robotics measures progress with one number, the success rate. Our new PhAIL paper argues for working with distributions instead.
 Image: theme/positronic/static/img/phail-time-to-success.png
 
 How do you know if you're making progress?

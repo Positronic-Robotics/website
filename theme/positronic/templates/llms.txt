@@ -1,0 +1,24 @@
+# {{ SITENAME }}
+
+> {{ SITEDESCRIPTION }}
+
+For labs that build models: evaluate your physical AI model on real robots and in simulation, and get an independent score and actionable data. For companies that deploy robots: we test the robot systems and AI models you consider on your own tasks and objects, and tell you which one to deploy.
+
+## Pages
+
+{% for page in pages | sort(attribute='slug') if not page.robots %}
+{% set path = '' if page.slug == HOME_SLUG else page.url %}
+- [{{ page.title | striptags }}]({{ ABSOLUTE_BASE_URL }}/{{ path }}): {{ page.description | default(SITEDESCRIPTION, true) }}
+{% endfor %}
+- [{{ BLOG_TITLE }}]({{ ABSOLUTE_BASE_URL }}/{{ INDEX_URL }}): {{ BLOG_DESCRIPTION }}
+
+## Blog posts
+
+{% for article in articles if not article.robots %}
+- [{{ article.title | striptags }}]({{ ABSOLUTE_BASE_URL }}/{{ article.url }}) ({{ article.date.strftime('%Y-%m-%d') }}): {{ article | preview_text(DESCRIPTION_LIMIT) }}
+{% endfor %}
+
+## Our other sites
+
+- [PhAIL, the Physical AI Leaderboard](https://phail.ai): our open leaderboard, where models are tested blind and compared under the same conditions. Every result is published.
+- [Nebius × Positronic Physical AI Competition](https://competition.phail.ai): teams sent robot policies, and we scored them in simulation. 14 teams ran on a real robot in the finale, and we announced the winners on 18 December 2026.
