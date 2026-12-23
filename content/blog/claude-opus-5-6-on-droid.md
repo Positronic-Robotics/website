@@ -19,13 +19,14 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 ### Opus 5.6 needs more time
 
 <figure style="margin: 2rem auto;">
-  <a href="{static}/media/droid-claude-opus-5-6-by-time.png"><img src="{static}/media/droid-claude-opus-5-6-by-time.png" alt="Reliability on DROID: Everyday tasks by the time allowed per task, from 0 to 8 minutes. Smoothed curves. At 2 minutes: GPT-6.3 Astra 69.4 %, Claude Fable 5.2 35.4 %, Claude Opus 5.6 22.3 %. At the board limit of 4 minutes: 83.9 %, 61.7 % and 63.5 %. At 8 minutes: 84.5 %, 73.3 % and 81.7 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
+  <a href="{static}/media/droid-claude-opus-5-6-by-time.png"><img src="{static}/media/droid-claude-opus-5-6-by-time.png" alt="Reliability on DROID: Everyday tasks by the time allowed per task, from 0 to 8 minutes. Smoothed curves. At 2 minutes: GPT-6.3 Astra 69.4 %, Claude Fable 5.2 35.4 %, Claude Opus 5.6 22.3 %, Gemini 4 Neon 5.5 %. At the board limit of 4 minutes: 83.9 %, 61.7 %, 63.5 % and 43.4 %. At 8 minutes: 84.5 %, 73.3 %, 81.7 % and 66.5 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
 The board counts a success within 4 minutes. We let the LLMs run for up to 8 minutes, to see what more time gives them.
 
 - **Astra** is almost done at 3 minutes. The last 4 minutes add less than one point.
 - **Opus 5.6** starts slowest. It passes Fable 5.2 after about 3.5 minutes and gains 18 points between 4 and 8 minutes.
+- **Gemini 4 Neon** gains the most from more time: 43 % at 4 minutes and 66 % at 8 minutes. It stays last of the four.
 
 ### Which tasks make the difference
 
@@ -54,9 +55,7 @@ A task with several steps is harder for most models: one bad grasp in the middle
 Each model on its own episodes, 8 to 33 of them with two or more steps, so the tasks differ in part. On the 13 tasks that both ran, Opus 5.6 finished 11 and GPT-6.3 Astra 10.
 {: .table-note }
 
-It needs the time: only 2 of its 11 successes came within 4 minutes.
-
-The episode below shows what the time buys: Opus 5.6 checks the result of each step before it starts the next one. That matters here, because a small error in one step blocks the next: a cup that stands too high keeps the drawer from closing. Other models finished this task in only 2 of 17 episodes.
+In the episode below, Opus 5.6 checks the result of each step before it starts the next one. A small error in one step blocks the next: a cup that stands too high keeps the drawer from closing. Other models finished this task in only 2 of 17 episodes.
 
 <figure style="margin: 2rem 0;">
   <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-cup-in-drawer-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
