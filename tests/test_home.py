@@ -1,9 +1,11 @@
-"""The home page sells evaluation: the question, the logos, two doors (why evaluation matters to a lab and to industry), what each evaluation gives, a fair comparison on video, the price."""
+"""The home page sells evaluation: the question, the logos, two doors (why evaluation matters to a lab and to industry), what each evaluation gives, a fair comparison on video, the price, the newest posts."""
 
 from __future__ import annotations
 
+import html
 import json
 import re
+import shutil
 from decimal import Decimal
 from pathlib import Path
 
@@ -57,9 +59,9 @@ def _css() -> str:
 EVALUATE = f'<a class="act act-primary" href="{APP}/start">Evaluate my model</a>'
 
 
-def test_home_runs_hero_logos_doors_what_you_get_comparison_and_price_in_that_order(site: Path) -> None:
-    # What it is, who trusts it, which door is yours, what you get, the proof just before the close, what it costs.
-    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "why", "proof", "price"]
+def test_home_runs_hero_logos_doors_what_you_get_comparison_price_and_posts_in_that_order(site: Path) -> None:
+    # What it is, who trusts it, which door is yours, what you get, the proof just before the close, what it costs, the newest posts.
+    assert [_name(s) for s in _sections(site)] == ["hero", "trusted", "doors", "why", "proof", "price", "posts"]
 
 
 def test_each_door_states_the_problem_then_our_solution_with_its_button_and_page_link(site: Path) -> None:
@@ -341,18 +343,21 @@ def test_home_headings_are_large_and_bold(site: Path) -> None:
 
 def test_the_home_page_names_phail_once_as_proof_and_asks_for_no_submission(site: Path) -> None:
     """positronic.ro sells evaluation; PhAIL is where every run is on video, never a pitch to submit."""
-    main = _main((site / "index.html").read_text())
+    # The titles in the blog list are the posts' own words.
+    main = _main((site / "index.html").read_text()).replace(_section(site, "posts"), "")
     assert "benchmark" not in main.lower() and "submit" not in _text(main).lower()
     assert re.findall(r'href="(https://phail\.ai[^"]*)"', main) == ["https://phail.ai"]
     for name in ("hero", "trusted", "doors", "why", "price"):
         assert "phail" not in _section(site, name).lower(), name
 
 
-def _newest_posts(count: int) -> list[tuple[str, str]]:
+def _newest_posts(count: int, indexed_only: bool = False) -> list[tuple[str, str]]:
     """The slug and the title of the newest blog posts, read from the files of the posts."""
     posts = []
     for path in (ROOT / "content/blog").glob("*.md"):
         meta = dict(re.findall(r"^(\w+): (.+)$", path.read_text().split("\n\n", 1)[0], re.MULTILINE))
+        if indexed_only and "Robots" in meta:
+            continue
         posts.append((meta["Date"], meta.get("URL", meta["Slug"]), meta["Title"]))
     return [(url, title) for _date, url, title in sorted(posts, reverse=True)[:count]]
 
@@ -379,8 +384,38 @@ def test_one_setting_switches_the_top_bar_back_to_the_newest_blog_post(tmp_path:
     assert bar, "no New bar at the top"
     assert [(bar.group(1), bar.group(2).replace("&#39;", "'"))] == _newest_posts(1)
     assert main.index('class="newbar"') < main.index('<section class="hero">')
-    assert 'class="posts"' not in main and "{LATEST_POSTS}" not in main
-    assert ".home .post" not in _css()
+
+
+def _listed_posts(section: str) -> list[tuple[str, str, str]]:
+    """The address, the title and the machine-readable date of each post in the blog list."""
+    rows = re.findall(r'<li><a href="/([^"]+)">([^<]+)</a> <time datetime="([^"]+)">[^<]+</time></li>', section)
+    return [(url, html.unescape(title), date) for url, title, date in rows]
+
+
+def test_home_lists_the_three_newest_posts_with_their_dates_and_links_without_html(site: Path) -> None:
+    section = _section(site, "posts")
+    assert section.startswith('<section class="block posts" id="posts"><h2>From the blog</h2>')
+    listed = _listed_posts(section)
+    assert section.count("<li>") == len(listed) == 3
+    assert [(url, title) for url, title, _date in listed] == _newest_posts(3, indexed_only=True)
+    assert [date for *_, date in listed] == sorted((date for *_, date in listed), reverse=True)
+    for url, _title, _date in listed:
+        assert not url.endswith(".html") and (site / f"{url}.html").is_file(), url
+
+
+def test_a_post_that_search_engines_must_not_index_stays_off_the_home_list(tmp_path: Path) -> None:
+    content = tmp_path / "content"
+    shutil.copytree(ROOT / "content", content)
+    header = "Date: 2099-01-0{day}\nCategory: Blog\nSlug: {slug}\nTitle: {slug}\nSummary: Text.\n"
+    (content / "blog/unlisted.md").write_text(header.format(day=2, slug="unlisted") + "Robots: noindex\n\nText.\n")
+    (content / "blog/listed.md").write_text(header.format(day=1, slug="listed") + "\nText.\n")
+    build_site(tmp_path / "out", content=content).check_returncode()
+    listed = _listed_posts(_section(tmp_path / "out", "posts"))
+    assert [url for url, *_ in listed] == ["listed", *(url for url, _title in _newest_posts(2, indexed_only=True))]
+
+
+def test_only_the_home_page_holds_the_blog_list(site: Path) -> None:
+    assert [page.name for page in site.glob("*.html") if 'class="posts-list"' in page.read_text()] == ["index.html"]
 
 
 def test_home_title_names_robot_evaluation_and_the_headline(site: Path) -> None:

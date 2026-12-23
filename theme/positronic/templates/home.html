@@ -12,5 +12,12 @@
 {% block content %}
 <div class="home">
   {{ page.content | replace('{APP_URL}', APP_URL) | replace('{CONTACT_EMAIL}', CONTACT_EMAIL) }}
+  {% if page.slug == HOME_SLUG %}
+  <section class="block posts" id="posts"><h2>From the blog</h2><ul class="posts-list">
+    {% for article in articles | rejectattr('robots', 'defined') | list | batch(3) | first | default([], true) %}
+    <li><a href="/{{ article.url }}">{{ article.title }}</a> <time datetime="{{ article.date.strftime('%Y-%m-%d') }}">{{ article.locale_date }}</time></li>
+    {% endfor %}
+  </ul></section>
+  {% endif %}
 </div>
 {% endblock %}
