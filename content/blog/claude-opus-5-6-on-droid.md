@@ -9,12 +9,12 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 
 ### TL;DR
 
-- **At the 4-minute board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 63.0 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.8 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
-- **With 8 minutes:** Opus 5.6 rises to 82.2 %. Fable 5.2 reaches 73.4 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
+- **At the 4-minute board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has **63.0 %** Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at **61.8 %**, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at **83.9 %**.
+- **With 8 minutes:** Opus 5.6 rises to **82.2 %**. Fable 5.2 reaches **73.4 %** and Astra **84.5 %**. Chance can explain the gap between Opus and Astra.
 - **Task types:** Astra is better at putting things in or on, above all pens into cups. Opus 5.6 is better at taking things out, pushing, and wiping and stirring. On tasks with two or more steps it is level with Astra and ahead of the other LLMs.
-- **Behaviour:** Opus 5.6 takes one step, then looks at the result. Fable 5.2 plans further ahead: it closes the gripper and lifts in one plan in 78 % of its grasps, against 16 % for Opus 5.6.
-- **Speed:** 0.40 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 3.2 minutes, against 2.1 for Fable 5.2 and 1.4 for Astra.
-- **Cost:** $0.87 per success at list prices, against $0.94 for Fable 5.2 and $0.51 for Astra.
+- **Behaviour:** Opus 5.6 takes one step, then looks at the result. Fable 5.2 plans further ahead: it closes the gripper and lifts in one plan in **78 %** of its grasps, against **16 %** for Opus 5.6.
+- **Speed:** **0.40** successful tasks per minute, against **0.50** for Fable 5.2 and **0.61** for Astra. The arm waits for Opus 5.6 for **90 %** of the episode time. Its median success takes **3.2** minutes, against **2.1** for Fable 5.2 and **1.4** for Astra.
+- **Cost:** **$0.87** per success at list prices, against **$0.94** for Fable 5.2 and **$0.51** for Astra.
 
 ### Opus 5.6 needs more time
 
