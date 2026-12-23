@@ -10,7 +10,7 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 ### TL;DR
 
 - **At the 240 s board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 63.5 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.7 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
-- **With 480 s:** Opus 5.6 rises to 81.5 %. Fable 5.2 reaches 73.1 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
+- **With 480 s:** Opus 5.6 rises to 81.7 %. Fable 5.2 reaches 73.3 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
 - **Task types:** Astra's lead comes from putting things in or on. On all other tasks together, Opus 5.6 succeeded on 43 of 59 and Astra on 36.
 - **A first for an LLM:** Opus 5.6 is the first LLM on the board to succeed on "Move the can backwards".
 - **Speed:** 0.39 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 188 s, against 126 s for Fable 5.2 and 85 s for Astra.
@@ -56,7 +56,7 @@ Three GPT models had failed this task in four episodes, GPT-6.3 Astra among them
 
 ### One step, then a look
 
-Each model writes a short note with every move. The notes show two ways to work.
+Each model writes a short note with every move. Opus 5.6 and Fable 5.2 work in different ways.
 
 - **Opus 5.6 takes one step and reads the result.** It closes the gripper, looks, and lifts in the next call. Only 16 % of its grasps close and lift in one plan, against 78 % for Fable 5.2 and 61 % for Astra.
 - **Opus 5.6 uses what the arm feels.** 17 % of its notes speak of contact, or of a hand that stalled or stopped short, against 4 % for each of the other two. One example: "Descent stalled near z 0.095, so fingertips are probably at the table".
