@@ -66,7 +66,7 @@ Each model writes a short note with every move. Opus 5.6 and Fable 5.2 work in d
 
 The gripper closes on nothing in 56 % of the grasps of Fable 5.2, against 15 % for Opus 5.6 and 6 % for Astra. Planning the whole grasp at once is not the reason: GPT-6.2 Astra does it even more often than Fable 5.2 and rarely misses.
 
-The video shows both Claude models on "Put the pen in the storage box". Opus 5.6 missed the pen once, lined up again and had it in the box after 4:45. Fable 5.2 closed its gripper on the pen 8 times, lost it every time and ran out of time at 8 minutes. GPT-6.3 Astra did the same task in 55 seconds.
+The video shows both Claude models on "Put the pen in the storage box". Opus 5.6 missed the pen once. It then took three more looks to line up, closed again and had the pen in the box after 4:45. Fable 5.2 tried again sooner, with at most two looks in between. It missed 8 times and ran out of time at 8 minutes. GPT-6.3 Astra did the same task in 55 seconds.
 
 <figure style="margin: 2rem 0;">
   <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-pen-in-box-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
