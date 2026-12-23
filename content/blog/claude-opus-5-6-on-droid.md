@@ -54,6 +54,16 @@ The can stands close to the wall and is about as wide as the open gripper. Opus 
 
 Three GPT models had failed this task in four episodes, GPT-6.3 Astra among them. Fable 5.2 has not tried it. It is not new for robot models: FLUX-mimic-x, FLUX3-action and Praxis had each succeeded once, and so had our human operator. We found no task that Opus 5.6 is the first of all models to solve.
 
+### One step, then a look
+
+Each model writes a short note with every move. The notes show two ways to work.
+
+- **Opus 5.6 takes one step and reads the result.** It closes the gripper, looks, and lifts in the next call. Only 16 % of its grasps close and lift in one plan, against 78 % for Fable 5.2 and 61 % for Astra.
+- **Opus 5.6 uses what the arm feels.** 17 % of its notes speak of contact, or of a hand that stalled or stopped short, against 4 % for each of the other two. One example: "Descent stalled near z 0.095, so fingertips are probably at the table".
+- **Fable 5.2 relies more on the images.** 32 % of its notes name a camera or a view, against 18 % for Opus 5.6. It plans the whole grasp at once, and finds out afterwards if it missed.
+
+This fits the results: the first grasp of Opus 5.6 holds more often than that of Fable 5.2, and it makes more calls.
+
 ### Why it is slow
 
 | Measure | Opus 5.6 | Fable 5.2 | GPT-6.3 Astra |
@@ -69,7 +79,7 @@ Three GPT models had failed this task in four episodes, GPT-6.3 Astra among them
 | Said "done" without a success | 6 of 69 | 4 of 58 | 18 of 64 |
 | Cost per success (list price) | about $0.87 | about $0.94 | about $0.51 |
 
-Calls per episode and tokens are means; the hand path is a median. The wait is the share of episode time from each observation to the model's answer. Reasoning tokens of the two Claude models are estimates: total output minus the visible part. Cost per success is a rough estimate at list prices, over successful episodes only.
+Calls per episode and tokens are means; the hand path is a median. The wait is the share of episode time from each observation to the model's answer. The shares of notes in the section above come from word searches and are approximate. Reasoning tokens of the two Claude models are estimates: total output minus the visible part. Cost per success is a rough estimate at list prices, over successful episodes only.
 {: .table-note }
 
 - **Opus 5.6 moves in small steps and looks again.** One of its calls is faster than a call of Fable 5.2, but it makes half as many calls again.
@@ -82,5 +92,5 @@ If no Opus call took longer than Astra's median call, we estimate that the same 
 
 All three models used the same LLM policy, cameras and motion limits on Franka arms, with one episode per task. The runs differ in arm control and in tasks:
 
-- **Arm control:** Opus 5.6 ran with a softer arm control (impedance) than the other two. Its notes say more often that the hand stopped short of the target: in 6 % of its calls, against about 1 % for Fable 5.2 and Astra. This can cost it extra calls, so part of the gap in speed may come from our setup.
+- **Arm control:** Opus 5.6 ran with a softer arm control (impedance) than the other two. All three hands stop about 2 cm from the target, but with Opus 5.6 the hand stays about 1 cm too high, and with the other two it does not. So some of its notes on contact, and some of its extra calls, may come from our setup.
 - **Tasks:** the models ran on different days and on partly different tasks. The comparisons above use shared tasks where we say so. The table of measures uses all episodes of each model.
