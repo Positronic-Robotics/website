@@ -11,7 +11,7 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 
 - **At the 240 s board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 63.5 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.7 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
 - **With 480 s:** Opus 5.6 rises to 81.7 %. Fable 5.2 reaches 73.3 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
-- **Task types:** Astra's lead comes from putting things in or on. On all other tasks together, Opus 5.6 succeeded on 43 of 59 and Astra on 36.
+- **Task types within 480 s:** Astra's lead comes from putting things in or on. Opus 5.6 has the highest success rate of all the LLMs on tasks with two or more steps: 11 of 13.
 - **Speed:** 0.39 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 188 s, against 126 s for Fable 5.2 and 85 s for Astra.
 - **Cost:** $0.87 per success at list prices, against $0.94 for Fable 5.2 and $0.51 for Astra.
 
@@ -35,10 +35,27 @@ The board counts a success within 240 s. We let the LLMs run for up to 480 s, to
 
 - **Putting things in or on:** Astra leads, with 41 of 42 tasks against 31.
 - **Pens into cups:** the weak spot of Opus 5.6. It put a pen, a marker or a spoon into a cup, a glass or a mug in 3 of 9 tasks, Astra in 8. All six failures ran out of time.
-- **Several steps:** Opus 5.6 finished 11 of 13 tasks, Astra 10. Only 2 of the 11 came within 240 s.
-- **Against Fable 5.2:** no task type stands out on the 41 tasks they share. The first grasp of Opus 5.6 holds more often: 58 of 65 against 35 of 57.
+- **Wiping and stirring:** Opus 5.6 leads, with 5 of 6 tasks against 3. It also succeeded on all 4 of these tasks that it shares with Fable 5.2, which succeeded on 2.
+- **Two or more steps:** Opus 5.6 finished 11 of 13 tasks and Astra 10. The next section has more on these.
+- **Against Fable 5.2:** Opus 5.6 succeeded on 32 of the 41 tasks they share, against 25. The first grasp of Opus 5.6 holds more often: 58 of 65 against 35 of 57.
 
-### A long task that the other two did not finish
+### Tasks with several steps
+
+A task with several steps is harder for most models: one bad grasp in the middle spoils the rest. Opus 5.6 loses nothing on them.
+
+| Success within 480 s | Two or more steps | All other tasks |
+|---|---|---|
+| Claude Opus 5.6 | **85 %** (11 of 13) | 75 % |
+| GPT-6.3 Astra | 76 % (13 of 17) | 78 % |
+| GPT-6.2 Astra | 58 % (19 of 33) | 82 % |
+| GPT-6 Astra | 39 % (12 of 31) | 68 % |
+| Gemini 4 Neon | 38 % (3 of 8) | 69 % |
+| Claude Fable 5.2 | 12 % (1 of 8) | 78 % |
+
+Each model on its own episodes, so the tasks differ in part. On the 13 tasks that both ran, Opus 5.6 finished 11 and GPT-6.3 Astra 10.
+{: .table-note }
+
+It needs the time: only 2 of its 11 successes came within 240 s. The episode below shows how it works through three steps.
 
 <figure style="margin: 2rem 0;">
   <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-marker-in-shirt-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
@@ -47,8 +64,8 @@ The board counts a success within 240 s. We let the LLMs run for up to 480 s, to
   <figcaption>Claude Opus 5.6 on "Put the marker in the shirt, fold the shirt then put it in the box": a success in 7:27. The video plays the model's thinking 10 times faster; the clock shows real time.</figcaption>
 </figure>
 
-- **Opus 5.6** lost the marker on its first grasp, saw that the gripper was empty, and picked it up again. It folded the shirt over the marker twice and gripped through all the layers. After the lift, it checked that no marker was left on the table.
-- **Astra** folded the shirt too, but the marker slipped out on the way to the box.
+- **Opus 5.6** checked each step before it started the next one. It saw that its first grasp of the marker was empty, and picked the marker up again. It folded the shirt over the marker twice and gripped through all the layers. After the lift, it checked that no marker was left on the table.
+- **GPT-6.3 Astra** folded the shirt too, but the marker slipped out on the way to the box.
 - **Fable 5.2** dropped the marker several times and ran out of time before the first fold.
 
 Each of the three models tried this task once. All other models together finished it in 4 of 18 episodes, GPT-6.2 Astra among them.
