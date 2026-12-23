@@ -55,21 +55,6 @@ A task with several steps is harder for most models: one bad grasp in the middle
 Each model on its own episodes, 8 to 33 of them with two or more steps, so the tasks differ in part. On the 13 tasks that both ran, Opus 5.6 finished 11 and GPT-6.3 Astra 10.
 {: .table-note }
 
-In the episode below, Opus 5.6 checks the result of each step before it starts the next one. A small error in one step blocks the next: a cup that stands too high keeps the drawer from closing. Other models finished this task in only 2 of 17 episodes.
-
-<figure style="margin: 2rem 0;">
-  <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-cup-in-drawer-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
-    <source src="{static}/media/droid-claude-opus-5-6-cup-in-drawer.mp4" type="video/mp4">
-  </video>
-  <figcaption>Claude Opus 5.6 on "Pick up the cup and put in the drawer, then close the drawer": a success in 4:18, just over the board's 4 minutes. The video plays the model's thinking 10 times faster; the clock shows real time.</figcaption>
-</figure>
-
-- **Pick up the cup:** Opus 5.6 saw that the cup is wider than its gripper, and pinched the wall of the cup. It lifted the cup and checked the grasp before it moved on.
-- **Put it in the drawer:** it lowered the cup, saw that the rim still stood above the drawer, and lowered it further before it let go.
-- **Close the drawer:** it pushed the front with a closed gripper, saw a gap of a few centimetres, and pushed again. Then it backed away to check that the drawer stayed shut.
-
-GPT-6.3 Astra did not get past the first step: the cup slipped out of its gripper several times, and the operator stopped the episode. Fable 5.2 has not run this task.
-
 ### One step, then a look
 
 Each model writes a short note with every move. Opus 5.6 and Fable 5.2 work in different ways.
@@ -80,6 +65,15 @@ Each model writes a short note with every move. Opus 5.6 and Fable 5.2 work in d
 - **Both Claude models work with numbers.** 38 % of the notes of Opus 5.6 and 35 % of those of Fable 5.2 give a measured value. Astra writes one in 2 % of its notes.
 
 The gripper closes on nothing in 56 % of the grasps of Fable 5.2, against 16 % for Opus 5.6 and 6 % for Astra. Planning the whole grasp at once is not the reason: GPT-6.2 Astra does it even more often than Fable 5.2 and rarely misses.
+
+The video shows both Claude models on "Put the pen in the storage box". Opus 5.6 missed the pen once, lined up again and had it in the box after 4:45. Fable 5.2 closed its gripper on the pen 8 times, lost it every time and ran out of time at 8 minutes. GPT-6.3 Astra did the same task in 55 seconds.
+
+<figure style="margin: 2rem 0;">
+  <video controls playsinline muted preload="metadata" poster="{static}/media/droid-claude-opus-5-6-pen-in-box-poster.jpg" style="width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;">
+    <source src="{static}/media/droid-claude-opus-5-6-pen-in-box.mp4" type="video/mp4">
+  </video>
+  <figcaption>"Put the pen in the storage box", played 12 times faster; the clocks show real time. A miss is a grasp that closes without the pen or loses it before the box. The objects on the table differ between the two episodes.</figcaption>
+</figure>
 
 ### Why it is slow
 
