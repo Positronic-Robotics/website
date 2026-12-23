@@ -9,11 +9,11 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 
 ### TL;DR
 
-- **At the 240 s board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 62.0 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.5 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
+- **At the 240 s board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }Claude Opus 5.6 has 63.5 % Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at 61.7 %, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at 83.9 %.
 - **With 480 s:** Opus 5.6 rises to 81.5 %. Fable 5.2 reaches 73.1 % and Astra 84.5 %. Chance can explain the gap between Opus and Astra.
 - **Task types:** Astra's lead comes from putting things in or on. On all other tasks together, Opus 5.6 succeeded on 43 of 59 and Astra on 36.
 - **A first for an LLM:** Opus 5.6 is the first LLM on the board to succeed on "Move the can backwards".
-- **Speed:** the arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 188 s, against 126 s for Fable 5.2 and 85 s for Astra.
+- **Speed:** 0.39 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 188 s, against 126 s for Fable 5.2 and 85 s for Astra.
 - **Cost:** about $0.87 per success at list prices, against about $0.94 for Fable 5.2 and $0.51 for Astra.
 
 ### Four minutes or eight
@@ -33,9 +33,9 @@ Astra gains one task from the extra time. Opus 5.6 gains 27. Half of the tasks t
   <a href="{static}/media/droid-claude-opus-5-6-by-task-type.png"><img src="{static}/media/droid-claude-opus-5-6-by-task-type.png" alt="Success within 480 s by task type on 101 DROID tasks, one episode per model and task, Claude Opus 5.6 against GPT-6.3 Astra. Put in or on: 31 of 42 (74 %) against 41 of 42 (98 %). Take out or off: 8 of 11 against 5 of 11. Push or slide: 10 of 13 against 8 of 13. Open, close or switch: 6 of 8 against 6 of 8. Wipe or stir: 5 of 6 against 3 of 6. Fold, flip, stack or turn: 3 of 8 against 4 of 8. Two or more steps: 11 of 13 against 10 of 13. All: 74 of 101 (73 %) against 77 of 101 (76 %)." style="width: 100%; height: auto; border-radius: 8px;"></a>
 </figure>
 
-**Putting things in or on is the one clear difference.** Astra succeeded on 41 of these 42 tasks and Opus 5.6 on 31. The other groups are small, and none of them separates the two models on its own.
+**Astra leads at putting things in or on.** It succeeded on 41 of these 42 tasks and Opus 5.6 on 31. The other groups are small, and none of them separates the two models on its own.
 
-**Cups are the hard part.** Nine of the 42 tasks put a pen, a marker or a spoon into a cup, a glass or a mug. Opus 5.6 succeeded on 3 of the 9, Astra on 8. All six Opus failures ran out of time. The model has to pick up a pen that lies flat, turn it upright and lower it into a narrow opening. On "marker in the glass", Opus 5.6 held the marker after 2 minutes and spent the next 6 lining it up above the glass. On "marker in cup", it dropped the marker twice on the way.
+**Opus 5.6 struggles to put pens into cups.** Nine of the 42 tasks put a pen, a marker or a spoon into a cup, a glass or a mug. Opus 5.6 succeeded on 3 of the 9, Astra on 8. All six Opus failures ran out of time. The model has to pick up a pen that lies flat, turn it upright and lower it into a narrow opening. On "marker in the glass", Opus 5.6 held the marker after 2 minutes and spent the next 6 lining it up above the glass. On "marker in cup", it dropped the marker twice on the way.
 
 **Tasks with several steps go well.** Opus 5.6 succeeded on 11 of 13 tasks such as "open the drawer, put the cup in and close it", against 10 for Astra. Only 2 of its 11 successes came within 240 s.
 
@@ -80,7 +80,7 @@ If no Opus call took longer than Astra's median call, we estimate that the same 
 
 ### How we ran it
 
-All three models used the same LLM policy, cameras and motion limits on Franka arms, with one episode per task. Two things differ:
+All three models used the same LLM policy, cameras and motion limits on Franka arms, with one episode per task. The runs differ in arm control and in tasks:
 
 - **Arm control:** Opus 5.6 ran with a softer arm control (impedance) than the other two. Its notes say more often that the hand stopped short of the target: in 6 % of its calls, against about 1 % for Fable 5.2 and Astra. This can cost it extra calls, so part of the gap in speed may come from our setup.
 - **Tasks:** the models ran on different days and on partly different tasks. The comparisons above use shared tasks where we say so. The table of measures uses all episodes of each model.
