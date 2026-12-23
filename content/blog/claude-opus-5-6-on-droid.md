@@ -15,7 +15,7 @@ Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks boar
 - **Speed:** 0.39 successful tasks per minute, against 0.50 for Fable 5.2 and 0.61 for Astra. The arm waits for Opus 5.6 for 90 % of the episode time. Its median success takes 3.1 minutes, against 2.1 for Fable 5.2 and 1.4 for Astra.
 - **Cost:** $0.87 per success at list prices, against $0.94 for Fable 5.2 and $0.51 for Astra.
 
-### Four minutes or eight
+### Opus 5.6 needs more time
 
 <figure style="margin: 2rem auto;">
   <a href="{static}/media/droid-claude-opus-5-6-by-time.png"><img src="{static}/media/droid-claude-opus-5-6-by-time.png" alt="Reliability on DROID: Everyday tasks by the time allowed per task, from 0 to 8 minutes. At 2 minutes: GPT-6.3 Astra 69.4 %, Claude Fable 5.2 35.4 %, Claude Opus 5.6 22.3 %. At the board limit of 4 minutes: 83.9 %, 61.7 % and 63.5 %. At 8 minutes: 84.5 %, 73.3 % and 81.7 %." style="width: 100%; height: auto; border-radius: 8px;"></a>
