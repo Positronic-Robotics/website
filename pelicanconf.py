@@ -11,6 +11,7 @@ PRODUCTION_ORIGIN = "https://positronic.ro"
 SITEURL = os.getenv("SITEURL", PRODUCTION_ORIGIN).rstrip("/")
 
 # A search result shows about 155 characters of the description and cuts the rest.
+DESCRIPTION_LIMIT = 155
 SITEDESCRIPTION = (
     "Evaluate your robot model on real robots and in simulation: a video and a score "
     "for every episode. Pay as you go: no sales call, no upfront commitment."
@@ -20,6 +21,9 @@ BLOG_DESCRIPTION = (
     "Notes from Positronic Robotics on evaluating physical AI: how we measure robot "
     "policies, what the numbers mean, and what the leaderboard shows."
 )
+
+# A post by one of these authors names the company as its author in the BlogPosting JSON-LD. Any other author is a person.
+ORGANIZATION_AUTHORS = ("Positronic Team", AUTHOR)
 
 # RELATIVE_URLS rewrites SITEURL per page, so every absolute URL a crawler reads — the
 # canonical, the og:url, the sitemap, robots.txt — needs its own base.
@@ -50,7 +54,7 @@ FOOTER_ACCOUNTS = (
 # The Pricing page reads the console's public price list at build time (plugins/pricing.py).
 # The Docs page reads the console's coding-agent prompt at build time (plugins/agent_prompt.py).
 PLUGIN_PATHS = ["plugins"]
-PLUGINS = ["pricing", "agent_prompt"]
+PLUGINS = ["pricing", "agent_prompt", "preview_text"]
 PRICING_SOURCE = os.getenv("PRICING_SOURCE", "").strip()
 AGENT_PROMPT_SOURCE = os.getenv("AGENT_PROMPT_SOURCE", "").strip()
 
@@ -100,9 +104,11 @@ DEFAULT_PAGINATION = False
 RELATIVE_URLS = True
 
 # Clean unused Pelican pages we don't need for a single-page site
-DIRECT_TEMPLATES: list[str] = ["index", "sitemap", "robots"]
+DIRECT_TEMPLATES: list[str] = ["index", "sitemap", "robots", "llms"]
 SITEMAP_SAVE_AS = "sitemap.xml"
 ROBOTS_SAVE_AS = "robots.txt"
+# A short guide to the site for AI assistants (https://llmstxt.org).
+LLMS_SAVE_AS = "llms.txt"
 # A direct template is looked up by name plus each of these, so a template keeps the
 # extension of the file it writes.
 TEMPLATE_EXTENSIONS: list[str] = [".html", ".xml", ".txt"]

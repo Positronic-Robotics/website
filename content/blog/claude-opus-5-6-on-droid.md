@@ -6,6 +6,7 @@ Author: Dmitry Matov
 Image: media/droid-claude-opus-5-6-card.jpg
 Header_image: no
 Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks board. With 8 minutes per task it comes close to GPT-6.3 Astra and passes Claude Fable 5.2. With the board's 4 minutes it falls far behind Astra.
+Description: Claude Opus 5.6 runs a real robot arm. With 8 minutes per task it comes close to GPT-6.3 Astra. With the board's 4 minutes it falls far behind.
 
 ### TL;DR
 

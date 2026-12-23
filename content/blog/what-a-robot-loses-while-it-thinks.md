@@ -6,6 +6,7 @@ Author: Positronic Team
 Image: media/thinking-time-card.jpg
 Header_image: no
 Summary: In most simulators the world waits while a robot model thinks. On a real robot it doesn't. We ran the same models both ways on RoboLab: the slowest models lose the most. Then we tested whether thinking costs more than the time it takes.
+Description: In most simulators the world waits while a robot model thinks. We ran the same models both ways on RoboLab: the slowest models lose the most.
 
 In most robot simulators, the world stops while the model thinks. The model receives a camera frame, takes its time to choose the next moves, and the simulator waits for the answer. On a real robot, nothing waits. The arm holds its last position, and the clock keeps running.
 

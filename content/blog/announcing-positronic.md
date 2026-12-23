@@ -4,6 +4,7 @@ Category: Blog
 Slug: announcing-positronic
 Author: Positronic Team
 Summary: We are publicly announcing Positronic Robotics to fix the broken infrastructure of ML robotics. We're building a Python-native runtime and a data OS to make professional-grade AI robotics approachable.
+Description: We are publicly announcing Positronic Robotics to fix the broken infrastructure of ML robotics.
 Image: theme/positronic/static/img/logo.png
 
 After several months in stealth, I’m publicly announcing **Positronic Robotics**.

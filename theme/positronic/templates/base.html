@@ -2,7 +2,7 @@
 {% if article %}
   {% set section = 'blog' %}
   {% set head_title = article.title ~ ' — ' ~ SITENAME %}
-  {% set head_description = article.description | default(article.summary | striptags | truncate(157, False, '…'), true) %}
+  {% set head_description = article | preview_text(DESCRIPTION_LIMIT) %}
   {% set head_path = article.url %}
   {% set og_type = 'article' %}
   {% set link_card = article.image | default('media/cards/blog-post.png', true) %}
@@ -79,6 +79,22 @@
     "sameAs": {{ COMPANY_ACCOUNTS | map('last') | list | tojson }}
   }
   </script>
+{% endif %}
+{% if article %}
+  {% set organization = {"@type": "Organization", "name": SITENAME, "url": ABSOLUTE_BASE_URL ~ "/"} %}
+  {% set posting = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": article.title | striptags,
+    "description": head_description,
+    "datePublished": article.date.strftime("%Y-%m-%d"),
+    "dateModified": (article.modified or article.date).strftime("%Y-%m-%d"),
+    "author": dict(organization, name=article.author.name) if article.author.name in ORGANIZATION_AUTHORS else {"@type": "Person", "name": article.author.name},
+    "publisher": dict(organization, logo={"@type": "ImageObject", "url": site_icon}),
+    "image": ABSOLUTE_BASE_URL ~ "/" ~ link_card,
+    "mainEntityOfPage": canonical,
+  } %}
+  <script type="application/ld+json">{{ posting | tojson }}</script>
 {% endif %}
 {% if section == 'robot-deployment' %}
   <script type="application/ld+json">
