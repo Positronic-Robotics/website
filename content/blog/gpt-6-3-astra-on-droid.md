@@ -8,6 +8,8 @@ Header_image: no
 Summary: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Reliability, 2.4 points above GPT-6.2 Astra, and both share rank 1–2. Its calls are faster, but it makes more of them.
 Description: OpenAI GPT-6.3 Astra joins the DROID: Everyday tasks board at 83.9 % Reliability, 2.4 points above GPT-6.2 Astra, and both share rank 1–2.
 
+*The board numbers in this post are from 14 December 2026. We keep adding new results, so see the [live DROID board](https://phail.ai/benchmark/droid) for the latest numbers.*
+
 ### TL;DR
 
 - **Reliability:** ![]({static}/media/logo-openai.svg){: .inline-logo }[OpenAI GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) has 83.9 % on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board and shares rank 1–2 with ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.2 Astra](https://phail.ai/model/OpenAI%20GPT-6.2%20Astra?benchmark=droid) at 81.5 %. Chance can explain the gap of 2.4 points.
