@@ -8,6 +8,8 @@ Header_image: no
 Summary: Claude Opus 5.6 runs a real robot arm on the DROID: Everyday tasks board. With 8 minutes per task it comes close to GPT-6.3 Astra and passes Claude Fable 5.2. With the board's 4 minutes it falls far behind Astra.
 Description: Claude Opus 5.6 runs a real robot arm. With 8 minutes per task it comes close to GPT-6.3 Astra. With the board's 4 minutes it falls far behind.
 
+*The board numbers in this post are from 23 December 2026. We keep adding new results, so see the [live DROID board](https://phail.ai/benchmark/droid) for the latest numbers.*
+
 ### TL;DR
 
 - **At the 4-minute board limit:** ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Opus 5.6](https://phail.ai/model/Anthropic%20Claude%20Opus%205.6?benchmark=droid) has **64.4 %** Reliability on the [DROID: Everyday tasks](https://phail.ai/benchmark/droid) board. That is level with ![]({static}/media/logo-anthropic.svg){: .inline-logo }[Claude Fable 5.2](https://phail.ai/model/Anthropic%20Claude%20Fable%205.2?benchmark=droid) at **61.7 %**, and far behind ![]({static}/media/logo-openai.svg){: .inline-logo }[GPT-6.3 Astra](https://phail.ai/model/OpenAI%20GPT-6.3%20Astra?benchmark=droid) at **84.0 %**.
